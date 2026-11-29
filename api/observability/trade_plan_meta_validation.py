@@ -104,18 +104,51 @@ def _horizon_stats(rows: List[Dict[str, Any]], h: int) -> Dict[str, Any]:
     }
 
 
-def _spearman_ic(xs: List[Optional[float]], ys: List[float]) -> Optional[float]:
-    """간이 Spearman rank correlation. NaN/None 페어 제외. n<5 면 None."""
-    pairs = [(float(x), float(y)) for x, y in zip(xs, ys) if x is not None and y is not None and not math.isnan(float(x))]
+def _spearman_ic(xs: List[Optional[float]], ys: List[Optional[float]]) -> Optional[float]:
+    """Compute Spearman IC with average ranks and at least five observed pairs.
+
+    Skip missing pairs. Return None for nonfinite pairs or a constant rank series.
+    """
+    if len(xs) != len(ys):
+        return None
+
+    pairs = []
+    for x, y in zip(xs, ys):
+        if x is None or y is None:
+            continue
+        try:
+            score, result = float(x), float(y)
+        except (TypeError, ValueError, OverflowError):
+            return None
+        if not (math.isfinite(score) and math.isfinite(result)):
+            return None
+        pairs.append((score, result))
+
     if len(pairs) < 5:
         return None
-    xs_sorted = sorted(pairs, key=lambda p: p[0])
-    ys_sorted = sorted(pairs, key=lambda p: p[1])
-    rank_x = {id(p): i for i, p in enumerate(xs_sorted)}
-    rank_y = {id(p): i for i, p in enumerate(ys_sorted)}
-    n = len(pairs)
-    d2 = sum((rank_x[id(p)] - rank_y[id(p)]) ** 2 for p in pairs)
-    return round(1 - (6 * d2) / (n * (n * n - 1)), 3)
+
+    def centered_ranks(values: tuple[float, ...]) -> List[float]:
+        order = sorted(range(len(values)), key=values.__getitem__)
+        ranks = [0.0] * len(order)
+        mean_rank = (len(order) - 1) / 2
+        start = 0
+        while start < len(order):
+            end = start + 1
+            while end < len(order) and values[order[end]] == values[order[start]]:
+                end += 1
+            average_rank = (start + end - 1) / 2 - mean_rank
+            for index in order[start:end]:
+                ranks[index] = average_rank
+            start = end
+        return ranks
+
+    scores, returns = zip(*pairs)
+    score_ranks = centered_ranks(scores)
+    return_ranks = centered_ranks(returns)
+    denominator = math.sqrt(sum(x * x for x in score_ranks) * sum(y * y for y in return_ranks))
+    if denominator == 0:
+        return None
+    return round(sum(x * y for x, y in zip(score_ranks, return_ranks)) / denominator, 3)
 
 
 def _feature_decomposition(rows_h: List[Dict[str, Any]], horizon: str) -> Dict[str, Any]:
