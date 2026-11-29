@@ -260,11 +260,10 @@ def summarize(log_path: str = _LOG_PATH) -> Dict[str, Any]:
 
     rows_h14 = [r for r in rows if (r.get("followups") or {}).get("h14")]
     rows_h30 = [r for r in rows if (r.get("followups") or {}).get("h30")]
-    primary_rows = rows_h14 if rows_h14 else rows_h30
-
-    decomposition = _feature_decomposition(primary_rows, "h14") if primary_rows else {"status": "insufficient_data", "n": 0}
-    sector = _sector_breakdown(primary_rows, "h14") if primary_rows else {}
-    verdict_strength = _verdict_strength_breakdown(primary_rows, "h14") if primary_rows else {"status": "insufficient_data", "n": 0}
+    # Keep the h14 breakdowns separate from the h30 horizon summary.
+    decomposition = _feature_decomposition(rows_h14, "h14") if rows_h14 else {"status": "insufficient_data", "n": 0}
+    sector = _sector_breakdown(rows_h14, "h14")
+    verdict_strength = _verdict_strength_breakdown(rows_h14, "h14")
     timeseries = _timeseries_baseline(rows)
 
     overall_status = (
