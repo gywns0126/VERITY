@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T03:09:46+09:00",
+  "updated_at": "2026-11-30T04:09:52+09:00",
   "market_summary": {
     "kospi": {
       "value": 4915.68,
@@ -1217,7 +1217,7 @@
         },
         "note": "VAMS 본체는 수수료·시장충격 슬리피지까지 반영. 본 보정은 증권거래세(종목 타입별 분기)·호가 스프레드·배당세(KR 15.4% / US 15.0% 한미 조세조약)·US 양도세(250만 공제 후 22% 분리과세)·US 환전 비용(0.3%/년)·KR 양도세(대주주 toggle 또는 금투세 재시행 fallback)·ISA 비과세 한도(mode_tag) 차감. 기본 KR 비대주주 0% 가정 (horizon ~2029 [[project_geumtu_tax_horizon]]). 금융소득 종합과세(연 2000만 초과) = 분리과세 유지 + alert 노출 (사용자 신고 영역)."
       },
-      "computed_at": "2026-11-30 03:15"
+      "computed_at": "2026-11-30 04:15"
     },
     "validation_report": {
       "_meta": {
@@ -1410,7 +1410,7 @@
         "ma200_days_known": 171,
         "note": "창 20250523~20261126 · 시장 +51.20% · 20일 모멘텀 약세 40% · 200d MA 위 100% — 🚨 참고용. 200d MA 는 2026-06~08 창을 100% 강세로 오판한 전력이 있다(급등 직후 급락을 후행 지표가 못 잡음)."
       },
-      "computed_at": "2026-11-30 03:15"
+      "computed_at": "2026-11-30 04:15"
     },
     "reset_meta": {
       "reset_at": "2026-05-17T14:12:07.968520+09:00",
@@ -1959,7 +1959,7 @@
           "MAN",
           "XOM"
         ],
-        "at": "2026-11-30T03:15:21+09:00"
+        "at": "2026-11-30T04:15:46+09:00"
       }
     },
     "fx_hedge_reserve_closed": {
@@ -4171,7 +4171,7 @@
         "credit": {
           "ig_spread_pp": 0.66
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "value_guards": {
         "version": "f2f3_v0",
@@ -4543,7 +4543,7 @@
           "score": 50,
           "components": {
             "news_sentiment": 50,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 70,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -5122,15 +5122,15 @@
         "score_bonus": 0
       },
       "prediction": {
-        "up_probability": 23.2,
-        "prediction_std": 18.4,
+        "up_probability": 23.7,
+        "prediction_std": 18.1,
         "confidence_interval": [
           0.0,
-          90.0
+          90.7
         ],
         "conformal_coverage": 90,
-        "conformal_q_hat": 0.6686,
-        "conformal_width_pct": 90.0,
+        "conformal_q_hat": 0.6703,
+        "conformal_width_pct": 90.7,
         "prediction_set": [
           0
         ],
@@ -5146,7 +5146,7 @@
           "lightgbm": {
             "architecture": "gbdt",
             "wf_accuracy": 52.3,
-            "val_accuracy": 37.1,
+            "val_accuracy": 40.0,
             "wf_folds": 6,
             "weight": 0.5233
           },
@@ -5174,11 +5174,11 @@
         },
         "confidence_level": "medium",
         "top_features": {
-          "volatility_20d": 42.1959,
-          "macd_hist": 28.784,
-          "vol_ratio": 21.134,
-          "ma5_ratio": 18.5115,
-          "ma20_ratio": 16.713
+          "volatility_20d": 44.8626,
+          "macd_hist": 33.1174,
+          "vol_ratio": 18.8007,
+          "volume_price_trend": 17.7706,
+          "return_5d": 17.1751
         },
         "method": "ensemble_5m_3arch",
         "architectures": [
@@ -5198,7 +5198,7 @@
         "color": "#888",
         "reasons": [
           "MACD 상승반전 신호",
-          "AI 상승확률 23.2% — 강한 하락 신호"
+          "AI 상승확률 23.7% — 강한 하락 신호"
         ]
       },
       "low_52w": 44700.0,
@@ -5385,7 +5385,7 @@
         "credit": {
           "ig_spread_pp": 0.66
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "value_guards": {
         "version": "f2f3_v0",
@@ -5512,7 +5512,7 @@
           "components": {
             "multi_factor": 51.0,
             "consensus": 55.0,
-            "prediction": 23.2,
+            "prediction": 23.7,
             "backtest": 43.7,
             "timing": 48.0,
             "commodity_margin": 57.9,
@@ -5757,7 +5757,7 @@
           "score": 50,
           "components": {
             "news_sentiment": 50,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 70,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -6338,40 +6338,40 @@
         "score_bonus": 0
       },
       "prediction": {
-        "up_probability": 76.8,
-        "prediction_std": 16.4,
+        "up_probability": 75.1,
+        "prediction_std": 17.0,
         "confidence_interval": [
-          2.9,
+          2.4,
           100.0
         ],
         "conformal_coverage": 90,
-        "conformal_q_hat": 0.739,
-        "conformal_width_pct": 97.1,
+        "conformal_q_hat": 0.727,
+        "conformal_width_pct": 97.6,
         "prediction_set": [
           1
         ],
-        "model_accuracy": 52.7,
+        "model_accuracy": 52.6,
         "individual_models": {
           "xgboost": {
             "architecture": "gbdt",
             "wf_accuracy": 54.3,
-            "val_accuracy": 22.9,
+            "val_accuracy": 24.3,
             "wf_folds": 6,
             "weight": 0.5433
           },
           "lightgbm": {
             "architecture": "gbdt",
-            "wf_accuracy": 56.7,
-            "val_accuracy": 22.9,
+            "wf_accuracy": 55.7,
+            "val_accuracy": 21.4,
             "wf_folds": 6,
-            "weight": 0.5667
+            "weight": 0.5567
           },
           "catboost": {
             "architecture": "gbdt",
-            "wf_accuracy": 52.7,
+            "wf_accuracy": 53.0,
             "val_accuracy": 22.9,
             "wf_folds": 6,
-            "weight": 0.5267
+            "weight": 0.53
           },
           "mlp": {
             "architecture": "neural_net",
@@ -6390,11 +6390,11 @@
         },
         "confidence_level": "medium",
         "top_features": {
-          "volatility_20d": 49.5953,
-          "volume_price_trend": 25.0081,
-          "drawdown_20d": 23.2622,
-          "rsi7": 22.1561,
-          "return_5d": 19.1181
+          "volatility_20d": 43.7912,
+          "drawdown_20d": 24.6641,
+          "volume_price_trend": 23.641,
+          "rsi7": 20.8869,
+          "ma5_ratio": 20.0531
         },
         "method": "ensemble_5m_3arch",
         "architectures": [
@@ -6414,7 +6414,7 @@
         "color": "#86EFAC",
         "reasons": [
           "MACD 상승반전 신호",
-          "AI 상승확률 76.8% — 강한 매수 신호"
+          "AI 상승확률 75.1% — 강한 매수 신호"
         ]
       },
       "low_52w": 84518.65625,
@@ -9580,7 +9580,7 @@
         "credit": {
           "ig_spread_pp": 0.66
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "value_guards": {
         "version": "f2f3_v0",
@@ -9707,7 +9707,7 @@
           "components": {
             "multi_factor": 51.0,
             "consensus": 49.0,
-            "prediction": 76.8,
+            "prediction": 75.1,
             "backtest": 64.1,
             "timing": 68.0,
             "commodity_margin": 29.4,
@@ -9952,7 +9952,7 @@
           "score": 50,
           "components": {
             "news_sentiment": 50,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 70,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -11787,7 +11787,7 @@
         "credit": {
           "ig_spread_pp": 0.66
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "value_guards": {
         "version": "f2f3_v0",
@@ -12159,7 +12159,7 @@
           "score": 50,
           "components": {
             "news_sentiment": 50,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 70,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -13454,7 +13454,7 @@
         "credit": {
           "ig_spread_pp": 0.66
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "value_guards": {
         "version": "f2f3_v0",
@@ -13826,7 +13826,7 @@
           "score": 50,
           "components": {
             "news_sentiment": 50,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 70,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -14768,7 +14768,7 @@
         "credit": {
           "ig_spread_pp": 0.66
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "value_guards": {
         "version": "f2f3_v0",
@@ -15140,7 +15140,7 @@
           "score": 50,
           "components": {
             "news_sentiment": 50,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 70,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -16205,7 +16205,7 @@
         "credit": {
           "ig_spread_pp": 0.66
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "value_guards": {
         "version": "f2f3_v0",
@@ -16577,7 +16577,7 @@
           "score": 50,
           "components": {
             "news_sentiment": 50,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 70,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -18044,7 +18044,7 @@
         "credit": {
           "ig_spread_pp": 0.66
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "value_guards": {
         "version": "f2f3_v0",
@@ -18416,7 +18416,7 @@
           "score": 50,
           "components": {
             "news_sentiment": 50,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 70,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -19269,7 +19269,7 @@
         "credit": {
           "ig_spread_pp": 0.66
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "value_guards": {
         "version": "f2f3_v0",
@@ -19641,7 +19641,7 @@
           "score": 50,
           "components": {
             "news_sentiment": 50,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 70,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -20217,19 +20217,19 @@
         "score_bonus": 0
       },
       "prediction": {
-        "up_probability": 73.8,
-        "prediction_std": 15.3,
+        "up_probability": 72.9,
+        "prediction_std": 14.7,
         "confidence_interval": [
-          6.8,
+          3.5,
           100.0
         ],
         "conformal_coverage": 90,
-        "conformal_q_hat": 0.6697,
-        "conformal_width_pct": 93.2,
+        "conformal_q_hat": 0.6936,
+        "conformal_width_pct": 96.5,
         "prediction_set": [
           1
         ],
-        "model_accuracy": 50.8,
+        "model_accuracy": 50.4,
         "individual_models": {
           "xgboost": {
             "architecture": "gbdt",
@@ -20240,10 +20240,10 @@
           },
           "lightgbm": {
             "architecture": "gbdt",
-            "wf_accuracy": 51.3,
+            "wf_accuracy": 49.3,
             "val_accuracy": 22.9,
             "wf_folds": 6,
-            "weight": 0.5133
+            "weight": 0.4933
           },
           "catboost": {
             "architecture": "gbdt",
@@ -20269,11 +20269,11 @@
         },
         "confidence_level": "low",
         "top_features": {
-          "volatility_20d": 32.004,
-          "vol_ratio": 26.7489,
-          "macd_hist": 23.8497,
-          "volume_price_trend": 21.7326,
-          "rsi14": 21.5884
+          "volatility_20d": 35.6707,
+          "macd_hist": 26.183,
+          "rsi14": 22.2551,
+          "vol_ratio": 21.4156,
+          "volume_price_trend": 19.3993
         },
         "method": "ensemble_5m_3arch",
         "architectures": [
@@ -20293,7 +20293,7 @@
         "color": "#86EFAC",
         "reasons": [
           "MACD 상승반전 신호",
-          "AI 상승확률 73.8% — 강한 매수 신호"
+          "AI 상승확률 72.9% — 강한 매수 신호"
         ]
       },
       "low_52w": 86400.0,
@@ -22620,7 +22620,7 @@
         "credit": {
           "ig_spread_pp": 0.66
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "value_guards": {
         "version": "f2f3_v0",
@@ -22747,7 +22747,7 @@
           "components": {
             "multi_factor": 53.0,
             "consensus": 55.0,
-            "prediction": 73.8,
+            "prediction": 72.9,
             "backtest": 20.0,
             "timing": 68.0,
             "commodity_margin": 48.2,
@@ -22992,7 +22992,7 @@
           "score": 50,
           "components": {
             "news_sentiment": 50,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 70,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -23923,15 +23923,15 @@
         "score_bonus": 0
       },
       "prediction": {
-        "up_probability": 83.4,
-        "prediction_std": 9.1,
+        "up_probability": 84.5,
+        "prediction_std": 9.2,
         "confidence_interval": [
-          8.8,
+          9.4,
           100.0
         ],
         "conformal_coverage": 90,
-        "conformal_q_hat": 0.7465,
-        "conformal_width_pct": 91.2,
+        "conformal_q_hat": 0.7508,
+        "conformal_width_pct": 90.6,
         "prediction_set": [
           1
         ],
@@ -23947,7 +23947,7 @@
           "lightgbm": {
             "architecture": "gbdt",
             "wf_accuracy": 59.1,
-            "val_accuracy": 47.2,
+            "val_accuracy": 45.8,
             "wf_folds": 7,
             "weight": 0.5914
           },
@@ -23975,11 +23975,11 @@
         },
         "confidence_level": "medium",
         "top_features": {
-          "volatility_20d": 48.8293,
-          "macd_hist": 30.7186,
+          "volatility_20d": 46.8293,
+          "macd_hist": 28.7186,
           "drawdown_20d": 28.2075,
-          "vol_ratio": 22.8765,
-          "volume_price_trend": 20.1374
+          "vol_ratio": 24.8765,
+          "volume_price_trend": 21.1374
         },
         "method": "ensemble_5m_3arch",
         "architectures": [
@@ -23999,10 +23999,10 @@
         "color": "#888",
         "reasons": [
           "이동평균 역배열 — 하락 추세",
-          "AI 상승확률 83.4% — 강한 매수 신호"
+          "AI 상승확률 84.5% — 강한 매수 신호"
         ]
       },
-      "low_52w": 111.71952056884766,
+      "low_52w": 111.71952819824219,
       "price_1m": 182.1403350830078,
       "price_3m": 159.94046020507812,
       "price_6m": 147.488037109375,
@@ -24117,7 +24117,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 0,
       "quadrant_info": {
@@ -24234,7 +24234,7 @@
           "components": {
             "multi_factor": 53.0,
             "consensus": 48.0,
-            "prediction": 83.4,
+            "prediction": 84.5,
             "backtest": 61.3,
             "timing": 54.0,
             "commodity_margin": 42.9,
@@ -24480,7 +24480,7 @@
           "score": 56,
           "components": {
             "news_sentiment": 60,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -25804,7 +25804,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 7,
       "quadrant_info": {
@@ -26163,7 +26163,7 @@
           "score": 53,
           "components": {
             "news_sentiment": 51,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 60.51,
             "crypto_macro": 38,
@@ -27464,7 +27464,7 @@
         "credit": {
           "debt_ratio_pct": 16.9
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 6,
       "quadrant_info": {
@@ -27823,7 +27823,7 @@
           "score": 59,
           "components": {
             "news_sentiment": 44,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 93.55,
             "crypto_macro": 38,
@@ -29115,7 +29115,7 @@
         "credit": {
           "debt_ratio_pct": 51.8
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "quadrant_info": {
         "quadrant": "growth_up_inflation_up",
@@ -29475,7 +29475,7 @@
           "score": 62,
           "components": {
             "news_sentiment": 58,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 80.54,
             "crypto_macro": 38,
@@ -30745,7 +30745,7 @@
         "credit": {
           "debt_ratio_pct": 58.7
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 7,
       "quadrant_info": {
@@ -31104,7 +31104,7 @@
           "score": 61,
           "components": {
             "news_sentiment": 52,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 84.29,
             "crypto_macro": 38,
@@ -32403,7 +32403,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 7,
       "quadrant_info": {
@@ -32762,7 +32762,7 @@
           "score": 64,
           "components": {
             "news_sentiment": 56,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 89.38,
             "crypto_macro": 38,
@@ -33966,7 +33966,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 5,
       "quadrant_info": {
@@ -34328,7 +34328,7 @@
           "score": 52,
           "components": {
             "news_sentiment": 50,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -35442,7 +35442,7 @@
         "credit": {
           "debt_ratio_pct": 40.8
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 6,
       "quadrant_info": {
@@ -35804,7 +35804,7 @@
           "score": 52,
           "components": {
             "news_sentiment": 54,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -36746,10 +36746,10 @@
           },
           "catboost": {
             "architecture": "gbdt",
-            "wf_accuracy": 55.4,
+            "wf_accuracy": 55.1,
             "val_accuracy": 52.8,
             "wf_folds": 7,
-            "weight": 0.5543
+            "weight": 0.5514
           },
           "mlp": {
             "architecture": "neural_net",
@@ -36795,7 +36795,7 @@
           "AI 상승확률 34.6% — 강한 하락 신호"
         ]
       },
-      "low_52w": 195.8181915283203,
+      "low_52w": 195.81817626953125,
       "price_1m": 273.83447265625,
       "price_3m": 264.5308532714844,
       "price_6m": 221.3094482421875,
@@ -36921,7 +36921,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 4,
       "quadrant_info": {
@@ -37283,7 +37283,7 @@
           "score": 52,
           "components": {
             "news_sentiment": 51,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -38255,12 +38255,12 @@
           100.0
         ],
         "conformal_coverage": 90,
-        "conformal_q_hat": 0.693,
+        "conformal_q_hat": 0.6929,
         "conformal_width_pct": 93.9,
         "prediction_set": [
           1
         ],
-        "model_accuracy": 46.2,
+        "model_accuracy": 46.1,
         "individual_models": {
           "xgboost": {
             "architecture": "gbdt",
@@ -38271,10 +38271,10 @@
           },
           "lightgbm": {
             "architecture": "gbdt",
-            "wf_accuracy": 46.9,
+            "wf_accuracy": 46.3,
             "val_accuracy": 69.4,
             "wf_folds": 7,
-            "weight": 0.4686
+            "weight": 0.4629
           },
           "catboost": {
             "architecture": "gbdt",
@@ -38304,7 +38304,7 @@
           "macd_hist": 27.8458,
           "drawdown_20d": 26.9638,
           "return_5d": 19.3968,
-          "vol_ratio": 19.3715
+          "vol_ratio": 19.3714
         },
         "method": "ensemble_5m_3arch",
         "architectures": [
@@ -38327,10 +38327,10 @@
           "AI 상승확률 75.4% — 강한 매수 신호"
         ]
       },
-      "low_52w": 524.8189697265625,
+      "low_52w": 524.8190307617188,
       "price_1m": 624.52001953125,
       "price_3m": 571.888671875,
-      "price_6m": 599.4408569335938,
+      "price_6m": 599.44091796875,
       "fscore_deltas": {
         "n_delta_computed": 0,
         "data_source": "no_snapshots"
@@ -38450,7 +38450,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 4,
       "quadrant_info": {
@@ -38812,7 +38812,7 @@
           "score": 56,
           "components": {
             "news_sentiment": 59,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -39961,7 +39961,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 6,
       "quadrant_info": {
@@ -40323,7 +40323,7 @@
           "score": 52,
           "components": {
             "news_sentiment": 49,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -41443,7 +41443,7 @@
         "credit": {
           "debt_ratio_pct": 54.3
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 7,
       "quadrant_info": {
@@ -41805,7 +41805,7 @@
           "score": 54,
           "components": {
             "news_sentiment": 56,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -42870,7 +42870,7 @@
           "수급 비우호적"
         ]
       },
-      "low_52w": 122.9443130493164,
+      "low_52w": 122.94430541992188,
       "price_1m": 185.41000366210938,
       "price_3m": 169.5571746826172,
       "price_6m": 226.91238403320312,
@@ -42996,7 +42996,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 5,
       "quadrant_info": {
@@ -43359,7 +43359,7 @@
           "score": 49,
           "components": {
             "news_sentiment": 48,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -44521,7 +44521,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 2,
       "quadrant_info": {
@@ -44883,7 +44883,7 @@
           "score": 55,
           "components": {
             "news_sentiment": 60,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -46031,7 +46031,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "quadrant_info": {
         "quadrant": "growth_up_inflation_up",
@@ -46393,7 +46393,7 @@
           "score": 52,
           "components": {
             "news_sentiment": 50,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -47947,7 +47947,7 @@
         "credit": {
           "ig_spread_pp": 0.66
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "value_guards": {
         "version": "f2f3_v0",
@@ -48322,7 +48322,7 @@
           "score": 50,
           "components": {
             "news_sentiment": 50,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 70,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -48560,7 +48560,7 @@
         149035.0,
         157266.0,
         155404.0,
-        177549.0,
+        177548.0,
         186269.0,
         212137.0,
         184407.0,
@@ -48875,15 +48875,15 @@
         "score_bonus": 0
       },
       "prediction": {
-        "up_probability": 77.9,
-        "prediction_std": 24.5,
+        "up_probability": 78.0,
+        "prediction_std": 24.7,
         "confidence_interval": [
-          6.1,
+          4.6,
           100.0
         ],
         "conformal_coverage": 90,
-        "conformal_q_hat": 0.7186,
-        "conformal_width_pct": 93.9,
+        "conformal_q_hat": 0.7349,
+        "conformal_width_pct": 95.4,
         "prediction_set": [
           1
         ],
@@ -48898,17 +48898,17 @@
           },
           "lightgbm": {
             "architecture": "gbdt",
-            "wf_accuracy": 52.7,
-            "val_accuracy": 35.7,
+            "wf_accuracy": 52.3,
+            "val_accuracy": 37.1,
             "wf_folds": 6,
-            "weight": 0.5267
+            "weight": 0.5233
           },
           "catboost": {
             "architecture": "gbdt",
-            "wf_accuracy": 54.7,
+            "wf_accuracy": 55.0,
             "val_accuracy": 35.7,
             "wf_folds": 6,
-            "weight": 0.5467
+            "weight": 0.55
           },
           "mlp": {
             "architecture": "neural_net",
@@ -48927,11 +48927,11 @@
         },
         "confidence_level": "medium",
         "top_features": {
-          "volatility_20d": 30.0947,
-          "macd_hist": 25.4584,
-          "bb_position": 21.5235,
-          "vol_ratio": 20.6253,
-          "rsi14": 18.621
+          "volatility_20d": 32.428,
+          "macd_hist": 24.125,
+          "bb_position": 20.5235,
+          "return_1d": 18.9837,
+          "vol_ratio": 18.9586
         },
         "method": "ensemble_5m_3arch",
         "architectures": [
@@ -48952,7 +48952,7 @@
         "reasons": [
           "RSI 39.06 저평가 구간",
           "이동평균 역배열 — 하락 추세",
-          "AI 상승확률 77.9% — 강한 매수 신호",
+          "AI 상승확률 78.0% — 강한 매수 신호",
           "외국인·기관 강한 순매수"
         ]
       },
@@ -51661,7 +51661,7 @@
         "credit": {
           "ig_spread_pp": 0.66
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "value_guards": {
         "version": "f2f3_v0",
@@ -51788,7 +51788,7 @@
           "components": {
             "multi_factor": 53.0,
             "consensus": 74.0,
-            "prediction": 77.9,
+            "prediction": 78.0,
             "backtest": 56.7,
             "timing": 70.0,
             "commodity_margin": 63.0,
@@ -52036,7 +52036,7 @@
           "score": 47,
           "components": {
             "news_sentiment": 50,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 70,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -53104,7 +53104,7 @@
         "credit": {
           "debt_ratio_pct": 81.4
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 1,
       "quadrant_info": {
@@ -53466,7 +53466,7 @@
           "score": 51,
           "components": {
             "news_sentiment": 51,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -54435,7 +54435,7 @@
           100.0
         ],
         "conformal_coverage": 90,
-        "conformal_q_hat": 0.6814,
+        "conformal_q_hat": 0.6815,
         "conformal_width_pct": 95.8,
         "prediction_set": [
           1
@@ -54451,10 +54451,10 @@
           },
           "lightgbm": {
             "architecture": "gbdt",
-            "wf_accuracy": 43.7,
+            "wf_accuracy": 44.0,
             "val_accuracy": 50.0,
             "wf_folds": 7,
-            "weight": 0.4371
+            "weight": 0.44
           },
           "catboost": {
             "architecture": "gbdt",
@@ -54629,7 +54629,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 4,
       "quadrant_info": {
@@ -54991,7 +54991,7 @@
           "score": 54,
           "components": {
             "news_sentiment": 56,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -55053,7 +55053,7 @@
                 "passed": false
               },
               {
-                "name": "크립토 디커플링 (상관 -0.10)",
+                "name": "크립토 디커플링 (상관 -0.08)",
                 "passed": true
               },
               {
@@ -56027,7 +56027,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 0,
       "quadrant_info": {
@@ -56392,7 +56392,7 @@
           "score": 56,
           "components": {
             "news_sentiment": 58,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -57499,7 +57499,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 4,
       "quadrant_info": {
@@ -57862,7 +57862,7 @@
           "score": 52,
           "components": {
             "news_sentiment": 54,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -58924,7 +58924,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "quadrant_info": {
         "quadrant": "growth_up_inflation_up",
@@ -59288,7 +59288,7 @@
           "score": 53,
           "components": {
             "news_sentiment": 55,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -60181,7 +60181,7 @@
           100.0
         ],
         "conformal_coverage": 90,
-        "conformal_q_hat": 0.7615,
+        "conformal_q_hat": 0.7616,
         "conformal_width_pct": 100.0,
         "prediction_set": [
           0,
@@ -60381,7 +60381,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 5,
       "quadrant_info": {
@@ -60743,7 +60743,7 @@
           "score": 51,
           "components": {
             "news_sentiment": 49,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -61728,13 +61728,13 @@
           100.0
         ],
         "conformal_coverage": 90,
-        "conformal_q_hat": 0.7239,
+        "conformal_q_hat": 0.7233,
         "conformal_width_pct": 100.0,
         "prediction_set": [
           0,
           1
         ],
-        "model_accuracy": 49.9,
+        "model_accuracy": 49.6,
         "individual_models": {
           "xgboost": {
             "architecture": "gbdt",
@@ -61745,10 +61745,10 @@
           },
           "lightgbm": {
             "architecture": "gbdt",
-            "wf_accuracy": 49.1,
+            "wf_accuracy": 47.7,
             "val_accuracy": 38.9,
             "wf_folds": 7,
-            "weight": 0.4914
+            "weight": 0.4771
           },
           "catboost": {
             "architecture": "gbdt",
@@ -61933,7 +61933,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 5,
       "quadrant_info": {
@@ -62296,7 +62296,7 @@
           "score": 54,
           "components": {
             "news_sentiment": 55,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -63454,7 +63454,7 @@
           "debt_ratio_pct": 160.2,
           "note": "부채비율 160% — 평균 이상"
         },
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 6,
       "quadrant_info": {
@@ -63816,7 +63816,7 @@
           "score": 55,
           "components": {
             "news_sentiment": 56,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -64791,7 +64791,7 @@
           100.0
         ],
         "conformal_coverage": 90,
-        "conformal_q_hat": 0.6796,
+        "conformal_q_hat": 0.6798,
         "conformal_width_pct": 100.0,
         "prediction_set": [
           0,
@@ -64808,10 +64808,10 @@
           },
           "lightgbm": {
             "architecture": "gbdt",
-            "wf_accuracy": 51.1,
+            "wf_accuracy": 51.4,
             "val_accuracy": 70.8,
             "wf_folds": 7,
-            "weight": 0.5114
+            "weight": 0.5143
           },
           "catboost": {
             "architecture": "gbdt",
@@ -64992,7 +64992,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 4,
       "quadrant_info": {
@@ -65354,7 +65354,7 @@
           "score": 50,
           "components": {
             "news_sentiment": 48,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -65527,7 +65527,7 @@
       "volume": 1773800,
       "trading_value": 147775273,
       "market_cap": 41011077120,
-      "high_52w": 89.92201033928201,
+      "high_52w": 89.922018151544,
       "drop_from_high_pct": -7.35,
       "per": 22.16,
       "pbr": 10.14,
@@ -66271,14 +66271,14 @@
         "score_bonus": 0
       },
       "prediction": {
-        "up_probability": 44.2,
-        "prediction_std": 13.7,
+        "up_probability": 46.6,
+        "prediction_std": 11.9,
         "confidence_interval": [
           0.0,
           100.0
         ],
         "conformal_coverage": 90,
-        "conformal_q_hat": 0.697,
+        "conformal_q_hat": 0.6965,
         "conformal_width_pct": 100.0,
         "prediction_set": [
           0,
@@ -66296,7 +66296,7 @@
           "lightgbm": {
             "architecture": "gbdt",
             "wf_accuracy": 48.6,
-            "val_accuracy": 61.1,
+            "val_accuracy": 56.9,
             "wf_folds": 7,
             "weight": 0.4857
           },
@@ -66324,11 +66324,11 @@
         },
         "confidence_level": "low",
         "top_features": {
-          "macd_hist": 34.463,
-          "volatility_20d": 32.0365,
-          "vol_ratio": 24.9788,
-          "bb_position": 22.1778,
-          "ma5_ratio": 18.8167
+          "macd_hist": 34.7964,
+          "volatility_20d": 32.3698,
+          "bb_position": 24.1778,
+          "vol_ratio": 22.6455,
+          "ma5_ratio": 20.4833
         },
         "method": "ensemble_5m_3arch",
         "architectures": [
@@ -66342,17 +66342,16 @@
         "test_samples": 72
       },
       "timing": {
-        "timing_score": 48,
+        "timing_score": 53,
         "action": "HOLD",
         "label": "관망",
         "color": "#888",
         "reasons": [
           "RSI 63.38 고평가 접근",
-          "MACD 상승반전 신호",
-          "AI 상승확률 44.2%"
+          "MACD 상승반전 신호"
         ]
       },
-      "low_52w": 67.8453598022461,
+      "low_52w": 67.84535217285156,
       "price_1m": 82.5199966430664,
       "price_3m": 80.506591796875,
       "price_6m": 72.71666717529297,
@@ -66478,7 +66477,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "us_fscore": 7,
       "quadrant_info": {
@@ -66595,9 +66594,9 @@
           "components": {
             "multi_factor": 51.0,
             "consensus": 55.0,
-            "prediction": 44.2,
+            "prediction": 46.6,
             "backtest": 51.4,
-            "timing": 48.0,
+            "timing": 53.0,
             "commodity_margin": 45.6,
             "export_trade": 65.0,
             "moat_quality": 50.0,
@@ -66840,7 +66839,7 @@
           "score": 50,
           "components": {
             "news_sentiment": 48,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -67808,41 +67807,41 @@
         "score_bonus": 0
       },
       "prediction": {
-        "up_probability": 52.9,
-        "prediction_std": 14.3,
+        "up_probability": 50.5,
+        "prediction_std": 17.6,
         "confidence_interval": [
           0.0,
           100.0
         ],
         "conformal_coverage": 90,
-        "conformal_q_hat": 0.6618,
+        "conformal_q_hat": 0.6646,
         "conformal_width_pct": 100.0,
         "prediction_set": [
           0,
           1
         ],
-        "model_accuracy": 50.5,
+        "model_accuracy": 49.8,
         "individual_models": {
           "xgboost": {
             "architecture": "gbdt",
-            "wf_accuracy": 49.1,
+            "wf_accuracy": 48.3,
             "val_accuracy": 45.8,
             "wf_folds": 7,
-            "weight": 0.4914
+            "weight": 0.4829
           },
           "lightgbm": {
             "architecture": "gbdt",
-            "wf_accuracy": 51.1,
-            "val_accuracy": 40.3,
+            "wf_accuracy": 49.7,
+            "val_accuracy": 38.9,
             "wf_folds": 7,
-            "weight": 0.5114
+            "weight": 0.4971
           },
           "catboost": {
             "architecture": "gbdt",
-            "wf_accuracy": 50.0,
+            "wf_accuracy": 49.1,
             "val_accuracy": 47.2,
             "wf_folds": 7,
-            "weight": 0.5
+            "weight": 0.4914
           },
           "mlp": {
             "architecture": "neural_net",
@@ -67861,11 +67860,11 @@
         },
         "confidence_level": "low",
         "top_features": {
-          "volatility_20d": 39.9533,
-          "drawdown_20d": 27.3909,
-          "return_1d": 23.849,
-          "return_5d": 20.4425,
-          "bb_position": 19.1991
+          "volatility_20d": 40.6202,
+          "drawdown_20d": 24.0575,
+          "return_1d": 21.85,
+          "bb_position": 21.1988,
+          "return_5d": 18.1092
         },
         "method": "ensemble_5m_3arch",
         "architectures": [
@@ -67888,7 +67887,7 @@
           "이동평균 역배열 — 하락 추세"
         ]
       },
-      "low_52w": 774.9822387695312,
+      "low_52w": 774.982177734375,
       "price_1m": 927.72998046875,
       "price_3m": 1020.9000244140625,
       "price_6m": 1043.469482421875,
@@ -68002,7 +68001,7 @@
           "risk_flag": false
         },
         "credit": {},
-        "updated_at": "2026-11-30T03:14:47+09:00"
+        "updated_at": "2026-11-30T04:15:08+09:00"
       },
       "quadrant_info": {
         "quadrant": "growth_up_inflation_up",
@@ -68118,7 +68117,7 @@
           "components": {
             "multi_factor": 47.0,
             "consensus": 52.0,
-            "prediction": 52.9,
+            "prediction": 50.5,
             "backtest": 36.2,
             "timing": 52.0,
             "commodity_margin": 50.0,
@@ -68366,7 +68365,7 @@
           "score": 52,
           "components": {
             "news_sentiment": 53,
-            "x_sentiment": 42,
+            "x_sentiment": 45,
             "market_mood": 60,
             "consensus_opinion": 50.0,
             "crypto_macro": 38,
@@ -68712,26 +68711,26 @@
         1333.0
       ],
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:01+09:00",
+      "as_of": "2026-11-30T04:02:46+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-29",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:01+09:00",
-      "last_successful_at": "2026-11-30T02:33:01+09:00",
+      "fetched_at": "2026-11-30T04:02:46+09:00",
+      "last_successful_at": "2026-11-30T04:02:46+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
     },
     "usd_jpy": {
-      "value": 159.515,
-      "change_pct": 0.15,
+      "value": 159.538,
+      "change_pct": 0.16,
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:01+09:00",
+      "as_of": "2026-11-30T04:02:46+09:00",
       "as_of_kind": "fetched_at",
-      "source_as_of": "2026-11-28",
+      "source_as_of": "2026-11-29",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:01+09:00",
-      "last_successful_at": "2026-11-30T02:33:01+09:00",
+      "fetched_at": "2026-11-30T04:02:46+09:00",
+      "last_successful_at": "2026-11-30T04:02:46+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -68740,12 +68739,12 @@
       "value": 1.0972,
       "change_pct": 0.02,
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:01+09:00",
+      "as_of": "2026-11-30T04:02:46+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:01+09:00",
-      "last_successful_at": "2026-11-30T02:33:01+09:00",
+      "fetched_at": "2026-11-30T04:02:46+09:00",
+      "last_successful_at": "2026-11-30T04:02:46+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -69794,12 +69793,12 @@
       "observations": 250,
       "data_date": "2026-11-27",
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:00+09:00",
+      "as_of": "2026-11-30T04:02:45+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:00+09:00",
-      "last_successful_at": "2026-11-30T02:33:00+09:00",
+      "fetched_at": "2026-11-30T04:02:45+09:00",
+      "last_successful_at": "2026-11-30T04:02:45+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -70848,12 +70847,12 @@
       "observations": 250,
       "data_date": "2026-11-27",
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:00+09:00",
+      "as_of": "2026-11-30T04:02:45+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:00+09:00",
-      "last_successful_at": "2026-11-30T02:33:00+09:00",
+      "fetched_at": "2026-11-30T04:02:45+09:00",
+      "last_successful_at": "2026-11-30T04:02:45+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -71902,12 +71901,12 @@
       "observations": 250,
       "data_date": "2026-11-27",
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:00+09:00",
+      "as_of": "2026-11-30T04:02:45+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:00+09:00",
-      "last_successful_at": "2026-11-30T02:33:00+09:00",
+      "fetched_at": "2026-11-30T04:02:45+09:00",
+      "last_successful_at": "2026-11-30T04:02:45+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -72956,12 +72955,12 @@
       "observations": 250,
       "data_date": "2026-11-27",
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:00+09:00",
+      "as_of": "2026-11-30T04:02:45+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:00+09:00",
-      "last_successful_at": "2026-11-30T02:33:00+09:00",
+      "fetched_at": "2026-11-30T04:02:45+09:00",
+      "last_successful_at": "2026-11-30T04:02:45+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -74010,12 +74009,12 @@
       "observations": 250,
       "data_date": "2026-11-27",
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:00+09:00",
+      "as_of": "2026-11-30T04:02:45+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:00+09:00",
-      "last_successful_at": "2026-11-30T02:33:00+09:00",
+      "fetched_at": "2026-11-30T04:02:45+09:00",
+      "last_successful_at": "2026-11-30T04:02:45+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -75064,12 +75063,12 @@
       "observations": 250,
       "data_date": "2026-11-27",
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:00+09:00",
+      "as_of": "2026-11-30T04:02:45+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:00+09:00",
-      "last_successful_at": "2026-11-30T02:33:00+09:00",
+      "fetched_at": "2026-11-30T04:02:45+09:00",
+      "last_successful_at": "2026-11-30T04:02:45+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -76118,12 +76117,12 @@
       "observations": 250,
       "data_date": "2026-11-27",
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:00+09:00",
+      "as_of": "2026-11-30T04:02:45+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:00+09:00",
-      "last_successful_at": "2026-11-30T02:33:00+09:00",
+      "fetched_at": "2026-11-30T04:02:45+09:00",
+      "last_successful_at": "2026-11-30T04:02:45+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -77172,12 +77171,12 @@
       "observations": 250,
       "data_date": "2026-11-27",
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:00+09:00",
+      "as_of": "2026-11-30T04:02:45+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:00+09:00",
-      "last_successful_at": "2026-11-30T02:33:00+09:00",
+      "fetched_at": "2026-11-30T04:02:45+09:00",
+      "last_successful_at": "2026-11-30T04:02:45+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -78226,1066 +78225,12 @@
       "observations": 250,
       "data_date": "2026-11-27",
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:00+09:00",
+      "as_of": "2026-11-30T04:02:45+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:00+09:00",
-      "last_successful_at": "2026-11-30T02:33:00+09:00",
-      "stale": false,
-      "reused": false,
-      "status": "ok"
-    },
-    "coffee": {
-      "value": 280.85,
-      "change_pct": 1.89,
-      "sparkline": [
-        305.6,
-        315.7,
-        311.3,
-        316.15,
-        312.45,
-        307.45,
-        300.95,
-        293.75,
-        286.75,
-        285.45,
-        287.2,
-        292.1,
-        283.95,
-        279.75,
-        277.15,
-        280.0,
-        273.6,
-        271.4,
-        269.0,
-        280.2,
-        278.65,
-        280.7,
-        286.6,
-        280.95,
-        282.05,
-        274.85,
-        274.35,
-        268.55,
-        275.65,
-        280.85
-      ],
-      "history_daily": [
-        {
-          "date": "2025-12-01",
-          "close": 411.5
-        },
-        {
-          "date": "2025-12-02",
-          "close": 405.55
-        },
-        {
-          "date": "2025-12-03",
-          "close": 403.75
-        },
-        {
-          "date": "2025-12-04",
-          "close": 411.95
-        },
-        {
-          "date": "2025-12-05",
-          "close": 406.25
-        },
-        {
-          "date": "2025-12-08",
-          "close": 396.05
-        },
-        {
-          "date": "2025-12-09",
-          "close": 394.2
-        },
-        {
-          "date": "2025-12-10",
-          "close": 400.8
-        },
-        {
-          "date": "2025-12-11",
-          "close": 405.45
-        },
-        {
-          "date": "2025-12-12",
-          "close": 397.2
-        },
-        {
-          "date": "2025-12-15",
-          "close": 387.7
-        },
-        {
-          "date": "2025-12-16",
-          "close": 379.3
-        },
-        {
-          "date": "2025-12-17",
-          "close": 351.9
-        },
-        {
-          "date": "2025-12-18",
-          "close": 345.45
-        },
-        {
-          "date": "2025-12-19",
-          "close": 340.65
-        },
-        {
-          "date": "2025-12-22",
-          "close": 347.35
-        },
-        {
-          "date": "2025-12-23",
-          "close": 346.95
-        },
-        {
-          "date": "2025-12-24",
-          "close": 345.15
-        },
-        {
-          "date": "2025-12-26",
-          "close": 350.25
-        },
-        {
-          "date": "2025-12-29",
-          "close": 352.15
-        },
-        {
-          "date": "2025-12-30",
-          "close": 350.2
-        },
-        {
-          "date": "2025-12-31",
-          "close": 348.75
-        },
-        {
-          "date": "2026-01-02",
-          "close": 357.3
-        },
-        {
-          "date": "2026-01-05",
-          "close": 359.35
-        },
-        {
-          "date": "2026-01-06",
-          "close": 373.85
-        },
-        {
-          "date": "2026-01-07",
-          "close": 375.45
-        },
-        {
-          "date": "2026-01-08",
-          "close": 372.35
-        },
-        {
-          "date": "2026-01-09",
-          "close": 357.65
-        },
-        {
-          "date": "2026-01-12",
-          "close": 356.05
-        },
-        {
-          "date": "2026-01-13",
-          "close": 360.25
-        },
-        {
-          "date": "2026-01-14",
-          "close": 356.0
-        },
-        {
-          "date": "2026-01-15",
-          "close": 358.1
-        },
-        {
-          "date": "2026-01-16",
-          "close": 355.3
-        },
-        {
-          "date": "2026-01-20",
-          "close": 346.5
-        },
-        {
-          "date": "2026-01-21",
-          "close": 347.5
-        },
-        {
-          "date": "2026-01-22",
-          "close": 347.7
-        },
-        {
-          "date": "2026-01-23",
-          "close": 350.9
-        },
-        {
-          "date": "2026-01-26",
-          "close": 356.25
-        },
-        {
-          "date": "2026-01-27",
-          "close": 367.25
-        },
-        {
-          "date": "2026-01-28",
-          "close": 351.0
-        },
-        {
-          "date": "2026-01-29",
-          "close": 345.5
-        },
-        {
-          "date": "2026-01-30",
-          "close": 332.25
-        },
-        {
-          "date": "2026-02-02",
-          "close": 333.25
-        },
-        {
-          "date": "2026-02-03",
-          "close": 317.1
-        },
-        {
-          "date": "2026-02-04",
-          "close": 308.65
-        },
-        {
-          "date": "2026-02-05",
-          "close": 308.4
-        },
-        {
-          "date": "2026-02-06",
-          "close": 296.55
-        },
-        {
-          "date": "2026-02-09",
-          "close": 299.85
-        },
-        {
-          "date": "2026-02-10",
-          "close": 294.2
-        },
-        {
-          "date": "2026-02-11",
-          "close": 294.8
-        },
-        {
-          "date": "2026-02-12",
-          "close": 299.65
-        },
-        {
-          "date": "2026-02-13",
-          "close": 300.05
-        },
-        {
-          "date": "2026-02-17",
-          "close": 284.6
-        },
-        {
-          "date": "2026-02-18",
-          "close": 287.55
-        },
-        {
-          "date": "2026-02-19",
-          "close": 287.4
-        },
-        {
-          "date": "2026-02-20",
-          "close": 288.3
-        },
-        {
-          "date": "2026-02-23",
-          "close": 281.15
-        },
-        {
-          "date": "2026-02-24",
-          "close": 288.25
-        },
-        {
-          "date": "2026-02-25",
-          "close": 288.3
-        },
-        {
-          "date": "2026-02-26",
-          "close": 286.0
-        },
-        {
-          "date": "2026-02-27",
-          "close": 284.6
-        },
-        {
-          "date": "2026-03-02",
-          "close": 288.35
-        },
-        {
-          "date": "2026-03-03",
-          "close": 286.95
-        },
-        {
-          "date": "2026-03-04",
-          "close": 290.7
-        },
-        {
-          "date": "2026-03-05",
-          "close": 293.0
-        },
-        {
-          "date": "2026-03-06",
-          "close": 297.6
-        },
-        {
-          "date": "2026-03-09",
-          "close": 301.75
-        },
-        {
-          "date": "2026-03-10",
-          "close": 300.55
-        },
-        {
-          "date": "2026-03-11",
-          "close": 292.0
-        },
-        {
-          "date": "2026-03-12",
-          "close": 296.5
-        },
-        {
-          "date": "2026-03-13",
-          "close": 290.35
-        },
-        {
-          "date": "2026-03-16",
-          "close": 297.75
-        },
-        {
-          "date": "2026-03-17",
-          "close": 302.05
-        },
-        {
-          "date": "2026-03-18",
-          "close": 299.7
-        },
-        {
-          "date": "2026-03-19",
-          "close": 306.2
-        },
-        {
-          "date": "2026-03-20",
-          "close": 309.75
-        },
-        {
-          "date": "2026-03-23",
-          "close": 307.0
-        },
-        {
-          "date": "2026-03-24",
-          "close": 317.85
-        },
-        {
-          "date": "2026-03-25",
-          "close": 316.1
-        },
-        {
-          "date": "2026-03-26",
-          "close": 307.65
-        },
-        {
-          "date": "2026-03-27",
-          "close": 301.7
-        },
-        {
-          "date": "2026-03-30",
-          "close": 292.55
-        },
-        {
-          "date": "2026-03-31",
-          "close": 298.35
-        },
-        {
-          "date": "2026-04-01",
-          "close": 297.8
-        },
-        {
-          "date": "2026-04-02",
-          "close": 295.4
-        },
-        {
-          "date": "2026-04-06",
-          "close": 298.05
-        },
-        {
-          "date": "2026-04-07",
-          "close": 286.1
-        },
-        {
-          "date": "2026-04-08",
-          "close": 294.05
-        },
-        {
-          "date": "2026-04-09",
-          "close": 293.7
-        },
-        {
-          "date": "2026-04-10",
-          "close": 300.1
-        },
-        {
-          "date": "2026-04-13",
-          "close": 300.85
-        },
-        {
-          "date": "2026-04-14",
-          "close": 302.65
-        },
-        {
-          "date": "2026-04-15",
-          "close": 304.25
-        },
-        {
-          "date": "2026-04-16",
-          "close": 296.45
-        },
-        {
-          "date": "2026-04-17",
-          "close": 289.3
-        },
-        {
-          "date": "2026-04-20",
-          "close": 292.2
-        },
-        {
-          "date": "2026-04-21",
-          "close": 289.0
-        },
-        {
-          "date": "2026-04-22",
-          "close": 302.4
-        },
-        {
-          "date": "2026-04-23",
-          "close": 316.35
-        },
-        {
-          "date": "2026-04-24",
-          "close": 309.8
-        },
-        {
-          "date": "2026-04-27",
-          "close": 304.1
-        },
-        {
-          "date": "2026-04-28",
-          "close": 306.4
-        },
-        {
-          "date": "2026-04-29",
-          "close": 305.25
-        },
-        {
-          "date": "2026-04-30",
-          "close": 300.9
-        },
-        {
-          "date": "2026-05-01",
-          "close": 302.0
-        },
-        {
-          "date": "2026-05-04",
-          "close": 302.2
-        },
-        {
-          "date": "2026-05-05",
-          "close": 305.85
-        },
-        {
-          "date": "2026-05-06",
-          "close": 299.45
-        },
-        {
-          "date": "2026-05-07",
-          "close": 291.05
-        },
-        {
-          "date": "2026-05-08",
-          "close": 289.7
-        },
-        {
-          "date": "2026-05-11",
-          "close": 298.6
-        },
-        {
-          "date": "2026-05-12",
-          "close": 294.8
-        },
-        {
-          "date": "2026-05-13",
-          "close": 296.25
-        },
-        {
-          "date": "2026-05-14",
-          "close": 294.45
-        },
-        {
-          "date": "2026-05-15",
-          "close": 284.6
-        },
-        {
-          "date": "2026-05-18",
-          "close": 276.2
-        },
-        {
-          "date": "2026-05-19",
-          "close": 270.15
-        },
-        {
-          "date": "2026-05-20",
-          "close": 268.3
-        },
-        {
-          "date": "2026-05-21",
-          "close": 273.4
-        },
-        {
-          "date": "2026-05-22",
-          "close": 272.35
-        },
-        {
-          "date": "2026-05-26",
-          "close": 274.0
-        },
-        {
-          "date": "2026-05-27",
-          "close": 269.85
-        },
-        {
-          "date": "2026-05-28",
-          "close": 274.25
-        },
-        {
-          "date": "2026-05-29",
-          "close": 265.6
-        },
-        {
-          "date": "2026-06-01",
-          "close": 260.6
-        },
-        {
-          "date": "2026-06-02",
-          "close": 259.2
-        },
-        {
-          "date": "2026-06-03",
-          "close": 253.1
-        },
-        {
-          "date": "2026-06-04",
-          "close": 247.15
-        },
-        {
-          "date": "2026-06-05",
-          "close": 246.5
-        },
-        {
-          "date": "2026-06-08",
-          "close": 245.9
-        },
-        {
-          "date": "2026-06-09",
-          "close": 244.4
-        },
-        {
-          "date": "2026-06-10",
-          "close": 248.4
-        },
-        {
-          "date": "2026-06-11",
-          "close": 253.95
-        },
-        {
-          "date": "2026-06-12",
-          "close": 257.2
-        },
-        {
-          "date": "2026-06-15",
-          "close": 262.95
-        },
-        {
-          "date": "2026-06-16",
-          "close": 277.25
-        },
-        {
-          "date": "2026-06-17",
-          "close": 277.85
-        },
-        {
-          "date": "2026-06-18",
-          "close": 275.1
-        },
-        {
-          "date": "2026-06-22",
-          "close": 277.0
-        },
-        {
-          "date": "2026-06-23",
-          "close": 287.95
-        },
-        {
-          "date": "2026-06-24",
-          "close": 291.55
-        },
-        {
-          "date": "2026-06-25",
-          "close": 288.8
-        },
-        {
-          "date": "2026-06-26",
-          "close": 286.75
-        },
-        {
-          "date": "2026-06-29",
-          "close": 291.1
-        },
-        {
-          "date": "2026-06-30",
-          "close": 311.2
-        },
-        {
-          "date": "2026-07-01",
-          "close": 324.3
-        },
-        {
-          "date": "2026-07-02",
-          "close": 315.65
-        },
-        {
-          "date": "2026-07-06",
-          "close": 363.95
-        },
-        {
-          "date": "2026-07-07",
-          "close": 331.6
-        },
-        {
-          "date": "2026-07-08",
-          "close": 324.25
-        },
-        {
-          "date": "2026-07-09",
-          "close": 356.95
-        },
-        {
-          "date": "2026-07-10",
-          "close": 343.0
-        },
-        {
-          "date": "2026-07-13",
-          "close": 341.4
-        },
-        {
-          "date": "2026-07-14",
-          "close": 337.2
-        },
-        {
-          "date": "2026-07-15",
-          "close": 334.45
-        },
-        {
-          "date": "2026-07-16",
-          "close": 321.3
-        },
-        {
-          "date": "2026-07-17",
-          "close": 328.45
-        },
-        {
-          "date": "2026-07-20",
-          "close": 334.4
-        },
-        {
-          "date": "2026-07-21",
-          "close": 331.95
-        },
-        {
-          "date": "2026-07-22",
-          "close": 316.65
-        },
-        {
-          "date": "2026-07-23",
-          "close": 309.4
-        },
-        {
-          "date": "2026-07-24",
-          "close": 313.8
-        },
-        {
-          "date": "2026-07-27",
-          "close": 324.55
-        },
-        {
-          "date": "2026-07-28",
-          "close": 339.4
-        },
-        {
-          "date": "2026-07-29",
-          "close": 325.8
-        },
-        {
-          "date": "2026-07-30",
-          "close": 323.05
-        },
-        {
-          "date": "2026-07-31",
-          "close": 332.1
-        },
-        {
-          "date": "2026-08-03",
-          "close": 319.5
-        },
-        {
-          "date": "2026-08-04",
-          "close": 324.1
-        },
-        {
-          "date": "2026-08-05",
-          "close": 326.9
-        },
-        {
-          "date": "2026-08-06",
-          "close": 321.65
-        },
-        {
-          "date": "2026-08-07",
-          "close": 335.55
-        },
-        {
-          "date": "2026-08-10",
-          "close": 332.3
-        },
-        {
-          "date": "2026-08-11",
-          "close": 335.75
-        },
-        {
-          "date": "2026-08-12",
-          "close": 340.1
-        },
-        {
-          "date": "2026-08-13",
-          "close": 333.1
-        },
-        {
-          "date": "2026-08-14",
-          "close": 338.1
-        },
-        {
-          "date": "2026-08-17",
-          "close": 345.1
-        },
-        {
-          "date": "2026-08-18",
-          "close": 363.4
-        },
-        {
-          "date": "2026-08-19",
-          "close": 359.5
-        },
-        {
-          "date": "2026-08-20",
-          "close": 363.6
-        },
-        {
-          "date": "2026-08-21",
-          "close": 358.75
-        },
-        {
-          "date": "2026-08-24",
-          "close": 377.75
-        },
-        {
-          "date": "2026-08-25",
-          "close": 371.4
-        },
-        {
-          "date": "2026-08-26",
-          "close": 357.6
-        },
-        {
-          "date": "2026-08-27",
-          "close": 341.9
-        },
-        {
-          "date": "2026-08-28",
-          "close": 345.85
-        },
-        {
-          "date": "2026-08-31",
-          "close": 343.9
-        },
-        {
-          "date": "2026-09-01",
-          "close": 342.25
-        },
-        {
-          "date": "2026-09-02",
-          "close": 328.4
-        },
-        {
-          "date": "2026-09-03",
-          "close": 324.35
-        },
-        {
-          "date": "2026-09-04",
-          "close": 324.25
-        },
-        {
-          "date": "2026-09-08",
-          "close": 318.45
-        },
-        {
-          "date": "2026-09-09",
-          "close": 319.2
-        },
-        {
-          "date": "2026-09-10",
-          "close": 315.3
-        },
-        {
-          "date": "2026-09-11",
-          "close": 313.65
-        },
-        {
-          "date": "2026-09-14",
-          "close": 307.35
-        },
-        {
-          "date": "2026-09-15",
-          "close": 299.65
-        },
-        {
-          "date": "2026-09-16",
-          "close": 295.85
-        },
-        {
-          "date": "2026-09-17",
-          "close": 290.55
-        },
-        {
-          "date": "2026-09-18",
-          "close": 294.55
-        },
-        {
-          "date": "2026-09-21",
-          "close": 276.4
-        },
-        {
-          "date": "2026-09-22",
-          "close": 272.3
-        },
-        {
-          "date": "2026-09-23",
-          "close": 275.9
-        },
-        {
-          "date": "2026-09-24",
-          "close": 275.35
-        },
-        {
-          "date": "2026-09-25",
-          "close": 278.6
-        },
-        {
-          "date": "2026-09-28",
-          "close": 288.75
-        },
-        {
-          "date": "2026-09-29",
-          "close": 289.45
-        },
-        {
-          "date": "2026-09-30",
-          "close": 290.7
-        },
-        {
-          "date": "2026-10-01",
-          "close": 288.25
-        },
-        {
-          "date": "2026-10-02",
-          "close": 288.75
-        },
-        {
-          "date": "2026-10-05",
-          "close": 292.55
-        },
-        {
-          "date": "2026-10-06",
-          "close": 304.45
-        },
-        {
-          "date": "2026-10-07",
-          "close": 292.7
-        },
-        {
-          "date": "2026-10-08",
-          "close": 289.05
-        },
-        {
-          "date": "2026-10-09",
-          "close": 286.95
-        },
-        {
-          "date": "2026-10-12",
-          "close": 290.6
-        },
-        {
-          "date": "2026-10-13",
-          "close": 292.7
-        },
-        {
-          "date": "2026-10-14",
-          "close": 298.05
-        },
-        {
-          "date": "2026-10-15",
-          "close": 294.8
-        },
-        {
-          "date": "2026-10-16",
-          "close": 305.6
-        },
-        {
-          "date": "2026-10-19",
-          "close": 315.7
-        },
-        {
-          "date": "2026-10-20",
-          "close": 311.3
-        },
-        {
-          "date": "2026-10-21",
-          "close": 316.15
-        },
-        {
-          "date": "2026-10-22",
-          "close": 312.45
-        },
-        {
-          "date": "2026-10-23",
-          "close": 307.45
-        },
-        {
-          "date": "2026-10-26",
-          "close": 300.95
-        },
-        {
-          "date": "2026-10-27",
-          "close": 293.75
-        },
-        {
-          "date": "2026-10-28",
-          "close": 286.75
-        },
-        {
-          "date": "2026-10-29",
-          "close": 285.45
-        },
-        {
-          "date": "2026-10-30",
-          "close": 287.2
-        },
-        {
-          "date": "2026-11-02",
-          "close": 292.1
-        },
-        {
-          "date": "2026-11-03",
-          "close": 283.95
-        },
-        {
-          "date": "2026-11-04",
-          "close": 279.75
-        },
-        {
-          "date": "2026-11-05",
-          "close": 277.15
-        },
-        {
-          "date": "2026-11-06",
-          "close": 280.0
-        },
-        {
-          "date": "2026-11-09",
-          "close": 273.6
-        },
-        {
-          "date": "2026-11-10",
-          "close": 271.4
-        },
-        {
-          "date": "2026-11-11",
-          "close": 269.0
-        },
-        {
-          "date": "2026-11-12",
-          "close": 280.2
-        },
-        {
-          "date": "2026-11-13",
-          "close": 278.65
-        },
-        {
-          "date": "2026-11-16",
-          "close": 280.7
-        },
-        {
-          "date": "2026-11-17",
-          "close": 286.6
-        },
-        {
-          "date": "2026-11-18",
-          "close": 280.95
-        },
-        {
-          "date": "2026-11-19",
-          "close": 282.05
-        },
-        {
-          "date": "2026-11-20",
-          "close": 274.85
-        },
-        {
-          "date": "2026-11-23",
-          "close": 274.35
-        },
-        {
-          "date": "2026-11-24",
-          "close": 268.55
-        },
-        {
-          "date": "2026-11-25",
-          "close": 275.65
-        },
-        {
-          "date": "2026-11-27",
-          "close": 280.85
-        }
-      ],
-      "high_30d": 316.15,
-      "low_30d": 268.55,
-      "high_52w": 411.95,
-      "low_52w": 244.4,
-      "observations": 250,
-      "data_date": "2026-11-27",
-      "source": "yfinance",
-      "as_of": "2026-11-30T02:33:00+09:00",
-      "as_of_kind": "fetched_at",
-      "source_as_of": "2026-11-27",
-      "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:00+09:00",
-      "last_successful_at": "2026-11-30T02:33:00+09:00",
+      "fetched_at": "2026-11-30T04:02:45+09:00",
+      "last_successful_at": "2026-11-30T04:02:45+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -80334,12 +79279,12 @@
       "observations": 250,
       "data_date": "2026-11-27",
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:00+09:00",
+      "as_of": "2026-11-30T04:02:45+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:00+09:00",
-      "last_successful_at": "2026-11-30T02:33:00+09:00",
+      "fetched_at": "2026-11-30T04:02:45+09:00",
+      "last_successful_at": "2026-11-30T04:02:45+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -81388,12 +80333,1066 @@
       "observations": 250,
       "data_date": "2026-11-27",
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:00+09:00",
+      "as_of": "2026-11-30T04:02:45+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:00+09:00",
-      "last_successful_at": "2026-11-30T02:33:00+09:00",
+      "fetched_at": "2026-11-30T04:02:45+09:00",
+      "last_successful_at": "2026-11-30T04:02:45+09:00",
+      "stale": false,
+      "reused": false,
+      "status": "ok"
+    },
+    "coffee": {
+      "value": 280.85,
+      "change_pct": 1.89,
+      "sparkline": [
+        305.6,
+        315.7,
+        311.3,
+        316.15,
+        312.45,
+        307.45,
+        300.95,
+        293.75,
+        286.75,
+        285.45,
+        287.2,
+        292.1,
+        283.95,
+        279.75,
+        277.15,
+        280.0,
+        273.6,
+        271.4,
+        269.0,
+        280.2,
+        278.65,
+        280.7,
+        286.6,
+        280.95,
+        282.05,
+        274.85,
+        274.35,
+        268.55,
+        275.65,
+        280.85
+      ],
+      "history_daily": [
+        {
+          "date": "2025-12-01",
+          "close": 411.5
+        },
+        {
+          "date": "2025-12-02",
+          "close": 405.55
+        },
+        {
+          "date": "2025-12-03",
+          "close": 403.75
+        },
+        {
+          "date": "2025-12-04",
+          "close": 411.95
+        },
+        {
+          "date": "2025-12-05",
+          "close": 406.25
+        },
+        {
+          "date": "2025-12-08",
+          "close": 396.05
+        },
+        {
+          "date": "2025-12-09",
+          "close": 394.2
+        },
+        {
+          "date": "2025-12-10",
+          "close": 400.8
+        },
+        {
+          "date": "2025-12-11",
+          "close": 405.45
+        },
+        {
+          "date": "2025-12-12",
+          "close": 397.2
+        },
+        {
+          "date": "2025-12-15",
+          "close": 387.7
+        },
+        {
+          "date": "2025-12-16",
+          "close": 379.3
+        },
+        {
+          "date": "2025-12-17",
+          "close": 351.9
+        },
+        {
+          "date": "2025-12-18",
+          "close": 345.45
+        },
+        {
+          "date": "2025-12-19",
+          "close": 340.65
+        },
+        {
+          "date": "2025-12-22",
+          "close": 347.35
+        },
+        {
+          "date": "2025-12-23",
+          "close": 346.95
+        },
+        {
+          "date": "2025-12-24",
+          "close": 345.15
+        },
+        {
+          "date": "2025-12-26",
+          "close": 350.25
+        },
+        {
+          "date": "2025-12-29",
+          "close": 352.15
+        },
+        {
+          "date": "2025-12-30",
+          "close": 350.2
+        },
+        {
+          "date": "2025-12-31",
+          "close": 348.75
+        },
+        {
+          "date": "2026-01-02",
+          "close": 357.3
+        },
+        {
+          "date": "2026-01-05",
+          "close": 359.35
+        },
+        {
+          "date": "2026-01-06",
+          "close": 373.85
+        },
+        {
+          "date": "2026-01-07",
+          "close": 375.45
+        },
+        {
+          "date": "2026-01-08",
+          "close": 372.35
+        },
+        {
+          "date": "2026-01-09",
+          "close": 357.65
+        },
+        {
+          "date": "2026-01-12",
+          "close": 356.05
+        },
+        {
+          "date": "2026-01-13",
+          "close": 360.25
+        },
+        {
+          "date": "2026-01-14",
+          "close": 356.0
+        },
+        {
+          "date": "2026-01-15",
+          "close": 358.1
+        },
+        {
+          "date": "2026-01-16",
+          "close": 355.3
+        },
+        {
+          "date": "2026-01-20",
+          "close": 346.5
+        },
+        {
+          "date": "2026-01-21",
+          "close": 347.5
+        },
+        {
+          "date": "2026-01-22",
+          "close": 347.7
+        },
+        {
+          "date": "2026-01-23",
+          "close": 350.9
+        },
+        {
+          "date": "2026-01-26",
+          "close": 356.25
+        },
+        {
+          "date": "2026-01-27",
+          "close": 367.25
+        },
+        {
+          "date": "2026-01-28",
+          "close": 351.0
+        },
+        {
+          "date": "2026-01-29",
+          "close": 345.5
+        },
+        {
+          "date": "2026-01-30",
+          "close": 332.25
+        },
+        {
+          "date": "2026-02-02",
+          "close": 333.25
+        },
+        {
+          "date": "2026-02-03",
+          "close": 317.1
+        },
+        {
+          "date": "2026-02-04",
+          "close": 308.65
+        },
+        {
+          "date": "2026-02-05",
+          "close": 308.4
+        },
+        {
+          "date": "2026-02-06",
+          "close": 296.55
+        },
+        {
+          "date": "2026-02-09",
+          "close": 299.85
+        },
+        {
+          "date": "2026-02-10",
+          "close": 294.2
+        },
+        {
+          "date": "2026-02-11",
+          "close": 294.8
+        },
+        {
+          "date": "2026-02-12",
+          "close": 299.65
+        },
+        {
+          "date": "2026-02-13",
+          "close": 300.05
+        },
+        {
+          "date": "2026-02-17",
+          "close": 284.6
+        },
+        {
+          "date": "2026-02-18",
+          "close": 287.55
+        },
+        {
+          "date": "2026-02-19",
+          "close": 287.4
+        },
+        {
+          "date": "2026-02-20",
+          "close": 288.3
+        },
+        {
+          "date": "2026-02-23",
+          "close": 281.15
+        },
+        {
+          "date": "2026-02-24",
+          "close": 288.25
+        },
+        {
+          "date": "2026-02-25",
+          "close": 288.3
+        },
+        {
+          "date": "2026-02-26",
+          "close": 286.0
+        },
+        {
+          "date": "2026-02-27",
+          "close": 284.6
+        },
+        {
+          "date": "2026-03-02",
+          "close": 288.35
+        },
+        {
+          "date": "2026-03-03",
+          "close": 286.95
+        },
+        {
+          "date": "2026-03-04",
+          "close": 290.7
+        },
+        {
+          "date": "2026-03-05",
+          "close": 293.0
+        },
+        {
+          "date": "2026-03-06",
+          "close": 297.6
+        },
+        {
+          "date": "2026-03-09",
+          "close": 301.75
+        },
+        {
+          "date": "2026-03-10",
+          "close": 300.55
+        },
+        {
+          "date": "2026-03-11",
+          "close": 292.0
+        },
+        {
+          "date": "2026-03-12",
+          "close": 296.5
+        },
+        {
+          "date": "2026-03-13",
+          "close": 290.35
+        },
+        {
+          "date": "2026-03-16",
+          "close": 297.75
+        },
+        {
+          "date": "2026-03-17",
+          "close": 302.05
+        },
+        {
+          "date": "2026-03-18",
+          "close": 299.7
+        },
+        {
+          "date": "2026-03-19",
+          "close": 306.2
+        },
+        {
+          "date": "2026-03-20",
+          "close": 309.75
+        },
+        {
+          "date": "2026-03-23",
+          "close": 307.0
+        },
+        {
+          "date": "2026-03-24",
+          "close": 317.85
+        },
+        {
+          "date": "2026-03-25",
+          "close": 316.1
+        },
+        {
+          "date": "2026-03-26",
+          "close": 307.65
+        },
+        {
+          "date": "2026-03-27",
+          "close": 301.7
+        },
+        {
+          "date": "2026-03-30",
+          "close": 292.55
+        },
+        {
+          "date": "2026-03-31",
+          "close": 298.35
+        },
+        {
+          "date": "2026-04-01",
+          "close": 297.8
+        },
+        {
+          "date": "2026-04-02",
+          "close": 295.4
+        },
+        {
+          "date": "2026-04-06",
+          "close": 298.05
+        },
+        {
+          "date": "2026-04-07",
+          "close": 286.1
+        },
+        {
+          "date": "2026-04-08",
+          "close": 294.05
+        },
+        {
+          "date": "2026-04-09",
+          "close": 293.7
+        },
+        {
+          "date": "2026-04-10",
+          "close": 300.1
+        },
+        {
+          "date": "2026-04-13",
+          "close": 300.85
+        },
+        {
+          "date": "2026-04-14",
+          "close": 302.65
+        },
+        {
+          "date": "2026-04-15",
+          "close": 304.25
+        },
+        {
+          "date": "2026-04-16",
+          "close": 296.45
+        },
+        {
+          "date": "2026-04-17",
+          "close": 289.3
+        },
+        {
+          "date": "2026-04-20",
+          "close": 292.2
+        },
+        {
+          "date": "2026-04-21",
+          "close": 289.0
+        },
+        {
+          "date": "2026-04-22",
+          "close": 302.4
+        },
+        {
+          "date": "2026-04-23",
+          "close": 316.35
+        },
+        {
+          "date": "2026-04-24",
+          "close": 309.8
+        },
+        {
+          "date": "2026-04-27",
+          "close": 304.1
+        },
+        {
+          "date": "2026-04-28",
+          "close": 306.4
+        },
+        {
+          "date": "2026-04-29",
+          "close": 305.25
+        },
+        {
+          "date": "2026-04-30",
+          "close": 300.9
+        },
+        {
+          "date": "2026-05-01",
+          "close": 302.0
+        },
+        {
+          "date": "2026-05-04",
+          "close": 302.2
+        },
+        {
+          "date": "2026-05-05",
+          "close": 305.85
+        },
+        {
+          "date": "2026-05-06",
+          "close": 299.45
+        },
+        {
+          "date": "2026-05-07",
+          "close": 291.05
+        },
+        {
+          "date": "2026-05-08",
+          "close": 289.7
+        },
+        {
+          "date": "2026-05-11",
+          "close": 298.6
+        },
+        {
+          "date": "2026-05-12",
+          "close": 294.8
+        },
+        {
+          "date": "2026-05-13",
+          "close": 296.25
+        },
+        {
+          "date": "2026-05-14",
+          "close": 294.45
+        },
+        {
+          "date": "2026-05-15",
+          "close": 284.6
+        },
+        {
+          "date": "2026-05-18",
+          "close": 276.2
+        },
+        {
+          "date": "2026-05-19",
+          "close": 270.15
+        },
+        {
+          "date": "2026-05-20",
+          "close": 268.3
+        },
+        {
+          "date": "2026-05-21",
+          "close": 273.4
+        },
+        {
+          "date": "2026-05-22",
+          "close": 272.35
+        },
+        {
+          "date": "2026-05-26",
+          "close": 274.0
+        },
+        {
+          "date": "2026-05-27",
+          "close": 269.85
+        },
+        {
+          "date": "2026-05-28",
+          "close": 274.25
+        },
+        {
+          "date": "2026-05-29",
+          "close": 265.6
+        },
+        {
+          "date": "2026-06-01",
+          "close": 260.6
+        },
+        {
+          "date": "2026-06-02",
+          "close": 259.2
+        },
+        {
+          "date": "2026-06-03",
+          "close": 253.1
+        },
+        {
+          "date": "2026-06-04",
+          "close": 247.15
+        },
+        {
+          "date": "2026-06-05",
+          "close": 246.5
+        },
+        {
+          "date": "2026-06-08",
+          "close": 245.9
+        },
+        {
+          "date": "2026-06-09",
+          "close": 244.4
+        },
+        {
+          "date": "2026-06-10",
+          "close": 248.4
+        },
+        {
+          "date": "2026-06-11",
+          "close": 253.95
+        },
+        {
+          "date": "2026-06-12",
+          "close": 257.2
+        },
+        {
+          "date": "2026-06-15",
+          "close": 262.95
+        },
+        {
+          "date": "2026-06-16",
+          "close": 277.25
+        },
+        {
+          "date": "2026-06-17",
+          "close": 277.85
+        },
+        {
+          "date": "2026-06-18",
+          "close": 275.1
+        },
+        {
+          "date": "2026-06-22",
+          "close": 277.0
+        },
+        {
+          "date": "2026-06-23",
+          "close": 287.95
+        },
+        {
+          "date": "2026-06-24",
+          "close": 291.55
+        },
+        {
+          "date": "2026-06-25",
+          "close": 288.8
+        },
+        {
+          "date": "2026-06-26",
+          "close": 286.75
+        },
+        {
+          "date": "2026-06-29",
+          "close": 291.1
+        },
+        {
+          "date": "2026-06-30",
+          "close": 311.2
+        },
+        {
+          "date": "2026-07-01",
+          "close": 324.3
+        },
+        {
+          "date": "2026-07-02",
+          "close": 315.65
+        },
+        {
+          "date": "2026-07-06",
+          "close": 363.95
+        },
+        {
+          "date": "2026-07-07",
+          "close": 331.6
+        },
+        {
+          "date": "2026-07-08",
+          "close": 324.25
+        },
+        {
+          "date": "2026-07-09",
+          "close": 356.95
+        },
+        {
+          "date": "2026-07-10",
+          "close": 343.0
+        },
+        {
+          "date": "2026-07-13",
+          "close": 341.4
+        },
+        {
+          "date": "2026-07-14",
+          "close": 337.2
+        },
+        {
+          "date": "2026-07-15",
+          "close": 334.45
+        },
+        {
+          "date": "2026-07-16",
+          "close": 321.3
+        },
+        {
+          "date": "2026-07-17",
+          "close": 328.45
+        },
+        {
+          "date": "2026-07-20",
+          "close": 334.4
+        },
+        {
+          "date": "2026-07-21",
+          "close": 331.95
+        },
+        {
+          "date": "2026-07-22",
+          "close": 316.65
+        },
+        {
+          "date": "2026-07-23",
+          "close": 309.4
+        },
+        {
+          "date": "2026-07-24",
+          "close": 313.8
+        },
+        {
+          "date": "2026-07-27",
+          "close": 324.55
+        },
+        {
+          "date": "2026-07-28",
+          "close": 339.4
+        },
+        {
+          "date": "2026-07-29",
+          "close": 325.8
+        },
+        {
+          "date": "2026-07-30",
+          "close": 323.05
+        },
+        {
+          "date": "2026-07-31",
+          "close": 332.1
+        },
+        {
+          "date": "2026-08-03",
+          "close": 319.5
+        },
+        {
+          "date": "2026-08-04",
+          "close": 324.1
+        },
+        {
+          "date": "2026-08-05",
+          "close": 326.9
+        },
+        {
+          "date": "2026-08-06",
+          "close": 321.65
+        },
+        {
+          "date": "2026-08-07",
+          "close": 335.55
+        },
+        {
+          "date": "2026-08-10",
+          "close": 332.3
+        },
+        {
+          "date": "2026-08-11",
+          "close": 335.75
+        },
+        {
+          "date": "2026-08-12",
+          "close": 340.1
+        },
+        {
+          "date": "2026-08-13",
+          "close": 333.1
+        },
+        {
+          "date": "2026-08-14",
+          "close": 338.1
+        },
+        {
+          "date": "2026-08-17",
+          "close": 345.1
+        },
+        {
+          "date": "2026-08-18",
+          "close": 363.4
+        },
+        {
+          "date": "2026-08-19",
+          "close": 359.5
+        },
+        {
+          "date": "2026-08-20",
+          "close": 363.6
+        },
+        {
+          "date": "2026-08-21",
+          "close": 358.75
+        },
+        {
+          "date": "2026-08-24",
+          "close": 377.75
+        },
+        {
+          "date": "2026-08-25",
+          "close": 371.4
+        },
+        {
+          "date": "2026-08-26",
+          "close": 357.6
+        },
+        {
+          "date": "2026-08-27",
+          "close": 341.9
+        },
+        {
+          "date": "2026-08-28",
+          "close": 345.85
+        },
+        {
+          "date": "2026-08-31",
+          "close": 343.9
+        },
+        {
+          "date": "2026-09-01",
+          "close": 342.25
+        },
+        {
+          "date": "2026-09-02",
+          "close": 328.4
+        },
+        {
+          "date": "2026-09-03",
+          "close": 324.35
+        },
+        {
+          "date": "2026-09-04",
+          "close": 324.25
+        },
+        {
+          "date": "2026-09-08",
+          "close": 318.45
+        },
+        {
+          "date": "2026-09-09",
+          "close": 319.2
+        },
+        {
+          "date": "2026-09-10",
+          "close": 315.3
+        },
+        {
+          "date": "2026-09-11",
+          "close": 313.65
+        },
+        {
+          "date": "2026-09-14",
+          "close": 307.35
+        },
+        {
+          "date": "2026-09-15",
+          "close": 299.65
+        },
+        {
+          "date": "2026-09-16",
+          "close": 295.85
+        },
+        {
+          "date": "2026-09-17",
+          "close": 290.55
+        },
+        {
+          "date": "2026-09-18",
+          "close": 294.55
+        },
+        {
+          "date": "2026-09-21",
+          "close": 276.4
+        },
+        {
+          "date": "2026-09-22",
+          "close": 272.3
+        },
+        {
+          "date": "2026-09-23",
+          "close": 275.9
+        },
+        {
+          "date": "2026-09-24",
+          "close": 275.35
+        },
+        {
+          "date": "2026-09-25",
+          "close": 278.6
+        },
+        {
+          "date": "2026-09-28",
+          "close": 288.75
+        },
+        {
+          "date": "2026-09-29",
+          "close": 289.45
+        },
+        {
+          "date": "2026-09-30",
+          "close": 290.7
+        },
+        {
+          "date": "2026-10-01",
+          "close": 288.25
+        },
+        {
+          "date": "2026-10-02",
+          "close": 288.75
+        },
+        {
+          "date": "2026-10-05",
+          "close": 292.55
+        },
+        {
+          "date": "2026-10-06",
+          "close": 304.45
+        },
+        {
+          "date": "2026-10-07",
+          "close": 292.7
+        },
+        {
+          "date": "2026-10-08",
+          "close": 289.05
+        },
+        {
+          "date": "2026-10-09",
+          "close": 286.95
+        },
+        {
+          "date": "2026-10-12",
+          "close": 290.6
+        },
+        {
+          "date": "2026-10-13",
+          "close": 292.7
+        },
+        {
+          "date": "2026-10-14",
+          "close": 298.05
+        },
+        {
+          "date": "2026-10-15",
+          "close": 294.8
+        },
+        {
+          "date": "2026-10-16",
+          "close": 305.6
+        },
+        {
+          "date": "2026-10-19",
+          "close": 315.7
+        },
+        {
+          "date": "2026-10-20",
+          "close": 311.3
+        },
+        {
+          "date": "2026-10-21",
+          "close": 316.15
+        },
+        {
+          "date": "2026-10-22",
+          "close": 312.45
+        },
+        {
+          "date": "2026-10-23",
+          "close": 307.45
+        },
+        {
+          "date": "2026-10-26",
+          "close": 300.95
+        },
+        {
+          "date": "2026-10-27",
+          "close": 293.75
+        },
+        {
+          "date": "2026-10-28",
+          "close": 286.75
+        },
+        {
+          "date": "2026-10-29",
+          "close": 285.45
+        },
+        {
+          "date": "2026-10-30",
+          "close": 287.2
+        },
+        {
+          "date": "2026-11-02",
+          "close": 292.1
+        },
+        {
+          "date": "2026-11-03",
+          "close": 283.95
+        },
+        {
+          "date": "2026-11-04",
+          "close": 279.75
+        },
+        {
+          "date": "2026-11-05",
+          "close": 277.15
+        },
+        {
+          "date": "2026-11-06",
+          "close": 280.0
+        },
+        {
+          "date": "2026-11-09",
+          "close": 273.6
+        },
+        {
+          "date": "2026-11-10",
+          "close": 271.4
+        },
+        {
+          "date": "2026-11-11",
+          "close": 269.0
+        },
+        {
+          "date": "2026-11-12",
+          "close": 280.2
+        },
+        {
+          "date": "2026-11-13",
+          "close": 278.65
+        },
+        {
+          "date": "2026-11-16",
+          "close": 280.7
+        },
+        {
+          "date": "2026-11-17",
+          "close": 286.6
+        },
+        {
+          "date": "2026-11-18",
+          "close": 280.95
+        },
+        {
+          "date": "2026-11-19",
+          "close": 282.05
+        },
+        {
+          "date": "2026-11-20",
+          "close": 274.85
+        },
+        {
+          "date": "2026-11-23",
+          "close": 274.35
+        },
+        {
+          "date": "2026-11-24",
+          "close": 268.55
+        },
+        {
+          "date": "2026-11-25",
+          "close": 275.65
+        },
+        {
+          "date": "2026-11-27",
+          "close": 280.85
+        }
+      ],
+      "high_30d": 316.15,
+      "low_30d": 268.55,
+      "high_52w": 411.95,
+      "low_52w": 244.4,
+      "observations": 250,
+      "data_date": "2026-11-27",
+      "source": "yfinance",
+      "as_of": "2026-11-30T04:02:46+09:00",
+      "as_of_kind": "fetched_at",
+      "source_as_of": "2026-11-27",
+      "source_date_status": "ok",
+      "fetched_at": "2026-11-30T04:02:46+09:00",
+      "last_successful_at": "2026-11-30T04:02:46+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -81428,12 +81427,12 @@
         23.81
       ],
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:01+09:00",
+      "as_of": "2026-11-30T04:02:46+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:01+09:00",
-      "last_successful_at": "2026-11-30T02:33:01+09:00",
+      "fetched_at": "2026-11-30T04:02:46+09:00",
+      "last_successful_at": "2026-11-30T04:02:46+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -81445,8 +81444,8 @@
       "source_as_of": "2026-11-25",
       "source_date_status": "ok",
       "source_period_kind": "day",
-      "fetched_at": "2026-11-30T02:33:04+09:00",
-      "last_successful_at": "2026-11-30T02:33:04+09:00",
+      "fetched_at": "2026-11-30T04:02:48+09:00",
+      "last_successful_at": "2026-11-30T04:02:48+09:00",
       "stale": false,
       "reused": false,
       "as_of": "2026-11-25",
@@ -81459,8 +81458,8 @@
       "source_as_of": "2026-11-25",
       "source_date_status": "ok",
       "source_period_kind": "day",
-      "fetched_at": "2026-11-30T02:33:05+09:00",
-      "last_successful_at": "2026-11-30T02:33:05+09:00",
+      "fetched_at": "2026-11-30T04:02:48+09:00",
+      "last_successful_at": "2026-11-30T04:02:48+09:00",
       "stale": false,
       "reused": false,
       "as_of": "2026-11-25",
@@ -81502,12 +81501,12 @@
         7182.78
       ],
       "source": "fred",
-      "as_of": "2026-11-30T02:33:02+09:00",
+      "as_of": "2026-11-30T04:02:46+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-25",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:02+09:00",
-      "last_successful_at": "2026-11-30T02:33:02+09:00",
+      "fetched_at": "2026-11-30T04:02:46+09:00",
+      "last_successful_at": "2026-11-30T04:02:46+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -81548,12 +81547,12 @@
         24129.5
       ],
       "source": "fred",
-      "as_of": "2026-11-30T02:33:02+09:00",
+      "as_of": "2026-11-30T04:02:47+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:02+09:00",
-      "last_successful_at": "2026-11-30T02:33:02+09:00",
+      "fetched_at": "2026-11-30T04:02:47+09:00",
+      "last_successful_at": "2026-11-30T04:02:47+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -81594,12 +81593,12 @@
         50774.94
       ],
       "source": "fred",
-      "as_of": "2026-11-30T02:33:02+09:00",
+      "as_of": "2026-11-30T04:02:47+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:02+09:00",
-      "last_successful_at": "2026-11-30T02:33:02+09:00",
+      "fetched_at": "2026-11-30T04:02:47+09:00",
+      "last_successful_at": "2026-11-30T04:02:47+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -81633,12 +81632,12 @@
       ],
       "data_date": "20261127",
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:03+09:00",
+      "as_of": "2026-11-30T04:02:47+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:03+09:00",
-      "last_successful_at": "2026-11-30T02:33:03+09:00",
+      "fetched_at": "2026-11-30T04:02:47+09:00",
+      "last_successful_at": "2026-11-30T04:02:47+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -81674,12 +81673,12 @@
       ],
       "data_date": "20261127",
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:03+09:00",
+      "as_of": "2026-11-30T04:02:47+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:03+09:00",
-      "last_successful_at": "2026-11-30T02:33:03+09:00",
+      "fetched_at": "2026-11-30T04:02:47+09:00",
+      "last_successful_at": "2026-11-30T04:02:47+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -81715,12 +81714,12 @@
       ],
       "data_date": "20261127",
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:03+09:00",
+      "as_of": "2026-11-30T04:02:47+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:03+09:00",
-      "last_successful_at": "2026-11-30T02:33:03+09:00",
+      "fetched_at": "2026-11-30T04:02:47+09:00",
+      "last_successful_at": "2026-11-30T04:02:47+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -81754,12 +81753,12 @@
       ],
       "data_date": "20261127",
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:03+09:00",
+      "as_of": "2026-11-30T04:02:47+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:03+09:00",
-      "last_successful_at": "2026-11-30T02:33:03+09:00",
+      "fetched_at": "2026-11-30T04:02:47+09:00",
+      "last_successful_at": "2026-11-30T04:02:47+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -81795,12 +81794,12 @@
       ],
       "data_date": "20261127",
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:03+09:00",
+      "as_of": "2026-11-30T04:02:47+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:03+09:00",
-      "last_successful_at": "2026-11-30T02:33:03+09:00",
+      "fetched_at": "2026-11-30T04:02:47+09:00",
+      "last_successful_at": "2026-11-30T04:02:47+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -81836,12 +81835,12 @@
       ],
       "data_date": "20261127",
       "source": "yfinance",
-      "as_of": "2026-11-30T02:33:04+09:00",
+      "as_of": "2026-11-30T04:02:47+09:00",
       "as_of_kind": "fetched_at",
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
-      "fetched_at": "2026-11-30T02:33:04+09:00",
-      "last_successful_at": "2026-11-30T02:33:04+09:00",
+      "fetched_at": "2026-11-30T04:02:47+09:00",
+      "last_successful_at": "2026-11-30T04:02:47+09:00",
       "stale": false,
       "reused": false,
       "status": "ok"
@@ -81933,8 +81932,8 @@
         "source_as_of": "2026-11-26",
         "source_period_kind": "day",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:04+09:00",
-        "last_successful_at": "2026-11-30T02:33:04+09:00",
+        "fetched_at": "2026-11-30T04:02:48+09:00",
+        "last_successful_at": "2026-11-30T04:02:48+09:00",
         "stale": false,
         "reused": false
       },
@@ -82022,8 +82021,8 @@
         "source_as_of": "2026-11-25",
         "source_period_kind": "day",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:04+09:00",
-        "last_successful_at": "2026-11-30T02:33:04+09:00",
+        "fetched_at": "2026-11-30T04:02:48+09:00",
+        "last_successful_at": "2026-11-30T04:02:48+09:00",
         "stale": false,
         "reused": false
       },
@@ -82111,8 +82110,8 @@
         "source_as_of": "2026-11-25",
         "source_period_kind": "day",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:05+09:00",
-        "last_successful_at": "2026-11-30T02:33:05+09:00",
+        "fetched_at": "2026-11-30T04:02:48+09:00",
+        "last_successful_at": "2026-11-30T04:02:48+09:00",
         "stale": false,
         "reused": false
       },
@@ -82124,8 +82123,8 @@
         "source_as_of": "2026-10-01",
         "source_period_kind": "day",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:05+09:00",
-        "last_successful_at": "2026-11-30T02:33:05+09:00",
+        "fetched_at": "2026-11-30T04:02:48+09:00",
+        "last_successful_at": "2026-11-30T04:02:48+09:00",
         "stale": false,
         "reused": false
       },
@@ -82137,8 +82136,8 @@
         "source_as_of": "2026-10-01",
         "source_period_kind": "day",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:05+09:00",
-        "last_successful_at": "2026-11-30T02:33:05+09:00",
+        "fetched_at": "2026-11-30T04:02:49+09:00",
+        "last_successful_at": "2026-11-30T04:02:49+09:00",
         "stale": false,
         "reused": false
       },
@@ -82152,8 +82151,8 @@
         "source_as_of": "2026-11-27",
         "source_date_status": "ok",
         "source_period_kind": "day",
-        "fetched_at": "2026-11-30T02:33:08+09:00",
-        "last_successful_at": "2026-11-30T02:33:08+09:00",
+        "fetched_at": "2026-11-30T04:02:53+09:00",
+        "last_successful_at": "2026-11-30T04:02:53+09:00",
         "stale": false,
         "reused": false
       },
@@ -82167,8 +82166,8 @@
         "source_as_of": "2026-07-01",
         "source_period_kind": "day",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:05+09:00",
-        "last_successful_at": "2026-11-30T02:33:05+09:00",
+        "fetched_at": "2026-11-30T04:02:49+09:00",
+        "last_successful_at": "2026-11-30T04:02:49+09:00",
         "stale": false,
         "reused": false
       },
@@ -82182,8 +82181,8 @@
         "source_as_of": "2026-09-01",
         "source_period_kind": "day",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:05+09:00",
-        "last_successful_at": "2026-11-30T02:33:05+09:00",
+        "fetched_at": "2026-11-30T04:02:49+09:00",
+        "last_successful_at": "2026-11-30T04:02:49+09:00",
         "stale": false,
         "reused": false
       },
@@ -82197,8 +82196,8 @@
         "source_as_of": "2026-10-01",
         "source_period_kind": "day",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:05+09:00",
-        "last_successful_at": "2026-11-30T02:33:05+09:00",
+        "fetched_at": "2026-11-30T04:02:49+09:00",
+        "last_successful_at": "2026-11-30T04:02:49+09:00",
         "stale": false,
         "reused": false
       },
@@ -82211,8 +82210,8 @@
         "source_as_of": "2026-10-01",
         "source_period_kind": "day",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:05+09:00",
-        "last_successful_at": "2026-11-30T02:33:05+09:00",
+        "fetched_at": "2026-11-30T04:02:49+09:00",
+        "last_successful_at": "2026-11-30T04:02:49+09:00",
         "stale": false,
         "reused": false
       },
@@ -82301,8 +82300,8 @@
         "source_as_of": "2026-11-26",
         "source_period_kind": "day",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:06+09:00",
-        "last_successful_at": "2026-11-30T02:33:06+09:00",
+        "fetched_at": "2026-11-30T04:02:49+09:00",
+        "last_successful_at": "2026-11-30T04:02:49+09:00",
         "stale": false,
         "reused": false
       },
@@ -82391,8 +82390,8 @@
         "source_as_of": "2026-11-27",
         "source_period_kind": "day",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:06+09:00",
-        "last_successful_at": "2026-11-30T02:33:06+09:00",
+        "fetched_at": "2026-11-30T04:02:49+09:00",
+        "last_successful_at": "2026-11-30T04:02:49+09:00",
         "stale": false,
         "reused": false
       },
@@ -82405,8 +82404,8 @@
         "source_as_of": "2026-11-25",
         "source_period_kind": "day",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:06+09:00",
-        "last_successful_at": "2026-11-30T02:33:06+09:00",
+        "fetched_at": "2026-11-30T04:02:50+09:00",
+        "last_successful_at": "2026-11-30T04:02:50+09:00",
         "stale": false,
         "reused": false
       },
@@ -82419,8 +82418,8 @@
         "source_as_of": "2026-10-01",
         "source_date_status": "ok",
         "source_period_kind": "day",
-        "fetched_at": "2026-11-30T02:33:05+09:00",
-        "last_successful_at": "2026-11-30T02:33:05+09:00",
+        "fetched_at": "2026-11-30T04:02:48+09:00",
+        "last_successful_at": "2026-11-30T04:02:48+09:00",
         "stale": false,
         "reused": false
       },
@@ -82433,8 +82432,8 @@
         "source_as_of": "2026-09-01",
         "source_date_status": "ok",
         "source_period_kind": "day",
-        "fetched_at": "2026-11-30T02:33:05+09:00",
-        "last_successful_at": "2026-11-30T02:33:05+09:00",
+        "fetched_at": "2026-11-30T04:02:49+09:00",
+        "last_successful_at": "2026-11-30T04:02:49+09:00",
         "stale": false,
         "reused": false
       },
@@ -82447,8 +82446,8 @@
         "source_as_of": "2026-10",
         "source_period_kind": "month",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:07+09:00",
-        "last_successful_at": "2026-11-30T02:33:07+09:00",
+        "fetched_at": "2026-11-30T04:02:51+09:00",
+        "last_successful_at": "2026-11-30T04:02:51+09:00",
         "stale": false,
         "reused": false
       },
@@ -82464,8 +82463,8 @@
         "source_as_of": "2026-10",
         "source_period_kind": "month",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:07+09:00",
-        "last_successful_at": "2026-11-30T02:33:07+09:00",
+        "fetched_at": "2026-11-30T04:02:52+09:00",
+        "last_successful_at": "2026-11-30T04:02:52+09:00",
         "stale": false,
         "reused": false,
         "form": "rolling_z_sign_only",
@@ -82498,8 +82497,8 @@
         "source_as_of": "2026-10",
         "source_period_kind": "month",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:07+09:00",
-        "last_successful_at": "2026-11-30T02:33:07+09:00",
+        "fetched_at": "2026-11-30T04:02:51+09:00",
+        "last_successful_at": "2026-11-30T04:02:51+09:00",
         "stale": false,
         "reused": false
       },
@@ -82515,8 +82514,8 @@
         "source_as_of": "2026-10",
         "source_period_kind": "month",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:07+09:00",
-        "last_successful_at": "2026-11-30T02:33:07+09:00",
+        "fetched_at": "2026-11-30T04:02:52+09:00",
+        "last_successful_at": "2026-11-30T04:02:52+09:00",
         "stale": false,
         "reused": false,
         "form": "rolling_z_sign_only",
@@ -82532,8 +82531,8 @@
         "source_as_of": "2026-11-27",
         "source_period_kind": "day",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:08+09:00",
-        "last_successful_at": "2026-11-30T02:33:08+09:00",
+        "fetched_at": "2026-11-30T04:02:53+09:00",
+        "last_successful_at": "2026-11-30T04:02:53+09:00",
         "stale": false,
         "reused": false
       }
@@ -82546,8 +82545,8 @@
       "source_as_of": "2026-11-25",
       "source_date_status": "ok",
       "source_period_kind": "day",
-      "fetched_at": "2026-11-30T02:33:04+09:00",
-      "last_successful_at": "2026-11-30T02:33:04+09:00",
+      "fetched_at": "2026-11-30T04:02:48+09:00",
+      "last_successful_at": "2026-11-30T04:02:48+09:00",
       "stale": false,
       "reused": false
     },
@@ -82569,17 +82568,17 @@
         "stock_gold": 0.588,
         "stock_usd": 0.184,
         "stock_oil": -0.46,
-        "stock_btc": 0.085,
+        "stock_btc": 0.103,
         "bond_yield_gold": 0.211,
         "bond_yield_usd": 0.452,
         "bond_yield_oil": 0.041,
-        "bond_yield_btc": -0.238,
+        "bond_yield_btc": -0.207,
         "gold_usd": 0.018,
         "gold_oil": -0.524,
-        "gold_btc": -0.091,
+        "gold_btc": -0.05,
         "usd_oil": 0.059,
-        "usd_btc": 0.044,
-        "oil_btc": -0.112
+        "usd_btc": 0.059,
+        "oil_btc": -0.111
       },
       "matrix": {
         "stock": {
@@ -82588,7 +82587,7 @@
           "gold": 0.588,
           "usd": 0.184,
           "oil": -0.46,
-          "btc": 0.085
+          "btc": 0.103
         },
         "bond_yield": {
           "bond_yield": 1.0,
@@ -82596,7 +82595,7 @@
           "gold": 0.211,
           "usd": 0.452,
           "oil": 0.041,
-          "btc": -0.238
+          "btc": -0.207
         },
         "gold": {
           "gold": 1.0,
@@ -82604,7 +82603,7 @@
           "bond_yield": 0.211,
           "usd": 0.018,
           "oil": -0.524,
-          "btc": -0.091
+          "btc": -0.05
         },
         "usd": {
           "usd": 1.0,
@@ -82612,7 +82611,7 @@
           "bond_yield": 0.452,
           "gold": 0.018,
           "oil": 0.059,
-          "btc": 0.044
+          "btc": 0.059
         },
         "oil": {
           "oil": 1.0,
@@ -82620,15 +82619,15 @@
           "bond_yield": 0.041,
           "gold": -0.524,
           "usd": 0.059,
-          "btc": -0.112
+          "btc": -0.111
         },
         "btc": {
           "btc": 1.0,
-          "stock": 0.085,
-          "bond_yield": -0.238,
-          "gold": -0.091,
-          "usd": 0.044,
-          "oil": -0.112
+          "stock": 0.103,
+          "bond_yield": -0.207,
+          "gold": -0.05,
+          "usd": 0.059,
+          "oil": -0.111
         }
       },
       "max_abs_pair": {
@@ -82651,8 +82650,8 @@
       "source_as_of": "2026-11-26",
       "source_date_status": "ok",
       "source_period_kind": "day",
-      "fetched_at": "2026-11-30T02:33:06+09:00",
-      "last_successful_at": "2026-11-30T02:33:06+09:00",
+      "fetched_at": "2026-11-30T04:02:49+09:00",
+      "last_successful_at": "2026-11-30T04:02:49+09:00",
       "stale": false,
       "reused": false
     },
@@ -82665,8 +82664,8 @@
       "source_as_of": "2026-11-27",
       "source_date_status": "ok",
       "source_period_kind": "day",
-      "fetched_at": "2026-11-30T02:33:06+09:00",
-      "last_successful_at": "2026-11-30T02:33:06+09:00",
+      "fetched_at": "2026-11-30T04:02:49+09:00",
+      "last_successful_at": "2026-11-30T04:02:49+09:00",
       "stale": false,
       "reused": false
     },
@@ -82680,8 +82679,8 @@
       "source_as_of": "2026-11-25",
       "source_date_status": "ok",
       "source_period_kind": "day",
-      "fetched_at": "2026-11-30T02:33:06+09:00",
-      "last_successful_at": "2026-11-30T02:33:06+09:00",
+      "fetched_at": "2026-11-30T04:02:50+09:00",
+      "last_successful_at": "2026-11-30T04:02:50+09:00",
       "stale": false,
       "reused": false
     },
@@ -82722,7 +82721,7 @@
     "macro_diagnosis_us": [
       {
         "type": "warning",
-        "text": "USD/JPY 159.515 — 달러 강세·엔 약세, 글로벌 자금 변동성 확대"
+        "text": "USD/JPY 159.538 — 달러 강세·엔 약세, 글로벌 자금 변동성 확대"
       },
       {
         "type": "positive",
@@ -82769,7 +82768,7 @@
         "M2_yoy=8.79%>5→eq+4,comm+3"
       ]
     },
-    "collected_at": "2026-11-30T02:32:59+09:00",
+    "collected_at": "2026-11-30T04:02:44+09:00",
     "niche_credit": {
       "corporate_spread_vs_gov_pp": 0.66,
       "base_grade": "AA-",
@@ -82855,9 +82854,9 @@
       "category": "bloomberg_google"
     },
     {
-      "title": "Stocks Soar as Huang’s Nvidia Return Fuels AI Bets: Markets Wrap - Bloomberg.com",
+      "title": "Stocks Soar as Huang’s Nvidia Return Fuels AI Bets: Markets Wrap - Bloomberg",
       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNMFVRM2J2cTZ6eU02Qzk1TF83UmhsSEN3SlpHYjJuc2lDeXBVM0h6WkN2bEJCUlk5RnZNOFMta05FOXFqeTZQQWZnbFl2RG1WTWVNSXYwVWhZRFZxRkx6SDlhTWtUWk92UVBJa2FGWVk3ak9rOUVJYjZ6RDBqcUZCOEpiWmFVWGxvVmM1Y2prdDk2N19EZG0xWjU3aFV5QkJ6MjF4eExGSkd3TWxaWGRBVzhB?oc=5",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "time": "Mon, 23 Nov 2026 21:11:01 GMT",
       "category": "bloomberg_google"
     },
@@ -82876,9 +82875,9 @@
       "category": "bloomberg_google"
     },
     {
-      "title": "Copper Resumes Decline as Investors Look Beyond Drama at Nvidia - Bloomberg.com",
+      "title": "Copper Resumes Decline as Investors Look Beyond Drama at Nvidia - Bloomberg",
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxORmkwMElFUWtfQlhMcVNNY010SXlpbm12cW1IT3BEWExiOTkyMWU5Ulk2T0tva1lkMnd5R2d5LXFJbW9jNDFMOS0tOVZmdG9rYnFrWGhybmNfaHVOaGRIYzRuMEJ3S2lQa0R1YWl1R2JvRTI4b2k4YkdFWjV2QnF4bnl3VlUzSkdySHZJVmtMU2x0bk9vNmUxS2JPb3RPZjl5OHNEa1BkOHNaM3JDdklPVDU0MWI?oc=5",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "time": "Tue, 24 Nov 2026 21:20:12 GMT",
       "category": "bloomberg_google"
     },
@@ -82890,9 +82889,16 @@
       "category": "bloomberg_google"
     },
     {
-      "title": "Stocks Swoon as AI Fears Spur Rush to Treasuries: Markets Wrap - Bloomberg",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWjE4Zm9DOUxVdmFFaTlaQVJMWHFaVEVGVy1JcTNEcEc3bnhET2xfaGNCdFlpbXkwS210Tkx0d3JVUWVzbzA4amhwWU1FWGxLd2E0YUJBY1lOOUNlVmlwNF83b3Bqc2dqaWVMTzUwSGFfYWNJVDZwXzh5TGp5YUZaTzZoa0dZenZfalhyelF0UUZwbllhOEZIbWNGc1V3OHQxWlhfV3ZoeGdKRURCS3dTVEFSRnk?oc=5",
+      "title": "Japan Tobacco, US Marlboro Maker Altria Explore Takeover of Britain’s Imperial Brands - Bloomberg",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNnpaSDNPSU9JejNYWjd3aEJqeU1VOHFvYTlOUWdYX3M1UDdCektEeGt1Ri1ObnBjVnJRenYzS0RjU2V5RWstTjlVX0thdHFFRlQxbzJPZ3JHVG1rajRtNlVrWmVTYWcwM1ItbFZrRzFjY01HQ3IxT0NTdVFfeEpkT3FNUG5lZzdSNUVoU0MwOG12c3pVMmZPY2FOODZDR0NlNkdoYWx1Y2VuQQ?oc=5",
       "source": "Bloomberg",
+      "time": "Thu, 26 Nov 2026 17:34:35 GMT",
+      "category": "bloomberg_google"
+    },
+    {
+      "title": "Stocks Swoon as AI Fears Spur Rush to Treasuries: Markets Wrap - Bloomberg.com",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWjE4Zm9DOUxVdmFFaTlaQVJMWHFaVEVGVy1JcTNEcEc3bnhET2xfaGNCdFlpbXkwS210Tkx0d3JVUWVzbzA4amhwWU1FWGxLd2E0YUJBY1lOOUNlVmlwNF83b3Bqc2dqaWVMTzUwSGFfYWNJVDZwXzh5TGp5YUZaTzZoa0dZenZfalhyelF0UUZwbllhOEZIbWNGc1V3OHQxWlhfV3ZoeGdKRURCS3dTVEFSRnk?oc=5",
+      "source": "Bloomberg.com",
       "time": "Wed, 25 Nov 2026 21:30:24 GMT",
       "category": "bloomberg_google"
     },
@@ -82911,9 +82917,9 @@
       "category": "bloomberg_google"
     },
     {
-      "title": "China Lowers Margin Requirement to 80% to Boost Stock Liquidity - Bloomberg.com",
+      "title": "China Lowers Margin Requirement to 80% to Boost Stock Liquidity - Bloomberg",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQ0lsWGMtQzFaN3pHeFA3ZFVNLWdHN0lDcVZESDA4UFZUVlVpXzhTdllpOHhTZDBzX2pvT3dEdDNZS1laUnh0bzVWZS16WXZyYlVvTW5qU3VVOXVzSzFVTlRWbzB2eFhoS0VVVk14WGU0aGQxLUxaOG1Gb01lTURmMERJaDhEVkVoNXdxdFNLTVZLdXFGWjZ4WWJWajV4NmZaTEhuUmFLY1BzVHQxQTRoZ1l4WQ?oc=5",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "time": "Mon, 23 Nov 2026 08:24:36 GMT",
       "category": "bloomberg_google"
     },
@@ -82929,13 +82935,6 @@
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOUHhZZG5FcFhON3BCMkRyY201M2FVdVRTaUF2a29ScWc3ZTd4TkI1Zm44SXNOcmZoOE9tN29nalFxMllaQV9ZQVp5SFNKbFlmVWtxVmtjdGl4WVVRRnpFeVZaVjVCVGozeFVWYzF6NnM1dERENnQ5SWpLTlNsejBDS21mS2k2aUhQeHZHNU80V2dvbG9h?oc=5",
       "source": "Bloomberg.com",
       "time": "Wed, 18 Nov 2026 08:00:00 GMT",
-      "category": "bloomberg_google"
-    },
-    {
-      "title": "Citadel Securities Says 2018 Playbook Warns of More Market Pain - Bloomberg.com",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQXQ5WUNTMTk2TzYyQTBvdkxuSDVSWWE1bGlzeDl4MFVITmVaUElqdTVCREdRTXJwbkx4T1h2OGE4a2tKUnZMYUxSM01uSV93M050SGFNMEVvQjJVWXlmR3lDSHVMUWtqRGZCR2dOMXV3OWdDc3N1OXZsRTdhVXV0eDkxU3ZtSERyUDdudGJLRnMtMWlNWW1hVjRUV282ci1jZGNYTXRkN1UtZndGSHZBOFpYNko?oc=5",
-      "source": "Bloomberg.com",
-      "time": "Mon, 23 Nov 2026 19:01:08 GMT",
       "category": "bloomberg_google"
     },
     {
@@ -82965,7 +82964,7 @@
       "urgency": 0.7,
       "composite_score": 0.9099999999999999,
       "near_duplicate": false,
-      "dup_group": "n37",
+      "dup_group": "n44",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "증안펀드 실탄 투입되나…급등락 끝 반등한 코스피 향배 주목 - 연합뉴스"
@@ -82981,7 +82980,7 @@
       "urgency": 0.7,
       "composite_score": 0.9099999999999999,
       "near_duplicate": true,
-      "dup_group": "n55",
+      "dup_group": "n56",
       "dup_rank": 3,
       "dup_count": 3,
       "dup_topic": "시총 미달해도 일정 이익 충족시 상폐 면한다…퇴출기준 완화(종합)"
@@ -82997,7 +82996,7 @@
       "urgency": 0.5,
       "composite_score": 0.8500000000000001,
       "near_duplicate": false,
-      "dup_group": "n10",
+      "dup_group": "n9",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "증시 변동성 확대에…금감원, 국내주식 ELS 손실위험 집중점검 - 연합뉴스"
@@ -83013,7 +83012,7 @@
       "urgency": 0.5,
       "composite_score": 0.8500000000000001,
       "near_duplicate": false,
-      "dup_group": "n18",
+      "dup_group": "n20",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "증시 불안에…금감원, 국내주식 ELS 위험 점검 - 연합뉴스TV"
@@ -83029,7 +83028,7 @@
       "urgency": 0.5,
       "composite_score": 0.8500000000000001,
       "near_duplicate": false,
-      "dup_group": "n32",
+      "dup_group": "n34",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "세전이익 10억 이상 코스닥 기업…시총 200억 미달해도 상폐 안한다 - 한국경제"
@@ -83045,7 +83044,7 @@
       "urgency": 0.5,
       "composite_score": 0.8500000000000001,
       "near_duplicate": false,
-      "dup_group": "n55",
+      "dup_group": "n56",
       "dup_rank": 1,
       "dup_count": 3,
       "dup_topic": "시총 미달해도 일정 이익 충족시 상폐 면한다…퇴출기준 완화(종합)"
@@ -83061,7 +83060,7 @@
       "urgency": 0.5,
       "composite_score": 0.8500000000000001,
       "near_duplicate": true,
-      "dup_group": "n55",
+      "dup_group": "n56",
       "dup_rank": 2,
       "dup_count": 3,
       "dup_topic": "시총 미달해도 일정 이익 충족시 상폐 면한다…퇴출기준 완화(종합)"
@@ -83077,7 +83076,7 @@
       "urgency": 0.5,
       "composite_score": 0.8500000000000001,
       "near_duplicate": false,
-      "dup_group": "n58",
+      "dup_group": "n59",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "국민성장펀드, 현대차·두산·대한항공 등에 4.3조원 지원"
@@ -83093,7 +83092,7 @@
       "urgency": 0.5,
       "composite_score": 0.8500000000000001,
       "near_duplicate": false,
-      "dup_group": "n60",
+      "dup_group": "n61",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "\"내년 상반기는 성장주, 3분기엔 배당주\""
@@ -83109,7 +83108,7 @@
       "urgency": 0.5,
       "composite_score": 0.8500000000000001,
       "near_duplicate": false,
-      "dup_group": "n62",
+      "dup_group": "n63",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "시총 미달해도 … 이익 내면 상폐 면제"
@@ -83125,7 +83124,7 @@
       "urgency": 0.5,
       "composite_score": 0.8500000000000001,
       "near_duplicate": false,
-      "dup_group": "n63",
+      "dup_group": "n64",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "30%나 떨어졌는데, 외국인들 몰려와 ‘줍줍’…케이뱅크 MSCI 편입, 반등할까"
@@ -83141,26 +83140,10 @@
       "urgency": 0.5,
       "composite_score": 0.8500000000000001,
       "near_duplicate": false,
-      "dup_group": "n66",
+      "dup_group": "n67",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "'마스가'에 취했던 조선업…눈높이 하향"
-    },
-    {
-      "title": "李대통령 \"호남 반도체 팹 유치에 정치적 운명 걸 것…수도권 전력·용수 우려\"",
-      "link": "https://news.einfomax.co.kr/news/articleView.html?idxno=4447106",
-      "source": "연합인포맥스",
-      "time": "2026-11-29 18:26:31",
-      "category": "kr_rss",
-      "sentiment": "negative",
-      "credibility": 1.0,
-      "urgency": 0.5,
-      "composite_score": 0.8500000000000001,
-      "near_duplicate": false,
-      "dup_group": "n85",
-      "dup_rank": 1,
-      "dup_count": 1,
-      "dup_topic": "李대통령 \"호남 반도체 팹 유치에 정치적 운명 걸 것…수도권 전력·용수 우려\""
     },
     {
       "title": "매도→매수→매도 사이드카...'롤러코스피' 5000 회복 갈림길 - 머니투데이 - 머니투데이",
@@ -83173,7 +83156,7 @@
       "urgency": 0.5,
       "composite_score": 0.77,
       "near_duplicate": false,
-      "dup_group": "n14",
+      "dup_group": "n16",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "매도→매수→매도 사이드카...'롤러코스피' 5000 회복 갈림길 - 머니투데이 - 머니투데이"
@@ -83189,7 +83172,7 @@
       "urgency": 0.8999999999999999,
       "composite_score": 0.77,
       "near_duplicate": false,
-      "dup_group": "n36",
+      "dup_group": "n40",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "“내년이 더 걱정”…역대급 폭락 코스피, 아직 끝이 아니다? [머니+] - 에너지경제신문"
@@ -83221,7 +83204,7 @@
       "urgency": 0.7,
       "composite_score": 0.71,
       "near_duplicate": false,
-      "dup_group": "n16",
+      "dup_group": "n17",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "'급락세' 증시에...주말도 증시안정펀드 가동 회의 - YTN"
@@ -83237,7 +83220,7 @@
       "urgency": 0.7,
       "composite_score": 0.71,
       "near_duplicate": false,
-      "dup_group": "n17",
+      "dup_group": "n19",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "미국 가계 금융 자산 중 주식 '역대 최대'...뉴욕 증시 하락 장기화 시 소비 위축 우려 - YTN"
@@ -83253,7 +83236,7 @@
       "urgency": 0.7,
       "composite_score": 0.71,
       "near_duplicate": false,
-      "dup_group": "n20",
+      "dup_group": "n21",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "증시 급락에 증시안정펀드 20조원(150억 달러)으로 확대 검토 - Investing.com 한국어"
@@ -83269,7 +83252,7 @@
       "urgency": 0.7,
       "composite_score": 0.71,
       "near_duplicate": false,
-      "dup_group": "n27",
+      "dup_group": "n28",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "금감원, 증시 급락에 ELS 손실 위험 점검 강화⋯종목 쏠림 관리 - 브릿지경제"
@@ -83285,7 +83268,7 @@
       "urgency": 0.5,
       "composite_score": 0.69,
       "near_duplicate": false,
-      "dup_group": "n43",
+      "dup_group": "n46",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "시총 낮아도 이익 내면 상폐 면한다…코스피 30억·코스닥 10억 기준 - 전자신문"
@@ -83301,7 +83284,7 @@
       "urgency": 0.5,
       "composite_score": 0.69,
       "near_duplicate": false,
-      "dup_group": "n91",
+      "dup_group": "n92",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "그렇게 돈 잃고도?…개미 10명 중 7명 손실, 1년 뒤 주가 전망 물었더니"
@@ -83317,7 +83300,7 @@
       "urgency": 0.5,
       "composite_score": 0.69,
       "near_duplicate": false,
-      "dup_group": "n92",
+      "dup_group": "n93",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "거래소, 상장폐지 기준 완화…시총 미달해도 흑자기업은 예외"
@@ -83333,26 +83316,10 @@
       "urgency": 0.5,
       "composite_score": 0.6499999999999999,
       "near_duplicate": false,
-      "dup_group": "n19",
+      "dup_group": "n22",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "시총 낮으면 퇴출? 이익 내면 상장폐지 면제해주기로 - 조선일보"
-    },
-    {
-      "title": "\"코스피, 내년 상반기 4100선 하락 가능\"…韓 '닥터둠' 김영익 교수 - 뉴시스",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9uOTV6clh5NW5GanlHNW0xbTdwT0d4Tk5kR0ktNU1icFlSajI2VXRQRy0yLWVUbllmRkhEUEUtdVN2YUh6RzBRUEdKLXo2b3kzMkpIUzhpS3Q5ZXhkM2k5OA?oc=5",
-      "source": "뉴시스",
-      "time": "Sun, 29 Nov 2026 15:00:00 GMT",
-      "category": "google_kr",
-      "sentiment": "negative",
-      "credibility": 0.5,
-      "urgency": 0.5,
-      "composite_score": 0.6499999999999999,
-      "near_duplicate": false,
-      "dup_group": "n21",
-      "dup_rank": 1,
-      "dup_count": 1,
-      "dup_topic": "\"코스피, 내년 상반기 4100선 하락 가능\"…韓 '닥터둠' 김영익 교수 - 뉴시스"
     },
     {
       "title": "코스피 상장사 시총 낮더라도 법인세차감전계속사업이익 30억원 넘길 경우 상장폐지 면해 - 강원일보",
@@ -83365,10 +83332,26 @@
       "urgency": 0.5,
       "composite_score": 0.6499999999999999,
       "near_duplicate": false,
-      "dup_group": "n22",
+      "dup_group": "n23",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "코스피 상장사 시총 낮더라도 법인세차감전계속사업이익 30억원 넘길 경우 상장폐지 면해 - 강원일보"
+    },
+    {
+      "title": "\"코스피, 내년 상반기 4100선 하락 가능\"…韓 '닥터둠' 김영익 교수 - 뉴시스",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9uOTV6clh5NW5GanlHNW0xbTdwT0d4Tk5kR0ktNU1icFlSajI2VXRQRy0yLWVUbllmRkhEUEUtdVN2YUh6RzBRUEdKLXo2b3kzMkpIUzhpS3Q5ZXhkM2k5OA?oc=5",
+      "source": "뉴시스",
+      "time": "Sun, 29 Nov 2026 15:00:00 GMT",
+      "category": "google_kr",
+      "sentiment": "negative",
+      "credibility": 0.5,
+      "urgency": 0.5,
+      "composite_score": 0.6499999999999999,
+      "near_duplicate": false,
+      "dup_group": "n24",
+      "dup_rank": 1,
+      "dup_count": 1,
+      "dup_topic": "\"코스피, 내년 상반기 4100선 하락 가능\"…韓 '닥터둠' 김영익 교수 - 뉴시스"
     },
     {
       "title": "“공매도 금지” 코스피 반토막에 촛불 든 개미들 - 문화일보",
@@ -83381,7 +83364,7 @@
       "urgency": 0.5,
       "composite_score": 0.6499999999999999,
       "near_duplicate": false,
-      "dup_group": "n24",
+      "dup_group": "n25",
       "dup_rank": 1,
       "dup_count": 2,
       "dup_topic": "“공매도 금지” 코스피 반토막에 촛불 든 개미들 - 문화일보"
@@ -83397,7 +83380,7 @@
       "urgency": 0.5,
       "composite_score": 0.6499999999999999,
       "near_duplicate": true,
-      "dup_group": "n24",
+      "dup_group": "n25",
       "dup_rank": 2,
       "dup_count": 2,
       "dup_topic": "“공매도 금지” 코스피 반토막에 촛불 든 개미들 - 문화일보"
@@ -83413,7 +83396,7 @@
       "urgency": 0.5,
       "composite_score": 0.6499999999999999,
       "near_duplicate": false,
-      "dup_group": "n35",
+      "dup_group": "n38",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "흑자 소형주, 상폐 면한다...코스피 30억·코스닥 10억 이익 기준 - 이코노미스트"
@@ -83429,7 +83412,7 @@
       "urgency": 0.5,
       "composite_score": 0.6499999999999999,
       "near_duplicate": false,
-      "dup_group": "n38",
+      "dup_group": "n39",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "“국내 증시 흔들리자 ELS 원금손실 우려”…금감원, 10.8조원 집중 점검 - 디지털데일리"
@@ -83445,7 +83428,7 @@
       "urgency": 0.5,
       "composite_score": 0.6499999999999999,
       "near_duplicate": false,
-      "dup_group": "n39",
+      "dup_group": "n42",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "美 증시 하락에도 월가 낙관론…2027년 S&P500 9,100선 전망 - 제민일보"
@@ -83461,7 +83444,7 @@
       "urgency": 0.5,
       "composite_score": 0.6499999999999999,
       "near_duplicate": false,
-      "dup_group": "n44",
+      "dup_group": "n47",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "[Weekly Coin] 미 증시 반등에도 힘못쓰는 비트코인 - 시사저널e"
@@ -83477,7 +83460,7 @@
       "urgency": 0.5,
       "composite_score": 0.6499999999999999,
       "near_duplicate": false,
-      "dup_group": "n45",
+      "dup_group": "n48",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "증시 퇴출 잣대 달라진다...거래소, 시총 상폐에 이익요건 신설 - 투데이신문"
@@ -83493,7 +83476,7 @@
       "urgency": 0.5,
       "composite_score": 0.6499999999999999,
       "near_duplicate": false,
-      "dup_group": "n46",
+      "dup_group": "n49",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "'시총 미달 상폐'에 숨통 틔워준다…코스피 30억·코스닥 10억 이익 내면 퇴출 면제 - 뉴시스"
@@ -83509,7 +83492,7 @@
       "urgency": 0.5,
       "composite_score": 0.64,
       "near_duplicate": false,
-      "dup_group": "n4",
+      "dup_group": "n5",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "’널뛰기 코스피’ 잡아라…증안펀드 덩치 커지나 - 연합뉴스TV"
@@ -83525,7 +83508,7 @@
       "urgency": 0.5,
       "composite_score": 0.64,
       "near_duplicate": false,
-      "dup_group": "n11",
+      "dup_group": "n10",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "[증권가 이모저모] '리서치맨'의 반전…증시 열기에 ★ 달았다 - 연합인포맥스"
@@ -83541,7 +83524,7 @@
       "urgency": 0.5,
       "composite_score": 0.64,
       "near_duplicate": false,
-      "dup_group": "n15",
+      "dup_group": "n18",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "흔들리는 증시…'안전자산' 달러·금으로 피신하라 - 한국경제"
@@ -83557,7 +83540,7 @@
       "urgency": 0.5,
       "composite_score": 0.64,
       "near_duplicate": false,
-      "dup_group": "n26",
+      "dup_group": "n27",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "일반청약 미달 유캐스트, 이번주 코스닥 입성…7곳은 수요예측 시작 | - 연합인포맥스"
@@ -83573,7 +83556,7 @@
       "urgency": 0.5,
       "composite_score": 0.64,
       "near_duplicate": false,
-      "dup_group": "n40",
+      "dup_group": "n41",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "우주항공·바이오 '들썩'…코스닥150 ETF 뭉칫돈 - 한국경제"
@@ -83589,10 +83572,26 @@
       "urgency": 0.5,
       "composite_score": 0.64,
       "near_duplicate": false,
-      "dup_group": "n50",
+      "dup_group": "n51",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "미래에셋, '회사채 토큰증권' 내년 2월 발행…토큰증권 본격화하나"
+    },
+    {
+      "title": "10조원대 증안펀드 자금 납입키로…발동요건도 재논의",
+      "link": "https://www.yna.co.kr/view/AKR20261129053400002",
+      "source": "연합뉴스",
+      "time": "Sun, 29 Nov 2026 19:34:53 +0900",
+      "category": "kr_rss",
+      "sentiment": "neutral",
+      "credibility": 1.0,
+      "urgency": 0.5,
+      "composite_score": 0.64,
+      "near_duplicate": false,
+      "dup_group": "n52",
+      "dup_rank": 1,
+      "dup_count": 1,
+      "dup_topic": "10조원대 증안펀드 자금 납입키로…발동요건도 재논의"
     }
   ],
   "sectors": [
@@ -84176,73 +84175,73 @@
   },
   "system_health": {
     "status": "ok",
-    "checked_at": "2026-11-30T03:09:41+09:00",
+    "checked_at": "2026-11-30T04:09:44+09:00",
     "version": "v8.2.0",
-    "elapsed_ms": 14144,
+    "elapsed_ms": 14121,
     "api_health": {
       "dart": {
         "status": "ok",
-        "latency_ms": 921,
+        "latency_ms": 863,
         "detail": "정상",
         "attempts": 1
       },
       "fred": {
         "status": "ok",
-        "latency_ms": 397,
+        "latency_ms": 326,
         "detail": "정상",
         "attempts": 1
       },
       "telegram": {
         "status": "ok",
-        "latency_ms": 380,
+        "latency_ms": 415,
         "detail": "@verity_stock_bot",
         "attempts": 1
       },
       "kipris": {
         "status": "ok",
-        "latency_ms": 967,
+        "latency_ms": 620,
         "detail": "정상",
         "attempts": 1
       },
       "public_data": {
         "status": "ok",
-        "latency_ms": 981,
+        "latency_ms": 844,
         "detail": "정상",
         "attempts": 1
       },
       "reports_signed_url": {
         "status": "ok",
-        "latency_ms": 1814,
+        "latency_ms": 1399,
         "detail": "signed URL + fetch 정상",
         "attempts": 1
       },
       "krx_open_api": {
         "status": "ok",
-        "latency_ms": 13507,
+        "latency_ms": 13283,
         "detail": "ok 18/18, 권한없음 0, 오류 0, 빈데이터 0 (basDd=20261126)",
         "attempts": 1
       },
       "ecos": {
         "status": "ok",
-        "latency_ms": 737,
+        "latency_ms": 549,
         "detail": "정상",
         "attempts": 1
       },
       "finnhub": {
         "status": "ok",
-        "latency_ms": 124,
+        "latency_ms": 177,
         "detail": "정상",
         "attempts": 1
       },
       "polygon": {
         "status": "ok",
-        "latency_ms": 194,
+        "latency_ms": 209,
         "detail": "정상",
         "attempts": 1
       },
       "sec_edgar": {
         "status": "ok",
-        "latency_ms": 111,
+        "latency_ms": 128,
         "detail": "정상",
         "attempts": 1
       },
@@ -84260,12 +84259,12 @@
       }
     },
     "github_worker": {
-      "status": "running",
-      "conclusion": "in_progress",
-      "workflow": "Stock Analysis Pipeline (Quick — Off-hours)",
-      "started_at": "2026-11-29T18:07:04Z",
-      "url": "https://github.com/gywns0126/VERITY/actions/runs/46293381835",
-      "detail": "Stock Analysis Pipeline (Quick — Off-hours): in_progress"
+      "status": "ok",
+      "conclusion": "success",
+      "workflow": "Cockpit Aggregate (5분 cron)",
+      "started_at": "2026-11-29T19:07:07Z",
+      "url": "https://github.com/gywns0126/VERITY/actions/runs/46299059994",
+      "detail": "Cockpit Aggregate (5분 cron): success"
     },
     "data_recency": {
       "status": "ok",
@@ -84273,43 +84272,43 @@
       "files": {
         "portfolio": {
           "status": "fresh",
-          "last_updated": "2026-11-30 03:08",
+          "last_updated": "2026-11-30 04:08",
           "age_hours": 0.02,
           "threshold_hours": 24
         },
         "trade_analysis": {
           "status": "fresh",
-          "last_updated": "2026-11-30 03:08",
+          "last_updated": "2026-11-30 04:08",
           "age_hours": 0.02,
           "threshold_hours": 48
         },
         "raw_data": {
           "status": "fresh",
-          "last_updated": "2026-11-30 03:08",
+          "last_updated": "2026-11-30 04:08",
           "age_hours": 0.02,
           "threshold_hours": 8760
         },
         "history": {
           "status": "event_based",
-          "last_updated": "2026-11-30 03:08",
+          "last_updated": "2026-11-30 04:08",
           "age_hours": 0.02,
           "threshold_hours": null
         },
         "universe_candidates": {
           "status": "fresh",
-          "last_updated": "2026-11-30 03:08",
+          "last_updated": "2026-11-30 04:08",
           "age_hours": 0.02,
           "threshold_hours": 26
         },
         "dart_fundamentals_kr": {
           "status": "fresh",
-          "last_updated": "2026-11-30 03:08",
+          "last_updated": "2026-11-30 04:08",
           "age_hours": 0.02,
           "threshold_hours": 192
         },
         "macro_snapshot": {
           "status": "fresh",
-          "last_updated": "2026-11-30 03:08",
+          "last_updated": "2026-11-30 04:08",
           "age_hours": 0.02,
           "threshold_hours": 1
         }
@@ -84318,10 +84317,10 @@
     "version_sync": {
       "local_version": "v8.2.0",
       "status": "ok",
-      "remote_sha": "019db8c",
-      "remote_message": "🎯 cockpit 2026-11-30T03:06",
-      "remote_date": "2026-11-29T18:06:45Z",
-      "local_sha": "019db8c"
+      "remote_sha": "a655009",
+      "remote_message": "🎯 cockpit 2026-11-30T04:06",
+      "remote_date": "2026-11-29T19:06:48Z",
+      "local_sha": "a655009"
     },
     "errors": [],
     "warnings": [],
@@ -84334,41 +84333,46 @@
     }
   },
   "x_sentiment": {
-    "score": 42,
-    "positive": 4,
-    "negative": 6,
-    "neutral": 10,
+    "score": 45,
+    "positive": 0,
+    "negative": 4,
+    "neutral": 16,
     "tweet_count": 20,
     "tweets": [
-      "AI 하락론자도 공매도 청산, 주가 바닥 찍었나 [트럼프 스톡커]",
       "\"Trump tariff trade\" - Google News",
       "Trump embraced Xi, then slapped new tariffs on China: What’s his game plan? - Al Jazeera",
       "Faisal Islam: Why Trump's new tariffs are less of a threat - BBC",
-      "비트코인 규제 호재 사라졌다…암호화폐 상승 이끌 다음 변수는",
       "Warren Buffett, 96, is giving away billions faster because his kids may not share his longevity - Fortune",
-      "'Big Short' Investor Michael Burry Thinks This Chinese Stock Is Worth About 60% More Than Its Price. Should You Buy? - Yahoo Finance",
-      "[인공지능 줌인] 버크셔, 풍부한 자금력과 에너지 인프라 투자로 AI 수혜...",
-      "블랙록 CEO &quot;美, AI 규제 강화하면 경기 침체에 빠지게 될 것&quot;",
-      "NH투자증권, ETF로 하는 연금 자산배분 설명한 THE100리포트 발간"
+      "\"Yellen treasury\" - Google News",
+      "Janet Yellen (2021-2025) - U.S. Department of the Treasury (.gov)",
+      "Treasury Secretary Yellen says U.S. could hit debt ceiling as soon as June 1 - PBS",
+      "\"Powell Fed rate\" - Google News",
+      "The Fed - Live Video - Federal Reserve (.gov)",
+      "WATCH: Fed Chair Powell holds news briefing after interest rate left unchanged - PBS"
     ],
     "key_figures": [
       {
         "name": "트럼프",
-        "mentions": 5,
+        "mentions": 3,
         "mood": "부정"
       },
       {
+        "name": "재닛 옐런",
+        "mentions": 3,
+        "mood": "중립"
+      },
+      {
         "name": "라가르드",
-        "mentions": 1,
+        "mentions": 3,
+        "mood": "중립"
+      },
+      {
+        "name": "제롬 파월",
+        "mentions": 2,
         "mood": "중립"
       }
     ],
     "top_signals": [
-      {
-        "text": "AI 하락론자도 공매도 청산, 주가 바닥 찍었나 [트럼프 스톡커]",
-        "figure": "트럼프",
-        "label": "negative"
-      },
       {
         "text": "\"Trump tariff trade\" - Google News",
         "figure": "트럼프",
@@ -84385,9 +84389,14 @@
         "label": "negative"
       },
       {
-        "text": "비트코인 규제 호재 사라졌다…암호화폐 상승 이끌 다음 변수는",
+        "text": "Warren Buffett, 96, is giving away billions faster because h",
         "figure": null,
-        "label": "positive"
+        "label": "negative"
+      },
+      {
+        "text": "\"Yellen treasury\" - Google News",
+        "figure": "재닛 옐런",
+        "label": "neutral"
       }
     ]
   },
@@ -85534,10 +85543,10 @@
           ]
         },
         "fear_and_greed": 11,
-        "funding_rate_pct": 0.0048,
-        "kimchi_premium_pct": 1.56,
-        "btc_nasdaq_corr": -0.096,
-        "stablecoin_mcap_b": 243.1
+        "funding_rate_pct": 0.0063,
+        "kimchi_premium_pct": 1.53,
+        "btc_nasdaq_corr": -0.083,
+        "stablecoin_mcap_b": 243.0
       },
       "economic_quadrant": {
         "quadrant": "growth_up_inflation_up",
@@ -85984,7 +85993,7 @@
   },
   "krx_openapi": {
     "bas_dd": "20261126",
-    "updated_at": "2026-11-30T03:09:54+09:00",
+    "updated_at": "2026-11-30T04:10:00+09:00",
     "summary": {
       "ok": 12,
       "empty": 0,
@@ -86020,8 +86029,8 @@
     },
     "tier_updated_at": {
       "static": "2026-11-28T02:06:22+09:00",
-      "macro": "2026-11-30T03:09:54+09:00",
-      "active": "2026-11-30T03:09:54+09:00"
+      "macro": "2026-11-30T04:10:00+09:00",
+      "active": "2026-11-30T04:10:00+09:00"
     }
   },
   "crypto_macro": {
@@ -86036,8 +86045,8 @@
     },
     "funding_rate": {
       "ok": true,
-      "rate": 4.8127188256e-05,
-      "rate_pct": 0.0048,
+      "rate": 6.30335797644e-05,
+      "rate_pct": 0.0063,
       "prev_rate_pct": null,
       "signal": "neutral",
       "timestamp": "1795996800000",
@@ -86045,25 +86054,25 @@
     },
     "kimchi_premium": {
       "ok": true,
-      "premium_pct": 1.56,
-      "upbit_krw": 81400000.0,
-      "global_usd": 60127.4,
-      "binance_usd": 60127.4,
+      "premium_pct": 1.53,
+      "upbit_krw": 82033000.0,
+      "global_usd": 60614.1,
+      "binance_usd": 60614.1,
       "usdt_krw": 1333.0,
       "signal": "normal",
       "source": "upbit+bybit/okx"
     },
     "btc_nasdaq_corr": {
       "ok": true,
-      "correlation": -0.096,
+      "correlation": -0.083,
       "period_days": 30,
       "signal": "decoupled",
-      "btc_last_price": 60122.1
+      "btc_last_price": 60614.1
     },
     "stablecoin_mcap": {
       "ok": true,
-      "total_mcap_usd": 243126269266.85907,
-      "total_mcap_b": 243.1,
+      "total_mcap_usd": 243042363777.5811,
+      "total_mcap_b": 243.0,
       "usdt_mcap_b": 173.6,
       "usdc_mcap_b": 69.5
     },
@@ -86848,7 +86857,7 @@
         "eps": -23242.0,
         "market_cap": 154597,
         "source": "kis",
-        "timestamp": "2026-11-30T03:10:09.894492+09:00"
+        "timestamp": "2026-11-30T04:10:18.860706+09:00"
       },
       "orderbook": {
         "current_price": 0,
@@ -86983,7 +86992,7 @@
         ],
         "total_ask_vol": 582,
         "total_bid_vol": 975,
-        "timestamp": "2026-11-30T03:10:10.769331+09:00"
+        "timestamp": "2026-11-30T04:10:19.735601+09:00"
       },
       "chart": [
         {
@@ -87519,7 +87528,7 @@
         "eps": 0.0,
         "market_cap": 39859,
         "source": "kis",
-        "timestamp": "2026-11-30T03:10:18.279492+09:00"
+        "timestamp": "2026-11-30T04:10:26.915995+09:00"
       },
       "orderbook": {
         "current_price": 0,
@@ -87654,7 +87663,7 @@
         ],
         "total_ask_vol": 7602,
         "total_bid_vol": 3504,
-        "timestamp": "2026-11-30T03:10:19.182781+09:00"
+        "timestamp": "2026-11-30T04:10:27.785597+09:00"
       },
       "chart": [
         {
@@ -88183,7 +88192,7 @@
         "eps": 5321.0,
         "market_cap": 237974,
         "source": "kis",
-        "timestamp": "2026-11-30T03:10:26.466213+09:00"
+        "timestamp": "2026-11-30T04:10:34.733579+09:00"
       },
       "orderbook": {
         "current_price": 0,
@@ -88318,7 +88327,7 @@
         ],
         "total_ask_vol": 1605,
         "total_bid_vol": 1676,
-        "timestamp": "2026-11-30T03:10:27.316006+09:00"
+        "timestamp": "2026-11-30T04:10:35.575569+09:00"
       },
       "chart": [
         {
@@ -88854,7 +88863,7 @@
         "eps": 4238.0,
         "market_cap": 513006,
         "source": "kis",
-        "timestamp": "2026-11-30T03:10:34.625272+09:00"
+        "timestamp": "2026-11-30T04:10:42.715430+09:00"
       },
       "orderbook": {
         "current_price": 0,
@@ -88989,7 +88998,7 @@
         ],
         "total_ask_vol": 16382,
         "total_bid_vol": 6267,
-        "timestamp": "2026-11-30T03:10:35.468603+09:00"
+        "timestamp": "2026-11-30T04:10:43.551721+09:00"
       },
       "chart": [
         {
@@ -89525,7 +89534,7 @@
         "eps": 11348.0,
         "market_cap": 25652,
         "source": "kis",
-        "timestamp": "2026-11-30T03:10:42.939240+09:00"
+        "timestamp": "2026-11-30T04:10:50.657505+09:00"
       },
       "orderbook": {
         "current_price": 0,
@@ -89660,7 +89669,7 @@
         ],
         "total_ask_vol": 326,
         "total_bid_vol": 343,
-        "timestamp": "2026-11-30T03:10:43.811073+09:00"
+        "timestamp": "2026-11-30T04:10:51.499113+09:00"
       },
       "chart": [
         {
@@ -90196,7 +90205,7 @@
         "eps": 2026.0,
         "market_cap": 131049,
         "source": "kis",
-        "timestamp": "2026-11-30T03:10:51.072271+09:00"
+        "timestamp": "2026-11-30T04:10:58.553237+09:00"
       },
       "orderbook": {
         "current_price": 0,
@@ -90331,7 +90340,7 @@
         ],
         "total_ask_vol": 3584,
         "total_bid_vol": 468,
-        "timestamp": "2026-11-30T03:10:51.916550+09:00"
+        "timestamp": "2026-11-30T04:10:59.399095+09:00"
       },
       "chart": [
         {
@@ -90860,7 +90869,7 @@
         "eps": 26350.0,
         "market_cap": 623539,
         "source": "kis",
-        "timestamp": "2026-11-30T03:10:59.001210+09:00"
+        "timestamp": "2026-11-30T04:11:06.288364+09:00"
       },
       "orderbook": {
         "current_price": 0,
@@ -90995,7 +91004,7 @@
         ],
         "total_ask_vol": 242,
         "total_bid_vol": 214,
-        "timestamp": "2026-11-30T03:10:59.853490+09:00"
+        "timestamp": "2026-11-30T04:11:07.125981+09:00"
       },
       "chart": [
         {
@@ -91531,7 +91540,7 @@
         "eps": 2609.0,
         "market_cap": 19935,
         "source": "kis",
-        "timestamp": "2026-11-30T03:11:07.082755+09:00"
+        "timestamp": "2026-11-30T04:11:14.207206+09:00"
       },
       "orderbook": {
         "current_price": 0,
@@ -91666,7 +91675,7 @@
         ],
         "total_ask_vol": 5550,
         "total_bid_vol": 4600,
-        "timestamp": "2026-11-30T03:11:07.935272+09:00"
+        "timestamp": "2026-11-30T04:11:15.049315+09:00"
       },
       "chart": [
         {
@@ -92202,7 +92211,7 @@
         "eps": 0.0,
         "market_cap": 33661,
         "source": "kis",
-        "timestamp": "2026-11-30T03:11:15.591982+09:00"
+        "timestamp": "2026-11-30T04:11:22.088068+09:00"
       },
       "orderbook": {
         "current_price": 0,
@@ -92337,7 +92346,7 @@
         ],
         "total_ask_vol": 25307,
         "total_bid_vol": 10687,
-        "timestamp": "2026-11-30T03:11:16.492308+09:00"
+        "timestamp": "2026-11-30T04:11:22.930232+09:00"
       },
       "chart": [
         {
@@ -92866,7 +92875,7 @@
         "eps": 19111.0,
         "market_cap": 371283,
         "source": "kis",
-        "timestamp": "2026-11-30T03:11:23.656174+09:00"
+        "timestamp": "2026-11-30T04:11:29.785920+09:00"
       },
       "orderbook": {
         "current_price": 0,
@@ -93001,7 +93010,7 @@
         ],
         "total_ask_vol": 1767,
         "total_bid_vol": 3009,
-        "timestamp": "2026-11-30T03:11:24.519763+09:00"
+        "timestamp": "2026-11-30T04:11:30.633197+09:00"
       },
       "chart": [
         {
@@ -93537,7 +93546,7 @@
         "eps": -257.0,
         "market_cap": 32481,
         "source": "kis",
-        "timestamp": "2026-11-30T03:11:32.177551+09:00"
+        "timestamp": "2026-11-30T04:11:37.835283+09:00"
       },
       "orderbook": {
         "current_price": 0,
@@ -93672,7 +93681,7 @@
         ],
         "total_ask_vol": 49411,
         "total_bid_vol": 60525,
-        "timestamp": "2026-11-30T03:11:33.029168+09:00"
+        "timestamp": "2026-11-30T04:11:38.672388+09:00"
       },
       "chart": [
         {
@@ -94208,7 +94217,7 @@
         "eps": 6564.0,
         "market_cap": 10494070,
         "source": "kis",
-        "timestamp": "2026-11-30T03:11:40.282826+09:00"
+        "timestamp": "2026-11-30T04:11:45.696276+09:00"
       },
       "orderbook": {
         "current_price": 0,
@@ -94343,7 +94352,7 @@
         ],
         "total_ask_vol": 144348,
         "total_bid_vol": 62569,
-        "timestamp": "2026-11-30T03:11:41.124282+09:00"
+        "timestamp": "2026-11-30T04:11:46.534094+09:00"
       },
       "chart": [
         {
@@ -94886,12 +94895,12 @@
       ],
       "sector_count": 7,
       "rotation_in": [
-        "기술",
-        "커뮤니케이션"
+        "커뮤니케이션",
+        "기술"
       ],
       "rotation_out": [
-        "필수소비재",
-        "헬스케어"
+        "헬스케어",
+        "필수소비재"
       ],
       "required_days": 30,
       "actual_span_days": 30,
@@ -94929,18 +94938,18 @@
       ],
       "sector_count": 86,
       "rotation_in": [
-        "경기소비재",
         "기술",
         "금융",
+        "에너지",
         "커뮤니케이션",
-        "에너지"
+        "경기소비재"
       ],
       "rotation_out": [
-        "무역회사와판매업체",
-        "백화점과일반상점",
-        "도로와철도운송",
+        "석유와가스",
         "손해보험",
-        "석유와가스"
+        "무역회사와판매업체",
+        "도로와철도운송",
+        "백화점과일반상점"
       ],
       "required_days": 90,
       "actual_span_days": 90,
@@ -94978,18 +94987,18 @@
       ],
       "sector_count": 86,
       "rotation_in": [
-        "경기소비재",
         "기술",
         "금융",
+        "에너지",
         "커뮤니케이션",
-        "에너지"
+        "경기소비재"
       ],
       "rotation_out": [
-        "무선통신서비스",
         "디스플레이패널",
+        "무선통신서비스",
+        "게임엔터테인먼트",
         "백화점과일반상점",
-        "생명보험",
-        "게임엔터테인먼트"
+        "생명보험"
       ],
       "required_days": 180,
       "actual_span_days": 180,
@@ -95027,18 +95036,18 @@
       ],
       "sector_count": 86,
       "rotation_in": [
-        "경기소비재",
         "기술",
         "금융",
+        "에너지",
         "커뮤니케이션",
-        "에너지"
+        "경기소비재"
       ],
       "rotation_out": [
-        "조선",
         "무역회사와판매업체",
+        "조선",
         "통신장비",
-        "건설",
-        "에너지장비및서비스"
+        "에너지장비및서비스",
+        "건설"
       ],
       "required_days": 365,
       "actual_span_days": 239,
@@ -95320,11 +95329,11 @@
       "dryy_bstp_nmix_lwpr": "4216.68",
       "dryy_lwpr_vrss_prpr_rate": "-16.58",
       "dryy_bstp_nmix_lwpr_date": "20260102",
-      "total_askp_rsqn": "3296131",
-      "total_bidp_rsqn": "3137767",
-      "seln_rsqn_rate": "51.23",
-      "shnu_rsqn_rate": "48.77",
-      "ntby_rsqn": "-158364"
+      "total_askp_rsqn": "3294134",
+      "total_bidp_rsqn": "3137105",
+      "seln_rsqn_rate": "51.22",
+      "shnu_rsqn_rate": "48.78",
+      "ntby_rsqn": "-157029"
     },
     "kosdaq": {
       "bstp_nmix_prpr": "708.99",
@@ -95358,11 +95367,11 @@
       "dryy_bstp_nmix_lwpr": "618.74",
       "dryy_lwpr_vrss_prpr_rate": "-14.59",
       "dryy_bstp_nmix_lwpr_date": "20261123",
-      "total_askp_rsqn": "9399886",
-      "total_bidp_rsqn": "8847915",
-      "seln_rsqn_rate": "51.51",
-      "shnu_rsqn_rate": "48.49",
-      "ntby_rsqn": "-551971"
+      "total_askp_rsqn": "9400674",
+      "total_bidp_rsqn": "8846522",
+      "seln_rsqn_rate": "51.52",
+      "shnu_rsqn_rate": "48.48",
+      "ntby_rsqn": "-554152"
     },
     "volume_rank": [
       {
@@ -98476,7 +98485,7 @@
       }
     ],
     "news": [],
-    "timestamp": "2026-11-30T03:11:54.129129+09:00"
+    "timestamp": "2026-11-30T04:11:59.785819+09:00"
   },
   "kis_overseas_market": {
     "NAS": {
@@ -99052,9 +99061,9 @@
           "tvol": "8276060",
           "pask": "0.0000",
           "pbid": "0.0000",
-          "n_base": "1.4300",
-          "n_diff": "0.6666",
-          "n_rate": "-46.62",
+          "n_base": "1.4309",
+          "n_diff": "0.6675",
+          "n_rate": "-46.65",
           "enam": "VESICOR THERAPEUTICS HOLDINGS INC",
           "e_ordyn": "○"
         },
@@ -99088,9 +99097,9 @@
           "tvol": "41759858",
           "pask": "0.0000",
           "pbid": "0.0000",
-          "n_base": "0.1225",
-          "n_diff": "0.0346",
-          "n_rate": "-28.24",
+          "n_base": "0.1226",
+          "n_diff": "0.0347",
+          "n_rate": "-28.30",
           "enam": "BLUE GOLD LIMITED",
           "e_ordyn": "○"
         },
@@ -105843,7 +105852,7 @@
     },
     "news": [],
     "breaking": [],
-    "timestamp": "2026-11-30T03:12:22.584030+09:00"
+    "timestamp": "2026-11-30T04:12:27.023429+09:00"
   },
   "kis_us_snapshots": {
     "ALLE": {
@@ -106305,8 +106314,8 @@
             "source_as_of": "2026-11-27",
             "source_period_kind": "day",
             "source_date_status": "ok",
-            "fetched_at": "2026-11-30T02:33:12+09:00",
-            "last_successful_at": "2026-11-30T02:33:12+09:00",
+            "fetched_at": "2026-11-30T04:02:56+09:00",
+            "last_successful_at": "2026-11-30T04:02:56+09:00",
             "stale": false,
             "reused": false,
             "tenor": "1Y",
@@ -106318,8 +106327,8 @@
             "source_as_of": "2026-11-27",
             "source_period_kind": "day",
             "source_date_status": "ok",
-            "fetched_at": "2026-11-30T02:33:13+09:00",
-            "last_successful_at": "2026-11-30T02:33:13+09:00",
+            "fetched_at": "2026-11-30T04:02:57+09:00",
+            "last_successful_at": "2026-11-30T04:02:57+09:00",
             "stale": false,
             "reused": false,
             "tenor": "2Y",
@@ -106331,8 +106340,8 @@
             "source_as_of": "2026-11-27",
             "source_period_kind": "day",
             "source_date_status": "ok",
-            "fetched_at": "2026-11-30T02:33:14+09:00",
-            "last_successful_at": "2026-11-30T02:33:14+09:00",
+            "fetched_at": "2026-11-30T04:02:58+09:00",
+            "last_successful_at": "2026-11-30T04:02:58+09:00",
             "stale": false,
             "reused": false,
             "tenor": "3Y",
@@ -106344,8 +106353,8 @@
             "source_as_of": "2026-11-27",
             "source_period_kind": "day",
             "source_date_status": "ok",
-            "fetched_at": "2026-11-30T02:33:14+09:00",
-            "last_successful_at": "2026-11-30T02:33:14+09:00",
+            "fetched_at": "2026-11-30T04:02:58+09:00",
+            "last_successful_at": "2026-11-30T04:02:58+09:00",
             "stale": false,
             "reused": false,
             "tenor": "5Y",
@@ -106357,8 +106366,8 @@
             "source_as_of": "2026-11-27",
             "source_period_kind": "day",
             "source_date_status": "ok",
-            "fetched_at": "2026-11-30T02:33:15+09:00",
-            "last_successful_at": "2026-11-30T02:33:15+09:00",
+            "fetched_at": "2026-11-30T04:02:59+09:00",
+            "last_successful_at": "2026-11-30T04:02:59+09:00",
             "stale": false,
             "reused": false,
             "tenor": "10Y",
@@ -106370,8 +106379,8 @@
             "source_as_of": "2026-11-27",
             "source_period_kind": "day",
             "source_date_status": "ok",
-            "fetched_at": "2026-11-30T02:33:16+09:00",
-            "last_successful_at": "2026-11-30T02:33:16+09:00",
+            "fetched_at": "2026-11-30T04:02:59+09:00",
+            "last_successful_at": "2026-11-30T04:02:59+09:00",
             "stale": false,
             "reused": false,
             "tenor": "20Y",
@@ -106383,8 +106392,8 @@
             "source_as_of": "2026-11-27",
             "source_period_kind": "day",
             "source_date_status": "ok",
-            "fetched_at": "2026-11-30T02:33:16+09:00",
-            "last_successful_at": "2026-11-30T02:33:16+09:00",
+            "fetched_at": "2026-11-30T04:03:00+09:00",
+            "last_successful_at": "2026-11-30T04:03:00+09:00",
             "stale": false,
             "reused": false,
             "tenor": "30Y",
@@ -106406,8 +106415,8 @@
             "source_as_of": "2026-11-25",
             "source_period_kind": "day",
             "source_date_status": "ok",
-            "fetched_at": "2026-11-30T02:33:18+09:00",
-            "last_successful_at": "2026-11-30T02:33:18+09:00",
+            "fetched_at": "2026-11-30T04:03:02+09:00",
+            "last_successful_at": "2026-11-30T04:03:02+09:00",
             "stale": false,
             "reused": false,
             "as_of": "2026-11-25",
@@ -106419,8 +106428,8 @@
             "source_as_of": "2026-11-25",
             "source_period_kind": "day",
             "source_date_status": "ok",
-            "fetched_at": "2026-11-30T02:33:18+09:00",
-            "last_successful_at": "2026-11-30T02:33:18+09:00",
+            "fetched_at": "2026-11-30T04:03:02+09:00",
+            "last_successful_at": "2026-11-30T04:03:02+09:00",
             "stale": false,
             "reused": false,
             "as_of": "2026-11-25",
@@ -106432,8 +106441,8 @@
             "source_as_of": "2026-11-25",
             "source_period_kind": "day",
             "source_date_status": "ok",
-            "fetched_at": "2026-11-30T02:33:18+09:00",
-            "last_successful_at": "2026-11-30T02:33:18+09:00",
+            "fetched_at": "2026-11-30T04:03:02+09:00",
+            "last_successful_at": "2026-11-30T04:03:02+09:00",
             "stale": false,
             "reused": false,
             "as_of": "2026-11-25",
@@ -106445,8 +106454,8 @@
             "source_as_of": "2026-11-25",
             "source_period_kind": "day",
             "source_date_status": "ok",
-            "fetched_at": "2026-11-30T02:33:18+09:00",
-            "last_successful_at": "2026-11-30T02:33:18+09:00",
+            "fetched_at": "2026-11-30T04:03:02+09:00",
+            "last_successful_at": "2026-11-30T04:03:02+09:00",
             "stale": false,
             "reused": false,
             "as_of": "2026-11-25",
@@ -106458,8 +106467,8 @@
             "source_as_of": "2026-11-25",
             "source_period_kind": "day",
             "source_date_status": "ok",
-            "fetched_at": "2026-11-30T02:33:18+09:00",
-            "last_successful_at": "2026-11-30T02:33:18+09:00",
+            "fetched_at": "2026-11-30T04:03:02+09:00",
+            "last_successful_at": "2026-11-30T04:03:02+09:00",
             "stale": false,
             "reused": false,
             "as_of": "2026-11-25",
@@ -106471,8 +106480,8 @@
             "source_as_of": "2026-11-25",
             "source_period_kind": "day",
             "source_date_status": "ok",
-            "fetched_at": "2026-11-30T02:33:18+09:00",
-            "last_successful_at": "2026-11-30T02:33:18+09:00",
+            "fetched_at": "2026-11-30T04:03:02+09:00",
+            "last_successful_at": "2026-11-30T04:03:02+09:00",
             "stale": false,
             "reused": false,
             "as_of": "2026-11-25",
@@ -106484,8 +106493,8 @@
             "source_as_of": "2026-11-25",
             "source_period_kind": "day",
             "source_date_status": "ok",
-            "fetched_at": "2026-11-30T02:33:18+09:00",
-            "last_successful_at": "2026-11-30T02:33:18+09:00",
+            "fetched_at": "2026-11-30T04:03:02+09:00",
+            "last_successful_at": "2026-11-30T04:03:02+09:00",
             "stale": false,
             "reused": false,
             "as_of": "2026-11-25",
@@ -106497,8 +106506,8 @@
             "source_as_of": "2026-11-25",
             "source_period_kind": "day",
             "source_date_status": "ok",
-            "fetched_at": "2026-11-30T02:33:18+09:00",
-            "last_successful_at": "2026-11-30T02:33:18+09:00",
+            "fetched_at": "2026-11-30T04:03:02+09:00",
+            "last_successful_at": "2026-11-30T04:03:02+09:00",
             "stale": false,
             "reused": false,
             "as_of": "2026-11-25",
@@ -106510,8 +106519,8 @@
             "source_as_of": "2026-11-25",
             "source_period_kind": "day",
             "source_date_status": "ok",
-            "fetched_at": "2026-11-30T02:33:18+09:00",
-            "last_successful_at": "2026-11-30T02:33:18+09:00",
+            "fetched_at": "2026-11-30T04:03:02+09:00",
+            "last_successful_at": "2026-11-30T04:03:02+09:00",
             "stale": false,
             "reused": false,
             "as_of": "2026-11-25",
@@ -106523,8 +106532,8 @@
             "source_as_of": "2026-11-25",
             "source_period_kind": "day",
             "source_date_status": "ok",
-            "fetched_at": "2026-11-30T02:33:18+09:00",
-            "last_successful_at": "2026-11-30T02:33:18+09:00",
+            "fetched_at": "2026-11-30T04:03:02+09:00",
+            "last_successful_at": "2026-11-30T04:03:02+09:00",
             "stale": false,
             "reused": false,
             "as_of": "2026-11-25",
@@ -106536,8 +106545,8 @@
             "source_as_of": "2026-11-25",
             "source_period_kind": "day",
             "source_date_status": "ok",
-            "fetched_at": "2026-11-30T02:33:18+09:00",
-            "last_successful_at": "2026-11-30T02:33:18+09:00",
+            "fetched_at": "2026-11-30T04:03:02+09:00",
+            "last_successful_at": "2026-11-30T04:03:02+09:00",
             "stale": false,
             "reused": false,
             "as_of": "2026-11-25",
@@ -106558,7 +106567,7 @@
     },
     "inversion_alerts": [],
     "has_alert": false,
-    "updated_at": "2026-11-30T02:33:12+09:00",
+    "updated_at": "2026-11-30T04:02:56+09:00",
     "credit_spreads": {
       "us_ig_oas": 0.99,
       "us_ig_risk": "LOW",
@@ -106572,8 +106581,8 @@
         "source_as_of": "2026-11-26",
         "source_period_kind": "day",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:19+09:00",
-        "last_successful_at": "2026-11-30T02:33:19+09:00",
+        "fetched_at": "2026-11-30T04:03:02+09:00",
+        "last_successful_at": "2026-11-30T04:03:02+09:00",
         "stale": false,
         "reused": false,
         "as_of": "2026-11-26"
@@ -106583,8 +106592,8 @@
         "source_as_of": "2026-11-26",
         "source_period_kind": "day",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:19+09:00",
-        "last_successful_at": "2026-11-30T02:33:19+09:00",
+        "fetched_at": "2026-11-30T04:03:03+09:00",
+        "last_successful_at": "2026-11-30T04:03:03+09:00",
         "stale": false,
         "reused": false,
         "as_of": "2026-11-26"
@@ -106594,8 +106603,8 @@
         "source_as_of": "2026-11-26",
         "source_period_kind": "day",
         "source_date_status": "ok",
-        "fetched_at": "2026-11-30T02:33:19+09:00",
-        "last_successful_at": "2026-11-30T02:33:19+09:00",
+        "fetched_at": "2026-11-30T04:03:03+09:00",
+        "last_successful_at": "2026-11-30T04:03:03+09:00",
         "stale": false,
         "reused": false,
         "as_of": "2026-11-26"
@@ -106603,7 +106612,7 @@
     },
     "kr_corp_spreads": {
       "date": "20261127",
-      "collected_at": "2026-11-30T02:33:18+09:00",
+      "collected_at": "2026-11-30T04:03:01+09:00",
       "grades": {
         "AA-": {
           "as_of": "20261127",
@@ -106611,8 +106620,8 @@
           "source_as_of": "2026-11-27",
           "source_period_kind": "day",
           "source_date_status": "ok",
-          "fetched_at": "2026-11-30T02:33:17+09:00",
-          "last_successful_at": "2026-11-30T02:33:17+09:00",
+          "fetched_at": "2026-11-30T04:03:01+09:00",
+          "last_successful_at": "2026-11-30T04:03:01+09:00",
           "stale": false,
           "reused": false,
           "yield": 4.34,
@@ -106624,8 +106633,8 @@
           "source_as_of": "2026-11-27",
           "source_period_kind": "day",
           "source_date_status": "ok",
-          "fetched_at": "2026-11-30T02:33:18+09:00",
-          "last_successful_at": "2026-11-30T02:33:18+09:00",
+          "fetched_at": "2026-11-30T04:03:01+09:00",
+          "last_successful_at": "2026-11-30T04:03:01+09:00",
           "stale": false,
           "reused": false,
           "yield": 10.18,
@@ -106652,7 +106661,7 @@
     "available": true,
     "partial": false,
     "stale": false,
-    "collected_at": "2026-11-30T02:32:59+09:00",
+    "collected_at": "2026-11-30T04:02:44+09:00",
     "bond_regime": {
       "rate_environment": "rate_elevated",
       "curve_shape": "flat",
@@ -106678,7 +106687,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "229200",
@@ -106695,7 +106704,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "102110",
@@ -106712,7 +106721,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "371460",
@@ -106729,7 +106738,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "305720",
@@ -106746,7 +106755,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "091160",
@@ -106763,7 +106772,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "381180",
@@ -106780,7 +106789,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "379800",
@@ -106797,7 +106806,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "379810",
@@ -106814,7 +106823,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "133690",
@@ -106831,7 +106840,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "148070",
@@ -106848,7 +106857,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "152380",
@@ -106865,7 +106874,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "304660",
@@ -106882,7 +106891,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "261240",
@@ -106899,7 +106908,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "132030",
@@ -106916,7 +106925,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "130680",
@@ -106933,7 +106942,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "122630",
@@ -106950,7 +106959,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "252670",
@@ -106967,7 +106976,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "114800",
@@ -106984,7 +106993,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "091170",
@@ -107001,7 +107010,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "139260",
@@ -107018,7 +107027,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "117700",
@@ -107035,7 +107044,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "143860",
@@ -107052,7 +107061,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "266370",
@@ -107069,7 +107078,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "364690",
@@ -107086,7 +107095,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       }
     ],
     "us_top": [
@@ -107103,7 +107112,7 @@
         },
         "aum": 796865200128,
         "dividend_yield": 0.01,
-        "updated_at": "2026-11-30T03:09:57+09:00"
+        "updated_at": "2026-11-30T04:10:02+09:00"
       },
       {
         "ticker": "QQQ",
@@ -107118,7 +107127,7 @@
         },
         "aum": 463833595904,
         "dividend_yield": 0.0045,
-        "updated_at": "2026-11-30T03:09:57+09:00"
+        "updated_at": "2026-11-30T04:10:02+09:00"
       },
       {
         "ticker": "IWM",
@@ -107133,7 +107142,7 @@
         },
         "aum": 75491909632,
         "dividend_yield": 0.0098,
-        "updated_at": "2026-11-30T03:09:57+09:00"
+        "updated_at": "2026-11-30T04:10:02+09:00"
       },
       {
         "ticker": "VTI",
@@ -107148,7 +107157,7 @@
         },
         "aum": 1818139557888,
         "dividend_yield": 0.0106,
-        "updated_at": "2026-11-30T03:09:57+09:00"
+        "updated_at": "2026-11-30T04:10:02+09:00"
       },
       {
         "ticker": "EFA",
@@ -107163,7 +107172,7 @@
         },
         "aum": 76615032832,
         "dividend_yield": 0.0326,
-        "updated_at": "2026-11-30T03:09:57+09:00"
+        "updated_at": "2026-11-30T04:10:02+09:00"
       },
       {
         "ticker": "EEM",
@@ -107178,7 +107187,7 @@
         },
         "aum": 28246675456,
         "dividend_yield": 0.0183,
-        "updated_at": "2026-11-30T03:09:57+09:00"
+        "updated_at": "2026-11-30T04:10:02+09:00"
       },
       {
         "ticker": "VWO",
@@ -107193,7 +107202,7 @@
         },
         "aum": 153782910976,
         "dividend_yield": 0.0219,
-        "updated_at": "2026-11-30T03:09:57+09:00"
+        "updated_at": "2026-11-30T04:10:02+09:00"
       },
       {
         "ticker": "XLF",
@@ -107208,7 +107217,7 @@
         },
         "aum": 53582217216,
         "dividend_yield": 0.0146,
-        "updated_at": "2026-11-30T03:09:57+09:00"
+        "updated_at": "2026-11-30T04:10:02+09:00"
       },
       {
         "ticker": "XLK",
@@ -107223,7 +107232,7 @@
         },
         "aum": 118670876672,
         "dividend_yield": 0.0047,
-        "updated_at": "2026-11-30T03:09:57+09:00"
+        "updated_at": "2026-11-30T04:10:02+09:00"
       },
       {
         "ticker": "XLE",
@@ -107238,7 +107247,7 @@
         },
         "aum": 46373699584,
         "dividend_yield": 0.0218,
-        "updated_at": "2026-11-30T03:09:57+09:00"
+        "updated_at": "2026-11-30T04:10:02+09:00"
       },
       {
         "ticker": "GLD",
@@ -107252,7 +107261,7 @@
           "1Y": null
         },
         "aum": 131009642496,
-        "updated_at": "2026-11-30T03:09:57+09:00"
+        "updated_at": "2026-11-30T04:10:02+09:00"
       },
       {
         "ticker": "SLV",
@@ -107266,7 +107275,7 @@
           "1Y": null
         },
         "aum": 25189588992,
-        "updated_at": "2026-11-30T03:09:57+09:00"
+        "updated_at": "2026-11-30T04:10:02+09:00"
       },
       {
         "ticker": "USO",
@@ -107280,7 +107289,7 @@
           "1Y": null
         },
         "aum": 1946440704,
-        "updated_at": "2026-11-30T03:09:57+09:00"
+        "updated_at": "2026-11-30T04:10:02+09:00"
       },
       {
         "ticker": "DIA",
@@ -107295,7 +107304,7 @@
         },
         "aum": 45135511552,
         "dividend_yield": 0.0139,
-        "updated_at": "2026-11-30T03:09:57+09:00"
+        "updated_at": "2026-11-30T04:10:02+09:00"
       },
       {
         "ticker": "ARKK",
@@ -107309,7 +107318,7 @@
           "1Y": null
         },
         "aum": 6123425792,
-        "updated_at": "2026-11-30T03:09:57+09:00"
+        "updated_at": "2026-11-30T04:10:02+09:00"
       }
     ],
     "us_bond": [
@@ -107326,7 +107335,7 @@
         },
         "aum": 47518568448,
         "dividend_yield": 0.0476,
-        "updated_at": "2026-11-30T03:10:04+09:00"
+        "updated_at": "2026-11-30T04:10:11+09:00"
       },
       {
         "ticker": "IEF",
@@ -107341,7 +107350,7 @@
         },
         "aum": 43529359360,
         "dividend_yield": 0.0405,
-        "updated_at": "2026-11-30T03:10:04+09:00"
+        "updated_at": "2026-11-30T04:10:11+09:00"
       },
       {
         "ticker": "SHY",
@@ -107356,7 +107365,7 @@
         },
         "aum": 27439355904,
         "dividend_yield": 0.0361,
-        "updated_at": "2026-11-30T03:10:04+09:00"
+        "updated_at": "2026-11-30T04:10:11+09:00"
       },
       {
         "ticker": "AGG",
@@ -107371,7 +107380,7 @@
         },
         "aum": 139937972224,
         "dividend_yield": 0.0411,
-        "updated_at": "2026-11-30T03:10:04+09:00"
+        "updated_at": "2026-11-30T04:10:11+09:00"
       },
       {
         "ticker": "BND",
@@ -107386,7 +107395,7 @@
         },
         "aum": 400606691328,
         "dividend_yield": 0.0411,
-        "updated_at": "2026-11-30T03:10:04+09:00"
+        "updated_at": "2026-11-30T04:10:11+09:00"
       },
       {
         "ticker": "LQD",
@@ -107401,7 +107410,7 @@
         },
         "aum": 31999158272,
         "dividend_yield": 0.0485,
-        "updated_at": "2026-11-30T03:10:04+09:00"
+        "updated_at": "2026-11-30T04:10:11+09:00"
       },
       {
         "ticker": "HYG",
@@ -107416,7 +107425,7 @@
         },
         "aum": 17711200256,
         "dividend_yield": 0.0609,
-        "updated_at": "2026-11-30T03:10:04+09:00"
+        "updated_at": "2026-11-30T04:10:11+09:00"
       },
       {
         "ticker": "JNK",
@@ -107431,7 +107440,7 @@
         },
         "aum": 6072239104,
         "dividend_yield": 0.0683,
-        "updated_at": "2026-11-30T03:10:04+09:00"
+        "updated_at": "2026-11-30T04:10:11+09:00"
       },
       {
         "ticker": "TIP",
@@ -107446,7 +107455,7 @@
         },
         "aum": 14648541184,
         "dividend_yield": 0.0441,
-        "updated_at": "2026-11-30T03:10:04+09:00"
+        "updated_at": "2026-11-30T04:10:11+09:00"
       },
       {
         "ticker": "EMB",
@@ -107461,7 +107470,7 @@
         },
         "aum": 13566665728,
         "dividend_yield": 0.0537,
-        "updated_at": "2026-11-30T03:10:04+09:00"
+        "updated_at": "2026-11-30T04:10:11+09:00"
       }
     ],
     "overall_top20": [
@@ -107480,7 +107489,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "229200",
@@ -107497,7 +107506,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "102110",
@@ -107514,7 +107523,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "371460",
@@ -107531,7 +107540,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "305720",
@@ -107548,7 +107557,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "091160",
@@ -107565,7 +107574,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "381180",
@@ -107582,7 +107591,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "379800",
@@ -107599,7 +107608,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "379810",
@@ -107616,7 +107625,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "133690",
@@ -107633,7 +107642,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "148070",
@@ -107650,7 +107659,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "152380",
@@ -107667,7 +107676,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "304660",
@@ -107684,7 +107693,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "261240",
@@ -107701,7 +107710,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "132030",
@@ -107718,7 +107727,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "130680",
@@ -107735,7 +107744,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "122630",
@@ -107752,7 +107761,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "252670",
@@ -107769,7 +107778,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "114800",
@@ -107786,7 +107795,7 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       },
       {
         "ticker": "091170",
@@ -107803,16 +107812,16 @@
           "1Y": null
         },
         "bas_dd": "20261126",
-        "updated_at": "2026-11-30T03:09:56+09:00"
+        "updated_at": "2026-11-30T04:10:00+09:00"
       }
     ],
-    "updated_at": "2026-11-30T03:10:08+09:00"
+    "updated_at": "2026-11-30T04:10:17+09:00"
   },
   "bond_analysis": {
-    "analyzed_at": "2026-11-30T03:09:56.308082+09:00",
+    "analyzed_at": "2026-11-30T04:10:00.944369+09:00",
     "kr_curve_analysis": {
       "market": "KR",
-      "analyzed_at": "2026-11-30T03:09:56.308095+09:00",
+      "analyzed_at": "2026-11-30T04:10:00.944383+09:00",
       "key_spreads": {
         "1y_10y_bp": 15.5,
         "2y_10y_bp": 11.6,
@@ -107826,7 +107835,7 @@
     },
     "us_curve_analysis": {
       "market": "US",
-      "analyzed_at": "2026-11-30T03:09:56.308110+09:00",
+      "analyzed_at": "2026-11-30T04:10:00.944397+09:00",
       "key_spreads": {
         "1y_10y_bp": 29.0,
         "2y_10y_bp": 24.0,
@@ -107840,7 +107849,7 @@
       "interpretation": "수익률 곡선 플래트닝: 경기 불확실성 확대 국면."
     },
     "credit_analysis": {
-      "analyzed_at": "2026-11-30T03:09:56.308116+09:00",
+      "analyzed_at": "2026-11-30T04:10:00.944403+09:00",
       "credit_cycle": "neutral",
       "risk_appetite": "MODERATE",
       "hy_oas": 3.77,
@@ -109090,9 +109099,9 @@
       "composite_score": 0.8500000000000001
     },
     {
-      "title": "Stocks Soar as Huang’s Nvidia Return Fuels AI Bets: Markets Wrap - Bloomberg.com",
+      "title": "Stocks Soar as Huang’s Nvidia Return Fuels AI Bets: Markets Wrap - Bloomberg",
       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNMFVRM2J2cTZ6eU02Qzk1TF83UmhsSEN3SlpHYjJuc2lDeXBVM0h6WkN2bEJCUlk5RnZNOFMta05FOXFqeTZQQWZnbFl2RG1WTWVNSXYwVWhZRFZxRkx6SDlhTWtUWk92UVBJa2FGWVk3ak9rOUVJYjZ6RDBqcUZCOEpiWmFVWGxvVmM1Y2prdDk2N19EZG0xWjU3aFV5QkJ6MjF4eExGSkd3TWxaWGRBVzhB?oc=5",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "time": "Mon, 23 Nov 2026 21:11:01 GMT",
       "category": "bloomberg_google",
       "sentiment": "positive",
@@ -109112,9 +109121,9 @@
       "composite_score": 0.8500000000000001
     },
     {
-      "title": "Copper Resumes Decline as Investors Look Beyond Drama at Nvidia - Bloomberg.com",
+      "title": "Copper Resumes Decline as Investors Look Beyond Drama at Nvidia - Bloomberg",
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxORmkwMElFUWtfQlhMcVNNY010SXlpbm12cW1IT3BEWExiOTkyMWU5Ulk2T0tva1lkMnd5R2d5LXFJbW9jNDFMOS0tOVZmdG9rYnFrWGhybmNfaHVOaGRIYzRuMEJ3S2lQa0R1YWl1R2JvRTI4b2k4YkdFWjV2QnF4bnl3VlUzSkdySHZJVmtMU2x0bk9vNmUxS2JPb3RPZjl5OHNEa1BkOHNaM3JDdklPVDU0MWI?oc=5",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "time": "Tue, 24 Nov 2026 21:20:12 GMT",
       "category": "bloomberg_google",
       "sentiment": "negative",
@@ -109166,7 +109175,7 @@
       "urgency": 0.7,
       "composite_score": 0.71,
       "near_duplicate": false,
-      "dup_group": "n17",
+      "dup_group": "n19",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "미국 가계 금융 자산 중 주식 '역대 최대'...뉴욕 증시 하락 장기화 시 소비 위축 우려 - YTN",
@@ -109183,7 +109192,7 @@
       "urgency": 0.5,
       "composite_score": 0.6499999999999999,
       "near_duplicate": false,
-      "dup_group": "n39",
+      "dup_group": "n42",
       "dup_rank": 1,
       "dup_count": 1,
       "dup_topic": "美 증시 하락에도 월가 낙관론…2027년 S&P500 9,100선 전망 - 제민일보",
@@ -109311,9 +109320,20 @@
       "composite_score": 0.64
     },
     {
-      "title": "Stocks Swoon as AI Fears Spur Rush to Treasuries: Markets Wrap - Bloomberg",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWjE4Zm9DOUxVdmFFaTlaQVJMWHFaVEVGVy1JcTNEcEc3bnhET2xfaGNCdFlpbXkwS210Tkx0d3JVUWVzbzA4amhwWU1FWGxLd2E0YUJBY1lOOUNlVmlwNF83b3Bqc2dqaWVMTzUwSGFfYWNJVDZwXzh5TGp5YUZaTzZoa0dZenZfalhyelF0UUZwbllhOEZIbWNGc1V3OHQxWlhfV3ZoeGdKRURCS3dTVEFSRnk?oc=5",
+      "title": "Japan Tobacco, US Marlboro Maker Altria Explore Takeover of Britain’s Imperial Brands - Bloomberg",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNnpaSDNPSU9JejNYWjd3aEJqeU1VOHFvYTlOUWdYX3M1UDdCektEeGt1Ri1ObnBjVnJRenYzS0RjU2V5RWstTjlVX0thdHFFRlQxbzJPZ3JHVG1rajRtNlVrWmVTYWcwM1ItbFZrRzFjY01HQ3IxT0NTdVFfeEpkT3FNUG5lZzdSNUVoU0MwOG12c3pVMmZPY2FOODZDR0NlNkdoYWx1Y2VuQQ?oc=5",
       "source": "Bloomberg",
+      "time": "Thu, 26 Nov 2026 17:34:35 GMT",
+      "category": "bloomberg_google",
+      "sentiment": "neutral",
+      "credibility": 1.0,
+      "urgency": 0.5,
+      "composite_score": 0.64
+    },
+    {
+      "title": "Stocks Swoon as AI Fears Spur Rush to Treasuries: Markets Wrap - Bloomberg.com",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPWjE4Zm9DOUxVdmFFaTlaQVJMWHFaVEVGVy1JcTNEcEc3bnhET2xfaGNCdFlpbXkwS210Tkx0d3JVUWVzbzA4amhwWU1FWGxLd2E0YUJBY1lOOUNlVmlwNF83b3Bqc2dqaWVMTzUwSGFfYWNJVDZwXzh5TGp5YUZaTzZoa0dZenZfalhyelF0UUZwbllhOEZIbWNGc1V3OHQxWlhfV3ZoeGdKRURCS3dTVEFSRnk?oc=5",
+      "source": "Bloomberg.com",
       "time": "Wed, 25 Nov 2026 21:30:24 GMT",
       "category": "bloomberg_google",
       "sentiment": "neutral",
@@ -109344,21 +109364,10 @@
       "composite_score": 0.64
     },
     {
-      "title": "China Lowers Margin Requirement to 80% to Boost Stock Liquidity - Bloomberg.com",
+      "title": "China Lowers Margin Requirement to 80% to Boost Stock Liquidity - Bloomberg",
       "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQ0lsWGMtQzFaN3pHeFA3ZFVNLWdHN0lDcVZESDA4UFZUVlVpXzhTdllpOHhTZDBzX2pvT3dEdDNZS1laUnh0bzVWZS16WXZyYlVvTW5qU3VVOXVzSzFVTlRWbzB2eFhoS0VVVk14WGU0aGQxLUxaOG1Gb01lTURmMERJaDhEVkVoNXdxdFNLTVZLdXFGWjZ4WWJWajV4NmZaTEhuUmFLY1BzVHQxQTRoZ1l4WQ?oc=5",
-      "source": "Bloomberg.com",
+      "source": "Bloomberg",
       "time": "Mon, 23 Nov 2026 08:24:36 GMT",
-      "category": "bloomberg_google",
-      "sentiment": "neutral",
-      "credibility": 1.0,
-      "urgency": 0.5,
-      "composite_score": 0.64
-    },
-    {
-      "title": "Citadel Securities Says 2018 Playbook Warns of More Market Pain - Bloomberg.com",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQXQ5WUNTMTk2TzYyQTBvdkxuSDVSWWE1bGlzeDl4MFVITmVaUElqdTVCREdRTXJwbkx4T1h2OGE4a2tKUnZMYUxSM01uSV93M050SGFNMEVvQjJVWXlmR3lDSHVMUWtqRGZCR2dOMXV3OWdDc3N1OXZsRTdhVXV0eDkxU3ZtSERyUDdudGJLRnMtMWlNWW1hVjRUV282ci1jZGNYTXRkN1UtZndGSHZBOFpYNko?oc=5",
-      "source": "Bloomberg.com",
-      "time": "Mon, 23 Nov 2026 19:01:08 GMT",
       "category": "bloomberg_google",
       "sentiment": "neutral",
       "credibility": 1.0,
@@ -109939,7 +109948,7 @@
     }
   },
   "cost_monitor": {
-    "updated_at": "2026-11-30T03:15:29+09:00",
+    "updated_at": "2026-11-30T04:15:55+09:00",
     "month_key": "2026-11",
     "analysis_mode_last": "quick",
     "effective_mode_last": "quick",
@@ -111286,7 +111295,7 @@
   },
   "trade_plan_meta": {
     "version": "v0",
-    "computed_at": "2026-11-29T18:14:59.361326+00:00",
+    "computed_at": "2026-11-29T19:15:22.055395+00:00",
     "status": "active",
     "sample_size": {
       "total": 133,
@@ -112733,10 +112742,10 @@
         "note": "V1 에서 actual historical backtest 로 보정"
       }
     },
-    "as_of": "2026-11-30T03:14:58+09:00"
+    "as_of": "2026-11-30T04:15:20+09:00"
   },
   "atr_migration": {
-    "as_of": "2026-11-30T03:14:58+09:00",
+    "as_of": "2026-11-30T04:15:20+09:00",
     "phase": "phase_0",
     "verdict_date": "2026-05-16",
     "today": {
@@ -113381,7 +113390,7 @@
       }
     ],
     "total_fields": 34,
-    "generated_at": "2026-11-30T03:14:58+09:00"
+    "generated_at": "2026-11-30T04:15:21+09:00"
   },
   "new_listings": {
     "recent_3m_count": 25,
@@ -114892,7 +114901,7 @@
   "semi_report_updated": "2026-07-03T13:54:52+09:00",
   "news_refreshed_at": "2026-11-29T22:19:22.402194+09:00",
   "system_action": {
-    "as_of": "2026-11-30T03:14:58+09:00",
+    "as_of": "2026-11-30T04:15:21+09:00",
     "rate_shield": {
       "on": true,
       "us_10y": 4.85,
@@ -114928,7 +114937,7 @@
     "_note": "표시 전용 · 산식 불변 — 이미 산출된 작용값의 집계 (오퍼레이터)"
   },
   "exec_paper": {
-    "as_of": "2026-11-30T03:14:58+09:00",
+    "as_of": "2026-11-30T04:15:21+09:00",
     "status": "RUNNING",
     "version": "v1-ranked-forward-20260901",
     "formula_version": "brain-current/fact-v1.1-20260823",
@@ -115101,7 +115110,7 @@
     },
     "price_snapshot": {
       "source": "portfolio.recommendations.current_price",
-      "as_of": "2026-11-30T03:09:46+09:00",
+      "as_of": "2026-11-30T04:09:52+09:00",
       "market_clock_state": "preopen_clock",
       "holiday_calendar": "not_connected"
     },
@@ -115153,12 +115162,12 @@
     "producer_sha": "aad5962bb6128dfc7970aabb37fc119d11873ce1",
     "snapshot_sha256": "e78657ef2a6a0305f826981c3c0df0b218919604fa146a68c6fc54c7e2e31b96",
     "hash_algorithm": "sha256-exact-file-bytes-before-enrichment",
-    "loaded_at": "2026-11-30T03:13:10+09:00",
-    "snapshot_age_hours": 49.23,
+    "loaded_at": "2026-11-30T04:13:20+09:00",
+    "snapshot_age_hours": 50.232,
     "kr_used_prev": false,
     "kr_source_scan_id": "gh:46037589461:1",
     "scan_candidate_count": 25,
-    "analysis_run_id": "46293381835",
+    "analysis_run_id": "46299058839",
     "analysis_run_attempt": "1",
     "analysis_mode": "quick",
     "status": "started",
