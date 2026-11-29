@@ -19,7 +19,7 @@ def snapshot(age=1):
             "collected_at": source, "completed_at": NOW.isoformat(),
             "source_as_of": {"KR": source, "US": source},
             "diagnostics": {"ok": True},
-            "candidates": [{"ticker": "005930", "currency": "KRW"}]}
+            "candidates": [{"ticker": "005930", "currency": "KRW"}, {"ticker": "AAPL", "currency": "USD"}]}
 
 
 @pytest.mark.parametrize("patch", [
@@ -66,6 +66,7 @@ def test_failed_empty_scan_preserves_completed_bytes(tmp_path, monkeypatch):
     monkeypatch.setattr(builder, "OUTPUT_PATH", str(out))
     monkeypatch.setattr(builder, "PROMOTE_PATH", str(tmp_path / "no-promotions.json"))
     monkeypatch.setattr(builder, "_now_kst", lambda: NOW)
+    monkeypatch.setattr("api.observability.data_pipeline_health.write_data_pipeline_health", lambda: None)
     monkeypatch.setattr("api.analyzers.stock_filter.run_filter_pipeline_with_ramp_up", lambda **kw: [])
     result = builder.build()
     assert result["scan_id"] == "gh:123:1"

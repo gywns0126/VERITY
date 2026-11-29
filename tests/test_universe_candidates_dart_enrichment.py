@@ -89,7 +89,10 @@ def test_dart_enrichment_failure_keeps_cached_candidates(monkeypatch, tmp_path):
                 "completed_at": now.isoformat(),
                 "schema_version": "v1",
                 "scan_id": "test:dart",
-                "diagnostics": {"ok": True, "kr_count": 1, "us_count": 0},
+                "source_as_of": {"KR": now.isoformat(), "US": now.isoformat()},
+                "diagnostics": {"ok": True, "kr_count": 1, "us_count": 0,
+                                "us_scan": {"source": "core_whitelist", "attempted": 2,
+                                            "collected": 2, "passed": 0, "nominated": 0}},
                 "candidates": [{"ticker": "005930", "currency": "KRW"}],
             }
         ),

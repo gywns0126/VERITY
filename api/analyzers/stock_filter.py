@@ -17,7 +17,7 @@ from api.config import (
     FILTER_MIN_TRADING_VALUE, FILTER_MIN_TRADING_VALUE_US, FILTER_MAX_DEBT_RATIO,
     FILTER_TOP_N, FILTER_KR_TOP_N, FILTER_US_TOP_N, UNIVERSE_RAMP_UP_STAGE,
 )
-from api.collectors.stock_data import get_all_stock_data
+from api.collectors.stock_data import US_MAJOR, get_all_stock_data
 
 
 def _profile_call(metrics: Optional[dict], stage: str, fn, *args, **kwargs):
@@ -43,6 +43,17 @@ def _profile_call(metrics: Optional[dict], stage: str, fn, *args, **kwargs):
                         "yf_history_calls", "yf_history_failed", "yf_history_elapsed_s",
                         "yf_info_calls", "yf_info_failed", "yf_info_elapsed_s"):
                 row[key] = metrics.get(key)
+            custom = kwargs.get("custom_universe")
+            us_scan = metrics.setdefault("us_scan", {})
+            if custom is None:
+                us_scan["source"] = "core_whitelist"
+                us_scan["attempted"] = len(US_MAJOR) if kwargs["market_scope"] != "kr" else 0
+            else:
+                us_scan["attempted"] = sum(not ticker.endswith((".KS", ".KQ")) for ticker in custom)
+            us_scan["collected"] = sum(stock.get("currency") == "USD" for stock in result)
+        if metrics is not None and stage in ("fundamental_filter", "nomination"):
+            key = "passed" if stage == "fundamental_filter" else "nominated"
+            metrics.setdefault("us_scan", {})[key] = sum(stock.get("currency") == "USD" for stock in result)
         return result
     except BaseException as exc:
         row.update(status="error", error_type=type(exc).__name__)
@@ -548,7 +559,8 @@ def run_filter_pipeline(market_scope: str = "all", _metrics: Optional[dict] = No
 _PHASE_2A_TRIGGER_THRESHOLD = 85
 
 
-def _build_custom_universe_for_phase_2a(market_scope: str, target_size: int) -> Optional[dict]:
+def _build_custom_universe_for_phase_2a(market_scope: str, target_size: int,
+                                        _metrics: Optional[dict] = None) -> Optional[dict]:
     """확장 유니버스 dict ({ticker_yf: name}) 생성. Hard Floor 통과 종목만.
 
     KR=KRX OpenAPI K1 + US=정적 캐시. 종목 0인 edge case 는 None 반환 → 호출자가 fallback.
@@ -572,9 +584,17 @@ def _build_custom_universe_for_phase_2a(market_scope: str, target_size: int) -> 
     if market_scope in ("us", "all"):
         try:
             us_entries = build_extended_universe("US", target_size=us_target, apply_hard_floor=True)
-            for e in us_entries:
-                custom[e["ticker"]] = e.get("name") or e["ticker"]
+            us_names = {e["ticker"]: e.get("name") or e["ticker"] for e in us_entries}
+            if _metrics is not None:
+                scan = _metrics.setdefault("us_scan", {})
+                sources = {e["source"] for e in us_entries if e.get("source")}
+                scan["source"] = "+".join(sorted(sources)) or "extended"
+                if not us_names:
+                    scan["universe_error"] = "empty_universe"
+            custom.update(us_names)
         except Exception as exc:
+            if _metrics is not None:
+                _metrics.setdefault("us_scan", {})["universe_error"] = type(exc).__name__
             print(f"[Phase 2-A] US universe build 실패 → 코어 fallback: {exc}")
 
     if not custom:
@@ -601,7 +621,7 @@ def run_extended_filter_pipeline(
     print(f"[Phase 2-A] 확장 유니버스 모드 (target={target_size}, scope={market_scope})")
 
     custom = _profile_call(_metrics, "universe_build", _build_custom_universe_for_phase_2a,
-                           market_scope, target_size)
+                           market_scope, target_size, _metrics=_metrics)
     if not custom:
         print(f"[Phase 2-A] custom universe 비어 있음 → 코어 fallback")
         return run_filter_pipeline(market_scope=market_scope, _metrics=_metrics)
