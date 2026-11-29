@@ -9,6 +9,7 @@ const ANON_KEY =
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx5a3FlYmRjdXJyZXBwb3d1bHNsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUwMTcyMTUsImV4cCI6MjA5MDU5MzIxNX0.JhwsWgsrdDJ12BzZZjR7o6jdS-Mxny2eSJeWq59DhNs"
 
 const SESSION_KEY = "verity_supabase_session"
+export const SESSION_CHANGED_EVENT = "verity-session-changed"
 const LOCK_KEY = "verity_session_refresh_lock"
 const LOCK_MS = 20000          // 다중 탭 동시 refresh 디바운스 (SessionKeeper 정합)
 const REFRESH_MARGIN_S = 300   // 만료 5분 전 선제 갱신
@@ -31,12 +32,14 @@ export function loadSession(): Session | null {
 export function saveSession(s: Session): void {
     try {
         localStorage.setItem(SESSION_KEY, JSON.stringify(s))
+        if (typeof window !== "undefined") window.dispatchEvent(new Event(SESSION_CHANGED_EVENT))
     } catch {}
 }
 
 export function clearSession(): void {
     try {
         localStorage.removeItem(SESSION_KEY)
+        if (typeof window !== "undefined") window.dispatchEvent(new Event(SESSION_CHANGED_EVENT))
     } catch {}
 }
 

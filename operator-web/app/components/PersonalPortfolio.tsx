@@ -8,7 +8,7 @@ import { useDataRefreshEpoch } from "@/lib/useDataRefreshEpoch"
 import { selectTicker } from "@/lib/types"
 import StockLogo from "./StockLogo"
 
-type Holding = { ticker: string; name: string; reported_shares: number | null; target_shares: number | null; target_krw: number | null; target_pct: number | null }
+type Holding = { ticker: string; name: string; reported_shares?: number | null; target_shares?: number | null; target_krw?: number | null; target_pct?: number | null }
 type PersonalView = {
     schema: "personal-portfolio-view-v1"
     version: string
@@ -21,16 +21,17 @@ type PersonalView = {
     summary: string
     status_label: string
     funding_note: string
-    cash_reported_krw: number | null
-    cash_target_krw: number | null
+    cash_reported_krw?: number | null
+    cash_target_krw?: number | null
     rows: Holding[]
     review?: { summary: string; reviewed_at: string; invalidators: string[] }
     adapter?: { checked_at?: string; available: number; total: number; missing: number; not_requested: number; errors: number; source_scope: string }
     monitor?: { completed_at?: string; sources_ok?: number; sources_total?: number }
 }
 
-const number = (v: number | null) => v === null ? "—" : v.toLocaleString("ko-KR", { maximumFractionDigits: 6 })
-const amount = (v: number | null) => v === null ? "—" : `${Math.round(v / 10_000).toLocaleString("ko-KR")}만원`
+const measured = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v)
+const shares = (v: number) => `${v.toLocaleString("ko-KR", { maximumFractionDigits: 6 })}주`
+const amount = (v?: number | null) => !measured(v) ? "—" : `${Math.round(v / 10_000).toLocaleString("ko-KR")}만원`
 const time = (value?: string | null) => {
     if (!value) return "미확인"
     const date = new Date(value)
@@ -43,6 +44,7 @@ export default function PersonalPortfolio() {
     const [view, setView] = useState<PersonalView | null>(null)
     const [state, setState] = useState<"loading" | "ok" | "empty" | "auth" | "error">("loading")
     const [retry, setRetry] = useState(0)
+    const [checkedAt, setCheckedAt] = useState(() => Date.now())
     useEffect(() => {
         const controller = new AbortController()
         const timeout = setTimeout(() => controller.abort(), 15_000)
@@ -69,12 +71,15 @@ export default function PersonalPortfolio() {
                 setState("ok")
             })
             .catch(() => { if (!cancelled) setState("error") })
-            .finally(() => clearTimeout(timeout))
+            .finally(() => {
+                clearTimeout(timeout)
+                if (!cancelled) setCheckedAt(Date.now())
+            })
         return () => { cancelled = true; clearTimeout(timeout); controller.abort() }
     }, [epoch, retry])
 
     const monitorTime = Date.parse(view?.monitor?.completed_at || "")
-    const monitorOld = !Number.isFinite(monitorTime) || Date.now() - monitorTime > 3_600_000
+    const monitorOld = !Number.isFinite(monitorTime) || checkedAt - monitorTime > 3_600_000
     return <section data-personal-portfolio="v1" style={{ background: c.card, border: `1px solid ${c.line}`, borderRadius: 14, padding: 16, color: c.ink }}>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center" }}>
             <div><strong style={{ fontSize: 16 }}>내 포트폴리오 · 확인 보유와 제안</strong><div style={{ color: c.faint, fontSize: 11, marginTop: 4 }}>{view?.account_label || "개인 포트폴리오"} · {view?.horizon_label || "저장된 판단 확인"}</div></div>
@@ -100,9 +105,9 @@ export default function PersonalPortfolio() {
                             <StockLogo ticker={row.ticker} name={row.name} size={22} />
                             <span>{row.name || row.ticker}<span style={{ color: c.faint, fontSize: 10, marginLeft: 6 }}>{row.ticker}</span></span>
                         </button></td>
-                        <td style={{ textAlign: "right" }}>{row.reported_shares === null ? "미확인" : `${number(row.reported_shares)}주`}</td>
-                        <td style={{ textAlign: "right" }}>{row.target_shares !== null ? `${number(row.target_shares)}주` : amount(row.target_krw)}</td>
-                        <td style={{ textAlign: "right" }}>{row.target_pct === null ? "—" : `${row.target_pct.toFixed(1)}%`}</td>
+                        <td style={{ textAlign: "right" }}>{measured(row.reported_shares) ? shares(row.reported_shares) : "미확인"}</td>
+                        <td style={{ textAlign: "right" }}>{measured(row.target_shares) ? shares(row.target_shares) : amount(row.target_krw)}</td>
+                        <td style={{ textAlign: "right" }}>{!measured(row.target_pct) ? "—" : `${row.target_pct.toFixed(1)}%`}</td>
                     </tr>)}</tbody>
                 </table>
             </div>

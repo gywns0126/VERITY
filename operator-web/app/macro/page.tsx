@@ -7,8 +7,8 @@
 import { useEffect, useState } from "react"
 import { useDark, palette, cardStyle, FONT, NUM, MAIN_PAD, type Palette } from "@/lib/theme"
 import { fetchOperator, fetchPortfolioSlim, fetchPublic } from "@/lib/api"
-import { isAuthed } from "@/lib/auth"
-import { captureOAuthHash, refreshIfNeeded } from "@/lib/supabase"
+import { useOperatorSession } from "@/lib/useOperatorSession"
+import { getStoredOperatorOwner } from "@/lib/auth"
 import { useDataRefreshEpoch } from "@/lib/useDataRefreshEpoch"
 import type { PortfolioFull, SectorRow } from "@/lib/types"
 import TopBar from "../components/TopBar"
@@ -104,8 +104,13 @@ function plain(t?: string): string {
 
 export default function MacroPage() {
     const dark = useDark()
+    const owner = useOperatorSession("private")
+    if (!owner) return <main style={{ minHeight: "100vh", background: palette(dark).bg }} />
+    return <MacroContent key={owner} owner={owner} dark={dark} />
+}
+
+function MacroContent({ owner, dark }: { owner: string; dark: boolean }) {
     const c = palette(dark)
-    const [authed, setAuthed] = useState<boolean | null>(null)
     const [pf, setPf] = useState<PortfolioFull | null>(null)
     const [syn, setSyn] = useState<MacroSyn | null>(null)
     const [whales, setWhales] = useState<Investor[]>([])
@@ -113,28 +118,16 @@ export default function MacroPage() {
     const refreshEpoch = useDataRefreshEpoch()
 
     useEffect(() => {
-        captureOAuthHash()
-        if (!isAuthed()) {
-            window.location.replace("/login")
-            return
-        }
-        setAuthed(true)
-        refreshIfNeeded()
-        const iv = setInterval(() => refreshIfNeeded(), 60_000)
-        return () => clearInterval(iv)
-    }, [])
-
-    useEffect(() => {
-        if (!authed) return
-        let cancelled = false
-        fetchPortfolioSlim<PortfolioFull>().then((r) => {
-            if (!cancelled && r.ok) setPf(r.data)
+        const controller = new AbortController()
+        const current = () => !controller.signal.aborted && getStoredOperatorOwner() === owner
+        fetchPortfolioSlim<PortfolioFull>(controller.signal, owner).then((r) => {
+            if (current() && r.ok) setPf(r.data)
         })
-        fetchOperator<MacroSyn>("macro_synthesis").then((r) => {
-            if (!cancelled && r.ok) setSyn(r.data)
+        fetchOperator<MacroSyn>("macro_synthesis", controller.signal, owner).then((r) => {
+            if (current() && r.ok) setSyn(r.data)
         })
         fetchPublic<{ investors?: Investor[] }>("us_investor_portfolios.json").then((r) => {
-            if (!cancelled && r.ok && Array.isArray(r.data.investors)) {
+            if (current() && r.ok && Array.isArray(r.data.investors)) {
                 // 슬림 보관 — 화면이 쓰는 필드·상위 5보유만 state 로 (메모리 규율)
                 setWhales(
                     r.data.investors.map((w) => ({
@@ -151,12 +144,8 @@ export default function MacroPage() {
                 )
             }
         })
-        return () => {
-            cancelled = true
-        }
-    }, [authed, refreshEpoch])
-
-    if (authed === null) return <main style={{ minHeight: "100vh", background: c.bg }} />
+        return () => controller.abort()
+    }, [owner, refreshEpoch])
 
     const sectors = (pf?.sectors || []).filter((s) => s && s.name && typeof s.change_pct === "number")
     const sorted = sectors.slice().sort((a, b) => (b.change_pct || 0) - (a.change_pct || 0))

@@ -25,17 +25,18 @@ type Subsystem = {
     label?: string
     count?: number
     scheduled?: number
-    n_trading_days?: number
-    next_milestone?: { next_n?: number; days_remaining?: number; label?: string }
+    t_trading_days?: number | null
+    n_trading_days?: number | null
+    n_independent?: number | null
 }
 type SystemMap = {
     generated_at?: string
     scale?: Scale
     subsystems?: Partial<Record<"ingest" | "brain" | "automation" | "surface" | "data" | "validation", Subsystem>>
-    funnel?: { stages?: number[]; labels?: string[]; status?: string }
+    funnel?: { investable_real?: number | null; stages?: (number | null)[]; labels?: string[]; status?: string }
 }
 
-function fmt(n?: number): string {
+function fmt(n?: number | null): string {
     return n == null ? "—" : n.toLocaleString("en-US")
 }
 
@@ -65,13 +66,17 @@ export default function SystemMapCard() {
 
     const s = data.scale || {}
     const sub = data.subsystems || {}
-    const cnt = (k: keyof NonNullable<SystemMap["subsystems"]>) => sub[k]?.count ?? 0
-    const valN = sub.validation?.n_trading_days ?? 0
-    const valNext = sub.validation?.next_milestone || {}
-    const scheduled = sub.automation?.scheduled ?? 0
-    const stages = data.funnel?.stages || []
+    const cnt = (k: keyof NonNullable<SystemMap["subsystems"]>) => sub[k]?.count
+    const tradingDays = sub.validation?.t_trading_days ?? sub.validation?.n_trading_days
+    const independentCount = sub.validation?.n_independent
+    const observationNote = independentCount == null ? "독립 관측 N 미집계" : `독립 관측 N=${fmt(independentCount)}`
+    const scheduled = sub.automation?.scheduled
+    const funnel = data.funnel
+    const stages = (funnel?.stages || []).map((stage, i) =>
+        i === 0 && funnel?.investable_real !== undefined ? funnel.investable_real : stage
+    )
     const labels = data.funnel?.labels || []
-    const maxStage = stages.length ? Math.max(...stages) : 1
+    const maxStage = Math.max(1, ...stages.map(stage => stage ?? 0))
 
     const stat = (v: string, label: string) => (
         <span key={label} style={{ display: "inline-flex", alignItems: "baseline", gap: 4 }}>
@@ -118,23 +123,23 @@ export default function SystemMapCard() {
                 <span style={{ fontSize: 11.5, fontWeight: 800, color: c.vt }}>자동화 엔진</span>
                 <span style={{ fontSize: 11, color: c.ink, textAlign: "right", ...NUM }}>
                     {fmt(cnt("automation"))} 워크플로
-                    <span style={{ color: c.faint }}> · {scheduled} 스케줄 / {fmt(s.cron_triggers)} cron — 위 파이프라인 구동</span>
+                    <span style={{ color: c.faint }}> · {fmt(scheduled)} 스케줄 / {fmt(s.cron_triggers)} cron — 위 파이프라인 구동</span>
                 </span>
             </div>
 
             <div style={{ display: "flex", gap: 6 }}>
                 {box("데이터", "data", fmt(cnt("data")), "발행 JSON")}
-                {box("검증", "validation", `N=${valN}`, valNext.label ? String(valNext.label) : "거래일", true)}
+                {box("검증", "validation", `T=${fmt(tradingDays)}`, `경과 거래일 · ${observationNote}`, true)}
             </div>
 
             {stages.length > 0 ? (
                 <div style={{ background: c.hi, borderRadius: 12, padding: "9px 11px" }}>
                     <div style={{ fontSize: 10.5, fontWeight: 800, color: c.faint, marginBottom: 6 }}>UNIVERSE FUNNEL</div>
                     {stages.map((st, i) => {
-                        const w = Math.max(8, Math.round((Math.log(st + 1) / Math.log(maxStage + 1)) * 100))
+                        const w = st == null || st <= 0 ? 0 : Math.max(8, Math.round((Math.log(st + 1) / Math.log(maxStage + 1)) * 100))
                         return (
                             <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                                <span style={{ fontSize: 11, color: c.sub, width: 46, textAlign: "right", ...NUM }}>{fmt(st)}</span>
+                                <span style={{ fontSize: 11, color: c.sub, width: 46, textAlign: "right", ...NUM }}>{st == null ? "미집계" : fmt(st)}</span>
                                 <div style={{ flex: 1, height: 12, background: c.track, borderRadius: 4, overflow: "hidden" }}>
                                     <div style={{ height: "100%", width: `${w}%`, background: c.vt, borderRadius: 4 }} />
                                 </div>

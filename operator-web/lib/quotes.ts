@@ -43,7 +43,8 @@ async function poll(): Promise<void> {
             `quotes?tickers=${codes.join(",")}`
         )
         if (r.ok && r.data.quotes) {
-            quotes = { ...quotes, ...r.data.quotes }
+            // The response timestamp covers this batch only. Missing tickers fall back to snapshots.
+            quotes = r.data.quotes
             lastAsof = String(r.data.asof || "")
             listeners.forEach((f) => {
                 try {
