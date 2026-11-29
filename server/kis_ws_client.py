@@ -286,15 +286,21 @@ class KISWebSocketClient:
 
     def _parse_orderbook(self, ticker: str, body: str) -> dict:
         parts = body.split("^")
-        if len(parts) < 43:
+        # KIS H0STASP0 starts with ticker, quote time and time class. The
+        # next 42 fields are 10 per price/size side followed by two totals.
+        if len(parts) < 45 or not ticker or parts[0] != ticker:
             return {}
-
-        _int = lambda idx: int(parts[idx]) if idx < len(parts) and parts[idx] else 0
+        try:
+            values = [int(value or "0") for value in parts[3:45]]
+        except ValueError:
+            return {}
+        if any(value < 0 for value in values):
+            return {}
 
         asks, bids = [], []
         for i in range(10):
-            ask_price, bid_price = _int(i), _int(10 + i)
-            ask_vol, bid_vol = _int(20 + i), _int(30 + i)
+            ask_price, bid_price = values[i], values[10 + i]
+            ask_vol, bid_vol = values[20 + i], values[30 + i]
             if ask_price > 0:
                 asks.append({"price": ask_price, "volume": ask_vol, "side": "ask"})
             if bid_price > 0:
@@ -304,8 +310,8 @@ class KISWebSocketClient:
             "ticker": ticker,
             "asks": asks,
             "bids": bids,
-            "total_ask_vol": _int(40),
-            "total_bid_vol": _int(41),
+            "total_ask_vol": values[40],
+            "total_bid_vol": values[41],
             "timestamp": datetime.now(KST).isoformat(),
         }
         self.orderbook_cache[ticker] = snapshot
