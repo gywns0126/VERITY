@@ -105,6 +105,38 @@ class DisabledWebSocketTests(unittest.TestCase):
         thread.return_value.start.assert_called_once_with()
         self.assertTrue(self.client._should_run)
 
+    def test_orderbook_routes_official_header_and_all_four_blocks(self):
+        # H0STASP0: ticker, quote time, time class, ask prices, bid prices,
+        # ask sizes, bid sizes, totals, then unused trailing fields.
+        ticker = "123456"
+        fields = [ticker, "100305", "0", *map(str, range(101, 111)),
+                  *map(str, range(99, 89, -1)), *map(str, range(11, 21)),
+                  *map(str, range(21, 31)), "900", "950", "500", "600"]
+        seen = []
+        self.client._listeners.append(seen.append)
+        self.client._on_message(None, "0|H0STASP0|001|" + "^".join(fields))
+        snapshot = self.client.get_snapshot(ticker)["orderbook"]
+        self.assertEqual(snapshot["ticker"], ticker)
+        self.assertEqual(snapshot["asks"][0], {"price": 101, "volume": 11, "side": "ask"})
+        self.assertEqual(snapshot["asks"][-1], {"price": 110, "volume": 20, "side": "ask"})
+        self.assertEqual(snapshot["bids"][0], {"price": 99, "volume": 21, "side": "bid"})
+        self.assertEqual(snapshot["bids"][-1], {"price": 90, "volume": 30, "side": "bid"})
+        self.assertEqual((snapshot["total_ask_vol"], snapshot["total_bid_vol"]), (900, 950))
+        self.assertEqual(seen, [{"type": "orderbook", "ticker": ticker, "data": snapshot}])
+        self.module.requests.post.assert_not_called()
+
+    def test_invalid_orderbook_cannot_replace_cached_quote(self):
+        ticker = "123456"
+        good = [ticker, "100305", "0", *["1"] * 42]
+        expected = self.client._parse_orderbook(ticker, "^".join(good))
+        self.assertTrue(expected)
+        for fields in (good[:44], ["654321", *good[1:]], [*good[:23], "bad", *good[24:]],
+                       [*good[:43], "-1", good[44]]):
+            with self.subTest(fields=fields):
+                self.assertEqual(self.client._parse_orderbook(ticker, "^".join(fields)), {})
+                self.assertIs(self.client.orderbook_cache[ticker], expected)
+        self.module.requests.post.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()
