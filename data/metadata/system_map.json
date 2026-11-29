@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-11-29T23:51:40.588114+09:00",
+  "generated_at": "2026-11-29T23:56:41.359809+09:00",
   "generator": "scripts/system_map.py",
   "note": "자동 생성. 손수정 금지 — 값은 레포 실제 스캔 결과 (drift 불가).",
   "scale": {
-    "code_lines_tsx_py": 443160,
-    "python_modules": 1429,
+    "code_lines_tsx_py": 443620,
+    "python_modules": 1433,
     "tsx_components": 153,
     "json_data_files": 2684,
     "json_total_tracked": 2713,
     "workflows": 83,
     "scheduled_workflows": 60,
     "cron_triggers": 71,
-    "git_tracked_files": 9194
+    "git_tracked_files": 9198
   },
   "subsystems": {
     "ingest": {
@@ -788,19 +788,24 @@
       "count": 2684
     },
     "validation": {
-      "label": "검증",
+      "label": "경과 기간",
+      "t_trading_days": 133,
+      "t_calendar_days": 196,
+      "n_independent": null,
       "n_trading_days": 133,
       "n_calendar_days": 196,
+      "legacy_days_semantics": "elapsed_days_not_independent_observations",
       "next_milestone": {
-        "next_n": 252,
-        "days_remaining": 119,
-        "label": "IC 의미 게이트 (Fama-MacBeth 1973, 1년 거래일)"
+        "status": "retired",
+        "next_n": null,
+        "days_remaining": null,
+        "label": "독립 관측 N 별도 집계"
       },
       "as_of": "2026-11-29T16:47:12+09:00"
     }
   },
   "python_by_dir": {
-    "tests": 584,
+    "tests": 588,
     "api": 508,
     "scripts": 190,
     "vercel-api": 131,
