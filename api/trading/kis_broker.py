@@ -43,6 +43,25 @@ _KIS_CB_COOLDOWN_S = 60.0       # trip 후 차단 시간 (realtime cron 30분 �
 class KISCircuitOpen(RuntimeError):
     """KIS 연결 불통 감지 → circuit open. 네트워크 시도 없이 즉시 실패 (watchdog 예산 보호)."""
 
+
+class KISSharedTokenReadError(RuntimeError):
+    """Safe diagnostic for a failed shared-token read on the issuance path."""
+
+    ALLOWED_REASONS = frozenset({
+        "http", "connection", "timeout", "invalid_json", "invalid_rows",
+        "incomplete_row", "fingerprint_missing", "fingerprint_mismatch",
+        "issued_time_invalid", "expiry_time_invalid", "expired_inside_guard", "unknown",
+    })
+
+    def __init__(self, reason: str, http_status: Optional[int] = None) -> None:
+        self.reason = reason if type(reason) is str and reason in self.ALLOWED_REASONS else "unknown"
+        self.http_status = (
+            http_status if self.reason == "http" and type(http_status) is int and 100 <= http_status <= 599
+            else None
+        )
+        super().__init__(self.reason)
+
+
 # 토큰 파일 캐시 경로 — 하루에 1번만 발급받기 위해 디스크에 저장
 # GitHub Actions: workspace 내 경로 우선, 로컬: ~/.cache 폴백
 _TOKEN_CACHE_DIR = os.environ.get(
@@ -112,6 +131,8 @@ def _kis_publish_shared_token(token: str, expires_dt, issued_dt, app_key: str,
         r.raise_for_status()
         logger.info("KIS 공유 store publish (issued=%s) — Railway/Vercel 소비 대상", body["issued_at"])
     except Exception as e:
+        if os.environ.get("KIS_GIT_ISSUANCE_RESERVATION") == "1":
+            raise RuntimeError("KIS shared publication unconfirmed") from None
         logger.warning("KIS 공유 store publish 실패 (GH cache 는 유지): %s", e)
 
 
@@ -123,15 +144,17 @@ def _kis_load_shared_token(app_key: str, broker: str = "operator", *, fail_close
     토큰으로 저장 → 01시 로테이션분이 cache 에 안 들어감)로 만료 토큰 잔존 → 매 run 인증 실패.
     이 함수로 GH 소비자도 Supabase always-latest 를 read → 버그 우회.
 
-    RULE 1: **read-only — 발급 절대 X**. 이미 발급된 토큰 '값' 만 읽음. 없음/만료/app_key 불일치 → None.
+    RULE 1: read-only. Strict callers block issuance when the store state cannot be established.
     Returns: (token, expires_dt, issued_dt) 또는 None.
     """
     if not _kis_shared_enabled():
         return None
     url = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
     key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    response = None
+    http_status = None
     try:
-        r = requests.get(
+        response = requests.get(
             f"{url}/rest/v1/kis_shared_token",
             headers={"apikey": key, "Authorization": f"Bearer {key}"},
             params={
@@ -141,42 +164,65 @@ def _kis_load_shared_token(app_key: str, broker: str = "operator", *, fail_close
             },
             timeout=8,
         )
-        r.raise_for_status()
-        rows = r.json()
+        response.raise_for_status()
+        try:
+            rows = response.json()
+        except ValueError:
+            raise KISSharedTokenReadError("invalid_json") from None
+        if not isinstance(rows, list) or (rows and not isinstance(rows[0], dict)):
+            raise KISSharedTokenReadError("invalid_rows") from None
         if not rows:
             return None
         row = rows[0]
-        token = (row.get("access_token") or "").strip()
-        expires_str = row.get("expires_at") or ""
-        if not token or not expires_str:
-            if fail_closed:
-                raise ValueError("shared token row is incomplete")
-            return None
+        token = row.get("access_token")
+        expires_str = row.get("expires_at")
+        if not isinstance(token, str) or not token.strip() or not expires_str:
+            raise KISSharedTokenReadError("incomplete_row") from None
         # app_key 일치 검증 (타 계정 토큰 사용 차단)
         fp = row.get("app_key_fp")
-        if fail_closed and (not fp or fp != _kis_app_key_fp(app_key)):
-            raise ValueError("shared token account fingerprint is missing or mismatched")
+        if fail_closed and not fp:
+            raise KISSharedTokenReadError("fingerprint_missing") from None
         if fp and fp != _kis_app_key_fp(app_key):
-            logger.warning("KIS 공유 store app_key_fp 불일치 — 무시 (계정 정합)")
-            return None
-        expires_dt = datetime.fromisoformat(expires_str)
+            raise KISSharedTokenReadError("fingerprint_mismatch") from None
+        try:
+            expires_dt = datetime.fromisoformat(expires_str)
+        except (TypeError, ValueError):
+            raise KISSharedTokenReadError("expiry_time_invalid") from None
+        if expires_dt.tzinfo is None:
+            raise KISSharedTokenReadError("expiry_time_invalid") from None
+
         issued_str = row.get("issued_at") or ""
-        issued_dt = datetime.fromisoformat(issued_str) if issued_str else None
+        try:
+            issued_dt = datetime.fromisoformat(issued_str) if issued_str else None
+        except (TypeError, ValueError):
+            raise KISSharedTokenReadError("issued_time_invalid") from None
         now = datetime.now(KST)
         if fail_closed:
             # Issuers need an authoritative timestamp even when their checkout is stale.
             if issued_dt is None or issued_dt.tzinfo is None or issued_dt > now:
-                raise ValueError("shared token issue time is missing or invalid")
+                raise KISSharedTokenReadError("issued_time_invalid") from None
             if now >= expires_dt and now - issued_dt < timedelta(hours=24):
-                raise ValueError("shared token expired within the 24h issuance interval")
+                raise KISSharedTokenReadError("expired_inside_guard") from None
         if now >= expires_dt:
             return None  # 만료 토큰 — 사용 X
-        return (token, expires_dt, issued_dt)
-    except Exception as e:
-        if fail_closed:
-            raise RuntimeError("KIS 발급 차단 (RULE 1): 공유 store의 발급 시각을 확인할 수 없음") from e
-        logger.warning("KIS 공유 store read 실패 (file cache fallback 유지): %s", e)
-        return None
+        return (token.strip(), expires_dt, issued_dt)
+    except KISSharedTokenReadError as error:
+        reason = error.reason
+    except requests.HTTPError as error:
+        reason = "http"
+        failed_response = error.response if error.response is not None else response
+        http_status = getattr(failed_response, "status_code", None)
+    except requests.Timeout:
+        reason = "timeout"
+    except requests.ConnectionError:
+        reason = "connection"
+    except Exception:
+        reason = "unknown"
+
+    if fail_closed:
+        raise KISSharedTokenReadError(reason, http_status) from None
+    logger.warning("KIS 공유 store read 실패 (file cache fallback 유지): %s", reason)
+    return None
 
 
 def _kis_shared_fp_conflict(app_key: str, broker: str = "operator") -> Optional[str]:
@@ -472,7 +518,7 @@ class KISBroker:
         🚨 KIS = 1일 1토큰. ABSOLUTE. (memory: project_kis_token_policy)
 
         Args:
-            force_refresh: True면 하루 1회 제한을 무시하고 강제 갱신 (00:00 KST 전용).
+            force_refresh: True면 시작 캐시만 건너뛴다. 24시간 발급 제한은 유지된다.
 
         KIS는 하루 1개 토큰만 발급 가능. 같은 날 두 번째 발급 = 계좌 제재 위험.
 
@@ -524,6 +570,8 @@ class KISBroker:
 
         # Force refresh only bypasses local cache, never the shared 24h issuance guard.
         # Queued workflows can check out a commit preceding another runner's issuance.
+        if os.environ.get("KIS_GIT_ISSUANCE_RESERVATION") == "1" and not _kis_shared_enabled():
+            raise RuntimeError("KIS issuer shared store is unavailable")
         if _kis_shared_enabled():
             _loaded = _kis_load_shared_token(self.app_key, self.broker_slug, fail_closed=True)
             if _loaded:
@@ -625,16 +673,29 @@ class KISBroker:
                 "env 앱키를 발급원과 맞추거나, 계좌가 다르면 BROKER_SLUGS 로 slug 를 분리할 것."
             )
 
+        if os.environ.get("KIS_GIT_ISSUANCE_RESERVATION") == "1":
+            from api.trading.kis_issuance_reservation import reserve_issuance
+            with reserve_issuance(self.broker_slug):
+                return self._request_new_token(now, today_str)
+        return self._request_new_token(now, today_str)
+
+    def _request_new_token(self, now: datetime, today_str: str) -> str:
         url = f"{self.base_url}/oauth2/tokenP"
         body = {
             "grant_type": "client_credentials",
             "appkey": self.app_key,
             "appsecret": self.app_secret,
         }
-        resp = requests.post(url, json=body, headers=self._base_headers(), timeout=10)
+        resp = requests.post(
+            url, json=body, headers=self._base_headers(), timeout=10, allow_redirects=False,
+        )
         resp.raise_for_status()
         data = resp.json()
-        self._token = data["access_token"]
+        token = data["access_token"]
+        reserved = os.environ.get("KIS_GIT_ISSUANCE_RESERVATION") == "1"
+        if reserved and (not isinstance(token, str) or not token.strip()):
+            raise RuntimeError("KIS provider acceptance unconfirmed")
+        self._token = token
         self._last_auth_issued = True
         expires_str = data.get("access_token_token_expired", "")
         if expires_str:
@@ -643,7 +704,12 @@ class KISBroker:
             ).replace(tzinfo=KST)
         else:
             self._token_expires = now + timedelta(hours=20)
-        self._issued_date = today_str
+        if reserved:
+            accepted = datetime.now(KST)
+            if not expires_str or not accepted < self._token_expires <= accepted + timedelta(hours=24, minutes=1):
+                raise RuntimeError("KIS provider expiry unconfirmed")
+            now = accepted
+        self._issued_date = now.strftime("%Y-%m-%d")
         logger.info(
             "KIS 토큰 신규 발급 완료 (만료: %s, 발급일: %s)",
             self._token_expires,

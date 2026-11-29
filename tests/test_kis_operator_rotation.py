@@ -1,4 +1,6 @@
 import base64
+import subprocess
+from contextlib import nullcontext
 from datetime import datetime, timedelta
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -7,6 +9,7 @@ import pytest
 import requests
 
 from api.trading import kis_operator_rotation as rotation
+from api.trading import kis_issuance_reservation as reservation
 
 
 def response(status, data=None):
@@ -15,6 +18,7 @@ def response(status, data=None):
 
 @pytest.fixture
 def handoff(tmp_path, monkeypatch):
+    monkeypatch.setattr(rotation, "reserve_issuance", lambda slug: nullcontext())
     lock = tmp_path / "operator-rotation" / ".kis_issued_date.txt"
     lock.parent.mkdir()
     monkeypatch.setattr(rotation, "LOCK", lock)
@@ -160,3 +164,43 @@ def test_consumer_binding_only_reads_the_runtime_status(handoff, same):
     assert rotation.consumer_binding(session, expected) == ("match" if same else "mismatch")
     assert "headers" not in session.get.call_args.kwargs
     session.post.assert_not_called()
+
+
+@pytest.fixture
+def local_issuer(handoff, monkeypatch, tmp_path):
+    monkeypatch.setenv("GIT_ALLOW_PROTOCOL", "file")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", "/dev/null")
+    upstream = tmp_path / "local.git"
+    runner = tmp_path / "runner"
+    subprocess.run(["git", "init", "--bare", str(upstream)], check=True, capture_output=True)
+    subprocess.run(["git", "clone", str(upstream), str(runner)], check=True, capture_output=True)
+    monkeypatch.chdir(runner)
+    monkeypatch.setattr(rotation, "reserve_issuance", reservation.reserve_issuance)
+    return handoff
+
+
+@pytest.mark.parametrize("state", ["pending", "confirmed"])
+def test_rotation_cannot_issue_over_regular_issuer(local_issuer, state):
+    session, env, *_ = local_issuer
+    if state == "confirmed":
+        with reservation.reserve_issuance("operator"):
+            pass
+    else:
+        with pytest.raises(TimeoutError), reservation.reserve_issuance("operator"):
+            raise TimeoutError
+    with pytest.raises(reservation.IssuanceReservationError):
+        rotation.rotate(session, env)
+    session.post.assert_not_called()
+    session.patch.assert_not_called()
+
+
+def test_unconfirmed_rotation_prevents_regular_or_backup_request(local_issuer):
+    session, env, *_ = local_issuer
+    session.post.side_effect = [response(201), requests.Timeout()]
+    with pytest.raises(rotation.RotationStopped, match="provider_unconfirmed"):
+        rotation.rotate(session, env)
+    assert sum(call.args[0].endswith("/oauth2/tokenP") for call in session.post.call_args_list) == 1
+    with pytest.raises(reservation.IssuanceReservationError, match="미확인"):
+        with reservation.reserve_issuance("operator"):
+            pytest.fail("attempted another provider request")
+    session.patch.assert_not_called()

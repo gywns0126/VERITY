@@ -32,10 +32,11 @@ permissions:
 jobs:
   refresh:
     if: >-
-      ${{ github.event_name != 'workflow_dispatch' ||
+      ${{ github.ref_name == github.event.repository.default_branch &&
+          (github.event_name != 'workflow_dispatch' ||
           (!inputs.diagnose_only &&
            (inputs.operator_previous_lock == '' ||
-            (github.ref == 'refs/heads/main' && github.run_attempt == 1))) }}
+            (github.ref == 'refs/heads/main' && github.run_attempt == 1)))) }}
     concurrency:
       # KIS 토큰 중복 발급 방지 — daily_analysis / daily_analysis_full / bond_etf /
       # export_trade 와 동일 group 공유. 타 workflow 가 KIS API 호출 중일 때
@@ -88,6 +89,8 @@ jobs:
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.operator_previous_lock == '' }}
         id: refresh
         env:
+          ISSUE_BRANCH: ${{ github.ref_name }}
+          KIS_GIT_ISSUANCE_RESERVATION: "1"
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
           # 추가 계좌 (PM 2026-08-07, 회원 2명). secret 미등록이면 빈 문자열 → 해당 계좌만 건너뛴다.
@@ -100,17 +103,52 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL || vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
+          git fetch --no-tags origin "refs/heads/${ISSUE_BRANCH}"
+          export ISSUE_LOCK_REF
+          ISSUE_LOCK_REF=$(git rev-parse --verify FETCH_HEAD)
           python - <<'PYEOF'
-          import sys, os
+          import logging, os, re, subprocess, sys
+          from contextlib import contextmanager, redirect_stdout, redirect_stderr
+          from datetime import datetime
+          from pathlib import Path
           sys.path.insert(0, os.getcwd())
           from api.trading.kis_broker import KISBroker
+          from api.trading.kis_issuance_reservation import IssuanceReservationError, IssuanceWithinInterval
 
-          def refresh_one(slug):
-              """계좌 1개 발급. True=발급함 / False=건너뜀. 가드 로직은 단일 계좌 때와 동일."""
-              broker = KISBroker(broker=slug)
-              if not broker.is_configured:
-                  print(f"[{slug}] KIS 미설정 (APP_KEY/SECRET 없음) — 건너뜀")
-                  return False
+          SHARED_READ_REASONS = frozenset({
+              "http", "connection", "timeout", "invalid_json", "invalid_rows",
+              "incomplete_row", "fingerprint_missing", "fingerprint_mismatch",
+              "issued_time_invalid", "expiry_time_invalid", "expired_inside_guard", "unknown",
+          })
+
+          def safe_failure_reason(exc):
+              try:
+                  reason = getattr(exc, "reason", None)
+                  status = getattr(exc, "http_status", None)
+              except Exception:
+                  return "authentication_failed"
+              if type(reason) is not str or reason not in SHARED_READ_REASONS:
+                  return "authentication_failed"
+              if reason == "http" and type(status) is int and 100 <= status <= 599:
+                  return f"shared_http_{status}"
+              return f"shared_{reason}"
+
+          @contextmanager
+          def private_broker_diagnostics():
+              # Older broker diagnostics can contain key prefixes and response bodies.
+              # Emit only the fixed workflow status messages outside this boundary.
+              previous_level = logging.root.manager.disable
+              with open(os.devnull, "w") as sink, redirect_stdout(sink), redirect_stderr(sink):
+                  logging.disable(logging.CRITICAL)
+                  try:
+                      yield
+                  finally:
+                      logging.disable(previous_level)
+
+          def refresh_one(slug, broker):
+              """Return (issued, failed), keeping lock persistence separate from status."""
+              with private_broker_diagnostics():
+                  recently_issued = broker._is_recently_issued(hours=24)
 
               # lock 사전 체크 — 시각 기반 (2026-05-13 자정 race fix 후 변경).
               # 🚨 2026-05-22 RULE 1 정정: 6h → 23h. KIS = 1일 1토큰(발급 간격 최소 24h).
@@ -120,41 +158,116 @@ jobs:
               # 24h 가드 = preflight/refresh 어느 쪽이든 정책 (발급 간격 최소 24h) 정합.
               # 2시간 확인 주기 중 24h 를 처음 넘긴 회차만 발급한다.
               # 🚨 계좌마다 락 파일이 분리되어 있어 이 가드도 계좌별로 독립 판정된다.
-              if broker._is_recently_issued(hours=24):
+              if recently_issued:
                   print(f"[{slug}] lock — 24h 이내 이미 발급됨. KIS API 호출 skip (1일 1토큰 가드).")
-                  return False
+                  return False, False
 
               # Cache/shared reuse is not an issuance. Keep actual issuance reporting
               # independent of lock persistence so the next step still detects missing locks.
               try:
-                  broker.authenticate(force_refresh=True)
+                  with private_broker_diagnostics():
+                      broker.authenticate(force_refresh=True)
               except Exception:
                   if not broker._last_auth_issued:
                       raise
                   # Issuance already happened; the lock step must detect persistence failure.
                   print(f"::error::[{slug}] 발급 후 저장 실패 — 신규 발급 건수에 포함")
-                  return True
+                  return True, True
               issued = broker._last_auth_issued
               print(f"[{slug}] KIS 인증 완료 — {'신규 발급' if issued else '기존 토큰 재사용'}")
-              return issued
+              return issued, False
 
           # 🚨 RULE 1 은 **앱키마다** 적용된다. 계좌가 늘어도 한 계좌가 하루 2토큰을 받으면
           #   그 계좌가 제재 대상이다. 그래서 슬러그마다 독립된 락 파일·store 행·24h 가드를
           #   쓰고, 이 루프는 한 계좌 실패가 다른 계좌 발급을 막지 않도록 격리한다.
-          slugs = [s.strip() for s in os.environ.get("BROKER_SLUGS", "operator").split(",") if s.strip()]
-          if "operator" not in slugs:
-              slugs.insert(0, "operator")   # 오퍼레이터 발급 누락 방지 (env 오설정 대비)
+          slugs = dict.fromkeys(
+              ["operator"] + [s.strip().lower() for s in os.environ.get("BROKER_SLUGS", "").split(",") if s.strip()]
+          )
 
-          issued, skipped = [], []
+          issued, skipped, failed = [], [], []
+          failure_reasons = set()
+          issued_locks = []
+          configured_keys = set()
           for slug in slugs:
+              if not re.fullmatch(r"[a-z0-9_-]+", slug):
+                  print("::error::KIS broker slug 형식 오류 — 발급 건너뜀")
+                  failed.append("invalid_slug")
+                  continue
               try:
-                  ok = refresh_one(slug)
-              except Exception as e:
-                  print(f"[{slug}] 발급 실패: {e}")
+                  with private_broker_diagnostics():
+                      broker = KISBroker(broker=slug)
+                      configured = broker.is_configured
+              except Exception:
+                  print(f"::error::[{slug}] KIS 설정 확인 실패")
+                  failed.append(slug)
+                  continue
+              if not configured:
+                  print(f"[{slug}] KIS 미설정 (APP_KEY/SECRET 없음) — 건너뜀")
                   skipped.append(slug)
                   continue
+              key_suffix = "" if slug == "operator" else f"__{slug.upper()}"
+              configured_key = os.environ.get(f"KIS_APP_KEY{key_suffix}", "").strip().strip('"')
+              if configured_key:
+                  if configured_key in configured_keys:
+                      print("::error::KIS 계좌 설정 중복 — 보조 계좌 발급 건너뜀")
+                      failed.append(slug)
+                      continue
+                  configured_keys.add(configured_key)
+              lock = "data/.kis_issued_date.txt" if slug == "operator" else f"data/.kis_issued_date__{slug}.txt"
+              # 실행 코드의 checkout은 그대로 유지한다. 최신 원격 락과 같음을 확인한 계좌만 발급 후보.
+              try:
+                  status = subprocess.run(
+                      ["git", "diff", "--quiet", os.environ["ISSUE_LOCK_REF"], "--", lock],
+                      check=False,
+                  ).returncode
+              except OSError:
+                  print(f"::error::[{slug}] 최신 락 확인 실행 실패 — 발급 건너뜀")
+                  failed.append(slug)
+                  continue
+              if status != 0:
+                  print(f"::warning::[{slug}] 최신 락과 일치 확인 불가 — 발급 건너뜀 (git={status})")
+                  (skipped if status == 1 else failed).append(slug)
+                  continue
+              try:
+                  stamp = Path(lock).read_text(encoding="utf-8").strip()
+                  if "T" in stamp:
+                      datetime.fromisoformat(stamp)
+                  elif len(stamp) != 10:
+                      raise ValueError("invalid lock date")
+                  else:
+                      datetime.strptime(stamp, "%Y-%m-%d")
+              except FileNotFoundError:
+                  if slug == "operator":
+                      print("::error::[operator] 기존 발급 락 없음 — 발급 건너뜀")
+                      failed.append(slug)
+                      continue
+                  # 새 보조 계좌는 최신 원격과 로컬에 락이 없을 때 첫 발급 후보.
+              except (OSError, ValueError):
+                  print(f"::error::[{slug}] 발급 락 판독 실패 — 발급 건너뜀")
+                  failed.append(slug)
+                  continue
+              try:
+                  ok, auth_failed = refresh_one(slug, broker)
+              except IssuanceWithinInterval:
+                  print(f"[{slug}] 확인된 발급 예약이 24시간 이내 — 발급 건너뜀")
+                  skipped.append(slug)
+                  continue
+              except IssuanceReservationError:
+                  print(f"::error::[{slug}] 발급 예약 확인 실패 — 신규 요청하지 않음")
+                  failed.append(slug)
+                  continue
+              except Exception as exc:
+                  reason = safe_failure_reason(exc)
+                  failure_reasons.add(reason)
+                  print(f"::error::[{slug}] 발급 확인 실패 ({reason})")
+                  failed.append(slug)
+                  continue
+              if auth_failed:
+                  failed.append(slug)
               (issued if ok else skipped).append(slug)
-          print(f"발급 {issued} / 건너뜀 {skipped}")
+              if ok:
+                  issued_locks.append(lock)
+          print(f"발급 {issued} / 건너뜀 {skipped} / 실패 {failed}")
 
           # 🚨 다음 step 의 자가 신고용. 발급 건수를 넘겨야 "발급했는데 락 커밋 0" 을
           #   실패로 판정할 수 있다 (2026-08-09 사고 = 그 판정이 없어서 조용히 통과).
@@ -162,6 +275,9 @@ jobs:
           if _gh_out:
               with open(_gh_out, "a", encoding="utf-8") as _f:
                   _f.write(f"issued_count={len(issued)}\n")
+                  _f.write(f"issued_locks={' '.join(issued_locks)}\n")
+                  _f.write(f"failed_count={len(failed)}\n")
+                  _f.write(f"failure_reasons={' '.join(sorted(failure_reasons))}\n")
           PYEOF
 
       - name: daily lock 파일 commit & push
@@ -169,6 +285,8 @@ jobs:
         env:
           # 앞 step 의 실발급 건수. 이 값이 있어야 "발급했는데 락 미기록" 을 판정한다.
           ISSUED_COUNT: ${{ steps.rotate.outputs.issued_count || steps.refresh.outputs.issued_count }}
+          ISSUED_LOCKS: ${{ steps.rotate.outputs.issued_count == '1' && 'data/.kis_issued_date.txt' || steps.refresh.outputs.issued_locks }}
+          ISSUE_BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "AI Stock Bot"
           git config user.email "gywns0126@gmail.com"
@@ -196,22 +314,61 @@ jobs:
               echo "::error::발급 ${ISSUED_COUNT}건인데 daily lock 변화 0 — 락 미기록. RULE 1 가드 무력화 상태다 (2026-08-09 사고 재발)."
               exit 1
             fi
-            echo "daily lock 파일 변화 없음 — 이번 run 발급 0건 (24h 가드로 skip)"
+            echo "daily lock 파일 변화 없음 — 이번 실행에서 기록된 신규 발급 없음"
             exit 0
           fi
+          missing_lock=0
+          read -r -a issued_locks <<< "$ISSUED_LOCKS"
+          if [ "${#issued_locks[@]}" -ne "${ISSUED_COUNT:-0}" ]; then
+            echo "::error::발급 건수와 계좌별 락 목록 불일치"
+            missing_lock=1
+          fi
+          for _lock in "${issued_locks[@]}"; do
+            if git diff --staged --quiet -- "$_lock"; then
+              echo "::error::발급된 계좌의 락 변경이 스테이징되지 않음: $_lock"
+              missing_lock=1
+            fi
+          done
           TODAY=$(TZ=Asia/Seoul date +%Y-%m-%d)
           git commit -m "🔐 KIS daily lock ${TODAY}"
-          BRANCH="${{ github.ref_name }}"
           for i in 1 2 3; do
-            if git push origin "$BRANCH"; then
+            if git push origin "HEAD:refs/heads/${ISSUE_BRANCH}"; then
               echo "✓ daily lock push 성공"
-              exit 0
+              exit "$missing_lock"
             fi
             echo "push 실패 (attempt $i) — rebase 후 재시도"
-            git pull --rebase --autostash origin "$BRANCH" || git merge --abort || true
+            if ! git pull --rebase --autostash origin "$ISSUE_BRANCH"; then
+              git rebase --abort 2>/dev/null || true
+              echo "::error::daily lock 동기화 실패 — 다른 세대의 락을 덮어쓰지 않음"
+              exit 1
+            fi
           done
           echo "::error::daily lock push 3회 실패"
           exit 1
+
+      # Report failure only after successfully issued accounts had a lock-push opportunity.
+      - name: Check KIS refresh result
+        if: ${{ always() && steps.refresh.outcome == 'success' }}
+        env:
+          FAILED_COUNT: ${{ steps.refresh.outputs.failed_count }}
+          FAILURE_REASONS: ${{ steps.refresh.outputs.failure_reasons }}
+        run: |
+          if ! [[ "$FAILED_COUNT" =~ ^[0-9]+$ ]]; then
+            echo "::error::KIS 발급 결과 집계 없음"
+            exit 1
+          fi
+          if [ "$FAILED_COUNT" -gt 0 ]; then
+            read -r -a reasons <<< "$FAILURE_REASONS"
+            for reason in "${reasons[@]}"; do
+              case "$reason" in
+                authentication_failed|shared_http|shared_http_[1-5][0-9][0-9]|shared_connection|shared_timeout|shared_invalid_json|shared_invalid_rows|shared_incomplete_row|shared_fingerprint_missing|shared_fingerprint_mismatch|shared_issued_time_invalid|shared_expiry_time_invalid|shared_expired_inside_guard|shared_unknown)
+                  echo "::error::KIS 안전 분류: $reason" ;;
+                *) echo "::error::KIS 안전 분류: unknown" ;;
+              esac
+            done
+            echo "::error::KIS 발급 또는 상태 확인 실패 — 락 저장 단계 후 실패 처리"
+            exit 1
+          fi
 
   diagnose:
     if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.diagnose_only }}

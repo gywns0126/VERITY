@@ -9,6 +9,8 @@ from urllib.parse import urlsplit
 
 import requests
 
+from api.trading.kis_issuance_reservation import IssuanceReservationError, reserve_issuance
+
 from api.trading.kis_broker import KST, _PROD_URL, _kis_app_key_fp, _kis_store_id
 
 
@@ -87,6 +89,14 @@ def rotate(session, env):
             and now - max(issued, updated) >= INTERVAL):
         raise RotationStopped("store_record_active_or_recent")
 
+    # Keep the previous-lock marker, and use the same per-operator CAS as the
+    # scheduled and backup issuers before any one of them can contact KIS.
+    with reserve_issuance("operator"):
+        reserve_rotation(session, env, github, gh_headers, main_lock)
+        issue_and_publish(session, env, app_key, app_secret, new_fp, endpoint, headers, select, old)
+
+
+def reserve_rotation(session, env, github, gh_headers, main_lock):
     # The tag is a durable reservation tied to the last confirmed lock, even if
     # the runner disappears, the provider times out, or a second dispatch arrives.
     ref = f"refs/tags/kis-operator-rotation-{int(main_lock.timestamp())}"
@@ -95,9 +105,10 @@ def rotate(session, env):
                                allow_redirects=False)
     if reservation.status_code != 201:
         raise RotationStopped(f"reservation_unconfirmed http={reservation.status_code}")
-    print(f"KIS_ROTATION reservation=created previous_issued_at={issued.isoformat()} "
-          f"previous_expires_at={expires.isoformat()}", flush=True)
+    print("KIS_ROTATION reservation=created", flush=True)
 
+
+def issue_and_publish(session, env, app_key, app_secret, new_fp, endpoint, headers, select, old):
     try:
         body = {"grant_type": "client_credentials", "appkey": app_key, "appsecret": app_secret}
         reply = session.post(f"{_PROD_URL}/oauth2/tokenP", json=body, timeout=10,
@@ -160,6 +171,9 @@ def main():
         with requests.Session() as session:
             session.trust_env = False
             rotate(session, os.environ)
+    except IssuanceReservationError:
+        print("KIS_ROTATION shared_reservation_unconfirmed", flush=True)
+        return 1
     except RotationStopped as exc:
         print(f"KIS_ROTATION {exc}", flush=True)
         return 1

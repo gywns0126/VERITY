@@ -4,6 +4,7 @@ Every HTTP call is mocked. No credentials, token cache, or live KIS endpoint
 are read or written by this focused regression suite.
 """
 import ast
+from contextlib import nullcontext
 from datetime import datetime, timedelta
 from pathlib import Path
 import textwrap
@@ -12,6 +13,7 @@ from unittest.mock import Mock
 import pytest
 
 from api.trading import kis_broker as kb
+from api.trading import kis_issuance_reservation
 
 
 NOW = datetime(2026, 10, 14, 23, 30, tzinfo=kb.KST)
@@ -70,6 +72,9 @@ def _shared_response(*, issued_at=None, expires_at=None):
 def test_recent_shared_token_overrides_stale_checkout(broker, monkeypatch, force_refresh):
     get = Mock(return_value=_shared_response())
     monkeypatch.setattr(kb.requests, "get", get)
+    monkeypatch.setenv("KIS_GIT_ISSUANCE_RESERVATION", "1")
+    guard = Mock(side_effect=AssertionError("cached token must not need a reservation"))
+    monkeypatch.setattr(kis_issuance_reservation, "reserve_issuance", guard)
 
     assert broker.authenticate(force_refresh=force_refresh) == "existing-shared-token"
     assert broker._last_auth_issued is False
@@ -77,6 +82,21 @@ def test_recent_shared_token_overrides_stale_checkout(broker, monkeypatch, force
     get.assert_called_once()
     kb.requests.post.assert_not_called()
     broker._mark_issued_today.assert_not_called()
+    guard.assert_not_called()
+
+
+def test_github_issuer_does_not_post_without_reservation(broker, monkeypatch):
+    empty = Mock()
+    empty.json.return_value = []
+    monkeypatch.setattr(kb.requests, "get", Mock(return_value=empty))
+    monkeypatch.setenv("KIS_GIT_ISSUANCE_RESERVATION", "1")
+    guard = Mock(side_effect=kis_issuance_reservation.IssuanceReservationError("held"))
+    monkeypatch.setattr(kis_issuance_reservation, "reserve_issuance", guard)
+
+    with pytest.raises(kis_issuance_reservation.IssuanceReservationError, match="held"):
+        broker.authenticate(force_refresh=True)
+    guard.assert_called_once_with("operator")
+    kb.requests.post.assert_not_called()
 
 
 def test_forced_refresh_cannot_issue_when_shared_store_unreachable(broker, monkeypatch):
@@ -149,6 +169,7 @@ def test_expired_shared_token_after_24h_allows_mocked_issuance(broker, monkeypat
 
     post.assert_called_once()
     assert post.call_args.args[0].endswith("/oauth2/tokenP")
+    assert post.call_args.kwargs["allow_redirects"] is False
     broker._mark_issued_today.assert_called_once()
     publish.assert_called_once()
 
@@ -176,15 +197,49 @@ def test_refresh_workflow_counts_issuance_even_if_persistence_failed(tmp_path, i
         fake.authenticate.side_effect = lambda **kwargs: lock.write_text("new-issuance-marker")
     else:
         fake.authenticate.return_value = "existing-token"
-    namespace = {"KISBroker": Mock(return_value=fake)}
+    namespace = {"private_broker_diagnostics": nullcontext}
     exec(compile(module, str(workflow), "exec"), namespace)
 
     if raises and not issued:
         with pytest.raises(RuntimeError, match="mocked authentication"):
-            namespace["refresh_one"]("operator")
+            namespace["refresh_one"]("operator", fake)
     else:
-        assert namespace["refresh_one"]("operator") is issued
+        assert namespace["refresh_one"]("operator", fake) == (issued, raises)
 
     fake.authenticate.assert_called_once_with(force_refresh=True)
     kb.requests.get.assert_not_called()
     kb.requests.post.assert_not_called()
+
+
+def test_reserved_issuer_requires_shared_store_configuration(broker, monkeypatch):
+    monkeypatch.setenv("KIS_GIT_ISSUANCE_RESERVATION", "1")
+    monkeypatch.delenv("SUPABASE_SERVICE_ROLE_KEY")
+    with pytest.raises(RuntimeError, match="shared store is unavailable"):
+        broker.authenticate(force_refresh=True)
+    kb.requests.post.assert_not_called()
+
+
+@pytest.mark.parametrize("token,expiry", [
+    ("", (NOW + timedelta(hours=24)).strftime("%Y-%m-%d %H:%M:%S")),
+    ("synthetic-valid-token", ""),
+    ("synthetic-valid-token", (NOW - timedelta(seconds=1)).strftime("%Y-%m-%d %H:%M:%S")),
+])
+def test_reserved_issuer_rejects_unconfirmed_provider_metadata(broker, monkeypatch, token, expiry):
+    monkeypatch.setenv("KIS_GIT_ISSUANCE_RESERVATION", "1")
+    result = Mock()
+    result.json.return_value = {"access_token": token, "access_token_token_expired": expiry}
+    post = Mock(return_value=result)
+    monkeypatch.setattr(kb.requests, "post", post)
+    with pytest.raises(RuntimeError, match="unconfirmed"):
+        broker._request_new_token(NOW, NOW.date().isoformat())
+    post.assert_called_once()
+    broker._save_cached_token.assert_not_called()
+    broker._mark_issued_today.assert_not_called()
+
+
+def test_reserved_issuer_reports_failed_shared_publication(monkeypatch):
+    monkeypatch.setenv("KIS_GIT_ISSUANCE_RESERVATION", "1")
+    monkeypatch.setattr(kb.requests, "post", Mock(side_effect=kb.requests.Timeout("private canary")))
+    with pytest.raises(RuntimeError, match="shared publication unconfirmed") as caught:
+        kb._kis_publish_shared_token("synthetic", NOW + timedelta(hours=24), NOW, "fixture")
+    assert "private canary" not in str(caught.value)
