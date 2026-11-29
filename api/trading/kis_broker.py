@@ -126,9 +126,11 @@ def _kis_publish_shared_token(token: str, expires_dt, issued_dt, app_key: str,
             },
             params={"on_conflict": "id"},
             json=body,
-            timeout=8,
+            timeout=8, allow_redirects=False,
         )
         r.raise_for_status()
+        if not 200 <= r.status_code < 300:
+            raise RuntimeError("KIS shared publication unconfirmed")
         logger.info("KIS 공유 store publish (issued=%s) — Railway/Vercel 소비 대상", body["issued_at"])
     except Exception as e:
         if os.environ.get("KIS_GIT_ISSUANCE_RESERVATION") == "1":
@@ -690,6 +692,8 @@ class KISBroker:
             url, json=body, headers=self._base_headers(), timeout=10, allow_redirects=False,
         )
         resp.raise_for_status()
+        if resp.status_code != 200:
+            raise RuntimeError("KIS provider acceptance unconfirmed")
         data = resp.json()
         token = data["access_token"]
         reserved = os.environ.get("KIS_GIT_ISSUANCE_RESERVATION") == "1"
@@ -774,9 +778,12 @@ class KISBroker:
                 if lock_dt.tzinfo is None:
                     lock_dt = lock_dt.replace(tzinfo=KST)
                 return (now - lock_dt) < timedelta(hours=hours)
-            # 옛 YYYY-MM-DD 포맷 — backward compat (자정 00:00:00 으로 가정)
+            # A legacy date records no time of day. A production issuer must
+            # allow 24h after the latest possible issuance on that date.
             if last and len(last) == 10 and last[4] == "-":
                 lock_dt = datetime.strptime(last, "%Y-%m-%d").replace(tzinfo=KST)
+                if os.environ.get("KIS_GIT_ISSUANCE_RESERVATION") == "1":
+                    lock_dt += timedelta(days=1)
                 return (now - lock_dt) < timedelta(hours=hours)
             return False
         except (FileNotFoundError, OSError):

@@ -72,7 +72,7 @@ def test_force_refresh_issues_after_24h(tmp_path):
     b = _broker(tmp_path, lock_hours_ago=25)
     b._token = None
     b._token_expires = None
-    fake = mock.Mock()
+    fake = mock.Mock(status_code=200)
     fake.json.return_value = {
         "access_token": "NEW_TOKEN",
         "access_token_token_expired": "2099-01-01 00:00:00",
@@ -101,7 +101,7 @@ def test_gh_publishes_shared_token_on_issue(tmp_path, monkeypatch):
     b = _broker(tmp_path, lock_hours_ago=25)  # >24h → 발급 허용
     b._token = None
     b._token_expires = None
-    fake = mock.Mock()
+    fake = mock.Mock(status_code=200)
     fake.json.return_value = {"access_token": "NEW_TOKEN", "access_token_token_expired": "2099-01-01 00:00:00"}
     fake.raise_for_status = lambda: None
     shared = mock.Mock()
@@ -125,7 +125,7 @@ def test_gh_no_publish_when_flag_off(tmp_path, monkeypatch):
     b = _broker(tmp_path, lock_hours_ago=25)
     b._token = None
     b._token_expires = None
-    fake = mock.Mock()
+    fake = mock.Mock(status_code=200)
     fake.json.return_value = {"access_token": "NEW_TOKEN", "access_token_token_expired": "2099-01-01 00:00:00"}
     fake.raise_for_status = lambda: None
     with mock.patch.object(b, "_load_cached_token"), \
