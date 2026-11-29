@@ -8,7 +8,7 @@ import { useEffect, useState } from "react"
 import { useDark, palette, FONT, NUM, type Palette } from "@/lib/theme"
 import { fetchRailway } from "@/lib/api"
 import type { MarketExplain } from "@/lib/types"
-import ProChart, { type Candle as ProCandle } from "./ProChart"
+import ProChart, { type Candle } from "./ProChart"
 
 export type ChartTarget = {
     kind: "macro" | "crypto" | "krindex" | "usindex"
@@ -22,8 +22,6 @@ export type ChartTarget = {
     changePct?: number | null
     explain?: MarketExplain  // krindex: daily_report 발췌 (요인·전략·리스크·내일 관점)
 }
-
-export type Candle = { t: string; o: number; h: number; l: number; c: number; v: number }
 
 const INTERVALS: Array<{ k: string; label: string; limit: number }> = [
     { k: "1m", label: "1분", limit: 120 },
@@ -201,7 +199,7 @@ export default function ChartModal({ target, onClose }: { target: ChartTarget; o
                 ) : null}
 
                 {candles.length > 5 ? (
-                    <ProChart candles={candles as ProCandle[]} dec={dec} height={360} />
+                    <ProChart candles={candles} dec={dec} height={360} />
                 ) : macroSeries.length > 1 ? (
                     <LineChart c={c} data={macroSeries} color={col} />
                 ) : (
@@ -237,92 +235,6 @@ export default function ChartModal({ target, onClose }: { target: ChartTarget; o
                     <span>사실 시세</span>
                 </div>
             </div>
-        </div>
-    )
-}
-
-// ── 캔들차트 (SVG 자체 렌더 — 캔들 + 거래량 + SMA + 눈금/축 + 현재가 라벨) ──
-function sma(cs: Candle[], p: number): Array<number | null> {
-    const out: Array<number | null> = []
-    let sum = 0
-    for (let i = 0; i < cs.length; i++) {
-        sum += cs[i].c
-        if (i >= p) sum -= cs[i - p].c
-        out.push(i >= p - 1 ? sum / p : null)
-    }
-    return out
-}
-
-export function CandleChart({ cs, c, dec }: { cs: Candle[]; c: Palette; dec: number }) {
-    const W = 920, PT = 8, PL = 6, PR = 74, PB = 20
-    const priceH = 268, gapH = 10, volH = 56
-    const H = PT + priceH + gapH + volH + PB
-    const n = cs.length
-    const plotW = W - PL - PR
-    const xw = plotW / n
-    const bw = Math.max(2, Math.min(11, xw * 0.62))
-    const hi = Math.max(...cs.map((k) => k.h))
-    const lo = Math.min(...cs.map((k) => k.l))
-    const rng = hi - lo || 1
-    const y = (v: number) => PT + ((hi - v) / rng) * priceH
-    const x = (i: number) => PL + i * xw + xw / 2
-    const volMax = Math.max(1, ...cs.map((k) => k.v))
-    const volTop = PT + priceH + gapH
-    const vy = (v: number) => volTop + volH - (v / volMax) * volH
-    const s5 = sma(cs, 5)
-    const s20 = sma(cs, 20)
-    const line = (arr: Array<number | null>) =>
-        arr.map((v, i) => (v === null ? null : `${x(i).toFixed(1)},${y(v).toFixed(1)}`)).filter(Boolean).join(" ")
-    const gridN = 4
-    const lastC = cs[n - 1].c
-    const xTickIdx = [0, Math.floor(n / 3), Math.floor((2 * n) / 3), n - 1]
-    const fmtY = (v: number) => v.toLocaleString(undefined, { maximumFractionDigits: dec })
-
-    return (
-        <div style={{ background: c.hi, borderRadius: 12, padding: "8px 4px 2px" }}>
-            <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{ display: "block" }}>
-                {/* 가격 눈금 + 우측 라벨 */}
-                {Array.from({ length: gridN + 1 }, (_, g) => {
-                    const v = hi - (rng * g) / gridN
-                    const yy = y(v)
-                    return (
-                        <g key={g}>
-                            <line x1={PL} x2={W - PR + 4} y1={yy} y2={yy} stroke={c.line} strokeWidth={1} strokeDasharray="3 4" />
-                            <text x={W - PR + 8} y={yy + 4} fontSize={11} fill={c.faint} style={{ fontVariantNumeric: "tabular-nums" }}>{fmtY(v)}</text>
-                        </g>
-                    )
-                })}
-                {/* 캔들 */}
-                {cs.map((k, i) => {
-                    const up = k.c >= k.o
-                    const col = up ? c.up : c.down
-                    const cx = x(i)
-                    const top = y(Math.max(k.o, k.c))
-                    const bot = y(Math.min(k.o, k.c))
-                    return (
-                        <g key={i}>
-                            <line x1={cx} x2={cx} y1={y(k.h)} y2={y(k.l)} stroke={col} strokeWidth={1} />
-                            <rect x={cx - bw / 2} y={top} width={bw} height={Math.max(1, bot - top)} fill={col} rx={1} />
-                        </g>
-                    )
-                })}
-                {/* SMA 5/20 */}
-                <polyline points={line(s5)} fill="none" stroke={c.green} strokeWidth={1.3} strokeLinejoin="round" />
-                <polyline points={line(s20)} fill="none" stroke={c.amber} strokeWidth={1.3} strokeLinejoin="round" />
-                {/* 현재가 점선 + 라벨 */}
-                <line x1={PL} x2={W - PR + 4} y1={y(lastC)} y2={y(lastC)} stroke={c.vt} strokeWidth={1} strokeDasharray="5 4" />
-                <rect x={W - PR + 5} y={y(lastC) - 9} width={PR - 8} height={18} rx={5} fill={c.vt} />
-                <text x={W - PR + 5 + (PR - 8) / 2} y={y(lastC) + 4} fontSize={11} fontWeight={700} fill="#fff" textAnchor="middle" style={{ fontVariantNumeric: "tabular-nums" }}>{fmtY(lastC)}</text>
-                {/* 거래량 */}
-                {cs.map((k, i) => {
-                    const up = k.c >= k.o
-                    return <rect key={`v${i}`} x={x(i) - bw / 2} y={vy(k.v)} width={bw} height={Math.max(1, volTop + volH - vy(k.v))} fill={up ? c.upS : c.downS} stroke={up ? c.up : c.down} strokeWidth={0.4} />
-                })}
-                {/* 날짜축 */}
-                {xTickIdx.map((i, j) => (
-                    <text key={j} x={x(i)} y={H - 6} fontSize={10.5} fill={c.faint} textAnchor={j === 0 ? "start" : j === xTickIdx.length - 1 ? "end" : "middle"}>{cs[i].t}</text>
-                ))}
-            </svg>
         </div>
     )
 }

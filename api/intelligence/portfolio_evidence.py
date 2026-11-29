@@ -65,18 +65,6 @@ class Position(TypedDict):
     market: Literal["KR", "US"]
 
 
-class ProjectedRelationship(TypedDict, total=False):
-    stable_id: str
-    revision: str
-    status: Literal["accepted_candidate", "accepted_reported"]
-    label: str
-    type: str
-    verification: str
-    participants: list[dict[str, str]]
-    source: dict[str, Any]
-    evidence: dict[str, Any]
-
-
 class PortfolioEvidenceProjection(TypedDict):
     schema: Literal["portfolio-auto-evidence-v1"]
     status: Literal["available", "empty"]
@@ -513,7 +501,6 @@ def project_portfolio_evidence(
     requested = _validate_positions(positions)
     _validate_artifact(artifact)
     ticker_index = artifact["tickerIndex"]
-    identity_names = _identity_names(ticker_index)
 
     selected: dict[str, str] = {}
     companies: list[dict[str, Any]] = []
@@ -530,12 +517,15 @@ def project_portfolio_evidence(
         identity = ticker_index[artifact_id]["issuer"]
         companies.append({**request, "name": identity["name"]})
 
-    selected_ids = set(selected)
+    # A relation-free selection has no issuer names to disambiguate.
+    identity_names = None
     used_source_ids: set[str] = set()
     relationships: list[dict[str, Any]] = []
     for relation in artifact["relations"].values():
-        if relation["from"] not in selected_ids and relation["to"] not in selected_ids:
+        if relation["from"] not in selected and relation["to"] not in selected:
             continue
+        if identity_names is None:
+            identity_names = _identity_names(ticker_index)
         used_source_ids.add(relation["sourceId"])
         projected_source = _project_source(artifact["sources"][relation["sourceId"]])
         projected = {
@@ -609,7 +599,7 @@ def project_portfolio_evidence(
             common_materials.append(common)
 
     selected_candidate_sources: set[str] = set()
-    for artifact_id in selected_ids:
+    for artifact_id in selected:
         selected_candidate_sources.update(ticker_index[artifact_id]["sourceCandidates"])
     corrections: list[dict[str, Any]] = []
     for correction in artifact["corrections"]:

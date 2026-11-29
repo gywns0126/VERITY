@@ -3,10 +3,9 @@
 Additive endpoint only. Does not switch the operating mindmap path.
 """
 from http.server import BaseHTTPRequestHandler
-import json
 
 from api.member_map_state import _identity, _read_json
-from api.member_map_analysis import _origin_result, _headers, _encode_result
+from api.member_map_analysis import _origin_result, _send
 from api.portfolio_core.portfolio_company_snapshot import _positions, read_company_snapshot
 
 
@@ -35,28 +34,16 @@ def snapshot_request(request):
 
 
 class handler(BaseHTTPRequestHandler):
-    def send_result(self, result):
-        status, headers, body = _encode_result(result)
-        self.send_response(status)
-        for key, value in headers.items():
-            self.send_header(key, value)
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        try:
-            self.wfile.write(body)
-        except (BrokenPipeError, ConnectionResetError):
-            pass
-
     def do_POST(self):
-        self.send_result(snapshot_request(self))
+        _send(self, snapshot_request(self))
 
     def do_OPTIONS(self):
         error, headers = _origin_result(self)
-        self.send_result(error or (200, headers, {}))
+        _send(self, error or (200, headers, {}))
 
     def do_GET(self):
         error, headers = _origin_result(self, method_allowed=False)
-        self.send_result(error or (405, headers, {"error": "method_not_allowed"}))
+        _send(self, error or (405, headers, {"error": "method_not_allowed"}))
 
     def log_message(self, _format, *_args):
         return

@@ -399,19 +399,18 @@ def fetch_brain_context(
                     matched_tickers.append(str(it["ticker"]))
 
     # 관련 종목 주입
-    if related_tickers or True:  # name 기반 fallback 위해 항상 시도
-        if pf is None:
-            pf = _load_portfolio()
+    if pf is None:
+        pf = _load_portfolio()
 
-        stocks = _find_stocks_by_ticker(pf, related_tickers)
-        if not stocks:
-            stocks = _find_stocks_by_name(pf, query)
+    stocks = _find_stocks_by_ticker(pf, related_tickers)
+    if not stocks:
+        stocks = _find_stocks_by_name(pf, query)
 
-        if stocks:
-            parts.append("\n[관련 종목]")
-            for s in stocks[:5]:
-                parts.append(_format_ticker_block(s, fresh_prices))
-                matched_tickers.append(str(s.get("ticker", "")))
+    if stocks:
+        parts.append("\n[관련 종목]")
+        for s in stocks[:5]:
+            parts.append(_format_ticker_block(s, fresh_prices))
+            matched_tickers.append(str(s.get("ticker", "")))
 
     # 알림 (portfolio_only 질문 특히 유용)
     if pf is None:

@@ -25,11 +25,11 @@ from __future__ import annotations
 
 import json
 import os
-import tempfile
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
 
 from api.config import DATA_DIR, now_kst
+from api.intelligence.scoring_trail import read_trail, rewrite_trail
 from api.metadata.prediction_trail import OBS_PATH as TRAIL_PATH  # 모듈 SoT 경로 재사용
 from api.workflows.archiver import list_available_dates, load_snapshot
 from api.intelligence.backtest_archive import _find_nearest_snapshot
@@ -38,6 +38,7 @@ from api.intelligence.prediction_scoring import (
     HORIZON_OVERLAP_K,
     _binom_pvalue,
     _bootstrap_ci95,
+    _created_date,
     _ic_tstat_pvalue,
     _is_hit,
     _label_for,
@@ -92,44 +93,6 @@ def _realized_market_return(
     return round((eval_val - base_val) / base_val * 100.0, 4)
 
 
-# ─── trail I/O (prediction_scoring 패턴 정합, 독립 파일 — 무오염) ──────────
-
-
-def _read_trail(path: str) -> List[Dict[str, Any]]:
-    if not os.path.exists(path):
-        return []
-    out: List[Dict[str, Any]] = []
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                out.append(json.loads(line))
-            except json.JSONDecodeError:
-                continue
-    return out
-
-
-def _rewrite_trail(path: str, entries: List[Dict[str, Any]]) -> None:
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), suffix=".tmp")
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            for e in entries:
-                f.write(json.dumps(e, ensure_ascii=False) + "\n")
-        os.replace(tmp, path)
-    except Exception:
-        if os.path.exists(tmp):
-            os.unlink(tmp)
-        raise
-
-
-def _created_date(entry: Dict[str, Any]) -> str:
-    ca = entry.get("created_at", "")
-    return ca[:10] if len(ca) >= 10 else ca
-
-
 # ─── 메인 채점 ──────────────────────────────
 
 
@@ -141,7 +104,7 @@ def score_observations(
     trail_path = trail_path or TRAIL_PATH
     ic_history_path = ic_history_path or IC_HISTORY_PATH
 
-    entries = _read_trail(trail_path)
+    entries = read_trail(trail_path)
     if not entries:
         return {"scored": 0, "pending": 0, "skipped_nonmarket": 0, "groups": 0, "note": "trail 비어있음"}
 
@@ -193,7 +156,7 @@ def score_observations(
         newly_scored.append(e)
 
     if newly_scored or unscoreable:
-        _rewrite_trail(trail_path, entries)
+        rewrite_trail(trail_path, entries)
 
     # 2026-06-17 fix: 신규 채점 0건이면 직전과 동일 aggregate → byte-identical 재append(bloat).
     groups = _aggregate(entries)

@@ -1,8 +1,6 @@
 "use client"
 // 오퍼레이터 오리진 Supabase 인증 — 공개사이트(PublicAuth/PublicSessionKeeper)와 동일 프로젝트·
 // 동일 세션키(verity_supabase_session)·동일 shape({access_token, refresh_token, expires_at}).
-// 🚨 비밀번호 로그인 = 이 오리진의 "독립 세션 패밀리" 발급 → 공개사이트 세션과 refresh 회전 충돌 없음(정석).
-//   세션 붙여넣기 폴백 = 같은 패밀리 공유라 회전 충돌 가능(붙여넣은 뒤 공개사이트 쪽이 로그아웃될 수 있음) — UI 에 경고 병기.
 // anon key = 공개 클라이언트 키(브라우저 임베드 표준, PublicSessionKeeper 와 동일 값).
 const SUPABASE_URL = "https://lykqebdcurreppowulsl.supabase.co"
 const ANON_KEY =
@@ -40,11 +38,11 @@ export function clearSession(): void {
     } catch {}
 }
 
-async function tokenRequest(grant: string, body: Record<string, string>, signal?: AbortSignal): Promise<Session> {
-    const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=${grant}`, {
+async function requestRefreshedSession(refreshToken: string, signal: AbortSignal): Promise<Session> {
+    const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: ANON_KEY },
-        body: JSON.stringify(body),
+        body: JSON.stringify({ refresh_token: refreshToken }),
         signal,
     })
     const d = await r.json().catch(() => ({}))
@@ -57,12 +55,6 @@ async function tokenRequest(grant: string, body: Record<string, string>, signal?
         expires_at: d.expires_at || Math.floor(Date.now() / 1000) + (d.expires_in || 3600),
         user_email: d.user?.email,
     }
-}
-
-export async function signInPassword(email: string, password: string): Promise<Session> {
-    const s = await tokenRequest("password", { email, password })
-    saveSession(s)
-    return s
 }
 
 /** 구글 OAuth 진입 URL — PublicAuth.getGoogleOAuthUrl 동일 패턴.
@@ -133,7 +125,7 @@ async function refreshSession(): Promise<boolean> {
             const s = loadSession()
             if (!needsRefresh(s)) return false
             const next = await Promise.race([
-                tokenRequest("refresh_token", { refresh_token: s.refresh_token }, signal), cancelled,
+                requestRefreshedSession(s.refresh_token, signal), cancelled,
             ])
             signal.throwIfAborted()
             const current = loadSession()

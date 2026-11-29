@@ -51,7 +51,6 @@ def read_json(path, limit):
     return json.loads(path.read_text())
 
 
-RUNTIME_SOURCES = ("DART",)
 RUNTIME_DISABLED_SOURCES = ("SEC", "news")
 RECOVERABLE_STORE_CODES = frozenset((
     "refresh-read-timeout", "refresh-read-busy", "refresh-transport-failure",
