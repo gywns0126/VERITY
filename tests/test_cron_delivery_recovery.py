@@ -1,6 +1,7 @@
 """Regression checks for failed heartbeat delivery and repeated infra alerts."""
 import json
 import subprocess
+from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -63,6 +64,26 @@ def test_timeout_retries_are_bounded(tmp_path, monkeypatch):
 def test_missing_event_artifact_stays_missing(tmp_path, monkeypatch):
     monkeypatch.setattr(heartbeat, 'TRACKED', [('event_study', str(tmp_path / 'absent'), 'json:_meta.generated_at')])
     assert heartbeat.build()['artifacts'][0]['status'] == 'missing'
+
+
+@pytest.mark.parametrize(
+    'timestamp, expected_status, expected_age',
+    [
+        pytest.param('bad-timestamp', 'stale', None, id='malformed'),
+        pytest.param('', 'stale', None, id='empty'),
+        pytest.param('2026-11-19T12:00:00+09:00', 'fresh', 240.0, id='threshold'),
+        pytest.param('2026-11-18T12:00:00+09:00', 'stale', 264.0, id='old'),
+    ],
+)
+def test_event_artifact_timestamp_controls_freshness(tmp_path, monkeypatch, timestamp, expected_status, expected_age):
+    artifact = tmp_path / 'event_study.json'
+    artifact.write_text(json.dumps({'_meta': {'generated_at': timestamp}}), encoding='utf-8')
+    monkeypatch.setattr(heartbeat, 'TRACKED', [('event_study', str(artifact), 'json:_meta.generated_at')])
+    monkeypatch.setattr(heartbeat, 'STALE_H', {'event_study': 240})
+    monkeypatch.setattr(heartbeat, 'now_kst', lambda: datetime.fromisoformat('2026-11-29T12:00:00+09:00'))
+
+    [observed] = heartbeat.build()['artifacts']
+    assert (observed['status'], observed['age_hours'], observed['last_updated']) == (expected_status, expected_age, timestamp)
 
 
 def _args(refresh=True):

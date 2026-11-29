@@ -1,22 +1,20 @@
 #!/usr/bin/env python3
 """
-n_counter.py — N (산식 안정 검증 거래일) counter cron
+n_counter.py — reset 이후 경과 기간 T 집계.
 
-WHY: 메모 project_minimum_n_milestones_2026_05_18 정합. N = 산식 안정 검증
-거래일 누적. RULE 7 + IC 통계 게이트 (Fama-MacBeth 252 / Bailey-Lopez 684)
-누적 trail.
+RULE 7 / docs/VALIDATION_METHODOLOGY.md §7: 경과 기간은 독립 관측 N이
+아니다. 과거 정책의 reset 이력만 사용하며 표본 수 마일스톤은 재발행하지 않는다.
 
 입력:
   - data/metadata/n_reset_policy.json (사용자가 정한 정책, 5/28 추가)
 
 출력:
-  - data/metadata/n_counter.json (현재 N + history + next_milestone)
+  - data/metadata/n_counter.json (경과 기간 T + 마지막 reset + 미집계 N)
 
 동작:
-  - 매일 cron N+1 증가 (calendar day + trading day 둘 다)
-  - reset history 마지막 entry 기준 today 까지의 N 계산
-  - milestones (30 / 100 / 252 / 684) 기준 next milestone + 잔여 일수 계산
-  - trading day = weekday < 5 (월~금) 단순 판정. KR 휴장일 list 는 반영하지 않음 (별 sprint).
+  - reset history 마지막 entry 기준 today 까지의 경과일 계산
+  - KR 휴장일 캘린더를 사용하며 캘린더 부재 시 평일로 근사한다.
+  - 구버전 n_*_days 필드는 경과일 호환 별칭으로만 유지한다.
 
 운영: .github/workflows/n_counter.yml 매일 KST 09:30
 """
@@ -77,16 +75,13 @@ def _load_policy() -> Dict[str, Any]:
 
 
 def _next_milestone(n_trading: int, milestones: Dict[str, str]) -> Dict[str, Any]:
-    """다음 milestone + 잔여 일수 계산."""
-    thresholds = sorted([int(k.split("_")[1]) for k in milestones.keys() if k.startswith("n_")])
-    for t in thresholds:
-        if n_trading < t:
-            return {
-                "next_n": t,
-                "days_remaining": t - n_trading,
-                "label": milestones.get(f"n_{t}", "")[:100],
-            }
-    return {"next_n": None, "days_remaining": 0, "label": "all milestones reached"}
+    """Legacy callers keep the object shape, without a retired countdown."""
+    return {
+        "status": "retired",
+        "next_n": None,
+        "days_remaining": None,
+        "label": "독립 관측 N 별도 집계",
+    }
 
 
 def main() -> int:
@@ -107,14 +102,21 @@ def main() -> int:
     next_ms = _next_milestone(n_trading, milestones)
 
     counter = {
+        "schema_version": 2,
         "as_of": datetime.now(KST).isoformat(timespec="seconds"),
         "last_reset": {
             "date": last_reset["date"],
             "trigger": last_reset.get("trigger"),
             "note": last_reset.get("note"),
         },
+        "t_calendar_days": n_calendar,
+        "t_trading_days": n_trading,
+        "n_independent": None,
+        "sample_count_status": "not_measured",
+        # Deprecated aliases: these values are elapsed days, not sample counts.
         "n_calendar_days": n_calendar,
         "n_trading_days": n_trading,
+        "legacy_days_semantics": "elapsed_days_not_independent_observations",
         "next_milestone": next_ms,
         "history_count": len(history),
         "policy_version": policy.get("version"),
@@ -124,10 +126,9 @@ def main() -> int:
     with COUNTER_PATH.open("w", encoding="utf-8") as f:
         json.dump(counter, f, ensure_ascii=False, indent=2)
 
-    print(f"n_counter 완료: N_trading={n_trading} / N_calendar={n_calendar}")
+    print(f"n_counter 완료: T_trading={n_trading} / T_calendar={n_calendar}")
     print(f"  last_reset: {last_reset['date']} ({last_reset.get('trigger')})")
-    print(f"  next milestone: n_{next_ms['next_n']} ({next_ms['days_remaining']}일 남음)")
-    print(f"                  → {next_ms['label']}")
+    print("  독립 관측 N: 미집계")
     return 0
 
 

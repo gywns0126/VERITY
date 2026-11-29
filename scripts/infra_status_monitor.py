@@ -56,16 +56,31 @@ def _git_commits_since(path: str, hours: int = 24) -> int:
         return -1
 
 
-def check_kis() -> Dict[str, Any]:
-    lock_path = ROOT / "data" / ".kis_issued_date.txt"
-    if not lock_path.exists():
-        return {"provider": "KIS", "status": "WARN", "detail": "lock 파일 missing", "as_of": _now_kst()}
+def check_kis(lock_path: Optional[Path] = None, now: Optional[datetime] = None) -> Dict[str, Any]:
+    """Inspect only the issuance lock. Its timestamp does not establish token usability."""
+    now = (now or datetime.now(KST)).astimezone(KST)
+    result = {"provider": "KIS", "status": "ALERT", "as_of": now.isoformat(timespec="seconds")}
     try:
-        content = lock_path.read_text(encoding="utf-8").strip()
-        # 발급 일자 = 어제 또는 오늘 = 정상. cron 23:45 발급 사이클.
-        return {"provider": "KIS", "status": "OK", "detail": f"lock={content[:30]}", "as_of": _now_kst()}
-    except Exception as e:
-        return {"provider": "KIS", "status": "ALERT", "detail": f"lock read error: {e}", "as_of": _now_kst()}
+        content = (lock_path or ROOT / "data" / ".kis_issued_date.txt").read_text(encoding="utf-8").strip()
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", content):
+            issued = datetime.strptime(content, "%Y-%m-%d").replace(tzinfo=KST)
+            label = content
+        elif "T" in content:
+            issued = datetime.fromisoformat(content.replace("Z", "+00:00"))
+            if issued.tzinfo is None:
+                issued = issued.replace(tzinfo=KST)
+            issued = issued.astimezone(KST)
+            label = issued.isoformat(timespec="seconds")
+        else:
+            raise ValueError
+    except (OSError, ValueError, OverflowError):
+        return {**result, "detail": "발급 락의 날짜를 확인할 수 없습니다."}
+
+    if issued > now:
+        return {**result, "detail": "발급 락의 날짜가 점검 시각보다 늦습니다."}
+    if (now.date() - issued.date()).days > 1:
+        return {**result, "detail": f"발급 락 최종 기록 {label} (KST). 오늘·어제 기록이 없습니다."}
+    return {**result, "status": "OK", "detail": f"lock={label}"}
 
 
 def check_vercel_deploy_spam() -> Dict[str, Any]:

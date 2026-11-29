@@ -183,13 +183,14 @@ def test_auth_budget_exhaustion_is_unavailable(adm, monkeypatch, stage, method):
     adm._sec_note_unauthorized.assert_not_called()
 
 
-def test_site_get_second_auth_gate_stops_before_consumer(adm, monkeypatch):
-    adm.requests.get.side_effect = [response({"id": "fixture-user"}), response([DEPUTY]), requests.Timeout("fixture")]
-    consumer = Mock()
+def test_site_get_authorizes_once_before_consumer(adm, monkeypatch):
+    adm.requests.get.side_effect = [response({"id": "fixture-user"}), response([DEPUTY])]
+    consumer = Mock(return_value={"_status": 200, "_body": {"ok": True}})
     monkeypatch.setitem(adm.MOD_ROUTES, "notices", consumer)
-    assert dispatch(adm, "notices") == (503, {"error": "auth_service_unavailable"})
-    assert adm.requests.get.call_count == 3
-    consumer.assert_not_called()
+    assert dispatch(adm, "notices") == (200, {"ok": True})
+    assert adm.requests.get.call_count == 2
+    consumer.assert_called_once()
+    assert consumer.call_args.args[1:] == ("GET", {})
     adm._sec_note_unauthorized.assert_not_called()
 
 

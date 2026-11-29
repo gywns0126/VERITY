@@ -29,6 +29,7 @@ import re
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 KST = timezone(timedelta(hours=9))
@@ -54,6 +55,55 @@ def _gh_run_list(workflow: str, limit: int = 5) -> List[Dict[str, Any]]:
     except Exception as e:
         sys.stderr.write(f"[cron_health] gh CLI 호출 실패: {e}\n")
         return []
+
+
+def _kis_lock_commits(now: datetime) -> int:
+    """Count commits touching the lock, using path-filtered history for a shallow checkout."""
+    path = "data/.kis_issued_date.txt"
+    try:
+        shallow, head = subprocess.check_output(
+            ["git", "rev-parse", "--is-shallow-repository", "HEAD"],
+            cwd=_REPO_ROOT, text=True, timeout=10, stderr=subprocess.DEVNULL,
+        ).splitlines()
+        if shallow == "true":
+            repo = os.environ.get("GITHUB_REPOSITORY")
+            if not repo:
+                return -1
+            since = (now - timedelta(hours=24)).astimezone(timezone.utc).isoformat()
+            cmd = ["gh", "api", "--method", "GET", f"repos/{repo}/commits",
+                   "--paginate", "--jq", ".[].sha", "-f", f"path={path}",
+                   "-f", f"sha={head}", "-f", f"since={since}", "-f", "per_page=100"]
+        else:
+            cmd = ["git", "log", "--since=24 hours ago", "--pretty=format:%H", "--", path]
+        rows = subprocess.check_output(cmd, cwd=_REPO_ROOT, text=True, timeout=20,
+                                       stderr=subprocess.DEVNULL).splitlines()
+        return len(set(rows))
+    except (ValueError, OSError, subprocess.SubprocessError):
+        return -1
+
+
+def _kis_monitor_status(now: datetime) -> tuple[int, list[str], str]:
+    if __package__:
+        from .infra_status_monitor import check_kis
+    else:
+        from infra_status_monitor import check_kis
+
+    lock = check_kis(Path(_REPO_ROOT) / "data" / ".kis_issued_date.txt", now)
+    count = _kis_lock_commits(now)
+    issues = []
+    if lock["status"] != "OK":
+        issues.append("🔴 KIS 발급 락 신선도 확인 실패")
+    if count < 0:
+        issues.append("🔴 KIS 최근 24시간 락 변경 이력 확인 실패")
+    runs = _gh_run_list("kis_token_refresh.yml", limit=10)
+    completed = _latest_completed_main_run([
+        r for r in runs if r.get("conclusion") in (*_FAIL_CONCLUSIONS, "success")
+    ])
+    if completed is None:
+        issues.append("🔴 KIS 주 발급 작업 결과 확인 실패")
+    elif completed["conclusion"] != "success":
+        issues.append("🔴 KIS 주 발급 작업 실패")
+    return count, issues, lock["detail"]
 
 
 def _load_runtime_log() -> List[Dict[str, Any]]:
@@ -873,30 +923,22 @@ def analyze(hours_window: int = 24) -> Dict[str, Any]:
     # 8) 🚨 KIS 토큰 발급 추적 (2026-05-16 5분 폭주 사고 후 신설)
     # data/.kis_issued_date.txt commit 수 24h 내 = 발급 횟수 proxy.
     # ABSOLUTE: 1일 1토큰. 2회 = WARNING, ≥3회 = FAIL (계좌 제재 위험).
-    import subprocess as _sp
-    kis_lock_commits_24h = -1
-    try:
-        _result = _sp.run(
-            ["git", "log", "--since=24 hours ago", "--pretty=format:%H",
-             "--", "data/.kis_issued_date.txt"],
-            capture_output=True, text=True, timeout=10
-        )
-        kis_lock_commits_24h = len([l for l in _result.stdout.strip().split("\n") if l]) \
-            if _result.stdout.strip() else 0
-    except Exception as e:
-        findings.append(f"KIS lock commit 추적 실패: {e}")
+    kis_lock_commits_24h, kis_issues, kis_lock_detail = _kis_monitor_status(_now)
+    if kis_issues:
+        severity = "FAIL"
+        findings.extend(kis_issues)
 
     if kis_lock_commits_24h >= 3:
         severity = "FAIL"
         findings.append(
-            f"🚨 KIS 토큰 발급 {kis_lock_commits_24h}회/24h "
-            f"(1일 1토큰 ABSOLUTE 위반, 계좌 제재 위험)"
+            f"🚨 KIS 발급 락 변경 {kis_lock_commits_24h}회/24h "
+            "(실제 발급 횟수 확인 필요)"
         )
     elif kis_lock_commits_24h == 2:
         severity = "WARNING" if severity == "PASS" else severity
         findings.append(
-            f"⚠ KIS 토큰 발급 {kis_lock_commits_24h}회/24h "
-            f"(baseline 1회. force_refresh + backup source 동시 발급 의심)"
+            f"⚠ KIS 발급 락 변경 {kis_lock_commits_24h}회/24h "
+            "(실제 발급 횟수 확인 필요)"
         )
 
     # 9) 🌀 dispatch_chain 안정성 (2026-05-17 P3-3 신설, 2026-05-18 expected-slot 정합 fix)
@@ -1065,6 +1107,7 @@ def analyze(hours_window: int = 24) -> Dict[str, Any]:
         "claude_final_score": final_score,
         "claude_final_concerns": (final_review.get("concerns") or [])[:2],
         "kis_lock_commits_24h": kis_lock_commits_24h,
+        "kis_lock_detail": kis_lock_detail,
         "dispatch_chain_summary": pp_dispatch_summary,
         "vision_metric": {
             "is_quarter_start": is_quarter_start,
@@ -1106,6 +1149,10 @@ def _format_summary(report: Dict[str, Any]) -> List[str]:
         + (f" / cancel {report['universe_scan_summary'].get('cancelled', 0)}" if report['universe_scan_summary'].get('cancelled') else ""),
         f"<b>macro_collect</b>: total {report['macro_collect_summary']['total']}, fail_rate {report['macro_collect_summary']['fail_rate']:.1%}",
     ]
+    if report.get("kis_lock_commits_24h") == 0:
+        lines.append("• KIS 잠금 커밋: 최근 24시간 0건")
+    if report.get("kis_lock_detail") and any("KIS" in str(f) for f in report["findings"]):
+        lines.append(f"• KIS 발급 락: {_esc(report['kis_lock_detail'])}")
     if report.get("universe_diag"):
         d = report["universe_diag"]
         lines.append(
@@ -1339,6 +1386,7 @@ def _persist_report(report: Dict[str, Any]) -> None:
             "universe_scan_summary": report.get("universe_scan_summary"),
             "macro_collect_summary": report.get("macro_collect_summary"),
             "kis_lock_commits_24h": report.get("kis_lock_commits_24h"),
+            "kis_lock_detail": report.get("kis_lock_detail"),
             "claude_final_verdict": report.get("claude_final_verdict"),
             "claude_final_score": report.get("claude_final_score"),
             "dispatch_chain_summary": report.get("dispatch_chain_summary"),
@@ -1421,7 +1469,7 @@ def _has_critical_signal(report: Dict[str, Any]) -> bool:
             return True
         if "universe_scan fail" in f:
             return True
-        if "KIS" in f and ("ABSOLUTE" in f or "≥3회" in f or "토큰 발급" in f):
+        if "KIS" in f and (f.startswith("🔴 KIS ") or "발급 락 변경" in f or "ABSOLUTE" in f or "≥3회" in f or "토큰 발급" in f):
             return True
         if "freshness P0 stale" in f:
             return True
@@ -1467,8 +1515,6 @@ def main() -> int:
         if alert_plan["event"] != "recovered" and report["severity"] == "PASS":
             telegram_lines = list(telegram_lines)
             telegram_lines[0] = "<b>🚨 cron health — 중요 신호 감지</b>"
-            if report.get("kis_lock_commits_24h") == 0:
-                telegram_lines.append("• KIS 잠금 커밋: 최근 24시간 0건")
             fred_age = report.get("fred_age_h")
             if isinstance(fred_age, (int, float)) and fred_age > 24:
                 telegram_lines.append(f"• FRED 상태 기록 경과: {_esc(fred_age)}시간")
