@@ -328,3 +328,40 @@ def test_confirmed_reservation_uses_whole_24h_and_accounts_are_independent(repos
     clock += timedelta(seconds=1)
     with reservation.reserve_issuance("operator"):
         pass
+
+
+@pytest.mark.parametrize("configured", [False, True])
+def test_real_broker_backup_skip_can_continue_to_analysis(repos, tmp_path, configured):
+    _, runner, remote, git, env = repos
+    module = Path(reservation.__file__).with_name("kis_broker.py")
+    (runner / "api/trading/kis_broker.py").write_bytes(module.read_bytes())
+    stamp = datetime.now(timezone.utc).isoformat()
+    (runner / OPERATOR_LOCK).write_text(stamp)
+    git(runner, "add", OPERATOR_LOCK)
+    git(runner, "commit", "-m", "fixture recent operator lock")
+    git(runner, "push", "origin", "main")
+    # Use only synthetic environment values and an empty, private fixture cache.
+    # A socket attempt records evidence even if the workflow handles its error.
+    marker = tmp_path / "unexpected-socket"
+    blocker = tmp_path / "network-guard"
+    blocker.mkdir()
+    (blocker / "sitecustomize.py").write_text(
+        "import socket, pathlib\n"
+        "def no_connect(*args, **kwargs):\n"
+        f"    pathlib.Path({str(marker)!r}).touch()\n"
+        "    raise AssertionError('unexpected network call')\n"
+        "socket.socket.connect = socket.socket.connect_ex = no_connect\n"
+    )
+    env = {**env, "KIS_TOKEN_CACHE_DIR": str(tmp_path / "empty-cache"),
+           "KIS_APP_SECRET": "synthetic" if configured else "", "PYTHONPATH": str(blocker)}
+    skipped = _step(runner, "backup", "issue", env)
+    assert skipped.returncode == 0, skipped.stderr
+    assert ("24h 이내 발급" if configured else "미설정") in skipped.stdout
+    assert not (runner / ".fixture-output").exists()
+    assert not marker.exists()
+    assert _step(runner, "backup", "persist", env, ISSUED_COUNT="0").returncode == 0
+    assert git(remote, "show", f"main:{OPERATOR_LOCK}") == stamp
+    assert not git(remote, "for-each-ref", "refs/heads/verity-kis-issuer")
+    steps = _workflow("daily_realtime")["jobs"]["analyze"]["steps"]
+    consumer = next(step for step in steps if step["name"] == "Run analysis")
+    assert "if" not in consumer and consumer["env"]["KIS_CACHE_ONLY"] == "1"

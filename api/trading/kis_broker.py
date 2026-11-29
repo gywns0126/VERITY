@@ -367,6 +367,7 @@ class KISBroker:
         self._token: Optional[str] = None
         self._token_expires: Optional[datetime] = None
         self._issued_date: str = ""
+        self._last_auth_issued = False
         # 🚨 2026-08-02 RULE 1 이중발급 fix: 워크플로가 KIS_CACHE_ONLY=1 로 소비자를 발급금지(읽기전용)
         #   강제 가능. daily_analysis/daily_analysis_full 이 이 플래그로 순수 소비자화 → 발급자는
         #   kis_token_refresh(주) + daily_realtime(백업) 만 남김 (7/21·6/26 이중발급 실증 대응).
