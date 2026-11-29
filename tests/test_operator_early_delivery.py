@@ -23,7 +23,7 @@ def artifacts(age=2):
     source = (NOW - timedelta(hours=age)).isoformat()
     scan = {"schema_version": "v1", "scan_id": "gh:123:1", "scan_mode": "prod",
             "collected_at": source, "completed_at": source, "producer_sha": "producer-code",
-            "diagnostics": {"ok": True}, "candidates": [{"ticker": "ABC"}]}
+            "diagnostics": {"ok": True}, "candidates": [{"ticker": "ABC", "currency": "USD"}]}
     scan_body = json.dumps(scan).encode()
     portfolio = {"recommendations": [{"ticker": "ABC", "price": 42}],
                  "vams": {"holdings": [{"ticker": "ABC", "qty": 1}]},

@@ -72,7 +72,10 @@ def snapshot_rejection(snap: Any, max_stale_hours: float, now: datetime,
         return "candidates empty or malformed"
     if diag.get("us_starved"):
         return "US source incomplete"
-    if diag.get("us_count") == 0 or not any(row.get("currency") == "USD" for row in snap["candidates"]):
+    us_count = sum(row.get("currency") == "USD" for row in snap["candidates"])
+    if "us_count" in diag and (type(diag["us_count"]) is not int or diag["us_count"] != us_count):
+        return "US count differs from candidate rows"
+    if us_count == 0:
         sources = snap.get("source_as_of")
         if (not verified_us_zero(diag.get("us_scan")) or not isinstance(sources, dict)
                 or sources.get("US") != snap.get("collected_at")):

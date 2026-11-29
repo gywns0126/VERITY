@@ -80,6 +80,9 @@ def test_positive_us_nomination_preserves_partial_coverage_and_legacy_compatibil
     assert {c["ticker"] for c in doc["candidates"]} == {"005930", "AAPL"}
     counts = doc["diagnostics"]["us_scan"]
     assert (counts["attempted"], counts["collected"], counts["passed"], counts["nominated"]) == (2, 1, 1, 1)
+    doc["diagnostics"]["us_count"] = 0
+    assert snapshot_rejection(doc, 26, builder._now_kst()) == "US count differs from candidate rows"
+    doc["diagnostics"].pop("us_count")
     doc["diagnostics"].pop("us_scan")   # previously persisted, positively represented US market
     assert snapshot_rejection(doc, 26, builder._now_kst()) is None
 
