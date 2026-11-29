@@ -2,7 +2,9 @@ import importlib.util
 import urllib.parse
 import sys
 import types
+import pytest
 from pathlib import Path
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,13 +16,12 @@ def _load_feed():
     fake.is_configured = lambda: True
     fake.verify_jwt = lambda _token: None
     fake.select = lambda *_args, **_kwargs: []
-    api_pkg = sys.modules.setdefault("api", types.ModuleType("api"))
-    setattr(api_pkg, "supabase_client", fake)
-    sys.modules["api.supabase_client"] = fake
+    import api
     spec = importlib.util.spec_from_file_location("thesis_feed_system_contract", API)
     module = importlib.util.module_from_spec(spec)
     assert spec and spec.loader
-    spec.loader.exec_module(module)
+    with patch.object(api, "supabase_client", fake, create=True), patch.dict(sys.modules, {"api.supabase_client": fake}):
+        spec.loader.exec_module(module)
     return module
 
 
@@ -91,3 +92,34 @@ def test_member_copy_is_not_rewritten_even_when_it_uses_system_phrases():
         original = feed._SYSTEM_PREFIX + "\n확인한 사실\n" + footer
         item = feed._public_feed_item({"author_kind": "user", "note": original}, {}, None, {}, set())
         assert item["note"] == original
+
+
+@pytest.mark.parametrize("limit,expected", [
+    (None, 20), ("", 20), ("invalid", 20), ("0", 1), ("-1", 1),
+    ("1", 1), ("20", 20), ("50", 50), ("51", 50),
+])
+def test_latest_page_size_and_continuation(monkeypatch, limit, expected):
+    feed = _load_feed()
+    rows = [{"id": str(i), "ticker": "DEMO"} for i in range(56)]
+    queries = []
+
+    def select(table, params):
+        if table != "user_thesis":
+            return []
+        start = int(params["offset"])
+        queries.append(params)
+        return rows[start:start + int(params["limit"])]
+
+    monkeypatch.setattr(feed.sb, "select", select)
+    replies = []
+    monkeypatch.setattr(feed, "_json_response", lambda _request, data: replies.append(data))
+    for offset in (3, 55):
+        path = "/api/thesis_feed?ticker=DEMO&offset=" + str(offset)
+        if limit is not None:
+            path += "&limit=" + limit
+        feed.handler.do_GET(types.SimpleNamespace(path=path, headers={}, client_address=None))
+        page = replies[-1]
+        assert [row["id"] for row in page["items"]] == [row["id"] for row in rows[offset:offset + expected]]
+        assert page["has_more"] == (offset + expected < len(rows))
+        assert queries[-1]["ticker"] == "eq.DEMO"
+        assert int(queries[-1]["limit"]) == expected + 1

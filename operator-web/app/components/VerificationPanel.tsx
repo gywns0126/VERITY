@@ -158,10 +158,10 @@ export default function VerificationPanel() {
                         <span style={{ fontSize: 11, color: c.faint, ...NUM }}>총 {fh.total_factors}개</span>
                     </div>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                        <FactorChip c={c} label="건강" n={(fh.healthy || []).length} color={c.green} soft={c.greenS} />
-                        <FactorChip c={c} label="약화" n={(fh.weakening || []).length} color={c.amber} soft={c.amberS} />
-                        <FactorChip c={c} label="쇠퇴" n={(fh.decaying || []).length} color={c.faint} soft={c.hi} />
-                        {unclassified > 0 ? <FactorChip c={c} label="미분류" n={unclassified} color={c.sub} soft={c.hi} /> : null}
+                        <FactorChip label="건강" n={(fh.healthy || []).length} color={c.green} soft={c.greenS} />
+                        <FactorChip label="약화" n={(fh.weakening || []).length} color={c.amber} soft={c.amberS} />
+                        <FactorChip label="쇠퇴" n={(fh.decaying || []).length} color={c.faint} soft={c.hi} />
+                        {unclassified > 0 ? <FactorChip label="미분류" n={unclassified} color={c.sub} soft={c.hi} /> : null}
                     </div>
                 </div>
             ) : null}
@@ -196,7 +196,7 @@ export default function VerificationPanel() {
     )
 }
 
-function FactorChip({ c, label, n, color, soft }: { c: Palette; label: string; n: number; color: string; soft: string }) {
+function FactorChip({ label, n, color, soft }: { label: string; n: number; color: string; soft: string }) {
     return (
         <span style={{ display: "inline-flex", alignItems: "baseline", gap: 5, fontSize: 12, fontWeight: 700, color, background: soft, borderRadius: 8, padding: "5px 10px" }}>
             {label} <span style={{ ...NUM }}>{n}</span>

@@ -21,17 +21,11 @@
 from __future__ import annotations
 
 import logging
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict
+
+from api.intelligence.display_verdict import BUY_GRADES, brain_grade, recommendation_grade
 
 logger = logging.getLogger(__name__)
-
-
-def _grade_of(rec: Dict[str, Any]) -> Optional[str]:
-    """recommendations[i].verity_brain.grade (실제 위치). top-level grade 는 None 흔함."""
-    vb = rec.get("verity_brain") if isinstance(rec, dict) else None
-    if isinstance(vb, dict):
-        return vb.get("grade")
-    return rec.get("grade") if isinstance(rec, dict) else None
 
 
 def _brain_score_of(rec: Dict[str, Any]) -> float:
@@ -54,7 +48,7 @@ def _format_action(rec: Dict[str, Any], action_type: str) -> Dict[str, Any]:
         "ticker": rec.get("ticker"),
         "name": rec.get("name") or rec.get("ticker"),
         "price": rec.get("price") or rec.get("current_price"),
-        "grade": _grade_of(rec),
+        "grade": brain_grade(rec),  # dashboard_summary의 Brain 등급별 적중률 기준
         "brain_score": _brain_score_of(rec),
         "verdict": rec.get("ai_verdict") or rec.get("recommendation"),
         "reason": vb.get("rationale") or rec.get("recommendation_reason") or "",
@@ -84,10 +78,10 @@ def compute_daily_actions(portfolio: Dict[str, Any]) -> Dict[str, Any]:
     """오늘의 액션 3개 (BUY/SELL/WATCH) 산출.
 
     선정 룰:
-      - BUY: STRONG_BUY/BUY 등급 + 보유 중 아닌 종목 중 brain_score 최고
+      - BUY: 최종 STRONG_BUY/BUY + 보유 중 아닌 종목 중 brain_score 최고
       - SELL: 보유 중 종목 중 return_pct 최저 (손절 임박 우선) — 단, 임박 X 이면
               유보. -3% 이내는 hold 유지.
-      - WATCH: brain_score 55-69 (BUY 직전 영역) + 보유 중 아닌 종목 중 최고
+      - WATCH: 최종 WATCH + brain_score 55-69 + 보유 중 아닌 종목 중 최고
 
     각 영역에 후보 없으면 None — Framer 가 "이번 cron 액션 없음" 표시.
     """
@@ -103,7 +97,7 @@ def compute_daily_actions(portfolio: Dict[str, Any]) -> Dict[str, Any]:
         # ── BUY: brain_score 최고 STRONG_BUY/BUY (보유 중 X) ──
         buy_candidates = [
             r for r in recs
-            if _grade_of(r) in ("STRONG_BUY", "BUY")
+            if recommendation_grade(r) in BUY_GRADES
             and r.get("ticker") not in held_tickers
         ]
         buy_candidates.sort(key=_brain_score_of, reverse=True)
@@ -131,7 +125,7 @@ def compute_daily_actions(portfolio: Dict[str, Any]) -> Dict[str, Any]:
             r for r in recs
             if 55 <= _brain_score_of(r) <= 69
             and r.get("ticker") not in held_tickers
-            and _grade_of(r) not in ("STRONG_BUY", "BUY")  # 그건 BUY 영역
+            and recommendation_grade(r) == "WATCH"
         ]
         watch_candidates.sort(key=_brain_score_of, reverse=True)
         top_watch = _format_action(watch_candidates[0], "watch") if watch_candidates else None

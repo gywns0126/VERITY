@@ -17,6 +17,8 @@ import os
 from datetime import datetime, timezone, timedelta
 from typing import Any, Dict, List, Optional
 
+from api.builders.smallcap_corner_builder import _read_latest_financials
+
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FORENSICS_PATH = os.path.join(_ROOT, "data", "disclosure_forensics.json")
 FINANCIALS_PATH = os.path.join(_ROOT, "data", "dart_quarterly_snapshots.jsonl")
@@ -30,30 +32,7 @@ def _now_kst() -> datetime:
 
 
 def _latest_financials() -> Dict[str, Dict[str, Any]]:
-    """종목별 최신 분기 재무 (quarter_end 기준)."""
-    latest: Dict[str, Dict[str, Any]] = {}
-    if not os.path.exists(FINANCIALS_PATH):
-        return latest
-    with open(FINANCIALS_PATH, encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                r = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            tk = str(r.get("ticker") or "").strip()
-            if not tk:
-                continue
-            # 일부 행은 스냅샷 placeholder(quarter_end=수집일, 재무 전부 null) → 실 재무 보유 행만 채택
-            if r.get("debt_ratio") is None:
-                continue
-            qe = str(r.get("quarter_end") or "")
-            prev = latest.get(tk)
-            if prev is None or qe > str(prev.get("quarter_end") or ""):
-                latest[tk] = r
-    return latest
+    return _read_latest_financials(FINANCIALS_PATH, _now_kst().date().isoformat())
 
 
 def _count(counts: Dict[str, int], *keys: str) -> int:

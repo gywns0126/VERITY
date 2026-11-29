@@ -4,7 +4,11 @@ from __future__ import annotations
 import json
 from datetime import datetime
 
+import pytest
+
+import api.builders.daily_briefing_builder as briefing
 import api.builders.insider_trades_public_builder as builder
+import api.builders.urgent_alerts_builder as urgent
 from api.builders.insider_trades_public_builder import _aggregate, _is_corporate_action, _int
 
 
@@ -140,3 +144,37 @@ def test_workflow_caps_insider_runtime_and_calls():
     block = src.split("- name: 공개 내부자거래 빌드", 1)[1].split("- name:", 1)[0]
     assert "INSIDER_MAX_SECONDS: '600'" in block
     assert "INSIDER_MAX_CALLS: '300'" in block
+
+
+@pytest.fixture
+def published_insider_events(tmp_path, monkeypatch):
+    changes = [
+        ("감자", -2_000_000, 0.00), ("무상증자", 2_000_000, 0.00),
+        ("일반 매도", -1_200_000, -0.30), ("구형 매수", 1_100_000, 0.40),
+    ]
+    rows = [
+        {**_row(change, 3_000_000, 5.0, rate_change), "repror": person, "rcept_dt": "2026-11-27"}
+        for person, change, rate_change in changes
+    ]
+    trades, _ = _aggregate(rows, "2025-11-27")
+    assert [t["kind"] for t in trades] == ["corporate_action", "corporate_action", "trade", "trade"]
+    del trades[-1]["kind"]  # Older published files predate the kind field.
+    source = tmp_path / "insider_trades.json"
+    source.write_text(json.dumps({"stocks": [{"ticker": "000001", "trades": trades}]}), encoding="utf-8")
+    for module in (briefing, urgent):
+        monkeypatch.setattr(module, "INSIDER_PATH", str(source))
+
+
+def test_urgent_insider_alerts_keep_only_trades(published_insider_events):
+    alerts = urgent._insider_alerts("2026-11-23", {"000001": 1000})
+    assert [(a["person"], a["type"], a["amount_krw"]) for a in alerts] == [
+        ("일반 매도", "insider_sell", 1_200_000_000), ("구형 매수", "insider_buy", 1_100_000_000),
+    ]
+
+
+def test_daily_insider_briefing_keeps_only_trades(published_insider_events):
+    items = briefing._sec_insider({}, datetime(2026, 11, 28))["items"]
+    assert [(i["values"]["shares_change"], i["text"]) for i in items] == [
+        (-1_200_000, "일반 매도 · 1,200,000주 매도 (11-27)"),
+        (1_100_000, "구형 매수 · 1,100,000주 매수 (11-27)"),
+    ]

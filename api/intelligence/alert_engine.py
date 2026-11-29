@@ -12,6 +12,7 @@ VERITY 능동 알림 엔진 — "비서의 두뇌"
 from datetime import datetime, timedelta
 
 from api.analyzers.commodity_narrator import narrative_for_commodity
+from api.intelligence.display_verdict import BUY_GRADES, recommendation_grade
 from api.config import (
     MACRO_DGS10_DEFENSE_PCT,
     ALERT_USD_KRW_ABS_CHANGE_CRITICAL,
@@ -662,17 +663,19 @@ def _check_timing_opportunities(recommendations: list) -> list:
 
     strong_buys = [
         s for s in recommendations
-        if s.get("timing", {}).get("action") == "STRONG_BUY"
+        if (s.get("timing") or {}).get("action") == "STRONG_BUY"
         and s.get("multi_factor", {}).get("multi_score", 0) >= 60
     ]
 
     if strong_buys:
-        names = ", ".join(s["name"] for s in strong_buys[:3])
+        shown = strong_buys[:3]
+        names = ", ".join(s["name"] for s in shown)
+        buy_names = ", ".join(s["name"] for s in shown if recommendation_grade(s) in BUY_GRADES)
         alerts.append({
             "level": "INFO",
             "category": "opportunity",
-            "message": f"강한 매수 시그널: {names} — 기술적+AI 모두 긍정",
-            "action": f"분할 매수 고려 ({names})",
+            "message": f"기술적 매수 타이밍 신호: {names}",
+            "action": f"분할 매수 고려 ({buy_names})" if buy_names else None,
         })
 
     oversold = [

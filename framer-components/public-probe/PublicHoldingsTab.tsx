@@ -445,6 +445,36 @@ function getToken(): string {
         return ""
     }
 }
+function matchingNestStocks(universe: any[], query: string) {
+    const s = query.trim().toLowerCase()
+    if (!s || !universe.length) return []
+    const rk = (x: any) => {
+        const t = String(x.ticker || "").toLowerCase(),
+            n = String(x.name || "").toLowerCase(),
+            k = String(x.name_ko || "").toLowerCase()
+        return t === s
+            ? 0
+            : n === s || k === s
+              ? 1
+              : t.indexOf(s) === 0
+                ? 2
+                : n.indexOf(s) === 0 || (k && k.indexOf(s) === 0)
+                  ? 3
+                  : 4
+    }
+    return universe
+        .filter(
+            (x: any) =>
+                String(x.ticker).toLowerCase().includes(s) ||
+                String(x.name || "")
+                    .toLowerCase()
+                    .includes(s) ||
+                String(x.name_ko || "").includes(query.trim())
+        )
+        .sort((a: any, b: any) => rk(a) - rk(b))
+        .slice(0, 8)
+}
+
 function money(v: number): string {
     if (!isFinite(v)) return "—"
     return Math.round(v).toLocaleString("en-US") + "원"
@@ -1098,35 +1128,10 @@ export default function PublicHoldingsTab(props: Props) {
 
     // 검색 결과 — universe_search 필터 + 이미 보유 표시. 상위 8개.
     const matches = useMemo(() => {
-        const s = q.trim().toLowerCase()
-        if (!s || !universe.length) return []
-        const rk = (x: any) => {
-            const t = String(x.ticker || "").toLowerCase(),
-                n = String(x.name || "").toLowerCase(),
-                k = String(x.name_ko || "").toLowerCase()
-            return t === s
-                ? 0
-                : n === s || k === s
-                  ? 1
-                  : t.indexOf(s) === 0
-                    ? 2
-                    : n.indexOf(s) === 0 || (k && k.indexOf(s) === 0)
-                      ? 3
-                      : 4
-        }
-        const held = new Set(rows.map((r: any) => String(r.ticker)))
-        return universe
-            .filter(
-                (x: any) =>
-                    String(x.ticker).toLowerCase().includes(s) ||
-                    String(x.name || "")
-                        .toLowerCase()
-                        .includes(s) ||
-                    String(x.name_ko || "").includes(q.trim())
-            )
-            .sort((a: any, b: any) => rk(a) - rk(b))
-            .slice(0, 8)
-            .map((x: any) => ({ ...x, _held: held.has(String(x.ticker)) }))
+        const results = matchingNestStocks(universe, q)
+        if (!results.length) return results
+        const held = new Set(rows.map((row: any) => String(row.ticker)))
+        return results.map((stock: any) => ({ ...stock, _held: held.has(String(stock.ticker)) }))
     }, [q, universe, rows])
 
     // ★ 클릭 = 추가 팝업(수량·평단 수동 입력) / 리스트 수정 = 기존값 프리필 팝업
@@ -1263,35 +1268,7 @@ export default function PublicHoldingsTab(props: Props) {
     }, [view, loadTrades])
 
     // 거래 추가 검색 — universe_search 필터(보유 여부 표시 불필요). 상위 8개.
-    const tMatches = useMemo(() => {
-        const s = tq.trim().toLowerCase()
-        if (!s || !universe.length) return []
-        const rk = (x: any) => {
-            const t = String(x.ticker || "").toLowerCase(),
-                n = String(x.name || "").toLowerCase(),
-                k = String(x.name_ko || "").toLowerCase()
-            return t === s
-                ? 0
-                : n === s || k === s
-                  ? 1
-                  : t.indexOf(s) === 0
-                    ? 2
-                    : n.indexOf(s) === 0 || (k && k.indexOf(s) === 0)
-                      ? 3
-                      : 4
-        }
-        return universe
-            .filter(
-                (x: any) =>
-                    String(x.ticker).toLowerCase().includes(s) ||
-                    String(x.name || "")
-                        .toLowerCase()
-                        .includes(s) ||
-                    String(x.name_ko || "").includes(tq.trim())
-            )
-            .sort((a: any, b: any) => rk(a) - rk(b))
-            .slice(0, 8)
-    }, [tq, universe])
+    const tMatches = useMemo(() => matchingNestStocks(universe, tq), [tq, universe])
 
     const openTAdd = (x: any) => {
         setTPop({
@@ -3986,7 +3963,7 @@ export default function PublicHoldingsTab(props: Props) {
                                                             "us"
                                                         return (
                                                             <div
-                                                                key={s.ticker}
+                                                                key={`${s.market}:${s.ticker}`}
                                                                 onClick={() =>
                                                                     goStock(s)
                                                                 }

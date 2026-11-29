@@ -123,6 +123,39 @@ def test_wrapper_still_takes_ticker_and_does_io():
     assert "yf_ticker" in inspect.getsource(analyze_technical)
 
 
+def test_observations_receive_the_original_price_bars(monkeypatch):
+    from api.analyzers import talib_observations, technical
+    from api.collectors import yfinance_safe
+
+    close, high, low, volume = _synthetic(seed=21)
+    history = pd.DataFrame({"Open": close.shift(1), "High": high, "Low": low,
+                            "Close": close, "Volume": volume})
+    monkeypatch.setattr(yfinance_safe, "yf_ticker", lambda _: types.SimpleNamespace(
+        history=lambda **_: history))
+    observed = []
+
+    def observe(frame, **values):
+        observed.append((frame, values))
+        return {"available": True, "n": len(frame)}
+
+    monkeypatch.setattr(talib_observations, "compute_talib_observations", observe)
+    offline = analyze_technical_from_ohlcv(close, high, low, volume, ticker="TEST")
+    live_shape = technical.analyze_technical("TEST")
+    assert len(observed) == 1
+    assert observed[0][0] is history
+    assert observed[0][1] == {"self_rsi": offline["rsi"], "self_macd_hist": offline["macd_hist"],
+                              "self_atr": offline["atr_14d"]}
+    assert offline.pop("talib_observations") == {"available": False}
+    assert live_shape.pop("talib_observations") == {"available": True, "n": len(history)}
+    assert live_shape == offline
+
+    def unavailable(*args, **kwargs):
+        raise RuntimeError("observation unavailable")
+
+    monkeypatch.setattr(talib_observations, "compute_talib_observations", unavailable)
+    assert technical.analyze_technical("TEST") == {**offline, "talib_observations": {"available": False}}
+
+
 def test_pure_function_does_no_io():
     """순수 함수 본문에 네트워크·파일 진입점이 없어야 한다.
 

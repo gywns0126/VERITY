@@ -765,7 +765,11 @@ def _automatic_evidence(public_documents, positions, public_index):
             or artifact["scope"].get("mode") != _AUTOMATIC_EVIDENCE_SCOPE
         ):
             raise ValueError("automatic evidence public scope required")
-        projection = project_portfolio_evidence(artifact, positions) if artifact is not None else None
+        projection = None
+        if artifact is not None:
+            projection = project_portfolio_evidence(
+                artifact, positions, current_companies=public_index["by_id"]
+            )
         projection = _add_business_materials(projection, business, positions, public_index["by_id"])
         projection = attach_business_relationships(projection, business["reported_roles"], positions)
         projection = attach_sec_relationships(projection, public_index["sec_relationships"], positions)

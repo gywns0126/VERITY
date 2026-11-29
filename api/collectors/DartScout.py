@@ -38,6 +38,7 @@ ANNUAL_REPORT = "11011"
 API_DELAY = 0.5
 
 _SESSION = requests.Session()
+_SINGLE_ATTEMPT_SESSION = requests.Session()  # default adapter has zero retries
 _SESSION.mount("https://", HTTPAdapter(
     max_retries=Retry(
         total=3,
@@ -69,7 +70,7 @@ def _parse_int(value: Any) -> int:
         return 0
 
 
-def _call(endpoint: str, params: Dict[str, str]) -> Dict[str, Any]:
+def _call(endpoint: str, params: Dict[str, str], *, single_attempt: bool = False) -> Dict[str, Any]:
     """OpenDART API 호출 공통 래퍼. 세션 재사용 + 자동/수동 재시도.
 
     2026-05-23 (W3 4/4): record_dart_call(status) 로 dart_metrics 누적.
@@ -80,9 +81,12 @@ def _call(endpoint: str, params: Dict[str, str]) -> Dict[str, Any]:
     url = f"{BASE_URL}/{endpoint}"
     last_err: Optional[Exception] = None
 
-    for attempt in range(3):
+    for attempt in range(1 if single_attempt else 3):
         try:
-            resp = _SESSION.get(url, params=params, timeout=(10, 30))
+            if single_attempt:
+                resp = _SINGLE_ATTEMPT_SESSION.get(url, params=params, timeout=(10, 30), allow_redirects=False)
+            else:
+                resp = _SESSION.get(url, params=params, timeout=(10, 30))
             resp.raise_for_status()
             time.sleep(API_DELAY)
 
@@ -107,6 +111,8 @@ def _call(endpoint: str, params: Dict[str, str]) -> Dict[str, Any]:
             return data
         except (requests.ReadTimeout, requests.ConnectionError) as e:
             last_err = e
+            if single_attempt:
+                break
             wait = 1.5 * (attempt + 1)
             print(f"  ⚠ DART 재시도 {attempt+1}/3 ({endpoint}): {e.__class__.__name__} — {wait:.1f}s 대기")
             time.sleep(wait)
@@ -133,7 +139,8 @@ def check_audit(corp_code: str, bsns_year: str) -> str:
 
     for item in data.get("list", []):
         opinion = (item.get("adt_opinion") or "").strip()
-        if opinion and "적정" not in opinion:
+        # 의견 칸 전체가 적정 표기일 때만 통과한다. '부적정'에도 '적정'이 들어간다.
+        if opinion and "".join(opinion.split()) not in ("적정", "적정의견"):
             raise CriticalAuditError(
                 f"감사의견 '{opinion}' (corp_code={corp_code}, year={bsns_year})"
             )

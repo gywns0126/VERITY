@@ -18,8 +18,11 @@ LLM 0 (RULE 6). 점수/랭킹 0 — 유니버스 정의일 뿐 (Brain 통과는 
 """
 import json
 import os
+import re
 from datetime import datetime, timezone, timedelta
 from typing import Any, Dict, Optional
+
+from api.utils.dart_period import valid_period_end
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MKTCAP_PATH = os.path.join(_ROOT, "data", "krx_mktcap.json")
@@ -40,12 +43,38 @@ def _now_kst() -> datetime:
     return datetime.now(KST)
 
 
-def _latest_financials() -> Dict[str, Dict[str, Any]]:
-    """종목별 최신 분기 재무. 스냅샷 placeholder(재무 전부 null) 행은 제외."""
-    latest: Dict[str, Dict[str, Any]] = {}
-    if not os.path.exists(FINANCIALS_PATH):
-        return latest
-    with open(FINANCIALS_PATH, encoding="utf-8") as f:
+def _receipt_day(row: dict) -> str:
+    receipt = str(row.get("rcept_no") or "")
+    if not re.fullmatch(r"[0-9]{14}", receipt):
+        return ""
+    try:
+        return datetime.strptime(receipt[:8], "%Y%m%d").date().isoformat()
+    except ValueError:
+        return ""
+
+
+def _latest_filing(versions: list[tuple[dict, str]]) -> dict:
+    """Prefer a later comparable DART receipt only when the order is known."""
+    first = versions[0][0]
+    if len(versions) == 1 or any(not filed for _, filed in versions):
+        return first
+    scopes = {(r.get("reprt_code"), r.get("fs_div"), r.get("period_start")) for r, _ in versions}
+    if len(scopes) != 1:
+        return first
+    newest = max(filed for _, filed in versions)
+    finalists = [r for r, filed in versions if filed == newest]
+    values = ("debt_ratio", "net_income", "roa", "gross_margin")
+    if len({tuple(r.get(key) for key in values) for r in finalists}) > 1:
+        return first
+    return finalists[0]
+
+
+def _read_latest_financials(path: str, as_of: str) -> Dict[str, Dict[str, Any]]:
+    """두 공개 필터의 최신 분기 선택. 접수일이 모호하면 기존 관측을 보존."""
+    latest: dict[str, tuple[str, list[tuple[dict, str]]]] = {}
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if not line:
@@ -60,10 +89,26 @@ def _latest_financials() -> Dict[str, Dict[str, Any]]:
             if not tk:
                 continue
             qe = str(r.get("quarter_end") or "")
-            prev = latest.get(tk)
-            if prev is None or qe > str(prev.get("quarter_end") or ""):
-                latest[tk] = r
-    return latest
+            if not valid_period_end(qe, as_of=as_of):
+                continue
+            collected = [str(r.get(key) or "")[:10] for key in ("last_successful_at", "fetched_at")]
+            valid_days = [day for day in collected if valid_period_end(day, as_of=as_of)]
+            if any(collected) and (not valid_days or qe > min(valid_days)):
+                continue
+            filed = _receipt_day(r)
+            if filed > min(valid_days, default=as_of):
+                continue
+            version = (r, filed if qe <= filed else "")
+            current = latest.get(tk)
+            if current is None or qe > current[0]:
+                latest[tk] = (qe, [version])
+            elif qe == current[0]:
+                current[1].append(version)
+    return {tk: _latest_filing(versions) for tk, (_, versions) in latest.items()}
+
+
+def _latest_financials() -> Dict[str, Dict[str, Any]]:
+    return _read_latest_financials(FINANCIALS_PATH, _now_kst().date().isoformat())
 
 
 def _mktcap_of(v: Any) -> Optional[float]:

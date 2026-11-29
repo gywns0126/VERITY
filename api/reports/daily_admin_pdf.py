@@ -25,6 +25,7 @@ import os
 from typing import Any, Dict, List, Optional
 
 from api.config import DATA_DIR, now_kst
+from api.intelligence.display_verdict import BUY_GRADES, recommendation_grade
 from api.reports.pdf_generator import (
     VerityPDF, _norm_text, _safe_report_text, _portfolio_updated_str, _doc_id,
     _macro_environment_narrative, _capital_flow_narrative,
@@ -549,7 +550,7 @@ def _render_stock_mini_block(pdf: VerityPDF, rank: int, r: Dict[str, Any], full:
         pdf.add_page()
 
     vb = r.get("verity_brain") or {}
-    grade = vb.get("grade") or r.get("recommendation") or "WATCH"
+    grade = recommendation_grade(r)
     score = vb.get("brain_score") or 0
     vci = (vb.get("vci") or {}).get("vci")
     name = _norm_text(r.get("name", "?"))
@@ -746,12 +747,11 @@ def _render_chap4_stocks(pdf: VerityPDF, portfolio: Dict[str, Any], validated: b
     # 4-A. BUY 종목 TOP 10 — 옛 3 → 10 (사용자 피드백 "양과 질")
     pdf.subsection_title(f"4-A. 오늘의 BUY 종목 (최대 10, 전체 {len(recs)}건)")
     buys = sorted(
-        [r for r in recs if (r.get("verity_brain") or {}).get("grade") in ("STRONG_BUY", "BUY")
-         or r.get("recommendation") in ("STRONG_BUY", "BUY")],
+        [r for r in recs if recommendation_grade(r) in BUY_GRADES],
         key=lambda r: -((r.get("verity_brain") or {}).get("brain_score") or 0)
     )[:10]
     if not buys:
-        pdf.text_block("오늘 없음 — 사유: BUY 등급 후보 부재 또는 매크로 필터 차단", color=pdf.GRAY)
+        pdf.text_block("오늘의 매수 후보 없음", color=pdf.GRAY)
     else:
         if not validated:
             pdf._set_font("", 7)

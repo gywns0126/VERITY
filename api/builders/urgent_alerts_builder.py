@@ -10,7 +10,7 @@
   - 각 알림에 DART 원문 URL 병기 (1차 자료 직링크).
 
 입력 (전부 기존 발행 사실):
-  - data/insider_trades.json      임원·주요주주 특정증권 소유상황보고 (change=주식수, +매수/−매도)
+  - data/insider_trades.json      임원·주요주주 소유상황보고 중 매매 행 (change=증감 주식수)
   - data/kr_close_latest.json     평가기준가 맵 {prices:{ticker: 종가}} (금액 산출용)
                                   [[feedback_rotating_collector_not_a_price_source]] 정합 = 이 맵이 기준가
   - data/dart_catalyst_alerts.jsonl  거래소/지분 공시 severity (서버 산정 1~3)
@@ -79,6 +79,8 @@ def _insider_alerts(cutoff: str, prices: Dict[str, float]) -> List[Dict[str, Any
         name = s.get("name") or ticker
         px = prices.get(ticker)
         for t in s.get("trades") or []:
+            if t.get("kind") == "corporate_action":
+                continue
             date = t.get("date") or ""
             if date < cutoff:
                 continue

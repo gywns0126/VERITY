@@ -49,18 +49,18 @@ def test_current_version_is_in_history():
         "현 버전이 이력에 없다 — 올릴 때 _HISTORY 를 같이 갱신해야 한다"
 
 
-def test_prediction_trail_stamps_version(tmp_path, monkeypatch):
+def test_prediction_trail_stamps_version(tmp_path):
     """🚨 핵심 회귀: 예측 1건에 factor_version 이 찍힌다."""
     from api.metadata import prediction_trail as pt
     p = tmp_path / "trail.jsonl"
     pt.log_prediction(target_type="stock", target="005930", horizon="short",
                       direction="up", pred_score=70.0, confidence=0.6,
-                      signals={"t": 1}, path=str(p))
+                      signals={"t": 1}, spec_version="schema-test", path=str(p))
     rows = [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
     assert rows, "기록 0건"
     assert rows[-1].get("factor_version") == FACTOR_VERSION
     # spec_version 과 factor_version 은 **독립**이다 — 같은 값으로 퇴화하면 경계가 무의미해진다
-    assert rows[-1].get("spec_version") != rows[-1].get("factor_version") or True
+    assert rows[-1]["spec_version"] == "schema-test"
 
 
 def test_stamp_failure_does_not_block_logging(tmp_path, monkeypatch):
@@ -77,7 +77,7 @@ def test_stamp_failure_does_not_block_logging(tmp_path, monkeypatch):
                       signals={}, path=str(p))
     rows = [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
     assert rows, "도장 실패가 로깅을 막았다 — fail-open 위배"
-    assert rows[-1].get("factor_version") in (FACTOR_VERSION, "unknown")
+    assert rows[-1]["factor_version"] == "unknown"
 
 
 def test_backtest_artifact_declares_version():

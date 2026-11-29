@@ -96,12 +96,6 @@ CLAUDE_OPUS_ENABLE = False
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 
-# ── 매크로/외부 API ──
-# 주의: PUBLIC_DATA_API_KEY (line 122 에 정의) 가 정식 이름.
-# (ESTATE 폐기 2026-05-21: SEOUL_DATA_API_KEY / SEOUL_SUBWAY_API_KEY / KOSIS_API_KEY 제거
-#  — 전부 제거된 landex 소스(seoul_subway/kosis) 전용. ECOS 는 VERITY 매크로 공유라 보존.)
-ECOS_API_KEY = os.environ.get("ECOS_API_KEY", "")                # 한국은행 ECOS (매크로 공유)
-
 
 def _parse_telegram_allowed_chat_ids() -> Optional[FrozenSet[int]]:
     """쉼표 구분 chat_id. 비어 있으면 필터 없음(기존 동작). 설정 시 해당 ID만 봇 응답."""

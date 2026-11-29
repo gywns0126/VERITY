@@ -22,7 +22,7 @@ const universe = {
   ],
 };
 const provenance = {
-  rcept_no: '20241015000001', stlm_dt: '2024-12-31', bsns_year: '2024',
+  rcept_no: '20241015000001', stlm_dt: '2024-09-30', bsns_year: '2024',
   reprt_code: '11011', corp_code: '00000001', endpoint: 'hyslrSttus',
 };
 const sourceRow = {
@@ -106,7 +106,7 @@ test('public rebuild restores only exact retained structured provenance and keep
   const source = restored.sources[relation.sourceId];
   assert.equal(source.receiptNo, provenance.rcept_no);
   assert.equal(source.sourceDate, null);
-  assert.equal(source.settlementDate, '2024-12-31');
+  assert.equal(source.settlementDate, provenance.stlm_dt);
   assert.equal(source.artifactObservedAt, '2024-10-15T02:30:00Z');
   for (const ticker of [relation.from, relation.to]) {
     assert.ok(restored.tickerIndex[ticker].sourceCandidates.includes(relation.sourceId));
@@ -248,4 +248,77 @@ test('historical retention fails closed on identity, source/index binding and id
   }
   const collision = structuredClone(current); collision.sources[relation.sourceId] = { id: relation.sourceId, kind: 'conflicting' };
   assert.throws(() => mergePriorCaptures(collision, prior), /structured provenance collision/);
+});
+
+
+test('reported ownership needs chronological receipt and identifiable holder fields; ambiguity revisions survive catalog reorder', () => {
+  const bound = catalog({ structured: true, generatedAt: '2025-01-01T00:00:00Z' });
+  const replace = (value, previous, next) => JSON.parse(JSON.stringify(value).replaceAll(previous, next));
+  const holderField = (key, value) => {
+    const copy = structuredClone(bound);
+    const row = Object.values(copy.relations)[0];
+    row.sourceRow.fields[key] = value;
+    if (key === 'relate') row.role = value;
+    return copy;
+  };
+  const ambiguous = structuredClone(bound);
+  ambiguous.tickerIndex['KR:900003'].issuer.name = ambiguous.tickerIndex['KR:900002'].issuer.name;
+  const reordered = structuredClone(ambiguous);
+  reordered.tickerIndex = Object.fromEntries(Object.entries(reordered.tickerIndex).reverse());
+  const examples = [
+    bound, replace(bound, '2024-09-30', '2024-12-31'),
+    replace(bound, provenance.rcept_no, '20240231000001'),
+    replace(bound, provenance.rcept_no, '20241016000001'),
+    replace(bound, '2024-10-15T02:30:00Z', '2024-10-14T15:30:00Z'),
+    holderField('stock_knd', '-'), holderField('relate', '해당 없음'), ambiguous, reordered,
+  ];
+  const projection = spawnSync('python3', ['-B', '-c', [
+    'import json,sys',
+    'from api.intelligence.portfolio_evidence import project_portfolio_evidence',
+    'rows=[project_portfolio_evidence(doc,[{"ticker":"900001","market":"KR"}])["relationships"][0] for doc in json.load(sys.stdin)]',
+    'print(json.dumps([[r["status"],r["decision_reason"],r["revision"],"source_row" in r["evidence"]] for r in rows]))',
+  ].join('\n')], { cwd: path.resolve(__dirname, '..'), input: JSON.stringify(examples), encoding: 'utf8' });
+  assert.equal(projection.status, 0, projection.stderr);
+  const rows = JSON.parse(projection.stdout);
+  assert.deepEqual(rows.map(r => r[1]), [
+    'bound-source-row', 'settlement-after-filing', 'invalid-receipt-date', 'filing-after-source-observation',
+    'bound-source-row', 'missing-or-mismatched-holder-role-or-stock-kind',
+    'missing-or-mismatched-holder-role-or-stock-kind', 'ambiguous-legal-name', 'ambiguous-legal-name',
+  ]);
+  for (const [status, reason, , disclosed] of rows) {
+    assert.equal(status, reason === 'bound-source-row' ? 'accepted_reported' : 'accepted_candidate');
+    assert.equal(disclosed, reason === 'bound-source-row');
+  }
+  assert.equal(rows[0][2], rows[4][2], 'observation time alone must not change the read revision');
+  assert.equal(rows[7][2], rows[8][2], 'name collision membership is independent of JSON key order');
+  assert.notEqual(rows[0][2], rows[7][2], 'ambiguity must invalidate a formerly confirmed reading');
+});
+
+test('analysis rechecks retained ownership against the same company catalog it shows', () => {
+  const artifact = catalog({ structured: true, generatedAt: '2025-01-01T00:00:00Z' });
+  const stocks = universe.stocks;
+  const collision = [...stocks, { market: 'KR', ticker: '900004', name: stocks[1].name }];
+  const renamed = stocks.map(row => row.ticker === '900002' ? { ...row, name: '다른 합성 법인' } : row);
+  const cases = [stocks, collision, [...collision].reverse(), renamed, stocks.filter(row => row.ticker !== '900002')];
+  const result = spawnSync('python3', ['-B', '-c', [
+    'import json,sys',
+    'sys.path.insert(0,"vercel-api/api")',
+    'from portfolio_core.portfolio_engine import analyze_portfolio',
+    'artifact,cases=json.load(sys.stdin)',
+    'for stocks in cases:',
+    '    docs={"member_map_auto_evidence.json":artifact,"universe_search.json":{"stocks":stocks}}',
+    '    out=analyze_portfolio([{"ticker":"900001","market":"KR"},{"ticker":"900002","market":"KR"}],docs)',
+    '    row=out["automatic_evidence"]["relationships"][0]',
+    '    party=next((c["name"] for c in out["companies"] if c["id"]=="KR:900002"),None)',
+    '    print(json.dumps([party,row["status"],row["decision_reason"],row["revision"]]))',
+  ].join('\n')], { cwd: path.resolve(__dirname, '..'), input: JSON.stringify([artifact, cases]), encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  const [confirmed, ambiguous, reordered, changed, removed] = result.stdout.trim().split('\n').map(JSON.parse);
+  assert.deepEqual(confirmed.slice(0, 3), [stocks[1].name, 'accepted_reported', 'bound-source-row']);
+  assert.deepEqual(ambiguous.slice(0, 3), [stocks[1].name, 'accepted_candidate', 'current-catalog-identity-mismatch']);
+  assert.deepEqual(reordered, ambiguous);
+  assert.deepEqual(changed.slice(0, 3), ['다른 합성 법인', 'accepted_candidate', 'current-catalog-identity-mismatch']);
+  assert.deepEqual(removed.slice(1, 3), ['accepted_candidate', 'current-catalog-identity-mismatch']);
+  assert.notEqual(confirmed[3], ambiguous[3]);
+  assert.notEqual(confirmed[3], changed[3]);
 });

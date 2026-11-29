@@ -257,8 +257,8 @@ def run_daily() -> bool:
 
     # 🚨 갭 채움 — fsc_daily_prices 와 동일 정책 (2026-08-09).
     #   latest 하루만 당기면 건너뛴 날의 지수 포인트가 영구히 빈다.
-    days = _candidate_days(cur, latest)
     full = _candidate_days(cur, latest, max_days=10 ** 6)
+    days = full[-_MAX_GAP_DAYS:]
     if len(full) > len(days):
         print(f"[fsc_index] 갭 {len(full)}일 > 상한 {_MAX_GAP_DAYS}일 — "
               f"{full[0]}~{days[0]} 구간은 `--mode backfill` 필요", file=sys.stderr)

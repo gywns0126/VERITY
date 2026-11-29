@@ -3,7 +3,7 @@
 // 되돌리지 말 것: fetchOperator("moderation_portfolio")=태생 봉인 자산(private bucket, 공개 fallback 없음).
 //   🚨 RULE 7: 산출=가설 라벨 · 승률류 없음(구성 규율 표시) · brain 미투입 명시. 외곽선 0.
 import { useEffect, useState } from "react"
-import { useDark, palette, cardStyle, FONT, NUM, type Palette } from "@/lib/theme"
+import { useDark, palette, cardStyle, FONT, NUM } from "@/lib/theme"
 import { fetchOperator } from "@/lib/api"
 
 type Excluded = { ticker: string; name: string; reason: string }

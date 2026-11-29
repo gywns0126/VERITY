@@ -23,11 +23,11 @@ class InvalidDocument(ValueError):
     pass
 
 
-def _object(value, allowed, required, where):
+def _object(value, required, where, *, optional=()):
     if not isinstance(value, dict):
         raise InvalidDocument(f"{where}_must_be_object")
     keys = set(value)
-    if keys - allowed or required - keys:
+    if not required <= keys or keys.difference(required, optional):
         raise InvalidDocument(f"{where}_fields_invalid")
 
 
@@ -66,15 +66,14 @@ def document_storage_bytes(value):
 
 def validate_document(document):
     """Validate and return a JSON-serializable document; never accepts owner IDs."""
-    _object(document, {"layouts"}, {"layouts"}, "document")
+    _object(document, {"layouts"}, "document")
     layouts = document["layouts"]
     if not isinstance(layouts, list) or len(layouts) > MAX_LAYOUTS:
         raise InvalidDocument("layouts_limit")
 
     seen_keys = set()
     for layout in layouts:
-        _object(layout, {"map_key", "positions", "notes", "marks", "origins"},
-                {"map_key", "positions", "notes", "marks"}, "layout")
+        _object(layout, {"map_key", "positions", "notes", "marks"}, "layout", optional={"origins"})
         key = layout["map_key"]
         if not isinstance(key, str) or not _MAP_KEY.fullmatch(key) or key in seen_keys:
             raise InvalidDocument("map_key_invalid")
@@ -83,36 +82,34 @@ def validate_document(document):
         positions = layout["positions"]
         if not isinstance(positions, list) or len(positions) > MAX_POSITIONS:
             raise InvalidDocument("positions_limit")
-        position_ids = set()
+        positions_by_id = {}
         for position in positions:
-            _object(position, {"node_id", "x", "y"}, {"node_id", "x", "y"}, "position")
+            _object(position, {"node_id", "x", "y"}, "position")
             node_id = position["node_id"]
             _identifier(node_id, "node_id")
-            if node_id in position_ids:
+            if node_id in positions_by_id:
                 raise InvalidDocument("position_duplicate")
-            position_ids.add(node_id)
             _coordinate(position["x"], "x")
             _coordinate(position["y"], "y")
+            positions_by_id[node_id] = position
 
         # Origins are optional for legacy clients. Bind each origin to the exact
         # raw delta it describes so stale metadata cannot mask a later drag.
         origins = layout.get("origins", [])
         if not isinstance(origins, list) or len(origins) > MAX_POSITIONS:
             raise InvalidDocument("origins_limit")
-        by_id = {p["node_id"]: p for p in positions}
         origin_ids = set()
         for origin in origins:
-            fields = {"node_id", "x", "y", "dx", "dy"}
-            _object(origin, fields, fields, "origin")
+            _object(origin, {"node_id", "x", "y", "dx", "dy"}, "origin")
             node_id = origin["node_id"]
             _identifier(node_id, "origin_node_id")
-            if node_id in origin_ids or node_id not in by_id:
+            if node_id in origin_ids or node_id not in positions_by_id:
                 raise InvalidDocument("origin_reference_invalid")
             origin_ids.add(node_id)
             for coordinate in ("x", "y", "dx", "dy"):
                 _coordinate(origin[coordinate], "origin_" + coordinate)
-            if (origin["dx"] != by_id[node_id]["x"] or
-                    origin["dy"] != by_id[node_id]["y"]):
+            position = positions_by_id[node_id]
+            if origin["dx"] != position["x"] or origin["dy"] != position["y"]:
                 raise InvalidDocument("origin_delta_mismatch")
 
         notes = layout["notes"]
@@ -120,8 +117,7 @@ def validate_document(document):
             raise InvalidDocument("notes_limit")
         note_ids = set()
         for note in notes:
-            _object(note, {"note_id", "anchor", "x", "y", "text", "done"},
-                    {"note_id", "anchor", "x", "y", "text", "done"}, "note")
+            _object(note, {"note_id", "anchor", "x", "y", "text", "done"}, "note")
             note_id = note["note_id"]
             _identifier(note_id, "note_id")
             if note_id in note_ids:
@@ -129,7 +125,7 @@ def validate_document(document):
             note_ids.add(note_id)
             anchor = note["anchor"]
             if anchor is not None:
-                _object(anchor, {"kind", "id"}, {"kind", "id"}, "anchor")
+                _object(anchor, {"kind", "id"}, "anchor")
                 if anchor["kind"] not in ("node", "edge"):
                     raise InvalidDocument("anchor_kind_invalid")
                 _identifier(anchor["id"], "anchor_id")
@@ -146,8 +142,7 @@ def validate_document(document):
             raise InvalidDocument("marks_limit")
         for item_id, mark in marks.items():
             _identifier(item_id, "mark_id")
-            _object(mark, {"read_revision", "important", "disposition"},
-                    {"read_revision", "important", "disposition"}, "mark")
+            _object(mark, {"read_revision", "important", "disposition"}, "mark")
             read_revision = mark["read_revision"]
             if (read_revision is not None and
                     (isinstance(read_revision, bool) or not isinstance(read_revision, int)

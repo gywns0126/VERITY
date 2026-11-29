@@ -320,8 +320,10 @@ def test_source_maintenance_stops_before_later_documents_without_spending_ledger
         assert after == baseline
         return {"applied": False}
 
+    source_files = {"member_map_auto_evidence.json": baseline, "dart_business_overview.json": {},
+                    "universe_search.json": {}}
     helper = types.SimpleNamespace(
-        _read_regular_json=lambda _path: baseline,
+        _read_regular_json=lambda path, **_kwargs: source_files[path.name],
         _validate_capture_fields=lambda _before, _after: None,
         project_public_sources=lambda _sources: {"companies": []},
         add_public_company_names=lambda _sources, companies: companies,
@@ -337,7 +339,6 @@ def test_source_maintenance_stops_before_later_documents_without_spending_ledger
 
     monkeypatch.setenv("DART_API_KEY", "test-key-never-logged")
     monkeypatch.setattr(module, "_load_capture_module", lambda: helper)
-    monkeypatch.setattr(module, "_read_json", lambda *_args, **_kwargs: {})
     monkeypatch.setattr(module, "_read_attempt_ledger", lambda _source: (ledger, b"prior"))
     monkeypatch.setattr(module, "select_candidates", lambda *_args, **_kwargs: (selected, selection))
     monkeypatch.setattr(module, "_fetch_archive", maintenance)

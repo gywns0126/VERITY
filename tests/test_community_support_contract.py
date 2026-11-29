@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+from unittest.mock import Mock, patch
 from pathlib import Path
 import sys
 import types
@@ -20,13 +21,12 @@ def _load_support():
     fake.select = lambda *_args, **_kwargs: []
     fake.insert = lambda _table, data, **_kwargs: {"id": "s1", **data}
     fake.delete = lambda *_args, **_kwargs: None
-    api_pkg = sys.modules.setdefault("api", types.ModuleType("api"))
-    setattr(api_pkg, "supabase_client", fake)
-    sys.modules["api.supabase_client"] = fake
+    import api
     spec = importlib.util.spec_from_file_location("community_support_api", API)
     module = importlib.util.module_from_spec(spec)
     assert spec and spec.loader
-    spec.loader.exec_module(module)
+    with patch.object(api, "supabase_client", fake, create=True), patch.dict(sys.modules, {"api.supabase_client": fake}):
+        spec.loader.exec_module(module)
     return module
 
 
@@ -93,3 +93,40 @@ def test_framer_surfaces_declare_three_main_tabs_and_both_support_consumers():
     assert "/api/support" in community
     assert "/api/thesis" in community
     assert "/api/support?admin=1" in admin
+
+
+def test_admin_update_requires_an_affected_row_before_logging_success(monkeypatch):
+    support = _load_support()
+    request = types.SimpleNamespace(path="/api/support?admin=1", headers={})
+    actor = {"id": "moderator-id"}
+    monkeypatch.setattr(support, "_admin_identity", lambda _token: actor)
+    monkeypatch.setattr(support, "_service_ready", lambda: True)
+    monkeypatch.setattr(support, "_body", lambda _request: {"id": "item-id", "action": "close"})
+    monkeypatch.setattr(support, "_json", lambda _request, body, status=200: (status, body))
+    audit = Mock()
+    response = Mock()
+    update = Mock(return_value=response)
+    monkeypatch.setattr(support, "_audit", audit)
+    monkeypatch.setattr(support.requests, "patch", update)
+
+    response.json.return_value = []
+    status, body = support.handler.do_POST(request)
+    assert status == 404 and set(body) == {"error"} and "item-id" not in body["error"]
+    audit.assert_not_called()
+    update.assert_called_once()
+    assert update.call_args.kwargs["headers"]["Prefer"] == "return=representation"
+    assert update.call_args.kwargs["params"]["id"] == "eq.item-id"
+    assert not {"user_id", "answered_by"} & set(update.call_args.kwargs["params"]["select"].split(","))
+
+    response.json.return_value = {}
+    status, body = support.handler.do_POST(request)
+    assert status == 500 and set(body) == {"error"}
+    audit.assert_not_called()
+
+    update.reset_mock()
+    response.json.return_value = [{"id": "item-id", "status": "closed", "hidden": False,
+                                   "user_id": "author-id", "answered_by": "moderator-id"}]
+    status, body = support.handler.do_POST(request)
+    assert status == 200 and body == {"id": "item-id", "status": "closed", "hidden": False}
+    update.assert_called_once()
+    audit.assert_called_once_with(actor, "support_close", "item-id", {"fields": ["status"]})

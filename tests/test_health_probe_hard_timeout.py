@@ -26,7 +26,7 @@ def _slow(seconds):
 def test_slow_probe_does_not_starve_others():
     """느린 프로브 1개가 나머지를 밀어내지 않아야 함 (동시 실행)."""
     specs = [
-        ("slow", "Slow", _slow(5)),
+        *((f"slow{i}", "Slow", _slow(5)) for i in range(4)),
         ("a", "A", _fast()),
         ("b", "B", _fast()),
         ("c", "C", _fast()),
@@ -35,7 +35,8 @@ def test_slow_probe_does_not_starve_others():
     res = health._probe_all(specs, probe_timeout=1)
     elapsed = time.monotonic() - t0
 
-    assert res["slow"]["status"] == "timeout"
+    for i in range(4):
+        assert res[f"slow{i}"]["status"] == "timeout"
     # 순차였다면 slow 뒤의 a/b/c 가 전부 skip 됐을 자리
     for k in ("a", "b", "c"):
         assert res[k]["status"] == "ok", res[k]
@@ -64,7 +65,7 @@ def test_deadline_still_skips_remaining():
         probe_timeout=5,
         deadline_ts=time.time() - 1,
     )
-    assert all(v["status"] == "skipped" for v in res.values())
+    assert {key: item["status"] for key, item in res.items()} == {"a": "skipped", "b": "skipped"}
     assert hits == []
 
 

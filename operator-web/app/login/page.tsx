@@ -1,6 +1,5 @@
 "use client"
-// /login — 로그인 전용 페이지 (PM 결함 #6: 메인과 로그인 동거 금지). 구글 온리 +
-// 비상 세션복구(접힘). 인증되면 즉시 / 로. 메인(/)은 미인증 시 여기로 리다이렉트.
+// Google 로그인 후 세션을 저장하고 터미널로 돌아간다.
 import { useEffect, useState } from "react"
 import { useDark, palette, cardStyle, FONT } from "@/lib/theme"
 import { isAuthed } from "@/lib/auth"

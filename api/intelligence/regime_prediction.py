@@ -39,6 +39,7 @@ from datetime import timedelta
 from typing import Any, Dict, List, Optional, Tuple
 
 from api.config import DATA_DIR, now_kst
+from api.intelligence.scoring_trail import read_trail, rewrite_trail
 from api.metadata import prediction_trail as PT
 
 # regime forward trail (물리 분리). prediction_scoring(production/shadow/ML) 무오염.
@@ -218,37 +219,6 @@ def log_regime_prediction(
 # ── 4. 채점: 실현 시장 수익률 (실제 — 순환 antidote) ────────────────────────
 
 
-def _read_trail(path: str) -> List[Dict[str, Any]]:
-    if not os.path.exists(path):
-        return []
-    out: List[Dict[str, Any]] = []
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                out.append(json.loads(line))
-            except json.JSONDecodeError:
-                continue
-    return out
-
-
-def _rewrite_trail(path: str, entries: List[Dict[str, Any]]) -> None:
-    import tempfile
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), suffix=".tmp")
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            for e in entries:
-                f.write(json.dumps(e, ensure_ascii=False) + "\n")
-        os.replace(tmp, path)
-    except Exception:
-        if os.path.exists(tmp):
-            os.unlink(tmp)
-        raise
-
-
 def _index_level_from_snapshot(snap: Dict[str, Any], index: str) -> Optional[float]:
     """snapshot 에서 지수 절대 레벨 추출. _INDEX_PATHS 경로 (graceful None)."""
     pth = _INDEX_PATHS.get(index)
@@ -312,7 +282,7 @@ def score_regime_predictions(
     trail_path = trail_path or REGIME_PATH
     ic_history_path = ic_history_path or REGIME_IC_HISTORY_PATH
 
-    entries = _read_trail(trail_path)
+    entries = read_trail(trail_path)
     if not entries:
         return {"scored": 0, "pending": 0, "unscoreable": 0, "groups": 0, "note": "trail 비어있음"}
 
@@ -375,7 +345,7 @@ def score_regime_predictions(
         newly_scored += 1
 
     if newly_scored or unscoreable:
-        _rewrite_trail(trail_path, entries)
+        rewrite_trail(trail_path, entries)
 
     groups = _aggregate_timeseries(entries)
     # 2026-07-20 감사 P1: 신규 채점 0 이어도 매 run 집계 재append 되던 결함(byte-identical 중복) —

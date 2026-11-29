@@ -189,14 +189,14 @@ class handler(BaseHTTPRequestHandler):
                 400,
             )
 
-        payload = {
-            "ticker": ticker,
-            "name": str(body.get("name", "")),
-            "market": market,
-            "shares": shares,
-            "avg_cost": avg_cost,
-            "memo": str(body.get("memo", "")),
-        }
+        # Leave omitted columns out of PATCH so concurrent edits to them survive.
+        updates = {"shares": shares, "avg_cost": avg_cost}
+        if "name" in body:
+            updates["name"] = str(body["name"])
+        if "market" in body:
+            updates["market"] = market
+        if "memo" in body:
+            updates["memo"] = str(body["memo"])
         try:
             # upsert — 동일 (user_id, ticker) 있으면 갱신, 없으면 삽입
             existing = sb.select("user_holdings", {
@@ -205,9 +205,16 @@ class handler(BaseHTTPRequestHandler):
             }, user_jwt=jwt)
             if existing:
                 rows = sb.update("user_holdings", {"id": existing[0]["id"], "user_id": user_id},
-                                 payload, user_jwt=jwt)
+                                 updates, user_jwt=jwt)
                 return _json_response(self, rows[0] if rows else {}, 200)
-            payload["user_id"] = user_id  # 서버 검증 user_id 만
+            payload = {
+                "user_id": user_id,  # 서버 검증 user_id 만
+                "ticker": ticker,
+                "name": "",
+                "market": market,
+                "memo": "",
+                **updates,
+            }
             row = sb.insert("user_holdings", payload, user_jwt=jwt)
             _json_response(self, row, 201)
         except Exception as e:

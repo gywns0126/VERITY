@@ -860,3 +860,68 @@ test("balance: HTTP 403 broker configuration diagnosis survives to the UI withou
     assert.equal(calls, 1)
     cleanup()
 })
+
+test("candles keep valid flat and zero-volume bars and omit missing or impossible prices", () => {
+    const { priceCandles } = load("lib/chartCandles.ts")
+    const bar = { date: "20261125", open: "100", high: "101", low: "99", close: "100", volume: 0 }
+    const result = priceCandles([
+        bar, { ...bar, close: "" }, { ...bar, close: null }, { ...bar, high: Infinity },
+        { ...bar, high: 99.5 }, { ...bar, low: "NaN" }, { ...bar, close: true },
+        { ...bar, volume: -1 }, { ...bar, time: "10:00", open: 100, high: 100, low: 100, close: 100 },
+    ])
+    assert.deepEqual(Array.from(result, r => [r.t, r.o, r.h, r.l, r.c, r.v]), [
+        ["11.25", 100, 101, 99, 100, 0], ["10:00", 100, 100, 100, 100, 0],
+    ])
+})
+
+const hudHolding = { ticker: "000001", quantity: 2, buy_price: 100 }
+const otherHudHolding = { ticker: "000002", quantity: 1, buy_price: 50 }
+const hudCases = [
+    ["live gains and losses use matching costs", [{ ...hudHolding, current_price: 105 }, otherHudHolding],
+        { "000001": { price: 120 }, "000002": { price: 45 } }, "+35원 (+14.00%)", "", 30],
+    ["all prices missing", [hudHolding, otherHudHolding], {}, "—", ""],
+    ["only covered costs enter the denominator", [hudHolding, otherHudHolding, { ...otherHudHolding, ticker: "MSFT" }],
+        { "000001": { price: 120 } }, "+40원 (+20.00%)", "1/2"],
+    ["stored price when live is absent", [{ ...hudHolding, current_price: 90 }], {}, "-20원 (-10.00%)", ""],
+    ["zero live price falls back to stored", [{ ...hudHolding, current_price: 90 }],
+        { "000001": { price: 0 } }, "-20원 (-10.00%)", ""],
+    ["both prices zero", [{ ...hudHolding, current_price: 0 }], { "000001": { price: 0 } }, "—", ""],
+    ["valid live price with zero stored price", [{ ...hudHolding, current_price: 0 }],
+        { "000001": { price: 100 } }, "+0원 (+0.00%)", ""],
+    ["nonfinite live and invalid stored prices", [{ ...hudHolding, current_price: -1 }],
+        { "000001": { price: Infinity } }, "—", ""],
+    ["missing cost excluded from both sums", [hudHolding, { ...otherHudHolding, buy_price: 0 }],
+        { "000001": { price: 120 }, "000002": { price: 45 } }, "+40원 (+20.00%)", "1/2"],
+    ["valid loss still updates total alongside an invalid quote", [
+        { ...hudHolding, current_price: 100 }, { ...otherHudHolding, current_price: 50 },
+    ], { "000001": { price: 90 }, "000002": { price: Infinity } }, "-20원 (-8.00%)", "", -20],
+]
+
+for (const invalid of [0, -1, NaN, Infinity]) {
+    hudCases.push(
+        [`invalid live price ${invalid} with stored price`, [{ ...hudHolding, current_price: 90 }],
+            { "000001": { price: invalid } }, "-20원 (-10.00%)", ""],
+        [`invalid stored price ${invalid} with live price`, [{ ...hudHolding, current_price: invalid }],
+            { "000001": { price: 120 } }, "+40원 (+20.00%)", ""],
+        [`invalid quantity ${invalid}`, [{ ...hudHolding, quantity: invalid, current_price: 90 }],
+            { "000001": { price: 120 } }, "—", ""],
+    )
+}
+
+for (const [name, holdings, q, expected, coverage, expectedDelta = 0] of hudCases) {
+    test(`AccountHud pricing: ${name}`, () => {
+        const Hud = load("app/components/AccountHud.tsx", {
+            "@/lib/theme": theme,
+            "@/lib/quotes": { useQuotes: () => ({ q, asof: "" }) },
+        }).default
+        const vams = { holdings, total_asset: 10_000, total_return_pct: 1.25 }
+        const html = renderToStaticMarkup(appRequire("react").createElement(Hud, { vams, status: "ok" }))
+        const total = html.match(/총평가 자산[^<]*<span[^>]*>[^<]*<\/span><\/span><span[^>]*>([^<]*)<\/span>/)
+        assert.equal(total?.[1], (vams.total_asset + expectedDelta).toLocaleString() + "원")
+        assert.match(html, /누적 수익률<\/span><span[^>]*>\+1\.25%<\/span>/)
+        const stat = html.match(/>(KR 보유손익[^<]*)<\/span><span[^>]*>([^<]*)<\/span>/)
+        assert.ok(stat, "KR profit statistic rendered")
+        assert.equal(stat[2], expected)
+        assert.equal(stat[1].match(/\d+\/\d+/)?.[0] || "", coverage)
+    })
+}

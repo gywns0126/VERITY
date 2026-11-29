@@ -110,6 +110,29 @@ def _extract_text(pdf_path: str) -> str:
     return full
 
 
+def test_daily_admin_pdf_buy_section_respects_final_recommendation(tmp_path):
+    from api.reports.daily_admin_pdf import VerityPDF, _render_chap4_stocks
+
+    recs = [
+        {"ticker": "YES", "name": "Confirmed", "recommendation": "BUY",
+         "verity_brain": {"grade": "STRONG_BUY", "brain_score": 70}},
+        {"ticker": "NO", "name": "Demoted", "recommendation": "WATCH",
+         "verity_brain": {"grade": "BUY", "brain_score": 65}},
+        {"ticker": "OLD", "name": "Legacy", "verity_brain": {"grade": "BUY"}},
+    ]
+    pdf = VerityPDF()
+    _render_chap4_stocks(pdf, {"recommendations": recs}, validated=True)
+    path = tmp_path / "stock-chapter.pdf"
+    pdf.output(path)
+    text = _extract_text(str(path))
+
+    assert "Confirmed (YES)" in text and "Legacy (OLD)" in text
+    assert "Demoted" not in text
+    header = next(line for line in text.splitlines() if "Confirmed (YES)" in line)
+    assert pdf.GRADE_LABELS["BUY"] in header
+    assert pdf.GRADE_LABELS["STRONG_BUY"] not in header
+
+
 def test_daily_admin_v2_methodology_chapter_rendered(portfolio, tmp_path, monkeypatch):
     """daily_admin v2 PDF 에 methodology chapter (B1~B6 + V1~V5 + KIS) 박힘."""
     monkeypatch.chdir(tmp_path)

@@ -4,15 +4,17 @@
   - nasdaqlisted.txt — NASDAQ 상장
   - otherlisted.txt — NYSE / NYSE American / NYSE Arca / BATS / IEX
 
-기존 search.py US_STOCKS 73개의 name_kr 한글명은 ticker 매칭으로 보존.
+검색 API가 사용하는 기존 JSON의 한글명(name_kr)은 종목코드로 매칭해 보존한다.
 """
 import json
-import os
 import re
 import urllib.request
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 NASDAQ_URL = "https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt"
 OTHER_URL = "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt"
+CATALOG_PATH = Path(__file__).resolve().parents[1] / "data" / "us_stocks.json"
 
 EXCHANGE_MAP = {
     "N": "NYSE",
@@ -92,28 +94,41 @@ def parse_other(lines: list[str]) -> list[dict]:
     return out
 
 
-def load_existing_korean_names() -> dict:
-    """search.py 의 US_STOCKS 에서 ticker → name_kr 추출 (한글명 보존용)."""
-    search_py = os.path.join(os.path.dirname(__file__), "..", "api", "search.py")
-    if not os.path.exists(search_py):
+def load_existing_korean_names() -> dict[str, str]:
+    """Load the aliases from the catalog used by the search API."""
+    try:
+        with CATALOG_PATH.open(encoding="utf-8") as f:
+            catalog = json.load(f)
+    except FileNotFoundError:
         return {}
-    with open(search_py, "r", encoding="utf-8") as f:
-        text = f.read()
-    pattern = re.compile(r'\{"ticker":\s*"([^"]+)",\s*"name":\s*"[^"]*",\s*"name_kr":\s*"([^"]*)"')
-    return dict(pattern.findall(text))
+    if not isinstance(catalog, list):
+        raise ValueError("Existing US stock catalog must be a list")
+
+    aliases = {}
+    for row in catalog:
+        if not isinstance(row, dict):
+            continue
+        ticker, name = row.get("ticker"), row.get("name_kr")
+        if isinstance(ticker, str) and ticker and isinstance(name, str) and name.strip():
+            aliases[ticker] = name
+    return aliases
 
 
 def main() -> None:
     print("Fetching NASDAQ listed...")
     nasdaq = parse_nasdaq(fetch(NASDAQ_URL))
+    if not nasdaq:
+        raise ValueError("NASDAQ listing is empty; existing catalog was not replaced")
     print(f"  → {len(nasdaq)} entries")
 
     print("Fetching other listed (NYSE/American/Arca/BATS/IEX)...")
     other = parse_other(fetch(OTHER_URL))
+    if not other:
+        raise ValueError("Other exchange listing is empty; existing catalog was not replaced")
     print(f"  → {len(other)} entries")
 
     kr_map = load_existing_korean_names()
-    print(f"Preserving {len(kr_map)} Korean names from existing US_STOCKS")
+    print(f"Preserving {len(kr_map)} Korean names from existing catalog")
 
     seen = set()
     merged = []
@@ -128,14 +143,16 @@ def main() -> None:
 
     merged.sort(key=lambda e: e["ticker"])
 
-    out_path = os.path.join(os.path.dirname(__file__), "..", "data", "us_stocks.json")
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(merged, f, ensure_ascii=False, indent=1)
-    print(f"저장 완료: {len(merged)}개 → {out_path}")
+    with TemporaryDirectory(dir=CATALOG_PATH.parent) as temp_dir:
+        staged = Path(temp_dir) / CATALOG_PATH.name
+        with staged.open("w", encoding="utf-8") as f:
+            json.dump(merged, f, ensure_ascii=False, indent=1)
+        staged.replace(CATALOG_PATH)
+    print(f"저장 완료: {len(merged)}개 → {CATALOG_PATH}")
 
     missing = [t for t in kr_map if t not in seen]
     if missing:
-        print(f"기존 73 중 매칭 안 된 ticker {len(missing)}: {missing}")
+        print(f"기존 별칭 중 매칭 안 된 ticker {len(missing)}: {missing}")
 
     ionq = [e for e in merged if e["ticker"] == "IONQ"]
     print(f"IONQ sanity: {ionq[0] if ionq else 'NOT FOUND'}")

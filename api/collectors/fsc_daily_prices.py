@@ -462,8 +462,8 @@ def run_daily() -> bool:
     #   옛 동작: 하루 3슬롯이 전부 실패한 날 → 다음 날 run 이 latest 만 당겨서 그날 캔들이 소실.
     #   신선도 보드는 최신 as_of 만 보므로 이 구멍을 영원히 못 잡는다(52주 고저·거래일 수 오염).
     #   러너 IP 간헐 차단(실패율 23%)에 대한 진짜 대응 = "매번 성공" 이 아니라 "가끔 성공해도 복구".
-    days = _candidate_days(cur, latest)
     full = _candidate_days(cur, latest, max_days=10 ** 6)
+    days = full[-_MAX_GAP_DAYS:]
     if len(full) > len(days):  # 상한 초과분은 조용히 버리지 않는다
         print(f"[fsc_daily_prices] 갭 {len(full)}일 > 상한 {_MAX_GAP_DAYS}일 — "
               f"{full[0]}~{days[0]} 구간은 `--mode backfill` 필요", file=sys.stderr)

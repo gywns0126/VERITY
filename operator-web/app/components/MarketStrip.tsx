@@ -49,6 +49,31 @@ function Spark({ data, color }: { data: number[]; color: string }) {
     )
 }
 
+// 카드 = 세로 스택: 이름 / 값·등락 / 전폭 그래프. 클릭 = 상세 차트.
+function Card({ c, name, tag, value, cp, spark, flashKey, dir, onOpen }: { c: Palette; name: string; tag?: string; value: string; cp: number | null; spark?: number[]; flashKey?: string; dir?: string; onOpen: () => void }) {
+    const col = cp == null ? c.faint : cp > 0 ? c.up : cp < 0 ? c.down : c.faint
+    const sign = cp != null && cp > 0 ? "+" : ""
+    return (
+        <div
+            onClick={onOpen}
+            style={{ background: c.card, borderRadius: 12, boxShadow: "0 1px 3px rgba(0,0,0,0.05)", padding: "9px 12px 7px", display: "flex", flexDirection: "column", gap: 3, minWidth: 0, cursor: "pointer" }}
+        >
+            <div style={{ fontSize: 10.5, fontWeight: 700, color: c.sub, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                {name}{tag ? <span style={{ color: c.faint, fontWeight: 500 }}> {tag}</span> : null}
+            </div>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 6, whiteSpace: "nowrap" }}>
+                <span key={flashKey} className={dir ? `af-flash-${dir}` : undefined} style={{ fontSize: 14, fontWeight: 800, color: c.ink, ...NUM, whiteSpace: "nowrap" }}>
+                    {value}
+                </span>
+                <span style={{ fontSize: 10.5, fontWeight: 700, color: col, ...NUM, whiteSpace: "nowrap", flexShrink: 0 }}>
+                    {cp != null ? `${sign}${cp.toFixed(2)}%` : ""}
+                </span>
+            </div>
+            {spark && spark.length > 1 ? <Spark data={spark} color={col} /> : <div style={{ height: 26 }} />}
+        </div>
+    )
+}
+
 export default function MarketStrip({ explain }: { explain?: MarketExplain }) {
     const dark = useDark()
     const c = palette(dark)
@@ -99,31 +124,6 @@ export default function MarketStrip({ explain }: { explain?: MarketExplain }) {
         })
     })
 
-    // 카드 = 세로 스택: 이름 / 값·등락 / 전폭 그래프. 클릭 = 상세 차트.
-    function Card({ name, tag, value, cp, spark, flashKey, dir, onOpen }: { name: string; tag?: string; value: string; cp: number | null; spark?: number[]; flashKey?: string; dir?: string; onOpen: () => void }) {
-        const col = cp == null ? c.faint : cp > 0 ? c.up : cp < 0 ? c.down : c.faint
-        const sign = cp != null && cp > 0 ? "+" : ""
-        return (
-            <div
-                onClick={onOpen}
-                style={{ background: c.card, borderRadius: 12, boxShadow: "0 1px 3px rgba(0,0,0,0.05)", padding: "9px 12px 7px", display: "flex", flexDirection: "column", gap: 3, minWidth: 0, cursor: "pointer" }}
-            >
-                <div style={{ fontSize: 10.5, fontWeight: 700, color: c.sub, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                    {name}{tag ? <span style={{ color: c.faint, fontWeight: 500 }}> {tag}</span> : null}
-                </div>
-                <div style={{ display: "flex", alignItems: "baseline", gap: 6, whiteSpace: "nowrap" }}>
-                    <span key={flashKey} className={dir ? `af-flash-${dir}` : undefined} style={{ fontSize: 14, fontWeight: 800, color: c.ink, ...NUM, whiteSpace: "nowrap" }}>
-                        {value}
-                    </span>
-                    <span style={{ fontSize: 10.5, fontWeight: 700, color: col, ...NUM, whiteSpace: "nowrap", flexShrink: 0 }}>
-                        {cp != null ? `${sign}${cp.toFixed(2)}%` : ""}
-                    </span>
-                </div>
-                {spark && spark.length > 1 ? <Spark data={spark} color={col} /> : <div style={{ height: 26 }} />}
-            </div>
-        )
-    }
-
     function idx(k: string, name: string, unit?: string) {
         const n = m[k] || {}
         // KR 지수 = Railway 실시간 우선 (KIS 10초), 실패/0 = 스냅샷 폴백
@@ -138,6 +138,7 @@ export default function MarketStrip({ explain }: { explain?: MarketExplain }) {
         return (
             <Card
                 key={k}
+                c={c}
                 name={name}
                 tag={liveOk ? "실시간" : undefined}
                 value={v != null ? v.toLocaleString(undefined, { maximumFractionDigits: 2 }) + (unit || "") : "—"}
@@ -173,6 +174,7 @@ export default function MarketStrip({ explain }: { explain?: MarketExplain }) {
                     return (
                         <Card
                             key={row.symbol}
+                            c={c}
                             name={name}
                             tag="실시간"
                             value={isFinite(px) ? "$" + px.toLocaleString(undefined, { maximumFractionDigits: px >= 1000 ? 0 : 2 }) : "—"}

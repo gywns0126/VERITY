@@ -8,9 +8,10 @@
 //   · 로그/선형 축 토글 · 마지막 봉 강조 · 반응형(ResizeObserver)
 // 외곽선 0 · 상승 빨강/하락 파랑(국내 관례).
 import { useEffect, useMemo, useRef, useState } from "react"
-import { useDark, palette, FONT, NUM, type Palette } from "@/lib/theme"
+import { useDark, palette, FONT, NUM } from "@/lib/theme"
 
-export type Candle = { t: string; o: number; h: number; l: number; c: number; v: number }
+import type { Candle } from "../../lib/chartCandles"
+export type { Candle } from "../../lib/chartCandles"
 
 const RANGES: Array<{ k: string; label: string; n: number }> = [
     { k: "1m", label: "1개월", n: 22 },

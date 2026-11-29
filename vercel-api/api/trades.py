@@ -130,7 +130,7 @@ def _valid_date(s: str) -> bool:
 
 
 def _compute_summary(trades: list) -> dict:
-    """종목별 시간순 이동평균으로 실현손익 계산 (사실 계산, RULE 7).
+    """시장·종목별 시간순 이동평균으로 실현손익 계산 (사실 계산, RULE 7).
 
     매수: 수량·원가 누적 → 평단 = 누적원가 / 누적수량.
     매도: 실현손익 += (매도가 − 평단) × 매도수량, 잔량·원가 비례 차감.
@@ -139,23 +139,21 @@ def _compute_summary(trades: list) -> dict:
     def _key(t):
         return (str(t.get("traded_at") or ""), str(t.get("created_at") or ""))
 
-    by_ticker: dict = defaultdict(list)
+    by_asset: dict = defaultdict(list)
     for t in trades:
-        by_ticker[t.get("ticker")].append(t)
+        by_asset[(t.get("market") or "kr", t.get("ticker"))].append(t)
 
     rows = []
-    total_realized = 0.0
+    realized_by_market = defaultdict(float)
     unmatched_sell = 0.0
-    for ticker, ts in by_ticker.items():
+    for (market, ticker), ts in by_asset.items():
         ts_sorted = sorted(ts, key=_key)
         qty = 0.0          # 보유 잔량
         cost = 0.0         # 잔량의 원가 총액
         realized = 0.0
         name = ""
-        market = "kr"
         for t in ts_sorted:
             name = t.get("name") or name
-            market = t.get("market") or market
             shares = _num(t.get("shares"), 0) or 0.0
             price = _num(t.get("price"), 0) or 0.0
             if shares <= 0:
@@ -181,13 +179,15 @@ def _compute_summary(trades: list) -> dict:
             "open_shares": round(qty, 6),
             "open_avg_cost": round(avg_open, 4),
         })
-        total_realized += realized
+        realized_by_market[market] += realized
 
     rows.sort(key=lambda r: r["realized_pnl"], reverse=True)
     totals = {currency: round(sum(r["realized_pnl"] for r in rows if ("USD" if r["market"] == "us" else "KRW") == currency), 2)
               for currency in ("KRW", "USD")}
-    mixed = len({r["market"] for r in rows}) > 1
-    return {"by_ticker": rows, "total_realized_pnl": None if mixed else round(total_realized, 2),
+    total_realized = (
+        None if len(realized_by_market) > 1 else round(sum(realized_by_market.values(), 0.0), 2)
+    )
+    return {"by_ticker": rows, "total_realized_pnl": total_realized,
             "realized_by_currency": totals, "unmatched_sell_shares": round(unmatched_sell, 6)}
 
 
