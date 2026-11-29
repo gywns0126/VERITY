@@ -25,7 +25,7 @@ from api.intelligence.portfolio_business_judgment import (
 
 MAX_PROBES = 40
 _STOP = {"error", "missing-key", "budget-ledger-unavailable", "result-store-unavailable",
-         "disabled", "budget-exhausted"}
+         "disabled", "budget-exhausted", "budget-month-unverified"}
 _ERROR_TYPES = {"HTTPError", "URLError", "TimeoutError", "SSLError", "ValueError",
                 "JSONDecodeError", "KeyError", "TypeError", "OSError"}
 _ERROR_REASONS = {"response-incomplete", "response-too-large", "usage-invalid",
@@ -244,7 +244,7 @@ def main():
                    review="AI proposals only; no model can authorize its own acceptance")
     print(json.dumps(summary, ensure_ascii=False))
     if summary["status"] == "stopped":
-        raise SystemExit(3 if summary["stop_reason"] == "budget-exhausted" else 2)
+        raise SystemExit(3 if summary["stop_reason"] in {"budget-exhausted", "budget-month-unverified"} else 2)
 
 
 if __name__ == "__main__":

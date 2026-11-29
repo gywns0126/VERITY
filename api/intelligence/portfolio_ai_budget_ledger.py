@@ -63,9 +63,9 @@ class SupabaseBudgetLedger:
                 or len(set(keys)) != len(keys)
                 or any(type(k) is not str or not _KEY.fullmatch(k) for k in keys)):
             raise BudgetLedgerUnavailable("budget-ledger-keys")
-        result = self._rpc("reserve", {"p_keys": keys})
+        result = self._rpc("reserve_v2", {"p_keys": keys})
         status = result.get("status")
-        if status not in {"reserved", "already-reserved", "already-settled", "budget-exhausted", "disabled"}:
+        if status not in {"reserved", "already-reserved", "already-settled", "budget-exhausted", "budget-month-unverified", "disabled"}:
             raise BudgetLedgerUnavailable("budget-ledger-response")
         if status in {"reserved", "already-reserved", "already-settled"} and result.get("key") not in keys:
             raise BudgetLedgerUnavailable("budget-ledger-response")

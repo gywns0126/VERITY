@@ -11,6 +11,7 @@ from typing import Any, Dict, Optional
 
 import requests
 
+from api.chat_hybrid.paid_sources import billing_hold
 from api.mocks import mockable
 from api.config import PERPLEXITY_API_KEY, PERPLEXITY_MODEL
 
@@ -57,6 +58,10 @@ def call_perplexity(
 
     if not PERPLEXITY_API_KEY:
         return {"error": "PERPLEXITY_API_KEY 미설정"}
+
+    hold = billing_hold("perplexity")
+    if hold:
+        return {"status": "billing_hold", "error": hold}
 
     headers = {
         "Authorization": f"Bearer {PERPLEXITY_API_KEY}",

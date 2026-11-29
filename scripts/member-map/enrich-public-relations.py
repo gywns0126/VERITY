@@ -394,14 +394,14 @@ def main():
         if result.get("budget_settlement") == "pending-reservation-retained":
             counts["budget-settlement-pending"] += 1
             break
-        if calls >= args.limit or result["status"] in ("error", "budget-exhausted", "missing-key", "budget-ledger-unavailable", "result-store-unavailable", "disabled"):
+        if calls >= args.limit or result["status"] in ("error", "budget-exhausted", "budget-month-unverified", "missing-key", "budget-ledger-unavailable", "result-store-unavailable", "disabled"):
             break
     retained = list(review_entries.values())
     if review_entries != existing_review:
         _save_review(retained)
     failed = bool(counts["error"] or counts["missing-key"] or counts["budget-ledger-unavailable"] or counts["result-store-unavailable"]
                   or counts["budget-settlement-pending"] or counts["disabled"])
-    budget_stopped = bool(counts["budget-exhausted"])
+    budget_stopped = bool(counts["budget-exhausted"] or counts["budget-month-unverified"])
     cost_publish = _publish_cost_summary(enabled=enabled)
     summary = {"status": "stopped" if failed or budget_stopped else "bounded-batch", "model": MODEL, "coverage": coverage,
                "provider": PROVIDER, "reasoning_effort": REASONING_EFFORT,
