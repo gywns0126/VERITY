@@ -934,8 +934,11 @@ def handle_member_management(handler, method: str, body: dict) -> dict:
 
 def _visit_stats_from_rows(rows: list, now: Any) -> dict:
     """익명 방문 일별 행을 KST 날짜 기준 관리자 집계로 변환한다."""
-    from datetime import date, timedelta
+    from datetime import date, timedelta, timezone
 
+    # Naive inputs already represent the reporting date; aware inputs use the RPC's KST day.
+    if now.utcoffset() is not None:
+        now = now.astimezone(timezone(timedelta(hours=9)))
     today = now.date()
     start_7 = today - timedelta(days=6)
     start_30 = today - timedelta(days=29)
@@ -1032,7 +1035,8 @@ def handle_growth_stats(handler, method: str, body: dict) -> dict:
         "daily": [],
     }
     try:
-        cutoff_date = (now - timedelta(days=29)).strftime("%Y-%m-%d")
+        visit_now = now.astimezone(timezone(timedelta(hours=9)))
+        cutoff_date = (visit_now - timedelta(days=29)).strftime("%Y-%m-%d")
         r = requests.get(
             f"{SUPABASE_URL}/rest/v1/site_visit_days",
             headers=_svc_headers(),
@@ -1720,19 +1724,24 @@ class handler(BaseHTTPRequestHandler):
         self._mod_dispatch("DELETE")
 
     def do_GET(self):
-        _budget_start()
-        hdrs = headers_to_dict(self)
-        ip = _sec_client_ip(hdrs)
         parsed = urlparse(self.path)
         params = parse_qs(parsed.query)
         endpoint = (params.get("type", [""])[0] or "").strip()
+        # The method-aware entrypoint owns this request's budget and authorization.
+        if endpoint in MOD_ROUTES:
+            self._mod_dispatch("GET")
+            return
+
+        _budget_start()
+        hdrs = headers_to_dict(self)
+        ip = _sec_client_ip(hdrs)
         try:
             _stage("blocklist")
             if _sec_is_blocked(ip):
                 write_response(self, 403, {"error": "forbidden"})
                 return
             _stage("authorize")
-            ok, reason = authorize(hdrs, require_owner=endpoint not in MOD_ROUTES)
+            ok, reason = authorize(hdrs, require_owner=True)
             if not ok:
                 if reason == "auth_service_unavailable":
                     write_response(self, 503, {"error": reason})
@@ -1742,11 +1751,6 @@ class handler(BaseHTTPRequestHandler):
                 return
         except _BudgetExceeded as e:
             _budget_timeout_response(self, e, "auth")
-            return
-
-        # 운영 목록(회원/모더레이션)은 method-aware 핸들러로 위임
-        if endpoint in MOD_ROUTES:
-            self._mod_dispatch("GET")
             return
 
         fn = ROUTES.get(endpoint)

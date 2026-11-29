@@ -15,7 +15,7 @@ system_map.py — VERITY "한눈에 보기" 시스템 맵 generator (실행형, 
   3. automation  — 자동화 워크플로 + cron 스케줄
   4. surface     — 출력 (Framer 컴포넌트, 페이지 그룹별)
   5. data        — 발행 데이터 (git 추적 JSON)
-  6. validation  — 검증 N (n_counter.json) + 마일스톤
+  6. validation  — reset 이후 경과 기간 T + 별도 독립 관측 N
 
 라이브 헬스: n_counter.json / infra_status.json / 핵심 발행 파일 신선도 읽기.
 generated_at = now_kst (tz-aware 의무, datetime.now() 금지).
@@ -140,8 +140,9 @@ def _latest_investable():
                 if not line:
                     continue
                 rec = json.loads(line)
-                if rec.get("step") == "c_gate_prep" and rec.get("input_n"):
-                    latest = rec["input_n"]  # 최신값으로 갱신
+                if rec.get("step") == "c_gate_prep":
+                    count = rec.get("input_n")
+                    latest = count if type(count) is int and count >= 0 else None
     except Exception:
         return latest
     return latest
@@ -266,10 +267,18 @@ def build_map() -> dict:
                 "count": len(data_json),
             },
             "validation": {
-                "label": "검증",
-                "n_trading_days": n_counter.get("n_trading_days"),
-                "n_calendar_days": n_counter.get("n_calendar_days"),
-                "next_milestone": n_counter.get("next_milestone"),
+                "label": "경과 기간",
+                "t_trading_days": n_counter.get("t_trading_days", n_counter.get("n_trading_days")),
+                "t_calendar_days": n_counter.get("t_calendar_days", n_counter.get("n_calendar_days")),
+                "n_independent": n_counter.get("n_independent"),
+                # Keep legacy day keys for old readers, but never relay a stale gate.
+                "n_trading_days": n_counter.get("t_trading_days", n_counter.get("n_trading_days")),
+                "n_calendar_days": n_counter.get("t_calendar_days", n_counter.get("n_calendar_days")),
+                "legacy_days_semantics": "elapsed_days_not_independent_observations",
+                "next_milestone": {
+                    "status": "retired", "next_n": None, "days_remaining": None,
+                    "label": "독립 관측 N 별도 집계",
+                },
                 "as_of": n_counter.get("as_of"),
             },
         },
@@ -280,11 +289,11 @@ def build_map() -> dict:
         "funnel": {
             "investable_real": _inv,
             "cap": 5000,
-            "stages": [_inv or 0, 300, 100, 25],
+            "stages": [_inv, 300, 100, 25],
             "labels": ["투자가능(floor)", "정밀", "brain100", "Top 25"],
             "status": (
                 "5000=cap(상한)·도달 불가. 실 투자가능 ~%s → 25. US=S&P100 fallback "
-                "(universe_us.json 부재). 산식=가설, 검증 N 진행 중." % (_inv or "?")
+                "(universe_us.json 부재). 산식=가설, 검증 N 진행 중." % (_inv if _inv is not None else "?")
             ),
         },
         "health": {
@@ -309,12 +318,14 @@ def _print_summary(m: dict) -> None:
     print(f"  git 추적 파일         {s['git_tracked_files']:>10,}")
     print("-" * 56)
     for key, sub in m["subsystems"].items():
-        cnt = sub.get("count", sub.get("n_trading_days", "—"))
+        cnt = sub.get("count", sub.get("t_trading_days", "—"))
         print(f"  [{sub['label']:>4}] {key:<12} {cnt}")
     v = m["subsystems"]["validation"]
     print("-" * 56)
-    print(f"  검증 N = {v.get('n_trading_days')} 거래일  "
-          f"(다음 마일스톤: {v.get('next_milestone')})")
+    independent = v.get("n_independent")
+    trading_days = v.get("t_trading_days")
+    print(f"  경과 T = {trading_days if trading_days is not None else '미집계'} 거래일  "
+          f"(독립 관측 N: {independent if independent is not None else '미집계'})")
     print("=" * 56)
 
 

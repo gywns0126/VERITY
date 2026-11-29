@@ -104,7 +104,8 @@ def build() -> dict:
         thr = STALE_H.get(name)
         if last is None:
             status = "missing"
-        elif thr is not None and age is not None and age > thr:
+        elif age is None or (thr is not None and age > thr):
+            # A present but unparseable timestamp cannot establish freshness.
             status = "stale"
         else:
             status = "fresh"

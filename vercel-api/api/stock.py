@@ -280,7 +280,7 @@ def _calc_rsi(closes: list, period: int = 14) -> float:
     return round(100 - 100 / (1 + ag / al), 2)
 
 def _analyze_technical(closes: list, volumes: list, price: float) -> dict:
-    default = {"rsi": 50, "macd": 0, "macd_signal": 0, "macd_hist": 0,
+    default = {"close_observations": len(closes), "rsi_observed": False, "rsi": 50, "macd": 0, "macd_signal": 0, "macd_hist": 0,
                "bb_upper": 0, "bb_lower": 0, "bb_position": 50,
                "vol_ratio": 1.0, "vol_direction": "flat",
                "ma5": 0, "ma20": 0, "ma60": 0, "ma120": 0,
@@ -349,6 +349,7 @@ def _analyze_technical(closes: list, volumes: list, price: float) -> dict:
     elif trend_strength <= -2: signals.append("강한 하락추세"); score -= 5
 
     return {
+        "close_observations": len(closes), "rsi_observed": len(closes) >= 15,
         "rsi": rsi, "macd": macd_val, "macd_signal": macd_sig, "macd_hist": macd_hist,
         "bb_upper": round(bb_upper, 0), "bb_lower": round(bb_lower, 0), "bb_position": bb_position,
         "vol_ratio": vol_ratio, "vol_direction": vol_direction,
@@ -539,7 +540,9 @@ def _trade_plan_skeleton(rec: str, note: str = "기술적 데이터 부족 — �
 
 def _build_trade_plan(stock: dict, judgment: dict) -> dict:
     rec = judgment.get("recommendation", "WATCH")
-    tech = stock.get("technical", {}) or {}
+    tech = stock.get("technical")
+    if not isinstance(tech, dict):
+        return _trade_plan_skeleton(rec)
     price = float(stock.get("price", 0) or 0)
     if price <= 0:
         return _trade_plan_skeleton(rec)
@@ -547,15 +550,23 @@ def _build_trade_plan(stock: dict, judgment: dict) -> dict:
     bb_lower = float(tech.get("bb_lower", 0) or 0)
     bb_upper = float(tech.get("bb_upper", 0) or 0)
     ma20 = float(tech.get("ma20", 0) or 0)
-    rsi = float(tech.get("rsi", 50) or 50)
+    rsi_value = tech.get("rsi") if tech.get("rsi_observed", True) is True else None
+    try:
+        rsi = float(rsi_value) if not isinstance(rsi_value, bool) else None
+    except (TypeError, ValueError, OverflowError):
+        rsi = None
+    if rsi is not None and not 0 <= rsi <= 100:
+        rsi = None
 
     if bb_lower <= 0 or bb_upper <= 0 or ma20 <= 0:
         return _trade_plan_skeleton(rec)
 
     cond_verdict = (rec == "BUY")
     cond_position = bb_lower <= price <= ma20
-    cond_rsi = rsi <= 50
-    entry_active = cond_verdict and cond_position and cond_rsi
+    cond_rsi = rsi is not None and rsi <= 50
+    sample_count = tech.get("close_observations")
+    complete_window = sample_count is None or (type(sample_count) is int and sample_count >= 20)
+    entry_active = cond_verdict and cond_position and cond_rsi and complete_window
 
     if rec == "BUY":
         entry_low = round(bb_lower)
@@ -565,12 +576,16 @@ def _build_trade_plan(stock: dict, judgment: dict) -> dict:
             entry_high = round(price)
 
         unmet = []
+        if not complete_window:
+            unmet.append("20거래일 이동평균·밴드 관측 부족")
         if not cond_position:
             if price > ma20:
                 unmet.append(f"현재가 {round(price):,} > MA20 {round(ma20):,} (구간 위)")
             elif price < bb_lower:
                 unmet.append(f"현재가 {round(price):,} < BB하단 {round(bb_lower):,} (구간 아래)")
-        if not cond_rsi:
+        if rsi is None:
+            unmet.append("RSI 미확인")
+        elif not cond_rsi:
             unmet.append(f"RSI {rsi:.0f} > 50 (단기 과열)")
 
         if entry_active:
