@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-11-29T22:51:41.594994+09:00",
+  "generated_at": "2026-11-29T22:56:45.758751+09:00",
   "generator": "scripts/system_map.py",
   "note": "자동 생성. 손수정 금지 — 값은 레포 실제 스캔 결과 (drift 불가).",
   "scale": {
-    "code_lines_tsx_py": 441640,
-    "python_modules": 1417,
+    "code_lines_tsx_py": 441975,
+    "python_modules": 1419,
     "tsx_components": 153,
     "json_data_files": 2684,
     "json_total_tracked": 2713,
     "workflows": 83,
     "scheduled_workflows": 60,
     "cron_triggers": 71,
-    "git_tracked_files": 9171
+    "git_tracked_files": 9173
   },
   "subsystems": {
     "ingest": {
       "label": "수집",
-      "count": 91,
+      "count": 92,
       "modules": [
         ".github/actions/publish-data/merge_pulse.py",
         "api/analyzers/dart_audit_signals.py",
@@ -77,6 +77,7 @@
         "api/intelligence/macro_themes_brief.py",
         "api/observability/dart_metrics.py",
         "api/trading/kis_broker.py",
+        "api/trading/kis_operator_rotation.py",
         "api/trading/mock_kis_broker.py",
         "api/utils/dart_period.py",
         "api/utils/dart_pre_attach.py",
@@ -797,8 +798,8 @@
     }
   },
   "python_by_dir": {
-    "tests": 577,
-    "api": 505,
+    "tests": 578,
+    "api": 506,
     "scripts": 190,
     "vercel-api": 130,
     "server": 9,
