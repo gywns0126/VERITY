@@ -341,3 +341,50 @@ def test_metadata_one_budget_unit_allows_at_most_one_http_send(filings, monkeypa
     calls.clear()
     DartScout._call("list.json", {})
     assert calls == [3, 3, 3]  # other users retain the original retry policy
+
+
+def test_legacy_fallback_is_deferred_and_legacy_positive_row_can_be_saved(tmp_path, monkeypatch):
+    tickers = ["771101", "771102"]
+    p = quarterly_input(tmp_path, monkeypatch, tickers)
+    records = {tickers[0]: {"source": "DART", "total_assets": 1, "report_date": "2025",
+                             "reprt_code": "11013"},
+               tickers[1]: {"source": "yfinance_fallback", "per": 8}}
+    monkeypatch.setattr(dart_fundamentals, "fetch_dart_fundamentals_batch",
+                        lambda requested, **kwargs: {t: records[t] for t in requested})
+    assert quarterly.main() == 1
+    state = json.loads(p.read_text())
+    assert state["units_done"] == 1 and state["retry_tickers"] == [tickers[1]]
+    assert json.loads((tmp_path / "dart_quarterly_snapshots.jsonl").read_text())["ticker"] == tickers[0]
+
+
+def test_noncalendar_principal_failure_retries_without_requesting_cached_financials(tmp_path, monkeypatch):
+    import requests
+    from api.collectors import dart_corp_code, yfinance_safe
+    from api.observability import dart_metrics
+    from types import SimpleNamespace
+    corp, tk = "73555101", "555101"
+    progress = quarterly_input(tmp_path, monkeypatch, [tk])
+    monkeypatch.setattr(batch, "_fiscal_cache", {tk: "06"})
+    monkeypatch.setattr(dart_corp_code, "_mapping_cache", {tk: corp})
+    monkeypatch.setattr(yfinance_safe, "yf_ticker", lambda _: SimpleNamespace(info={}))
+    monkeypatch.setattr(dart_metrics, "record_dart_call", lambda *_: None)
+    common = {"corp_code": corp, "bsns_year": "2025", "reprt_code": "11013",
+              "fs_div": "CFS", "rcept_no": "20250517000001"}
+    asset = dict(common, sj_div="BS", account_id="ifrs-full_Assets", account_nm="자산총계",
+                 thstrm_dt="2025.03.31 현재", thstrm_amount="100")
+    pl = dict(common, sj_div="IS", account_nm="매출액", thstrm_amount="10",
+              thstrm_dt="2025.01.01 ~ 2025.03.31")
+    principal = [{"status": "020"}, {"status": "000", "list": [asset, pl]}]
+    endpoints = []
+    def get(url, params, **kwargs):
+        endpoint = url.rsplit("/", 1)[-1]
+        endpoints.append(endpoint)
+        reply = ({"status": "000", "list": [asset]} if endpoint == "fnlttSinglAcntAll.json"
+                 else principal.pop(0))
+        return SimpleNamespace(text=json.dumps(reply), json=lambda:reply, raise_for_status=lambda:None)
+    monkeypatch.setattr(requests, "get", get)
+    assert quarterly.main() == 1
+    assert json.loads(progress.read_text())["retry_tickers"] == [tk]
+    assert quarterly.main() == 0
+    assert endpoints == ["fnlttSinglAcntAll.json", "fnlttSinglAcnt.json", "fnlttSinglAcnt.json"]
+    assert json.loads((tmp_path / "dart_quarterly_snapshots.jsonl").read_text())["quarter_end"] == "2025-03-31"
