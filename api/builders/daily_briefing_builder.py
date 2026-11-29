@@ -241,6 +241,8 @@ def _sec_insider(names: Dict[str, str], today: datetime) -> Dict[str, Any]:
     rows: List[Dict[str, Any]] = []
     for s in (doc.get("stocks") or []):
         for t in (s.get("trades") or []):
+            if t.get("kind") == "corporate_action":
+                continue
             d = str(t.get("date") or "")
             ch = t.get("change")
             if d >= lo and isinstance(ch, (int, float)) and ch:
