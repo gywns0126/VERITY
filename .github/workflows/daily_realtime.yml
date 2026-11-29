@@ -139,7 +139,11 @@ jobs:
           echo "after_holiday=$AFTER_HOLIDAY" >> $GITHUB_OUTPUT
 
       - name: KIS preflight (issue + immediate lock push)
+        id: kis_preflight
+        if: github.ref_name == github.event.repository.default_branch
         env:
+          ISSUE_BRANCH: ${{ github.ref_name }}
+          KIS_GIT_ISSUANCE_RESERVATION: "1"
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
           KIS_OPENAPI_BASE_URL: ${{ secrets.KIS_OPENAPI_BASE_URL || vars.KIS_OPENAPI_BASE_URL }}
@@ -150,20 +154,51 @@ jobs:
             echo "[KIS preflight] secrets 미설정 — skip"
             exit 0
           fi
-          # 2026-05-30 RULE 1 시점 guard: KST 21-23시 = preflight skip
-          # → kis_token_refresh.yml (23:45 KST) sole source 보장.
+          # 2026-05-30 RULE 1 시점 guard: KST 21-23시는 주 갱신에 맡긴다.
           # 사고 history: 5/27 23:08 / 5/28 22:11 / 5/29 22:31 — 매일 발급 시점 1.5h 이동 chronic.
           # 장 개장 직전 case (KST 08:30) preflight = 24h guard 그대로 작동 (보존).
           KST_HOUR=$(TZ=Asia/Seoul date +%H)
           KST_HOUR_NUM=$((10#$KST_HOUR))
           if [ "$KST_HOUR_NUM" -ge 21 ] && [ "$KST_HOUR_NUM" -lt 24 ]; then
-            echo "[KIS preflight] KST ${KST_HOUR}시 (21-23) — skip (kis_token_refresh.yml 23:45 sole source)"
+            echo "[KIS preflight] KST ${KST_HOUR}시 (21-23) — 주 갱신에 맡김"
+            exit 0
+          fi
+          # 기존 checkout의 코드는 그대로 두고 발급 직전 최신 원격 락과만 대조한다.
+          if ! git fetch --no-tags origin "refs/heads/${ISSUE_BRANCH}"; then
+            echo "::error::[KIS preflight] 원격 락 조회 실패"
+            echo "failed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          lock_diff=0
+          git diff --quiet FETCH_HEAD -- data/.kis_issued_date.txt || lock_diff=$?
+          if [ "$lock_diff" -ne 0 ]; then
+            if [ "$lock_diff" -gt 1 ]; then echo "failed=true" >> "$GITHUB_OUTPUT"; fi
+            echo "::warning::[KIS preflight] 최신 락 대조 후 발급 건너뜀"
             exit 0
           fi
           python - <<'PYEOF'
           import sys, os
+          from datetime import datetime
+          from pathlib import Path
           sys.path.insert(0, os.getcwd())
+          import logging
+          from api.trading.kis_issuance_reservation import IssuanceWithinInterval
+          logging.disable(logging.CRITICAL)
+          broker = None
+          failed = False
           try:
+              try:
+                  stamp = Path("data/.kis_issued_date.txt").read_text(encoding="utf-8").strip()
+                  if "T" in stamp:
+                      datetime.fromisoformat(stamp)
+                  elif len(stamp) != 10:
+                      raise ValueError("invalid lock date")
+                  else:
+                      datetime.strptime(stamp, "%Y-%m-%d")
+              except FileNotFoundError:
+                  failed = True
+                  print("::error::[KIS preflight] 기존 발급 락 없음 — 발급 건너뜀")
+                  sys.exit(0)
               from api.trading.kis_broker import KISBroker
               broker = KISBroker()
               if not broker.is_configured:
@@ -174,47 +209,72 @@ jobs:
               if broker._is_recently_issued(hours=24):
                   print("[KIS preflight] 24h 이내 발급 — skip")
                   sys.exit(0)
-              token = broker.authenticate(force_refresh=False)
-              print(f"[KIS preflight] 발급 완료: {token[:8]}***")
-          except Exception as e:
-              print(f"[KIS preflight] 실패 (analysis step 에서 재시도): {e}")
-              sys.exit(0)
+              if broker.authenticate(force_refresh=False):
+                  print("[KIS preflight] 인증 사용 가능")
+              else:
+                  failed = True
+          except IssuanceWithinInterval:
+              print("[KIS preflight] 기존 발급 예약이 24시간 이내")
+          except Exception:
+              failed = True
+          finally:
+              if failed:
+                  print("::error::[KIS preflight] 발급 또는 기존 상태 확인 실패")
+                  with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                      out.write("failed=true\n")
+              if broker is not None and broker._last_auth_issued:
+                  with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+                      out.write("issued_count=1\n")
           PYEOF
 
       - name: Daily lock immediate push (KIS [C])
-        if: always()
+        if: always() && github.ref_name == github.event.repository.default_branch
         env:
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          ISSUED_COUNT: ${{ steps.kis_preflight.outputs.issued_count }}
+          ISSUE_BRANCH: ${{ github.ref_name }}
         run: |
           if [ -z "$KIS_APP_KEY" ]; then
             echo "[lock push] KIS 미설정 — skip"
             exit 0
           fi
           if [ ! -f data/.kis_issued_date.txt ]; then
-            echo "[lock push] 파일 없음 — preflight 발급 skip 케이스. 종료"
+            if [ "${ISSUED_COUNT:-0}" -gt 0 ]; then
+              echo "::error::[lock push] 발급 후 락 파일 없음"
+              exit 1
+            fi
+            echo "[lock push] 파일 없음 — preflight 발급 없음"
             exit 0
           fi
           git config user.name "AI Stock Bot"
           git config user.email "gywns0126@gmail.com"
           git add data/.kis_issued_date.txt
-          git add data/metadata/llm_cost.jsonl 2>/dev/null || true   # RULE 4 — LLM 비용 장부(미add 시 rebase 거부)
-          if git diff --staged --quiet; then
-            echo "[lock push] 변화 없음 — origin 이미 동기"
+          if git diff --staged --quiet -- data/.kis_issued_date.txt; then
+            if [ "${ISSUED_COUNT:-0}" -gt 0 ]; then
+              echo "::error::[lock push] 발급 후 락 파일 변경 없음"
+              exit 1
+            fi
+            echo "[lock push] 로컬 락 변화 없음"
             exit 0
           fi
+          git add data/metadata/llm_cost.jsonl 2>/dev/null || true   # RULE 4 — LLM 비용 장부
           TODAY=$(TZ=Asia/Seoul date +%Y-%m-%d)
           git commit -m "🔐 KIS daily lock ${TODAY} (preflight realtime)"
-          BRANCH="${{ github.ref_name }}"
           for i in 1 2 3; do
-            git rebase --abort 2>/dev/null || true
-            if git pull --rebase --autostash -X ours origin "$BRANCH" && git push origin "$BRANCH"; then
+            if git push origin "HEAD:refs/heads/${ISSUE_BRANCH}"; then
               echo "[lock push] ✓ 성공 (시도 $i)"
               exit 0
+            fi
+            if ! git pull --rebase --autostash origin "$ISSUE_BRANCH"; then
+              git rebase --abort 2>/dev/null || true
+              echo "::error::[lock push] 락 충돌 — 다른 세대의 락을 덮어쓰지 않음"
+              exit 1
             fi
             echo "[lock push] 시도 $i 실패 — 재시도"
             sleep $((i * 5))
           done
-          echo "::warning::[lock push] 3회 실패 — 분석 끝 commit step 에서 재시도"
+          echo "::error::[lock push] 3회 실패 — 발급 락 전파 미확인"
+          exit 1
 
       - name: Capture analysis input HEAD
         id: analysis_input
@@ -234,6 +294,7 @@ jobs:
           #   평시 호출 0, 재난·전쟁 헤드라인이 뜬 날에만 소수. 이 파이프라인의 LLM 호출은
           #   이것 하나뿐임을 최근 실행 5회 MOCK CENSUS 로 확인(gemini.tail_risk 단일 키).
           VERITY_MODE: prod
+          KIS_CACHE_ONLY: "1"
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_ALLOWED_CHAT_IDS: ${{ secrets.TELEGRAM_ALLOWED_CHAT_IDS }}
@@ -323,3 +384,10 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           personal_token: ${{ secrets.VERITY_DATA_PAT }}
           blob_token: ${{ secrets.VERCEL_BLOB_TOKEN }}
+
+
+      - name: Check backup KIS result
+        if: ${{ always() && steps.kis_preflight.outputs.failed == 'true' }}
+        run: |
+          echo "::error::KIS 예비 발급 결과 미확인"
+          exit 1
