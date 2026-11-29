@@ -15,7 +15,7 @@ def response(status, data=None):
 
 @pytest.fixture
 def handoff(tmp_path, monkeypatch):
-    lock = tmp_path / "data" / ".kis_issued_date.txt"
+    lock = tmp_path / "operator-rotation" / ".kis_issued_date.txt"
     lock.parent.mkdir()
     monkeypatch.setattr(rotation, "LOCK", lock)
     now = datetime.now(rotation.KST).replace(microsecond=0)
@@ -53,6 +53,7 @@ def handoff(tmp_path, monkeypatch):
     session.get.side_effect = [
         response(200, {"content": base64.b64encode(previous.isoformat().encode()).decode()}),
         response(200, [old_row]),
+        requests.Timeout,
     ]
     session.post.side_effect = [
         response(201),
@@ -69,7 +70,7 @@ def handoff(tmp_path, monkeypatch):
 def test_rotates_once_and_conditions_the_replacement(handoff, capsys):
     session, env, old, now = handoff
     rotation.rotate(session, env)
-    assert [call[0] for call in session.mock_calls] == ["get", "get", "post", "post", "patch"]
+    assert [call[0] for call in session.mock_calls] == ["get", "get", "post", "post", "patch", "get"]
     tag, provider = session.post.call_args_list
     assert tag.args[0].endswith("/git/refs")
     assert tag.kwargs["json"]["ref"].startswith("refs/tags/kis-operator-rotation-")
@@ -148,3 +149,14 @@ def test_earlier_provider_expiry_does_not_shorten_the_guard(handoff):
     rotation.rotate(session, env)
     assert rotation.LOCK.read_text().strip() == now.isoformat()
     assert session.patch.call_args.kwargs["json"]["issued_at"] == now.isoformat()
+
+@pytest.mark.parametrize("same", [True, False])
+def test_consumer_binding_only_reads_the_runtime_status(handoff, same):
+    session, env, old, _ = handoff
+    expected = rotation._kis_app_key_fp(env["KIS_APP_KEY"])
+    actual = expected if same else old["app_key_fp"]
+    session.get.side_effect = None
+    session.get.return_value = response(200, {"kis_rest_token": {"app_key_fp": actual}})
+    assert rotation.consumer_binding(session, expected) == ("match" if same else "mismatch")
+    assert "headers" not in session.get.call_args.kwargs
+    session.post.assert_not_called()

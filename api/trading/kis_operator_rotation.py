@@ -138,6 +138,21 @@ def rotate(session, env):
     except (KeyError, TypeError, ValueError, requests.RequestException) as exc:
         raise RotationStopped("publication_unconfirmed response_unavailable") from exc
     print("KIS_ROTATION shared_row=rotated", flush=True)
+    print(f"KIS_ROTATION consumer_binding={consumer_binding(session, new_fp)}", flush=True)
+
+
+def consumer_binding(session, expected):
+    """Report only comparison status from AlphaConsole's Railway service."""
+    url = "https://verity-production-1e44.up.railway.app/health"
+    try:
+        response = session.get(url, timeout=5, allow_redirects=False)
+        if response.status_code == 200:
+            actual = response.json()["kis_rest_token"]["app_key_fp"]
+            if isinstance(actual, str) and re.fullmatch(r"[0-9a-f]{12}", actual):
+                return "match" if actual == expected else "mismatch"
+    except (KeyError, TypeError, ValueError, requests.RequestException):
+        pass
+    return "unverified"
 
 
 def main():
