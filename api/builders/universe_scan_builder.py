@@ -113,7 +113,7 @@ def build() -> Dict[str, Any]:
     # 즉 상류 일시 장애 1회가 그날 KR 판단 대상을 통째로 삭제. 신선한 US 를 버릴 이유는 없으므로
     # **시장별로** 직전 정상분을 잇는다. 선례 = 채움율 급락 publish 차단 게이트(2026-07-13).
     _prev_cands = prev.get("candidates") if isinstance(prev.get("candidates"), list) else []
-    from api.utils.universe_candidates import snapshot_rejection
+    from api.utils.universe_candidates import snapshot_rejection, verified_us_zero
     prev_rejection = snapshot_rejection(prev, _KR_FALLBACK_MAX_STALE_H, now)
     kr_used_prev = False
     kr_prev_at: str | None = None
@@ -138,6 +138,8 @@ def build() -> Dict[str, Any]:
                 f"(직전 KR {len(prev_kr)}건, age={age_h}h, 상한 {_KR_FALLBACK_MAX_STALE_H}h).\n"
             )
     kr_starved = kr_count == 0
+    us_scan = metrics.get("us_scan") or {}
+    us_starved = us_count == 0 and not verified_us_zero(us_scan)
 
     # ── 상승 신호 승격 병합 (PREREG_MULTIBAGGER_UPSIDE_FUNNEL_2026_08_22, PM 지시) ──
     # PM "그럼 상승 신호만 잡아." 🚨 실측 문제: alert>=2 인 78종목이 후보(25)·운영풀(38)
@@ -153,13 +155,8 @@ def build() -> Dict[str, Any]:
         candidates, promoted_n, promote_meta = merge_promoted(candidates)
     kr_count += promoted_n if promoted_n else 0
 
-    # US 유니버스 소스 de-silence — 캐시 부재 시 fallback(S&P100+core) 명시.
-    # universe_us.json gitignored + 생성기 없음 → 상시 fallback. silent degradation 아닌 의식 상태.
-    _us_cache = os.path.join(_REPO_ROOT, "data", "cache", "universe_us.json")
-    us_universe_source = "cache" if os.path.exists(_us_cache) else "static_fallback"
-
     diagnostics = {
-        "ok": error is None and bool(candidates) and not used_prev and not kr_starved,
+        "ok": error is None and bool(candidates) and not used_prev and not kr_starved and not us_starved,
         "candidates_count": len(candidates),
         "kr_count": kr_count,
         "us_count": us_count,
@@ -167,7 +164,9 @@ def build() -> Dict[str, Any]:
         "kr_used_prev": kr_used_prev,
         "kr_prev_collected_at": kr_prev_at,
         "kr_starved": kr_starved,
-        "us_universe_source": us_universe_source,  # "static_fallback" = US ~S&P100 (KR-first interim)
+        "us_starved": us_starved,
+        "us_scan": us_scan,
+        "us_universe_source": us_scan.get("source"),
         "ramp_up_stage": int(os.environ.get("UNIVERSE_RAMP_UP_STAGE", "0") or 0),
         "ramp_up_note": "5000 = cap(상한), 목표 아님 — 실 유니버스 = 품질 floor 통과 전체",
         "elapsed_s": elapsed,
@@ -199,7 +198,7 @@ def build() -> Dict[str, Any]:
         "timestamp_basis": "scan_collection_started_at; not a quote timestamp; report dates, where present, retained per record",
         "source_as_of": previous_sources if used_prev else {
             "KR": kr_prev_at if kr_used_prev else collected_at,
-            "US": collected_at if us_count else None,
+            "US": None if us_starved else collected_at,
         },
         "kr_source_scan_id": (prev.get("kr_source_scan_id") or prev.get("scan_id")) if kr_used_prev else scan_id,
         "candidates": candidates,
@@ -260,7 +259,7 @@ def main() -> int:
     if diag.get("ok"):
         _atomic_write(OUTPUT_PATH, snapshot)
     sys.stderr.write(
-        f"[universe_scan] snapshot OK at={snapshot.get('collected_at')} "
+        f"[universe_scan] snapshot {'saved' if diag.get('ok') else 'rejected'} at={snapshot.get('collected_at')} "
         f"candidates={diag.get('candidates_count')} (KR {diag.get('kr_count')} + US {diag.get('us_count')}) "
         f"stage={diag.get('ramp_up_stage')} elapsed={diag.get('elapsed_s')}s "
         f"used_prev={diag.get('used_prev_snapshot')} kr_used_prev={diag.get('kr_used_prev')}\n"
@@ -271,6 +270,9 @@ def main() -> int:
             "::error::[universe_scan] KR 결식 미해소 — 이 snapshot 으로 분석하면 그날 KR 추천이 "
             "관심종목만 남음(2026-07-27 사고 재현). 상류 KRX universe build 점검 필요.\n"
         )
+
+    if diag.get("us_starved"):
+        sys.stderr.write(f"::error::[universe_scan] US source incomplete — {diag.get('us_scan')}\n")
 
     # 편승 — data_pipeline_health 갱신 (별도 cron 추가 X)
     try:

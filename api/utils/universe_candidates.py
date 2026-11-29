@@ -42,6 +42,16 @@ def _now_kst() -> datetime:
     return datetime.now(KST)
 
 
+def verified_us_zero(scan: Any) -> bool:
+    """A zero nomination requires a nonempty, fully observed US scan and completed filters."""
+    if not isinstance(scan, dict) or scan.get("universe_error") or not scan.get("source"):
+        return False
+    if not all(type(scan.get(key)) is int for key in ("attempted", "collected", "passed", "nominated")):
+        return False
+    return (scan["attempted"] == scan["collected"] > 0
+            and 0 <= scan["passed"] <= scan["collected"] and scan["nominated"] == 0)
+
+
 def snapshot_rejection(snap: Any, max_stale_hours: float, now: datetime,
                        expected_scan_id: str = "") -> str | None:
     """Validate completed producer output before enrichment or analysis."""
@@ -60,6 +70,13 @@ def snapshot_rejection(snap: Any, max_stale_hours: float, now: datetime,
     if (not isinstance(snap.get("candidates"), list) or not snap["candidates"]
             or any(not isinstance(row, dict) or not row.get("ticker") for row in snap["candidates"])):
         return "candidates empty or malformed"
+    if diag.get("us_starved"):
+        return "US source incomplete"
+    if diag.get("us_count") == 0 or not any(row.get("currency") == "USD" for row in snap["candidates"]):
+        sources = snap.get("source_as_of")
+        if (not verified_us_zero(diag.get("us_scan")) or not isinstance(sources, dict)
+                or sources.get("US") != snap.get("collected_at")):
+            return "zero US nominations without a completed US scan"
     try:
         times = []
         for key in ("collected_at", "completed_at"):
