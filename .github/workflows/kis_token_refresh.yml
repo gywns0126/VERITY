@@ -14,6 +14,11 @@ on:
         type: boolean
         required: false
         default: false
+      operator_previous_lock:
+        description: "Rotate the operator's production AppKey once, using the current lock timestamp"
+        type: string
+        required: false
+        default: ""
 
 # Node.js 24 강제 — 2026-06-02 GitHub Node 20 deprecation 대비 (2026-05-07)
 env:
@@ -26,7 +31,11 @@ permissions:
 
 jobs:
   refresh:
-    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.diagnose_only }}
+    if: >-
+      ${{ github.event_name != 'workflow_dispatch' ||
+          (!inputs.diagnose_only &&
+           (inputs.operator_previous_lock == '' ||
+            (github.ref == 'refs/heads/main' && github.run_attempt == 1))) }}
     concurrency:
       # KIS 토큰 중복 발급 방지 — daily_analysis / daily_analysis_full / bond_etf /
       # export_trade 와 동일 group 공유. 타 workflow 가 KIS API 호출 중일 때
@@ -54,6 +63,7 @@ jobs:
         run: echo "today=$(TZ=Asia/Seoul date +%Y-%m-%d)" >> $GITHUB_OUTPUT
 
       - name: KIS 토큰 캐시 복원
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.operator_previous_lock == '' }}
         uses: actions/cache@v4
         with:
           path: ~/.cache/verity_kis_token.json
@@ -61,7 +71,21 @@ jobs:
           restore-keys: |
             kis-token-v2-${{ runner.os }}-
 
+      - name: Rotate operator production AppKey
+        id: rotate
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.operator_previous_lock != '' }}
+        env:
+          KIS_OPERATOR_PREVIOUS_LOCK: ${{ inputs.operator_previous_lock }}
+          ROTATION_GITHUB_TOKEN: ${{ github.token }}
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+          KIS_OPENAPI_BASE_URL: ${{ secrets.KIS_OPENAPI_BASE_URL || vars.KIS_OPENAPI_BASE_URL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python -m api.trading.kis_operator_rotation
+
       - name: KIS 토큰 갱신
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.operator_previous_lock == '' }}
         id: refresh
         env:
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
@@ -141,9 +165,10 @@ jobs:
           PYEOF
 
       - name: daily lock 파일 commit & push
+        if: ${{ !cancelled() && (success() || steps.rotate.outputs.issued_count == '1') }}
         env:
           # 앞 step 의 실발급 건수. 이 값이 있어야 "발급했는데 락 미기록" 을 판정한다.
-          ISSUED_COUNT: ${{ steps.refresh.outputs.issued_count }}
+          ISSUED_COUNT: ${{ steps.rotate.outputs.issued_count || steps.refresh.outputs.issued_count }}
         run: |
           git config user.name "AI Stock Bot"
           git config user.email "gywns0126@gmail.com"
