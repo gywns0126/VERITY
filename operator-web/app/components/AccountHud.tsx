@@ -10,6 +10,10 @@ function won(v: number): string {
     return Math.round(v).toLocaleString() + "원"
 }
 
+function positiveFinite(value?: number): value is number {
+    return typeof value === "number" && Number.isFinite(value) && value > 0
+}
+
 export default function AccountHud({ vams, status, updatedAt }: { vams?: Vams; status: "loading" | "ok" | "error"; updatedAt?: string }) {
     const dark = useDark()
     const c = palette(dark)
@@ -24,23 +28,29 @@ export default function AccountHud({ vams, status, updatedAt }: { vams?: Vams; s
     let liveDelta = 0
     let krPnl = 0
     let krCost = 0
+    let krPositions = 0
+    let valuedPositions = 0
     holds.forEach((h) => {
-        const qty = h.quantity || 0
-        if (/^\d{6}$/.test(h.ticker)) {
+        const qty = h.quantity
+        if (/^\d{6}$/.test(h.ticker) && positiveFinite(qty)) {
             const live = q[h.ticker]?.price
             const snap = h.current_price || 0
-            const px = typeof live === "number" ? live : snap
-            if (typeof live === "number" && snap > 0) liveDelta += qty * (live - snap)
-            if (h.buy_price) {
-                krPnl += qty * (px - h.buy_price)
-                krCost += qty * h.buy_price
-            }
+            if (positiveFinite(live) && positiveFinite(snap)) liveDelta += qty * (live - snap)
+            krPositions++
+            const px = positiveFinite(live) ? live : snap
+            if (!positiveFinite(px) || !positiveFinite(h.buy_price)) return
+            valuedPositions++
+            krPnl += qty * (px - h.buy_price)
+            krCost += qty * h.buy_price
         }
     })
     const liveTotal = totalAsset !== null ? totalAsset + liveDelta : null
     const exposure = liveTotal && cash !== null && liveTotal > 0 ? ((liveTotal - cash) / liveTotal) * 100 : null
     const cum = typeof vams?.total_return_pct === "number" ? vams.total_return_pct : null
     const krPnlPct = krCost > 0 ? (krPnl / krCost) * 100 : null
+    const pnlLabel = valuedPositions > 0 && valuedPositions < krPositions
+        ? `KR 보유손익 (평가 ${valuedPositions}/${krPositions}종목)`
+        : "KR 보유손익"
 
     return (
         <div style={{ ...cardStyle(c, "16px 20px"), fontFamily: FONT, display: "flex", alignItems: "center", gap: 22, flexWrap: "wrap", marginBottom: 12 }}>
@@ -58,7 +68,7 @@ export default function AccountHud({ vams, status, updatedAt }: { vams?: Vams; s
             </div>
 
             <Stat c={c} k="누적 수익률" v={cum !== null ? `${cum >= 0 ? "+" : ""}${cum.toFixed(2)}%` : "—"} col={cum === null ? c.faint : cum > 0 ? c.up : cum < 0 ? c.down : c.faint} />
-            <Stat c={c} k="KR 보유손익 (실시간)" v={krCost > 0 ? `${krPnl >= 0 ? "+" : ""}${Math.round(krPnl).toLocaleString()}원${krPnlPct !== null ? ` (${krPnlPct >= 0 ? "+" : ""}${krPnlPct.toFixed(2)}%)` : ""}` : "—"} col={krCost === 0 ? c.faint : krPnl > 0 ? c.up : krPnl < 0 ? c.down : c.faint} />
+            <Stat c={c} k={pnlLabel} v={krCost > 0 ? `${krPnl >= 0 ? "+" : ""}${Math.round(krPnl).toLocaleString()}원${krPnlPct !== null ? ` (${krPnlPct >= 0 ? "+" : ""}${krPnlPct.toFixed(2)}%)` : ""}` : "—"} col={krCost === 0 ? c.faint : krPnl > 0 ? c.up : krPnl < 0 ? c.down : c.faint} />
             <Stat c={c} k="현금" v={cash !== null ? won(cash) : "—"} col={c.ink} />
 
             {/* 노출 게이지 — 중용 사이징 결과의 실측 (E=quarter-Kelly binding 시 현금 우위 정상) */}
