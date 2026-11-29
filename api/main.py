@@ -426,16 +426,12 @@ def _build_cost_monitor(
     )
     gemini_pro_usd = month_usage.get("gemini_pro_calls", 0) * gemini_pro_per_call_usd
     gemini_est_usd = gemini_flash_usd + gemini_pro_usd
-    gemini_est_usd = min(gemini_est_usd, gemini_api_budget_usd)
 
     claude_est_usd = (month_usage["claude_tokens"] / 1000.0) * claude_per_1k_tokens_usd
-    claude_est_usd = min(claude_est_usd, claude_credit_budget_usd)
 
     us_data_est_usd = month_usage["us_data_symbols"] * us_data_per_symbol_usd
-    us_data_est_usd = min(us_data_est_usd, us_data_budget_usd)
 
     perplexity_est_usd = month_usage.get("perplexity_calls", 0) * perplexity_per_call_usd
-    perplexity_est_usd = min(perplexity_est_usd, perplexity_budget_usd)
 
     variable_usd = round(gemini_est_usd + claude_est_usd + us_data_est_usd + perplexity_est_usd, 2)
     fixed_krw = int(round(gemini_pro_krw + (ops_plan_usd * fx_rate)))
@@ -443,6 +439,9 @@ def _build_cost_monitor(
     total_krw = fixed_krw + variable_krw
     progress_pct = round((total_krw / max(target_monthly_krw, 1)) * 100, 1)
     status = "ok" if progress_pct < 70 else "warning" if progress_pct < 90 else "critical"
+    api_ceiling_usd = 100
+    if variable_usd >= api_ceiling_usd:
+        status = "critical"
 
     usage_history[month_key] = month_usage
     # 최근 6개월만 유지
@@ -457,6 +456,7 @@ def _build_cost_monitor(
         "exchange_rate": round(fx_rate, 2),
         "budget": {
             "target_monthly_krw": target_monthly_krw,
+            "api_monthly_ceiling_usd": api_ceiling_usd,
             "fixed_subscriptions": {
                 "gemini_pro_krw": gemini_pro_krw,
                 "ops_plan_usd": ops_plan_usd,
@@ -473,6 +473,7 @@ def _build_cost_monitor(
         "monthly_usage_history": usage_history,
         "estimated_cost": {
             "variable_usd": variable_usd,
+            "api_ceiling_reached_by_estimate": variable_usd >= api_ceiling_usd,
             "variable_krw": variable_krw,
             "fixed_krw": fixed_krw,
             "total_krw": total_krw,
