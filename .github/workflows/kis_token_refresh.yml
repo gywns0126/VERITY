@@ -8,6 +8,12 @@ on:
   schedule:
     - cron: '47 */2 * * *'
   workflow_dispatch:
+    inputs:
+      diagnose_only:
+        description: "Check operator shared-token metadata without issuing a token"
+        type: boolean
+        required: false
+        default: false
 
 # Node.js 24 강제 — 2026-06-02 GitHub Node 20 deprecation 대비 (2026-05-07)
 env:
@@ -23,11 +29,12 @@ concurrency:
   # export_trade 와 동일 group 공유. 타 workflow 가 KIS API 호출 중일 때
   # 대기 → 완료 후 실행. 자정 갱신은 보통 다른 cron 과 겹치지 않지만
   # 드물게 지연 실행 시 중복 토큰 발급 원천 차단.
-  group: verity-data-write
+  group: ${{ github.event_name == 'workflow_dispatch' && inputs.diagnose_only && 'kis-operator-metadata-read' || 'verity-data-write' }}
   cancel-in-progress: false
 
 jobs:
   refresh:
+    if: ${{ github.event_name != 'workflow_dispatch' || !inputs.diagnose_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
@@ -181,3 +188,78 @@ jobs:
           done
           echo "::error::daily lock push 3회 실패"
           exit 1
+
+  diagnose:
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.diagnose_only }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Check operator metadata
+        shell: python
+        env:
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          import hashlib
+          import http.client
+          import json
+          import os
+          from datetime import datetime, timedelta, timezone
+          from urllib.parse import urlsplit
+
+          def timestamp(value):
+              try:
+                  result = datetime.fromisoformat(value)
+              except (TypeError, ValueError):
+                  return None
+              return result if result.tzinfo is not None else None
+
+          def check():
+              origin = urlsplit(os.environ["SUPABASE_URL"].strip().rstrip("/"))
+              key = os.environ["KIS_APP_KEY"].strip().strip('"')
+              service = os.environ["SUPABASE_SERVICE_ROLE_KEY"].strip()
+              if (not key or not service or origin.scheme != "https" or not origin.hostname
+                      or not origin.hostname.endswith(".supabase.co") or origin.username is not None
+                      or origin.password is not None or origin.port not in (None, 443)
+                      or origin.path or origin.query or origin.fragment):
+                  return "configuration_unverified"
+
+              conn = http.client.HTTPSConnection(origin.hostname, timeout=8)
+              try:
+                  conn.request("GET", "/rest/v1/kis_shared_token?id=eq.kis_rest&select=app_key_fp,issued_at,expires_at&limit=1",
+                               headers={"apikey": service, "Authorization": "Bearer " + service})
+                  response = conn.getresponse()
+                  if response.status != 200:
+                      return f"http={response.status}"
+                  rows = json.loads(response.read(8192))
+              finally:
+                  conn.close()
+
+              if rows == []:
+                  return "http=200 row=missing"
+              if not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict):
+                  return "http=200 row=invalid"
+              row = rows[0]
+              fingerprint = row.get("app_key_fp")
+              expected = hashlib.sha256(key.encode()).hexdigest()[:12]
+              key_state = "missing" if not fingerprint else ("match" if fingerprint == expected else "mismatch")
+              issued, expiry = timestamp(row.get("issued_at")), timestamp(row.get("expires_at"))
+              now = datetime.now(timezone.utc)
+              issue_state = "valid" if issued and issued <= now else "invalid"
+              expiry_state = "invalid"
+              if expiry and issued and expiry > issued:
+                  expiry_state = "expired" if expiry <= now else "valid"
+              interval = "unknown"
+              if issue_state == "valid":
+                  interval = "elapsed" if now - issued >= timedelta(hours=24) else "within"
+              return f"http=200 key={key_state} issued_at={issue_state} expires_at={expiry_state} interval_24h={interval}"
+
+          try:
+              result = check()
+          except (OSError, http.client.HTTPException):
+              result = "connection_failed"
+          except (TypeError, KeyError, ValueError, OverflowError):
+              result = "invalid_configuration_or_response"
+          print("KIS_METADATA", result)
