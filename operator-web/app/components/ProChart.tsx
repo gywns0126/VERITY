@@ -8,7 +8,7 @@
 //   · 로그/선형 축 토글 · 마지막 봉 강조 · 반응형(ResizeObserver)
 // 외곽선 0 · 상승 빨강/하락 파랑(국내 관례).
 import { useEffect, useMemo, useRef, useState } from "react"
-import { useDark, palette, FONT, NUM, type Palette } from "@/lib/theme"
+import { useDark, palette, FONT, NUM } from "@/lib/theme"
 
 import type { Candle } from "../../lib/chartCandles"
 export type { Candle } from "../../lib/chartCandles"

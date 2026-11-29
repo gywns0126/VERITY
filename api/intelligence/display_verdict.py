@@ -36,6 +36,25 @@ from __future__ import annotations
 from typing import Any, Dict
 
 GRADE_ORDER = ["STRONG_BUY", "BUY", "WATCH", "CAUTION", "AVOID"]
+BUY_GRADES = ("STRONG_BUY", "BUY")
+
+
+def brain_grade(stock: Dict[str, Any]) -> str | None:
+    """원시 Brain 등급. 과거 포맷은 최상위 grade에 저장했다."""
+    brain = stock.get("verity_brain")
+    return brain.get("grade") if isinstance(brain, dict) else stock.get("grade")
+
+
+def recommendation_grade(stock: Dict[str, Any]) -> str | None:
+    """저장된 최종 판정을 읽고, 판정 필드가 없는 구형 자료만 Brain 등급을 쓴다."""
+    if not isinstance(stock, dict):
+        return None
+    if "recommendation" in stock:
+        return stock["recommendation"]
+    if "display_verdict" in stock:
+        verdict = stock["display_verdict"]
+        return verdict.get("final") if isinstance(verdict, dict) else None
+    return brain_grade(stock)
 
 # 🚨 2026-08-18 정정 — 종전 문구는 "가설 — 자체 산식 미검증(2027-05) 미검증" 이었다.
 #    그 게이트는 **폐기됐다** (`docs/VALIDATION_METHODOLOGY.md` §7-1, PM 결정 2026-08-15:

@@ -101,7 +101,9 @@ def extract_daily(portfolio: Dict[str, Any]) -> Dict[str, Any]:
         g = _safe_get(r, "verity_brain", "grade") or r.get("recommendation")
         if g not in _BUY_LABELS:
             continue
-        score = _safe_get(r, "verity_brain", "score")
+        score = _safe_get(r, "verity_brain", "brain_score")
+        if score is None:
+            score = _safe_get(r, "verity_brain", "score")
         vci = _safe_get(r, "verity_brain", "vci", "vci")
         buy_picks.append({
             "ticker": r.get("ticker", ""),

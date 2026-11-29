@@ -4,7 +4,7 @@
 //   카드 내부 = 세로 스택(이름 → 값·등락 한 줄 → 전폭 그래프). 카드 클릭 = ChartModal
 //   (크립토=Binance 분봉 실시간 / 지수·환율=수집 시계열 확대). BTC/ETH = 코스닥 옆 상주(5초 tick).
 import { useEffect, useRef, useState } from "react"
-import { useDark, palette, FONT, NUM, type Palette } from "@/lib/theme"
+import { useDark, palette, FONT, NUM } from "@/lib/theme"
 import { fetchPublic, fetchRailway } from "@/lib/api"
 import ChartModal, { type ChartTarget } from "./ChartModal"
 import type { MarketExplain } from "@/lib/types"

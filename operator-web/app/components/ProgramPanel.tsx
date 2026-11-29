@@ -3,7 +3,7 @@
 // 소스 = Railway /program/{K|Q} (KIS comp-program-trade-today, 시간대별 누적 · 마지막 행 = 최신).
 // 필드(실측): bsop_hour · arbt_*(차익) · nabt_*(비차익) 매도/매수 거래대금(tr_pbmn, 백만원 관례).
 import { useEffect, useState } from "react"
-import { useDark, palette, cardStyle, FONT, NUM, CARD_TITLE, type Palette } from "@/lib/theme"
+import { useDark, palette, cardStyle, FONT, NUM, CARD_TITLE } from "@/lib/theme"
 import { fetchRailway } from "@/lib/api"
 
 type Row = Record<string, string>

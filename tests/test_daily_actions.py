@@ -29,6 +29,21 @@ def _holding(ticker, return_pct=0.0):
 
 
 class TestBuyAction:
+    def test_final_grade_controls_action_while_raw_grade_stays_available(self):
+        confirmed = dict(_rec("CONFIRMED", "STRONG_BUY", 62), recommendation="BUY")
+        demoted = dict(_rec("DEMOTED", "BUY", 63), recommendation="WATCH")
+        recs = [confirmed, demoted]
+        for i, final in enumerate(["AVOID", "CAUTION", None, "", "UNKNOWN"]):
+            recs.append(dict(_rec(str(i), "BUY", 69), recommendation=final))
+        recs.append(dict(_rec("STORED", "BUY", 68), display_verdict={"final": "CAUTION"}))
+        actions = compute_daily_actions({"recommendations": recs})
+
+        assert actions["buy"]["ticker"] == "CONFIRMED"
+        assert actions["watch"]["ticker"] == "DEMOTED"
+        assert actions["watch"]["grade"] == "BUY"
+        assert actions["_meta"]["buy_candidates_count"] == 1
+        assert actions["_meta"]["watch_candidates_count"] == 1
+
     def test_picks_highest_brain_score_buy(self):
         portfolio = {
             "recommendations": [

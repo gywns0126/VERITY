@@ -36,10 +36,10 @@ class NestReliability(unittest.TestCase):
                 sys.modules.pop(key)
         sys.modules.update(self.previous)
 
-    def request(self, name, method, payload=None, token="test", select=None):
+    def request(self, name, method, payload=None, token="test", select=None, update=None):
         self.sb.select = select or Mock(return_value=[])
         self.sb.insert = Mock(side_effect=lambda table, data, **kw: data)
-        self.sb.update = Mock(return_value=[{"id": "own"}])
+        self.sb.update = Mock(return_value=[{"id": "own"}], side_effect=update)
         self.sb.delete = Mock()
         h = object.__new__(self.modules[name].handler)
         body = json.dumps(payload).encode()
@@ -96,6 +96,91 @@ class NestReliability(unittest.TestCase):
             self.assertIn(code, (200, 201))
             self.assertEqual(result[field], 2000000)
             self.assertEqual(result["ticker"], "TSM")
+
+    def test_holdings_post_preserves_omitted_fields_and_concurrent_edits(self):
+        row = dict(id="own", user_id="account-A", ticker="ABCDEF", market="us",
+                   name="Before edit", memo="Before edit", shares=1, avg_cost=100)
+        other = {**row, "id": "other", "user_id": "account-B"}
+        rows = {"own": row, "other": other}
+
+        def select(table, params, *, user_jwt):
+            self.assertEqual((table, params, user_jwt), (
+                "user_holdings",
+                {"user_id": "eq.account-A", "ticker": "eq.ABCDEF", "select": "id", "limit": "1"},
+                "test",
+            ))
+            selected = [{"id": row["id"]}]
+            row.update(name="Concurrent name", memo="Concurrent memo")
+            return selected
+
+        def update(table, filters, data, *, user_jwt):
+            self.assertEqual((table, filters, user_jwt), (
+                "user_holdings", {"id": "own", "user_id": "account-A"}, "test",
+            ))
+            target = rows[filters["id"]]
+            self.assertEqual(target["user_id"], filters["user_id"])
+            target.update(data)
+            return [target]
+
+        code, result = self.request(
+            "holdings", "POST",
+            dict(ticker="abcdef", shares="2", avg_cost="150", id="other", user_id="account-B"),
+            select=select, update=update,
+        )
+        self.assertEqual(code, 200)
+        self.assertEqual(result, dict(id="own", user_id="account-A", ticker="ABCDEF", market="us",
+                                      name="Concurrent name", memo="Concurrent memo", shares=2, avg_cost=150))
+        self.assertEqual(other, dict(id="other", user_id="account-B", ticker="ABCDEF", market="us",
+                                     name="Before edit", memo="Before edit", shares=1, avg_cost=100))
+        self.sb.insert.assert_not_called()
+
+    def test_holdings_post_updates_explicit_optional_fields(self):
+        for memo in ("", "New memo"):
+            with self.subTest(memo=memo):
+                code, _ = self.request(
+                    "holdings", "POST", {**self.payload(), "name": "New name", "memo": memo},
+                    select=Mock(return_value=[{"id": "own"}]),
+                )
+                self.assertEqual(code, 200)
+                args, _ = self.sb.update.call_args
+                self.assertEqual(args[2], dict(name="New name", market="us", memo=memo,
+                                               shares=10, avg_cost=150))
+                self.sb.insert.assert_not_called()
+
+    def test_holdings_add_form_payload_omits_memo_on_existing_row(self):
+        def update(_table, _filters, data, *, user_jwt):
+            return [{"id": "own", "memo": "Member memo", **data}]
+
+        code, result = self.request(
+            "holdings", "POST", dict(ticker="TSM", name="Selected company", market="us",
+                                     shares=2, avg_cost=150),
+            select=Mock(return_value=[{"id": "own"}]), update=update,
+        )
+        self.assertEqual(code, 200)
+        self.assertEqual(result["memo"], "Member memo")
+        self.assertEqual(result["name"], "Selected company")
+
+    def test_holdings_post_preserves_insert_defaults(self):
+        code, result = self.request(
+            "holdings", "POST", dict(ticker="005930", shares=2, avg_cost=150, user_id="account-B"),
+        )
+        self.assertEqual(code, 201)
+        self.assertEqual(result, dict(ticker="005930", name="", market="kr", memo="",
+                                      shares=2, avg_cost=150, user_id="account-A"))
+        self.sb.update.assert_not_called()
+
+        body = dict(ticker="TSM", name="Selected company", market="us",
+                    memo="New memo", shares=2, avg_cost=150)
+        code, result = self.request("holdings", "POST", body)
+        self.assertEqual(code, 201)
+        self.assertEqual(result, {**body, "user_id": "account-A"})
+
+    def test_holdings_post_retains_market_specific_ticker_validation(self):
+        payload = dict(ticker="TSM", shares=2, avg_cost=150)
+        code, _ = self.request("holdings", "POST", payload, select=Mock(return_value=[{"id": "own"}]))
+        self.assertEqual(code, 400)
+        self.sb.select.assert_not_called()
+        self.sb.insert.assert_not_called()
 
     def test_asset_validation(self):
         for name in ("holdings", "trades"):

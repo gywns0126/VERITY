@@ -1233,8 +1233,9 @@ def _apply_fallback_judgments(analyzed: list):
             flow = stock.get("flow", {})
 
             gold_parts = []
-            if tech.get("rsi", 50) <= 35:
-                gold_parts.append(f"RSI {tech['rsi']}로 과매도 구간")
+            rsi = tech.get("rsi")
+            if isinstance(rsi, (int, float)) and not isinstance(rsi, bool) and 0 <= rsi <= 35:
+                gold_parts.append(f"RSI {rsi}로 과매도 구간")
             if stock.get("per", 0) and 3 < stock["per"] < 15:
                 gold_parts.append(f"PER {stock['per']}배 저평가")
             if stock.get("drop_from_high_pct", 0) <= -25:

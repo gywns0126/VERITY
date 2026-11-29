@@ -8,7 +8,7 @@
 //    요구하는데 DART 백필 미완이면 꺼진 채 발화한다(2026-08-21 실측 429/429 = 100%).
 //    그 비율을 숨기면 화면이 "검증된 신호" 처럼 보인다.
 import { useEffect, useState } from "react"
-import { useDark, palette, cardStyle, FONT, NUM, CARD_TITLE, RAIL_PAD, hoverBg } from "@/lib/theme"
+import { useDark, palette, cardStyle, NUM, CARD_TITLE, RAIL_PAD, hoverBg } from "@/lib/theme"
 import { fetchOperator } from "@/lib/api"
 import { selectTicker } from "@/lib/types"
 import StockLogo from "./StockLogo"
