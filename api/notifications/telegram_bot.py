@@ -27,7 +27,8 @@ from api.config import (
     TELEGRAM_ADMIN_CHAT_IDS,
     DATA_DIR,
 )
-from api.notifications.telegram import send_message
+from api.intelligence.display_verdict import BUY_GRADES, recommendation_grade, recommendation_quality
+from api.notifications.telegram import format_observed_metric, send_message
 
 # ── 상태변경 명령: TELEGRAM_ADMIN_CHAT_IDS 가 명시 설정된 chat_id 만 허용 ──
 _ADMIN_COMMANDS = (
@@ -294,25 +295,32 @@ def _answer_portfolio(data: dict) -> str:
 
 def _answer_recommendations(data: dict) -> str:
     recs = data.get("recommendations", [])
-    buys = [r for r in recs if r.get("recommendation") == "BUY" or r.get("timing", {}).get("action") in ("STRONG_BUY", "BUY")]
+    buys = [r for r in recs if recommendation_grade(r) in BUY_GRADES]
 
-    if not buys:
-        watches = [r for r in recs if r.get("recommendation") == "WATCH"]
-        if watches:
-            lines = [f"<b>👀 관찰 종목 (적극 매수 시그널 없음)</b>", ""]
-            for s in watches[:5]:
-                timing = s.get("timing", {})
-                lines.append(f"  • {s['name']}: 안심{s.get('safety_score', 0)}점 | 종합{s.get('multi_factor', {}).get('multi_score', 0)}점 | 타이밍{timing.get('timing_score', 50)}점")
-            return "\n".join(lines)
+    selected = buys or [r for r in recs if recommendation_grade(r) == "WATCH"]
+    if not selected:
         return "현재 적극 매수 추천 종목이 없습니다. 관망 모드."
 
-    lines = [f"<b>🎯 매수 추천</b>", ""]
-    for s in buys[:5]:
-        timing = s.get("timing", {})
-        pred = s.get("prediction", {})
+    heading = "🎯 매수 추천" if buys else "👀 관찰 종목 (적극 매수 시그널 없음)"
+    lines = [f"<b>{heading}</b>", ""]
+    for s in selected[:5]:
+        safety = format_observed_metric(s, "safety_score", "점")
+        multi = format_observed_metric(s.get("multi_factor"), "multi_score", "점")
+        timing = format_observed_metric(s.get("timing"), "timing_score", "점")
+        quality = recommendation_quality(s)
+        if not buys:
+            lines.append(f"  • {s['name']}: 안심 {safety} | 종합 {multi} | 타이밍 {timing}")
+            if quality:
+                lines.append(f"    {quality}")
+            continue
+        probability = format_observed_metric(s.get("prediction"), "up_probability", "%")
         lines.append(f"<b>{s['name']}</b>")
-        lines.append(f"  안심 {s.get('safety_score', 0)}점 | 종합 {s.get('multi_factor', {}).get('multi_score', 0)}점")
-        lines.append(f"  타이밍 {timing.get('timing_score', 50)}점 | AI상승확률 {pred.get('up_probability', 50)}%")
+        lines.append(f"  안심 {safety} | 종합 {multi}")
+        prediction = s.get("prediction")
+        label = "규칙 기반 상승 추정" if isinstance(prediction, dict) and prediction.get("method") == "rule_based" else "AI상승확률"
+        lines.append(f"  타이밍 {timing} | {label} {probability}")
+        if quality:
+            lines.append(f"  {quality}")
         verdict = s.get("ai_verdict", "")
         if verdict:
             lines.append(f"  → {verdict[:80]}")
@@ -337,25 +345,41 @@ def _answer_stock(name: str, data: dict) -> str:
             )
         return f"{name}에 대한 최신 분석 데이터가 없습니다."
 
-    timing = stock.get("timing", {})
-    pred = stock.get("prediction", {})
-    tech = stock.get("technical", {})
-    mf = stock.get("multi_factor", {})
-    flow = stock.get("flow", {})
+    timing, tech, mf, flow = (
+        value if isinstance(value, dict) else {} for value in
+        (stock.get("timing"), stock.get("technical"), stock.get("multi_factor"), stock.get("flow"))
+    )
+    grade = recommendation_grade(stock)
+    grade = grade if isinstance(grade, str) and grade else "미확인"
+    safety = format_observed_metric(stock, "safety_score", "점")
+    multi = format_observed_metric(mf, "multi_score", "점")
+    timing_score = format_observed_metric(timing, "timing_score", "점")
+    probability = format_observed_metric(stock.get("prediction"), "up_probability", "%")
+    flow_score = format_observed_metric(flow, "flow_score", "점")
+    rsi = format_observed_metric(tech, "rsi", "") if tech.get("rsi_observed", True) is True else "미확인"
+    macd_labels = {"bullish": "골든", "bearish": "데드", "neutral": "중립"}
+    macd = macd_labels.get(str(tech.get("macd_signal"))) or format_observed_metric(tech, "macd_signal", "")
+    flow_signals = flow.get("flow_signals")
+    flow_label = (", ".join(flow_signals[:2]) or "신호 없음") if isinstance(flow_signals, list) else "미확인"
 
+    prediction = stock.get("prediction")
+    probability_label = "규칙 기반 상승 추정" if isinstance(prediction, dict) and prediction.get("method") == "rule_based" else "AI상승확률"
     lines = [
         f"<b>📊 {name} 분석</b>",
         f"",
-        f"추천: <b>{stock.get('recommendation', '?')}</b>",
-        f"안심점수: {stock.get('safety_score', 0)}점",
-        f"종합점수: {mf.get('multi_score', 0)}점 ({mf.get('grade', '?')})",
+        f"추천: <b>{grade}</b>",
+        f"안심점수: {safety}",
+        f"종합점수: {multi} ({mf.get('grade') or '미확인'})",
         f"",
-        f"<b>타이밍:</b> {timing.get('timing_score', 50)}점 ({timing.get('action', '?')})",
-        f"<b>AI상승확률:</b> {pred.get('up_probability', 50)}%",
-        f"<b>RSI:</b> {tech.get('rsi', '?')} | <b>MACD:</b> {'골든' if tech.get('macd_signal') == 'bullish' else '데드' if tech.get('macd_signal') == 'bearish' else '중립'}",
-        f"<b>수급:</b> {flow.get('flow_score', 50)}점 | {', '.join(flow.get('flow_signals', [])[:2]) or '중립'}",
+        f"<b>타이밍:</b> {timing_score} ({timing.get('action') or '미확인'})",
+        f"<b>{probability_label}:</b> {probability}",
+        f"<b>RSI:</b> {rsi} | <b>MACD 신호:</b> {macd}",
+        f"<b>수급:</b> {flow_score} | {flow_label}",
     ]
 
+    quality = recommendation_quality(stock)
+    if quality:
+        lines.append(quality)
     verdict = stock.get("ai_verdict", "")
     if verdict:
         lines.append(f"\n<b>AI 판단:</b>\n{verdict[:200]}")

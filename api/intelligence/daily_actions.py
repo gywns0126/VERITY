@@ -21,43 +21,27 @@
 from __future__ import annotations
 
 import logging
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict
+
+from api.intelligence.display_verdict import BUY_GRADES, brain_grade, brain_score, recommendation_grade, recommendation_quality
 
 logger = logging.getLogger(__name__)
 
 
-def _grade_of(rec: Dict[str, Any]) -> Optional[str]:
-    """recommendations[i].verity_brain.grade (실제 위치). top-level grade 는 None 흔함."""
-    vb = rec.get("verity_brain") if isinstance(rec, dict) else None
-    if isinstance(vb, dict):
-        return vb.get("grade")
-    return rec.get("grade") if isinstance(rec, dict) else None
-
-
-def _brain_score_of(rec: Dict[str, Any]) -> float:
-    """verity_brain.brain_score 우선, top-level fallback."""
-    if not isinstance(rec, dict):
-        return 0.0
-    vb = rec.get("verity_brain") or {}
-    score = vb.get("brain_score")
-    if isinstance(score, (int, float)):
-        return float(score)
-    score = rec.get("brain_score")
-    return float(score) if isinstance(score, (int, float)) else 0.0
-
-
 def _format_action(rec: Dict[str, Any], action_type: str) -> Dict[str, Any]:
     """Framer 카드용 슬림 dict — 필수 필드만."""
-    vb = rec.get("verity_brain") or {}
+    vb = rec.get("verity_brain")
+    vb = vb if isinstance(vb, dict) else {}
+    reason = vb.get("rationale") or rec.get("recommendation_reason") or ""
     return {
         "action": action_type,
         "ticker": rec.get("ticker"),
         "name": rec.get("name") or rec.get("ticker"),
         "price": rec.get("price") or rec.get("current_price"),
-        "grade": _grade_of(rec),
-        "brain_score": _brain_score_of(rec),
-        "verdict": rec.get("ai_verdict") or rec.get("recommendation"),
-        "reason": vb.get("rationale") or rec.get("recommendation_reason") or "",
+        "grade": brain_grade(rec),  # dashboard_summary의 Brain 등급별 적중률 기준
+        "brain_score": brain_score(rec),
+        "verdict": recommendation_grade(rec),
+        "reason": " / ".join(filter(None, (reason, recommendation_quality(rec)))),
         "sector": rec.get("sector"),
         "currency": rec.get("currency", "KRW"),
     }
@@ -84,10 +68,10 @@ def compute_daily_actions(portfolio: Dict[str, Any]) -> Dict[str, Any]:
     """오늘의 액션 3개 (BUY/SELL/WATCH) 산출.
 
     선정 룰:
-      - BUY: STRONG_BUY/BUY 등급 + 보유 중 아닌 종목 중 brain_score 최고
+      - BUY: 최종 STRONG_BUY/BUY + 보유 중 아닌 종목 중 brain_score 최고
       - SELL: 보유 중 종목 중 return_pct 최저 (손절 임박 우선) — 단, 임박 X 이면
               유보. -3% 이내는 hold 유지.
-      - WATCH: brain_score 55-69 (BUY 직전 영역) + 보유 중 아닌 종목 중 최고
+      - WATCH: 최종 WATCH + brain_score 55-69 + 보유 중 아닌 종목 중 최고
 
     각 영역에 후보 없으면 None — Framer 가 "이번 cron 액션 없음" 표시.
     """
@@ -103,10 +87,10 @@ def compute_daily_actions(portfolio: Dict[str, Any]) -> Dict[str, Any]:
         # ── BUY: brain_score 최고 STRONG_BUY/BUY (보유 중 X) ──
         buy_candidates = [
             r for r in recs
-            if _grade_of(r) in ("STRONG_BUY", "BUY")
+            if recommendation_grade(r) in BUY_GRADES
             and r.get("ticker") not in held_tickers
         ]
-        buy_candidates.sort(key=_brain_score_of, reverse=True)
+        buy_candidates.sort(key=lambda r: brain_score(r) or 0, reverse=True)
         top_buy = _format_action(buy_candidates[0], "buy") if buy_candidates else None
 
         # ── SELL: 보유 중 손절 임박 (return_pct 최저, 단 임박 한정) ──
@@ -129,11 +113,10 @@ def compute_daily_actions(portfolio: Dict[str, Any]) -> Dict[str, Any]:
         # ── WATCH: brain_score 55-69 + 보유 중 X ──
         watch_candidates = [
             r for r in recs
-            if 55 <= _brain_score_of(r) <= 69
+            if recommendation_grade(r) == "WATCH" and 55 <= (brain_score(r) or 0) <= 69
             and r.get("ticker") not in held_tickers
-            and _grade_of(r) not in ("STRONG_BUY", "BUY")  # 그건 BUY 영역
         ]
-        watch_candidates.sort(key=_brain_score_of, reverse=True)
+        watch_candidates.sort(key=lambda r: brain_score(r) or 0, reverse=True)
         top_watch = _format_action(watch_candidates[0], "watch") if watch_candidates else None
 
         return {

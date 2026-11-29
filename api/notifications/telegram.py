@@ -8,6 +8,7 @@
 from __future__ import annotations
 import hashlib
 import json
+import math
 import os
 import re
 import sys
@@ -15,6 +16,7 @@ import time
 import requests
 from typing import Any, Dict, List, Optional
 
+from api.intelligence.display_verdict import BUY_GRADES, recommendation_grade, recommendation_quality
 from api.notifications.essential_policy import (
     should_send_notification, is_essential_alert, essential_only_enabled,
 )
@@ -112,6 +114,19 @@ def _html_escape(text: str) -> str:
         .replace("<", "&lt;")
         .replace(">", "&gt;")
     )
+
+
+def format_observed_metric(fields: object, key: str, unit: str) -> str:
+    """Format an observed score or probability for a Telegram report."""
+    value = fields.get(key) if isinstance(fields, dict) else None
+    if not isinstance(value, (int, float, str)) or isinstance(value, bool):
+        return "미확인"
+    try:
+        if math.isfinite(float(value)):
+            return f"{value}{unit}"
+    except (ValueError, OverflowError):
+        pass
+    return "미확인"
 
 
 # ── 최종 메시지 중복 방지 (파일 기반 영속, 2026-05-12) ──
@@ -493,7 +508,7 @@ def send_daily_report(portfolio: dict):
             )
 
     recs = portfolio.get("recommendations", [])
-    buys = [r for r in recs if r.get("recommendation") == "BUY"]
+    buys = [r for r in recs if recommendation_grade(r) in BUY_GRADES]
     dual_rows = [r for r in recs if isinstance(r.get("dual_consensus"), dict)]
     if dual_rows:
         agree_n = sum(
@@ -515,8 +530,11 @@ def send_daily_report(portfolio: dict):
     if buys:
         lines.append(f"\n<b>매수 추천:</b>")
         for r in buys[:3]:
-            ts = r.get("timing", {}).get("timing_score", 0)
-            lines.append(f"  🎯 {r['name']} (타이밍 {ts}점)")
+            ts = format_observed_metric(r.get("timing"), "timing_score", "점")
+            lines.append(f"  🎯 {r['name']} (타이밍 {ts})")
+            quality = recommendation_quality(r)
+            if quality:
+                lines.append(f"    {quality}")
 
     events = portfolio.get("global_events", [])
     upcoming = [e for e in events if isinstance(e.get("d_day"), (int, float)) and 0 <= e["d_day"] <= 3]
