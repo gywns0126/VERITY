@@ -28,6 +28,11 @@ const kstTime = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
 })
 
+const kstDateTime = new Intl.DateTimeFormat("ko-KR", {
+    timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit",
+    minute: "2-digit", second: "2-digit", hourCycle: "h23",
+})
+
 function initialTicker(fallback: string): string {
     try {
         const u = new URL(window.location.href)
@@ -63,7 +68,7 @@ export default function Workspace({
     const [stream, setStream] = useState<{ ticker: string; latest: WorkspaceQuote; trades: WorkspaceTrade[] } | null>(null)
     const [ordPx, setOrdPx] = useState<number | null>(null)
     const isKR = /^\d{6}$/.test(ticker)
-    const { q } = useQuotes(isKR ? [ticker] : [])
+    const { q, responseAt } = useQuotes(isKR ? [ticker] : [])
     const prevPx = useRef<number | null>(null)
 
     // 초기 + 링크그룹 수신
@@ -174,6 +179,7 @@ export default function Workspace({
     const live = activeStream?.latest.price ?? pollPx
     const streamTime = activeStream?.latest.trade?.time
     const quoteObservedAt = activeStream?.latest.quoteObservedAt
+    const polledAt = Date.parse(responseAt)
     const cp = isKR ? q[ticker]?.change_pct : undefined
     const dir = typeof live === "number" && prevPx.current !== null && live !== prevPx.current ? (live > prevPx.current ? "up" : "dn") : ""
     useEffect(() => {
@@ -209,10 +215,12 @@ export default function Workspace({
                         <span style={{ fontSize: 13, fontWeight: 700, color: cpCol, ...NUM }}>
                             {typeof cp === "number" ? `${cp > 0 ? "+" : ""}${cp.toFixed(2)}%` : ""}
                         </span>
-                        {activeStream && <span style={{ fontSize: 9.5, color: c.faint }}>
+                        {activeStream ? <span style={{ fontSize: 9.5, color: c.faint }}>
                             {streamTime ? `체결 ${streamTime} · ` : quoteObservedAt
                                 ? `관측 ${kstTime.format(new Date(quoteObservedAt))} · ` : ""}
                             수신 {kstTime.format(activeStream.latest.receivedAt)} KST
+                        </span> : typeof pollPx === "number" && <span style={{ fontSize: 9.5, color: c.faint }}>
+                            KIS 조회{Number.isFinite(polledAt) && ` ${kstDateTime.format(polledAt)} KST`} · 체결시각 미제공
                         </span>}
                     </div>
                 ) : (

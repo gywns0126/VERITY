@@ -64,7 +64,7 @@ function ensureTimer(): void {
 }
 
 /** 구독 훅 — tickers 의 시세 맵 + asof(HH:MM:SS). 폴러는 전 컴포넌트 공유 1개. */
-export function useQuotes(tickers: string[]): { q: Record<string, Quote>; asof: string } {
+export function useQuotes(tickers: string[]): { q: Record<string, Quote>; asof: string; responseAt: string } {
     const [, force] = useState(0)
     const key = tickers
         .filter(Boolean)
@@ -89,5 +89,5 @@ export function useQuotes(tickers: string[]): { q: Record<string, Quote>; asof: 
         }
     }, [key])
 
-    return { q: quotes, asof: lastAsof ? lastAsof.slice(11, 19) : "" }
+    return { q: quotes, asof: lastAsof ? lastAsof.slice(11, 19) : "", responseAt: lastAsof }
 }
