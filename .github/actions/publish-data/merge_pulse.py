@@ -97,7 +97,7 @@ def main(portfolio_path: str, pulse_path: str, *, as_of=None) -> int:
         ("kospi", "market_summary", "kospi"),
         ("kosdaq", "market_summary", "kosdaq"),
         ("sp500", "market_summary", "sp500"),
-        ("nasdaq", "market_summary", "ndx"),     # portfolio 측 key 는 ndx
+        # nasdaq is the Composite (^IXIC); the portfolio owns its Nasdaq-100 (^NDX) snapshot.
         ("vix", "macro", "vix"),
         ("usdkrw", "macro", "usd_krw"),          # portfolio 측 key 는 usd_krw
         # dow 는 기존 schema 없음 — indices_pulse 에만 raw 보관
