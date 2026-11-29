@@ -397,13 +397,7 @@ class KISBroker:
                 print(f"[kis_cache] reject — expires_str empty", file=sys.stderr)
                 return
             if app_key != self.app_key:
-                # app_key mismatch 시 prefix 만 노출 (전체 노출 금지)
-                cache_prefix = app_key[:8] + "..." if app_key else "(empty)"
-                self_prefix = self.app_key[:8] + "..." if self.app_key else "(empty)"
-                print(
-                    f"[kis_cache] reject — app_key mismatch cache={cache_prefix} env={self_prefix}",
-                    file=sys.stderr,
-                )
+                print("[kis_cache] reject — app_key mismatch", file=sys.stderr)
                 return
             expires = datetime.fromisoformat(expires_str)
             self._issued_date = issued_date
@@ -421,10 +415,10 @@ class KISBroker:
                 )
         except FileNotFoundError:
             print(f"[kis_cache] file not found: {self._cache_path}", file=sys.stderr)
-        except (KeyError, ValueError) as e:
-            print(f"[kis_cache] parse error: {e}", file=sys.stderr)
-        except Exception as e:
-            print(f"[kis_cache] unexpected error: {e}", file=sys.stderr)
+        except (KeyError, ValueError):
+            print("[kis_cache] parse error", file=sys.stderr)
+        except Exception:
+            print("[kis_cache] unexpected error", file=sys.stderr)
 
     def _apply_shared_token(self) -> bool:
         """Supabase 공유 store 의 유효 토큰을 self._token 에 적재 (cutover GH 소비자, 2026-06-03).
@@ -667,13 +661,7 @@ class KISBroker:
         #   락이 굳어도 이 검사는 산다. fail-closed 가 정답 — 못 쓰는 토큰을 더 받느니 멈춘다.
         _conflict = _kis_shared_fp_conflict(self.app_key, self.broker_slug)
         if _conflict:
-            raise RuntimeError(
-                f"KIS 발급 차단 (RULE 1): slug '{self.broker_slug}' 의 공유 store 에 "
-                f"다른 앱키(지문 {_conflict})로 발급된 유효 토큰이 있다. "
-                f"현재 env 앱키 지문 = {_kis_app_key_fp(self.app_key)}. "
-                "여기서 발급하면 같은 계좌 하루 2토큰이다. "
-                "env 앱키를 발급원과 맞추거나, 계좌가 다르면 BROKER_SLUGS 로 slug 를 분리할 것."
-            )
+            raise RuntimeError("KIS 발급 차단 (RULE 1): 공유 store 앱키 불일치")
 
         if os.environ.get("KIS_GIT_ISSUANCE_RESERVATION") == "1":
             from api.trading.kis_issuance_reservation import reserve_issuance

@@ -294,3 +294,22 @@ def test_unconfirmed_oauth_status_keeps_pending_without_publication(broker, monk
     assert not broker._last_auth_issued
     saved = subprocess.check_output(["git", "-C", str(upstream), "show", "verity-kis-issuer/operator:reservation.json"])
     assert json.loads(saved)["status"] == "pending"
+
+
+@pytest.mark.parametrize("cached,configured", [
+    ("FIRSTKEY-fixture", "OTHERKEY-fixture"), ("OTHERKEY-fixture", "FIRSTKEY-fixture"),
+])
+def test_cache_mismatch_hides_both_prefixes(broker, tmp_path, capsys, cached, configured):
+    import json
+
+    broker.app_key = configured
+    broker._cache_path = tmp_path / "synthetic-cache.json"
+    broker._cache_path.write_text(json.dumps({
+        "access_token": "fixture-token", "app_key": cached,
+        "expires_at": (NOW + timedelta(hours=1)).isoformat()
+    }))
+    kb.KISBroker._load_cached_token(broker)
+    captured = capsys.readouterr()
+    assert captured.err.strip() == "[kis_cache] reject — app_key mismatch"
+    assert not any(value in captured.out + captured.err for value in (cached[:8], configured[:8], "fixture-token"))
+    assert broker._token is None
