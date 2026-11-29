@@ -27,8 +27,9 @@ import json
 import os
 import sys
 import time
+from functools import partial
 from datetime import datetime, timedelta, timezone
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 KST = timezone(timedelta(hours=9))
 _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -146,7 +147,7 @@ RUN_DEADLINE_S = float(os.environ.get("DART_BACKFILL_DEADLINE_S", "3000"))  # ~5
 
 
 def _process_chunk(p: Dict[str, Any], periods: List[Dict[str, str]], universe: List[str],
-                   append_fn) -> int:
+                   append_fn, units_left: Optional[int] = None) -> int:
     """1 청크 처리 → append + cursor 전진 + progress 저장. 처리한 종목 수 반환(0=done)."""
     from api.collectors.dart_fundamentals import fetch_dart_fundamentals_batch
 
@@ -162,42 +163,60 @@ def _process_chunk(p: Dict[str, Any], periods: List[Dict[str, str]], universe: L
         cur = pending[0]
         p["cur_key"] = _pkey(cur)
         p["ticker_idx"] = 0
+        p.pop("retry_tickers", None)
     tidx = int(p.get("ticker_idx", 0))
 
     period = cur
-    chunk = universe[tidx: tidx + CHUNK_TICKERS]
+    pending_retry = p.get("retry_tickers") or []
+    size = CHUNK_TICKERS if units_left is None else min(CHUNK_TICKERS, units_left)
+    requested = pending_retry[:size] or universe[tidx: tidx + size]
+    deferred = pending_retry[size:]
+    tidx_next = tidx if pending_retry else tidx + len(requested)
     sys.stderr.write(
         f"[dart_qbackfill] period {periods.index(cur)+1}/{len(periods)} (남은 {len(pending)}) "
-        f"(year={period['year']} reprt={period['reprt_code']}) ticker {tidx}~{tidx+len(chunk)}/{n_tk}\n"
+        f"(year={period['year']} reprt={period['reprt_code']}) "
+        f"requested={len(requested)} cursor={tidx}/{n_tk}\n"
     )
     funds = fetch_dart_fundamentals_batch(
-        chunk, max_workers=6, bsns_year=period["year"], reprt_code=period["reprt_code"]
+        requested, max_workers=6, bsns_year=period["year"], reprt_code=period["reprt_code"]
     ) or {}
     # DART 정식분만 append (source DART* + total_assets>0) — yfinance fallback 은 분기추이 부적합
     dart_funds = {
         tk: f for tk, f in funds.items()
         if str(f.get("source", "")).startswith("DART") and (f.get("total_assets") or 0) > 0
+        and f.get("dart_outcome") != "retry"
     }
+    # A historical DART row is usable without the new outcome. A fallback alone
+    # cannot establish whether DART returned 013 or a temporary failure.
+    outstanding = [tk for tk in requested if tk not in dart_funds and
+                   funds.get(tk, {}).get("dart_outcome") not in ("no_data", "unmapped")]
     snapshot = {
         "collected_at": _now_kst().strftime("%Y-%m-%dT%H:%M:%S+09:00"),
         "fundamentals": dart_funds,
     }
     appended = append_fn(snapshot) if dart_funds else 0
 
-    tidx_next = tidx + len(chunk)
+    p["units_done"] = int(p.get("units_done", 0)) + len(requested) - len(outstanding)
+    p["last_run_at"] = _now_kst().strftime("%Y-%m-%dT%H:%M:%S+09:00")
+    p["last_chunk_appended"] = appended
+    if outstanding or deferred:
+        p["ticker_idx"] = tidx_next  # retry list owns gaps before this next untouched position
+        p["retry_tickers"] = deferred + outstanding
+        _save_progress(p)
+        if outstanding:
+            raise RuntimeError(f"{len(outstanding)} incomplete ticker(s) in {_pkey(cur)}; retry next run")
+        return len(requested)
+    p.pop("retry_tickers", None)
     if tidx_next >= n_tk:
         skip.add(_pkey(cur))
         p["skip_keys"] = sorted(skip)
         p["cur_key"] = None
         tidx_next = 0
     p["ticker_idx"] = tidx_next
-    p["units_done"] = int(p.get("units_done", 0)) + len(chunk)
-    p["last_run_at"] = _now_kst().strftime("%Y-%m-%dT%H:%M:%S+09:00")
-    p["last_chunk_appended"] = appended
     if not [q for q in periods if _pkey(q) not in skip]:
         p["done"] = True
     _save_progress(p)  # 청크마다 저장 → run 중 잘려도 재개
-    return len(chunk)
+    return len(requested)
 
 
 def main() -> int:
@@ -276,10 +295,11 @@ def main() -> int:
 
         # run 당 RUN_UNIT_CAP·deadline 까지 청크 루프 (수동 dispatch 1회 = 쿼터-cap 분할)
         while run_units < RUN_UNIT_CAP and (time.time() - started) < RUN_DEADLINE_S:
-            processed = _process_chunk(p, periods, universe, _append_quarterly_snapshots)
+            processed = _process_chunk(p, periods, universe, partial(_append_quarterly_snapshots, strict=True),
+                                       units_left=RUN_UNIT_CAP - run_units)
+            run_units += processed
             if processed == 0 or p.get("done"):
                 break
-            run_units += processed
 
         elapsed = round(time.time() - started, 1)
         sys.stderr.write(

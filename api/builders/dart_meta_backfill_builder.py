@@ -114,8 +114,10 @@ def _load_progress() -> Dict[str, Any]:
 def _save_progress(state: Dict[str, Any]) -> None:
     os.makedirs(META_DIR, exist_ok=True)
     state["last_updated"] = now_kst().isoformat()
-    with open(PROGRESS_PATH, "w", encoding="utf-8") as f:
+    tmp = PROGRESS_PATH + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, PROGRESS_PATH)
 
 
 def _reset_daily_count_if_new_day(state: Dict[str, Any]) -> None:
@@ -125,64 +127,58 @@ def _reset_daily_count_if_new_day(state: Dict[str, Any]) -> None:
         state["daily_call_date"] = today
 
 
-def _call_list_one_year(
-    corp_code: str,
-    year: int,
-    state: Dict[str, Any],
-) -> Tuple[List[Dict[str, Any]], int]:
-    """1 corp_code × 1 year list.json 호출 (multi-page loop). Returns (entries, calls_made)."""
-    bgn_de = f"{year}0101"
-    end_de = f"{year}1231"
-    all_entries: List[Dict[str, Any]] = []
-    calls_made = 0
-
-    page_no = 1
-    while True:
+def _call_list_page(corp_code: str, year: int, page: int) -> Tuple[List[dict], bool, str]:
+    """Return filings, whether the year is complete, and a retry reason."""
+    try:
         resp = _call("list.json", {
-            "corp_code": corp_code,
-            "bgn_de": bgn_de,
-            "end_de": end_de,
-            "page_no": str(page_no),
-            "page_count": str(PAGE_COUNT),
-        })
-        calls_made += 1
-        state["total_calls"] += 1
-        state["daily_call_count"] += 1
-
-        status = resp.get("status", "")
-        if status == "013":  # 데이터 없음
-            break
-        if status != "000":
-            print(
-                f"[meta_backfill] WARN corp_code={corp_code} year={year} "
-                f"page={page_no} status={status} msg={resp.get('message', '')[:40]}",
-                file=sys.stderr,
-            )
-            break
-
-        entries = resp.get("list", []) or []
-        all_entries.extend(entries)
-
-        total_page = int(resp.get("total_page", 1) or 1)
-        if page_no >= total_page:
-            break
-        page_no += 1
-        time.sleep(0.3)  # DartScout._call 자체 0.5s delay + 보수 마진
-
-    return all_entries, calls_made
+            "corp_code": corp_code, "bgn_de": f"{year}0101", "end_de": f"{year}1231",
+            "page_no": str(page), "page_count": str(PAGE_COUNT),
+        }, single_attempt=True)
+    except Exception as exc:
+        # Exception messages may contain request URLs. Persist only the exception type.
+        return [], False, type(exc).__name__
+    status = resp.get("status") if isinstance(resp, dict) else None
+    if status == "013":
+        return [], page == 1, "" if page == 1 else "page_disappeared"
+    if status != "000":
+        return [], False, str(status or "missing_status")
+    try:
+        total_pages = int(resp["total_page"])
+        actual_page = int(resp.get("page_no", page))
+    except (KeyError, TypeError, ValueError):
+        return [], False, "invalid_page"
+    entries = resp.get("list")
+    if actual_page != page or total_pages < page or not isinstance(entries, list) or not entries:
+        return [], False, "invalid_page"
+    if any(not isinstance(row, dict) or not row.get("rcept_no") for row in entries):
+        return [], False, "missing_receipt"
+    return entries, page == total_pages, ""
 
 
-def _save_entries_jsonl(corp_code: str, entries: List[Dict[str, Any]]) -> int:
-    """corp_code 단위 jsonl append. report_type 자체 분류 추가. Returns: written count."""
+def _saved_receipts(corp_code: str) -> set:
+    path = os.path.join(META_DIR, f"{corp_code}.jsonl")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return {str(json.loads(line)["rcept_no"]) for line in f if line.strip()}
+    except FileNotFoundError:
+        return set()
+
+
+def _save_entries_jsonl(corp_code: str, entries: List[Dict[str, Any]], seen: set) -> int:
+    """Append each receipt once, including after a checkpoint write was interrupted."""
     if not entries:
         return 0
     os.makedirs(META_DIR, exist_ok=True)
     path = os.path.join(META_DIR, f"{corp_code}.jsonl")
     written = 0
     with open(path, "a", encoding="utf-8") as f:
-        for e in entries:
-            e["report_type"] = _classify_report_type(e.get("report_nm", ""))
-            f.write(json.dumps(e, ensure_ascii=False) + "\n")
+        for entry in entries:
+            receipt = str(entry["rcept_no"])
+            if receipt in seen:
+                continue
+            row = {**entry, "report_type": _classify_report_type(entry.get("report_nm", ""))}
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+            seen.add(receipt)
             written += 1
     return written
 
@@ -220,7 +216,8 @@ def run_backfill(
     end_year: Optional[int] = None,
     resume: bool = True,
 ) -> Dict[str, Any]:
-    """1차 메타 백필 main loop. max_calls = 이번 실행 quota (default 15K).
+    """max_calls limits today's cumulative HTTP attempts (default 15K).
+    Each page reserves one slot before its single HTTP attempt; resume uses the same daily counter.
 
     Returns: 최종 진행 status dict.
     """
@@ -249,57 +246,70 @@ def run_backfill(
     corp_codes = _get_kospi_kosdaq_corp_codes()
     done_set = set(state.get("corp_codes_done", []))
 
+    # A newly listed company may sort ahead of the interrupted one.
+    resume_corp = state.get("current_corp_code")
+    corp_codes = sorted(corp_codes, key=lambda item: item[1] != resume_corp)
     tickers_processed_this_run = 0
 
-    for stock_code, corp_code in corp_codes:
+    for _, corp_code in corp_codes:
         if corp_code in done_set:
             continue
+        seen = _saved_receipts(corp_code)
+        if state.get("current_corp_code") == corp_code:
+            year = max(state.get("current_year") or start_year, start_year)
+            page = (state.get("current_page") or 1) if year == state.get("current_year") else 1
+            # The data append may have reached disk just before a checkpoint failed.
+            saved_count = state.get("current_receipt_count", len(seen))
+            if len(seen) < saved_count:
+                raise ValueError(f"fewer saved receipts than checkpoint for {corp_code}")
+            state["total_entries"] += len(seen) - saved_count
+        else:
+            year, page = start_year, 1
 
-        state["current_corp_code"] = corp_code
-
-        # resume: current_year 부터 시작
-        resume_year = (
-            state.get("current_year") if state.get("current_corp_code") == corp_code
-            else start_year
-        )
-        resume_year = max(resume_year or start_year, start_year)
-
-        corp_entries_total = 0
-        finished_corp = True
-
-        for year in range(resume_year, end_year + 1):
+        state.update(current_corp_code=corp_code, current_year=year, current_page=page,
+                     current_receipt_count=len(seen))
+        while year <= end_year:
             if state["daily_call_count"] >= effective_quota:
-                print(f"[meta_backfill] daily quota 도달 ({effective_quota}). "
-                      f"corp_code={corp_code} year={year} 에서 중단. resume 가능.",
-                      file=sys.stderr)
-                state["current_year"] = year
-                finished_corp = False
+                print(f"[meta_backfill] quota={effective_quota}; resume {corp_code} {year} "
+                      f"page={page}", file=sys.stderr)
                 _save_progress(state)
                 _git_commit_and_push_incremental(state)
                 return state
 
-            entries, calls = _call_list_one_year(corp_code, year, state)
-            written = _save_entries_jsonl(corp_code, entries)
-            state["total_entries"] += written
-            corp_entries_total += written
-
-            if year % 4 == 0:  # 4년마다 progress flush
+            state["total_calls"] += 1
+            state["daily_call_count"] += 1
+            _save_progress(state)  # reserve the call before sending; retries consume quota too
+            entries, last_page, retry_reason = _call_list_page(corp_code, year, page)
+            if retry_reason:
+                state["retry_reason"] = retry_reason
+                if retry_reason == "page_disappeared":
+                    state["current_page"] = 1  # re-read a listing that changed between calls
                 _save_progress(state)
-
-        if finished_corp:
-            done_set.add(corp_code)
-            state["corp_codes_done"] = sorted(done_set)
-            state["current_year"] = None
-            tickers_processed_this_run += 1
-
-            if tickers_processed_this_run % 50 == 0:
-                _git_commit_and_push_incremental(state)
-            if tickers_processed_this_run % 10 == 0:
-                _save_progress(state)
-                print(f"[meta_backfill] progress — {len(done_set)} / {len(corp_codes)} "
-                      f"({100 * len(done_set) / len(corp_codes):.1f}%) "
-                      f"calls={state['total_calls']} entries={state['total_entries']}",
+                print(f"[meta_backfill] retry {corp_code} {year} page={page}: {retry_reason}",
                       file=sys.stderr)
+                return state  # workflow persists the prefix and the retry cursor together
+
+            state.pop("retry_reason", None)
+            state["total_entries"] += _save_entries_jsonl(corp_code, entries, seen)
+            if last_page:
+                year, page = year + 1, 1
+            else:
+                page += 1
+            state.update(current_year=year, current_page=page, current_receipt_count=len(seen))
+            if not last_page:
+                time.sleep(0.3)
+
+        done_set.add(corp_code)
+        state.update(corp_codes_done=sorted(done_set), current_corp_code=None,
+                     current_year=None, current_page=None)
+        state.pop("current_receipt_count", None)
+        _save_progress(state)
+        tickers_processed_this_run += 1
+        if tickers_processed_this_run % 50 == 0:
+            _git_commit_and_push_incremental(state)
+        if tickers_processed_this_run % 10 == 0:
+            print(f"[meta_backfill] progress — {len(done_set)} / {len(corp_codes)} "
+                  f"calls={state['total_calls']} entries={state['total_entries']}", file=sys.stderr)
 
     _save_progress(state)
     _git_commit_and_push_incremental(state)
@@ -312,7 +322,7 @@ def run_backfill(
 def main() -> None:
     parser = argparse.ArgumentParser(description="DART 1차 메타 백필 (KOSPI/KOSDAQ 2015-current)")
     parser.add_argument("--max-calls", type=int, default=DEFAULT_DAILY_QUOTA,
-                        help=f"이번 실행 호출 한도 (default {DEFAULT_DAILY_QUOTA})")
+                        help=f"오늘 이 백필의 누적 HTTP 시도 상한 (default {DEFAULT_DAILY_QUOTA})")
     parser.add_argument("--start-year", type=int, default=DEFAULT_START_YEAR,
                         help=f"백필 시작 연도 (default {DEFAULT_START_YEAR})")
     parser.add_argument("--end-year", type=int, default=None,
@@ -327,12 +337,20 @@ def main() -> None:
         end_year=args.end_year,
         resume=not args.no_resume,
     )
+    status = result.get("skipped", "complete")
+    if result.get("retry_reason"):
+        status = "retry_pending"
+    elif result.get("current_corp_code"):
+        status = "quota_reached"
     print(json.dumps({
+        "status": status,
         "total_calls": result.get("total_calls"),
         "total_entries": result.get("total_entries"),
         "corp_codes_done": len(result.get("corp_codes_done", [])),
         "current_corp_code": result.get("current_corp_code"),
         "current_year": result.get("current_year"),
+        "current_page": result.get("current_page"),
+        "retry_reason": result.get("retry_reason"),
     }, ensure_ascii=False, indent=2))
 
 

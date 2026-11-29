@@ -313,7 +313,7 @@ def _quarter_end_iso(report_date, reprt_code, fetched_at: str, ticker: str = "")
     return ""
 
 
-def _append_quarterly_snapshots(snapshot: Dict[str, Any]) -> int:
+def _append_quarterly_snapshots(snapshot: Dict[str, Any], *, strict: bool = False) -> int:
     """F-Score Δ 시계열 누적 (2026-05-17 Perplexity Q1 인프라 prep, 5/20 quarter_end 정정).
 
     매주 dart_batch 결과를 data/dart_quarterly_snapshots.jsonl 에 append.
@@ -397,6 +397,8 @@ def _append_quarterly_snapshots(snapshot: Dict[str, Any]) -> int:
         )
     except Exception as e:
         sys.stderr.write(f"[dart_batch] quarterly snapshot append fail: {e}\n")
+        if strict:
+            raise  # A checkpointed caller must retry before advancing the cursor.
     return written
 
 

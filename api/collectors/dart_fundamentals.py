@@ -399,7 +399,27 @@ def _yf_fallback_for_ticker(ticker: str) -> dict:
     return out
 
 
-@functools.lru_cache(maxsize=512)
+class _UncacheableDartResponse(Exception):
+    """Return a provider failure to the caller without retaining it in the LRU."""
+
+
+def _cache_dart_response(fetch):
+    """Cache definitive replies; keep retryable payloads and the cache API usable by callers."""
+    cached = functools.lru_cache(maxsize=512)(fetch)
+
+    @functools.wraps(fetch)
+    def read(*args, **kwargs):
+        try:
+            return cached(*args, **kwargs)
+        except _UncacheableDartResponse as exc:
+            return exc.args[0]
+
+    read.cache_clear = cached.cache_clear
+    read.cache_info = cached.cache_info
+    return read
+
+
+@_cache_dart_response
 def _fetch_fnltt_all_cached(corp_code: str, bsns_year: str, fs_div: str, reprt_code: str = "11011") -> str:
     """fnlttSinglAcntAll.json 응답 cache (2026-05-20 신설, fs_div 명시).
 
@@ -432,17 +452,20 @@ def _fetch_fnltt_all_cached(corp_code: str, bsns_year: str, fs_div: str, reprt_c
         except Exception:
             status = ""
         record_dart_call(status)
-        return text
     except Exception as e:
         record_dart_call("error")
-        return json.dumps({"status": "error", "message": str(e), "list": []})
+        status = "error"
+        text = json.dumps({"status": status, "message": type(e).__name__, "list": []})
+    if status not in ("000", "013"):
+        raise _UncacheableDartResponse(text)
+    return text
 
 
 def _get_fnltt_all_data(corp_code: str, bsns_year: str, fs_div: str = "CFS", reprt_code: str = "11011") -> dict:
     return json.loads(_fetch_fnltt_all_cached(corp_code, bsns_year, fs_div, reprt_code))
 
 
-@functools.lru_cache(maxsize=512)
+@_cache_dart_response
 def _get_principal_accounts(corp_code: str, bsns_year: str, reprt_code: str) -> dict:
     """Additional period lookup only for non-calendar issuers; no credential logging."""
     from api.config import DART_API_KEY
@@ -456,10 +479,12 @@ def _get_principal_accounts(corp_code: str, bsns_year: str, reprt_code: str) -> 
         response.raise_for_status()
         data = response.json()
         record_dart_call(data.get("status", ""))
-        return data
     except Exception:
         record_dart_call("error")
-        return {"status": "error", "list": []}
+        data = {"status": "error", "list": []}
+    if data.get("status") not in ("000", "013"):
+        raise _UncacheableDartResponse(data)
+    return data
 
 
 def _fetch_one_dart_fundamentals(ticker: str, bsns_year: str, reprt_code: str = "11011") -> dict:
@@ -489,16 +514,22 @@ def _fetch_one_dart_fundamentals(ticker: str, bsns_year: str, reprt_code: str = 
     }
 
     corp_code = None
+    base["dart_outcome"] = "retry"
     try:
         corp_code = get_corp_code(ticker)
+        if not corp_code:
+            base["dart_outcome"] = "unmapped"
     except Exception:
         corp_code = None
 
     conflicted_fields = set()
     if corp_code:
+        no_data_scopes = set()
         for fs_div in ("CFS", "OFS"):  # 연결 우선, fallback 개별
             try:
                 data = _get_fnltt_all_data(corp_code, bsns_year, fs_div=fs_div, reprt_code=reprt_code)
+                if data.get("status") == "013":
+                    no_data_scopes.add(fs_div)
                 if data.get("status") != "000":
                     continue
                 source_rows = {}
@@ -558,22 +589,29 @@ def _fetch_one_dart_fundamentals(ticker: str, bsns_year: str, reprt_code: str = 
                 now = datetime.now(ZoneInfo("Asia/Seoul")).isoformat()
                 base["fetched_at"] = base["last_successful_at"] = data.get("_retrieved_at") or now
                 base["collection_status"] = "collected"
+                quarterly_outcome = "reported"
                 from api.builders.dart_batch_builder import _fiscal_month
                 if _fiscal_month(ticker) != "12":
                     from api.utils.dart_period import verified_period
                     receipts = {str(r.get("rcept_no") or "") for r in data.get("list", [])}
+                    principal = _get_principal_accounts(corp_code, bsns_year, reprt_code)
                     period = verified_period(
-                        _get_principal_accounts(corp_code, bsns_year, reprt_code),
+                        principal,
                         corp_code=corp_code, bsns_year=bsns_year, reprt_code=reprt_code,
                         fs_div=fs_div, receipt=next(iter(receipts)) if len(receipts) == 1 else "",
                         total_assets=base["total_assets"], as_of=now)
                     base.update(period or {"period_basis": "unverified"})
+                    if principal.get("status") not in ("000", "013"):
+                        quarterly_outcome = "retry"
                 else:
                     base["period_basis"] = "calendar_inferred"
                 conflicted_fields = set(source_rows.get("_conflicts", {}))
+                base["dart_outcome"] = quarterly_outcome
                 break
             except Exception:
                 continue
+        if no_data_scopes == {"CFS", "OFS"}:
+            base["dart_outcome"] = "no_data"
 
     # yfinance fallback for any None field (특히 per/pbr — DART 가 가격 의존 비율 안 줌)
     needs_fallback = base["per"] is None or base["pbr"] is None
