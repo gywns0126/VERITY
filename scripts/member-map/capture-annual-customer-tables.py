@@ -11,6 +11,7 @@ from datetime import date, datetime, timezone
 import fcntl
 import hashlib
 import importlib.util
+from io import BytesIO
 import json
 from calendar import monthrange
 import os
@@ -38,7 +39,6 @@ _DAY = re.compile(r"[0-9]{8}\Z", re.ASCII)
 _REPORT = re.compile(r"(?:\[(?:기재정정|첨부정정|첨부추가)\])*사업보고서 \(([0-9]{4})\.([0-9]{2})\)\Z")
 _MAX_LIMIT = 6
 _DEFAULT_LIMIT = 3
-_MAX_JSON_BYTES = 8 * 1024 * 1024
 _MAX_OVERVIEW_JSON_BYTES = 32 * 1024 * 1024
 _MAX_ARCHIVE_BYTES = 4 * 1024 * 1024
 _DART_DOCUMENT_URL = "https://opendart.fss.or.kr/api/document.xml"
@@ -60,31 +60,6 @@ def _strict_object(pairs):
             raise ValueError("duplicate-json-key")
         result[key] = value
     return result
-
-
-def _read_json(path: Path, *, maximum=_MAX_JSON_BYTES):
-    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-    try:
-        if not stat.S_ISREG(os.fstat(descriptor).st_mode):
-            raise ValueError("invalid-json-input-path")
-        chunks, size = [], 0
-        while True:
-            chunk = os.read(descriptor, min(65536, maximum + 1 - size))
-            if not chunk:
-                break
-            chunks.append(chunk)
-            size += len(chunk)
-            if size > maximum:
-                raise ValueError("json-input-too-large")
-    finally:
-        os.close(descriptor)
-    try:
-        value = json.loads(b"".join(chunks).decode("utf-8"), object_pairs_hook=_strict_object)
-    except (UnicodeError, json.JSONDecodeError):
-        raise ValueError("invalid-json-input") from None
-    if not isinstance(value, dict):
-        raise ValueError("invalid-json-input")
-    return value
 
 
 def _identity_catalog(evidence):
@@ -331,6 +306,15 @@ def _archive_path(archive_dir: Path, receipt: str):
     return None
 
 
+def _check_archive_xml(raw):
+    try:
+        with zipfile.ZipFile(BytesIO(raw)) as archive:
+            if not any(name.lower().endswith(".xml") for name in archive.namelist()):
+                raise ValueError("archive-xml-missing")
+    except (OSError, zipfile.BadZipFile):
+        raise ValueError("archive-invalid") from None
+
+
 def _read_archive(path: Path):
     descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     try:
@@ -347,12 +331,7 @@ def _read_archive(path: Path):
             raise ValueError("archive-size-rejected")
     finally:
         os.close(descriptor)
-    try:
-        with zipfile.ZipFile(__import__("io").BytesIO(raw)) as archive:
-            if not any(name.lower().endswith(".xml") for name in archive.namelist()):
-                raise ValueError("archive-xml-missing")
-    except (OSError, zipfile.BadZipFile):
-        raise ValueError("archive-invalid") from None
+    _check_archive_xml(raw)
     return bytes(raw)
 
 
@@ -390,12 +369,7 @@ def _fetch_archive(receipt: str, api_key: str, opener=None):
         raise SourceAccessStop("dart-source-status-800", stopped="source-maintenance")
     if status_code in {"013", "014", "100", "101", "900"}:
         raise ValueError("dart-source-status-" + status_code)
-    try:
-        with zipfile.ZipFile(__import__("io").BytesIO(raw)) as archive:
-            if not any(name.lower().endswith(".xml") for name in archive.namelist()):
-                raise ValueError("archive-xml-missing")
-    except (OSError, zipfile.BadZipFile):
-        raise ValueError("archive-invalid") from None
+    _check_archive_xml(raw)
     return raw
 
 
@@ -442,13 +416,13 @@ def main(argv=None):
     source_dir = args.source_dir
     baseline = helper._read_regular_json(source_dir / "member_map_auto_evidence.json")
     helper._validate_capture_fields(baseline, baseline)
-    overview = _read_json(source_dir / "dart_business_overview.json",
-                          maximum=_MAX_OVERVIEW_JSON_BYTES)
-    universe = _read_json(source_dir / "universe_search.json", maximum=16 * 1024 * 1024)
+    overview = helper._read_regular_json(source_dir / "dart_business_overview.json",
+                                         maximum=_MAX_OVERVIEW_JSON_BYTES)
+    universe = helper._read_regular_json(source_dir / "universe_search.json", maximum=16 * 1024 * 1024)
     mapping_path = source_dir / "mapping.json"
     if mapping_path.is_symlink():
         raise SystemExit("invalid-mapping-input")
-    mapping = _read_json(mapping_path) if mapping_path.exists() else None
+    mapping = helper._read_regular_json(mapping_path) if mapping_path.exists() else None
     attempt_ledger, attempt_ledger_raw = _read_attempt_ledger(source_dir)
     sources = {"universe_search.json": universe,
                "member_map_auto_evidence.json": baseline}

@@ -1,24 +1,6 @@
-"""
-VERITY Chat Hybrid — 종료된 외부 합성기의 호환 모듈
-
-2026-09-05 PM 결정으로 외부 다중 모델 합성을 종료했다. 공개 채팅은 Gemini 단일 경로를
-사용하고, 종목의 최종 판단은 현재 Codex 세션이 원문 검증 뒤 수행한다. 기존 import 계약과
-컨텍스트 보안 테스트를 위해 함수 모양만 유지하며 외부 API는 호출하지 않는다.
-
-정책:
-  1. 포트폴리오 최우선 — Brain 컨텍스트는 항상 system prompt 에 주입
-  2. 불일치 시 명시 — Brain 판단과 외부 정보가 다르면 "Brain: X / 외부: Y / 원인: Z"
-  3. 인용 필수 — 외부 정보 인용 시 출처 표시
-  4. 답변 길이 제한 — 3-5문장 + 필요시 불릿. 장황함 금지.
-  5. 사실 없으면 추측 금지 — "관련 정보 없음" 명시
-
-현재 상태:
-  호환 함수 형태와 외부 본문 격리 도구만 유지한다.
-  stream_response 는 고정된 종료 이벤트만 반환하며 외부 API를 호출하지 않는다.
-"""
+"""Compatibility responses and context formatting for the retired chat service."""
 from __future__ import annotations
 
-import threading
 from typing import Any, Dict, Iterator, List, Optional
 
 try:
@@ -57,9 +39,7 @@ _SYSTEM_PROMPT = """너는 VERITY — 한국 개인투자자를 위한 금융 �
 - 인사/잡담: 1-2문장 + 기능 안내."""
 
 
-_lock = threading.Lock()
-_call_count = 0
-_total_cost = 0.0
+_RETIRED = "legacy_multi_model_synthesis_retired"
 
 
 def _build_context_message(
@@ -160,7 +140,7 @@ def stream_response(
     # 이중 안전장치: chat.py의 상수 가드를 우회해 이 함수를 직접 불러도 외부 호출은 0이다.
     yield {
         "type": "error",
-        "error": "legacy_multi_model_synthesis_retired",
+        "error": _RETIRED,
         "retired": True,
         "final_reasoner": "codex_session",
     }
@@ -174,54 +154,13 @@ def synthesize_blocking(
     recent_turns: Optional[List[Dict[str, str]]] = None,
     ungrounded_tickers: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
-    """비스트리밍 호출 — 테스트 및 폴백용.
-
-    Returns: {"ok": bool, "text": str, "usage": {...}, "latency_ms": int, ...}
-    """
-    text_parts: List[str] = []
-    meta: Dict[str, Any] = {}
-    end: Dict[str, Any] = {}
-    error: Optional[str] = None
-
-    for ev in stream_response(
-        query=query,
-        brain_ctx=brain_ctx,
-        perplexity_result=perplexity_result,
-        grounding_result=grounding_result,
-        recent_turns=recent_turns,
-        ungrounded_tickers=ungrounded_tickers,
-    ):
-        if ev["type"] == "delta":
-            text_parts.append(ev["text"])
-        elif ev["type"] == "meta":
-            meta = ev
-        elif ev["type"] == "end":
-            end = ev
-        elif ev["type"] == "error":
-            error = ev.get("error")
-            text_parts.append(ev.get("partial", ""))
-
-    if error:
-        return {"ok": False, "error": error, "text": "".join(text_parts)}
-
-    return {
-        "ok": True,
-        "text": "".join(text_parts),
-        "model": end.get("model", meta.get("model", "?")),
-        "usage": end.get("usage", {}),
-        "latency_ms": end.get("latency_ms", 0),
-        "cost_est": end.get("cost_est", 0),
-        "sources": end.get("sources", []),
-    }
+    """Return the same retirement reason as the streaming interface."""
+    return {"ok": False, "error": _RETIRED, "text": ""}
 
 
 def get_session_stats() -> Dict[str, Any]:
-    with _lock:
-        return {"calls": _call_count, "cost_usd": round(_total_cost, 4)}
+    return {"calls": 0, "cost_usd": 0.0}
 
 
 def reset_session_stats() -> None:
-    global _call_count, _total_cost
-    with _lock:
-        _call_count = 0
-        _total_cost = 0.0
+    """Retained for callers that reset statistics between sessions."""

@@ -32,18 +32,3 @@ def classify(query: str, recent_turns: Optional[List[str]] = None) -> Dict[str, 
 
     return {**_FALLBACK, "cache_key": _cache_key(query), "needs_perplexity": False,
             "needs_gemini_grounding": False, "_source": "disabled_by_policy"}
-
-
-def quick_intent_from_rules(query: str) -> Optional[str]:
-    """규칙 기반 초고속 분기 — classifier 호출 전 확실한 케이스 캐치.
-
-    매우 보수적으로만 사용. 확실하지 않으면 None 반환 → classifier 에 맡김.
-    """
-    q = query.strip().lower()
-    if not q:
-        return None
-    if q in ("안녕", "hi", "hello", "반가워", "ㅎㅇ"):
-        return "greeting"
-    if len(q) <= 3 and not any(c.isalnum() for c in q):
-        return "greeting"
-    return None

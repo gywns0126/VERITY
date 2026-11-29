@@ -1,35 +1,33 @@
-"""KRX 전 종목 리스트 생성 → data/krx_stocks.json (검색 자동완성용)"""
+"""Build the Korean stock search list from KOSPI and KOSDAQ."""
 import json
-import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-try:
-    from pykrx import stock as pykrx_stock
-    tickers_kospi = pykrx_stock.get_market_ticker_list(market="KOSPI")
-    tickers_kosdaq = pykrx_stock.get_market_ticker_list(market="KOSDAQ")
 
+def build_stock_list(provider, destination):
     stocks = []
-    for t in tickers_kospi:
-        name = pykrx_stock.get_market_ticker_name(t)
-        if name:
-            stocks.append({"ticker": t, "name": name, "market": "KOSPI", "yf": f"{t}.KS"})
-    for t in tickers_kosdaq:
-        name = pykrx_stock.get_market_ticker_name(t)
-        if name:
-            stocks.append({"ticker": t, "name": name, "market": "KOSDAQ", "yf": f"{t}.KQ"})
+    for market, suffix in (("KOSPI", "KS"), ("KOSDAQ", "KQ")):
+        tickers = provider.get_market_ticker_list(market=market)
+        if not tickers:
+            raise ValueError(f"{market}: no tickers returned")
+        for ticker in tickers:
+            name = provider.get_market_ticker_name(ticker)
+            if not name or not name.strip():
+                raise ValueError(f"{market}: missing name for {ticker}")
+            stocks.append({"ticker": ticker, "name": name, "market": market, "yf": f"{ticker}.{suffix}"})
 
-    print(f"수집 완료: KOSPI {len(tickers_kospi)}개, KOSDAQ {len(tickers_kosdaq)}개")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=destination.parent) as staging:
+        draft = Path(staging) / destination.name
+        draft.write_text(json.dumps(stocks, ensure_ascii=False, indent=1), encoding="utf-8")
+        if destination.exists():
+            draft.chmod(destination.stat().st_mode & 0o777)
+        draft.replace(destination)
+    return len(stocks)
 
-except Exception as e:
-    print(f"pykrx 실패 ({e}), 하드코딩 목록 사용")
-    stocks = []
 
-if not stocks:
-    from _fallback_stocks import FALLBACK_STOCKS
-    stocks = FALLBACK_STOCKS
+if __name__ == "__main__":
+    from pykrx import stock
 
-out_path = os.path.join(os.path.dirname(__file__), "..", "data", "krx_stocks.json")
-os.makedirs(os.path.dirname(out_path), exist_ok=True)
-with open(out_path, "w", encoding="utf-8") as f:
-    json.dump(stocks, f, ensure_ascii=False, indent=1)
-
-print(f"저장 완료: {len(stocks)}개 → {out_path}")
+    destination = Path(__file__).resolve().parents[1] / "data" / "krx_stocks.json"
+    print(f"저장 완료: {build_stock_list(stock, destination)}개 → {destination}")
