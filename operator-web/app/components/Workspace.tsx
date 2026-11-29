@@ -8,7 +8,8 @@ import { useDark, palette, cardStyle, FONT, NUM, MAIN_PAD, type Palette } from "
 import { RAILWAY, fetchRailway } from "@/lib/api"
 import { useQuotes } from "@/lib/quotes"
 import StockLogo from "./StockLogo"
-import ProChart, { type Candle } from "./ProChart"
+import ProChart from "./ProChart"
+import { priceCandles, type Candle, type QuoteBar } from "../../lib/chartCandles"
 import TVChart, { tvSupported } from "./TVChart"
 import type { Rec, Holding, AnalysisChanges } from "@/lib/types"
 import OrderTicket from "./OrderTicket"
@@ -53,7 +54,8 @@ export default function Workspace({
     const [nameHint, setNameHint] = useState("")
     const [snap, setSnap] = useState<Snap | null>(null)
     const [chartType, setChartType] = useState<"minute" | "daily" | "weekly" | "monthly">("daily")
-    const [candles, setCandles] = useState<Candle[]>([])
+    const [chart, setChart] = useState<{ ticker: string; period: string; bars: Candle[] } | null>(null)
+    const candles = chart?.ticker === ticker && chart.period === chartType ? chart.bars : null
     // SSE 승급 (#14-③) — /stream/{ticker} 체결 즉시 반영. 폴링은 유지(스트림 단절 폴백).
     const [ssePx, setSsePx] = useState<number | null>(null)
     const [sseTrades, setSseTrades] = useState<Trade[]>([])
@@ -109,31 +111,19 @@ export default function Workspace({
 
     // 종목 캔들 — Railway /chart (KIS 일/주/월/분봉, 토스 격차 해소 2단계). 분봉만 30초 폴.
     useEffect(() => {
-        setCandles([])
         if (!isKR || !ticker) return
         let stop = false
+        let pending = false
         async function pull() {
-            const r = await fetchRailway<Record<string, Array<{ date?: string; time?: string; open?: number; high?: number; low?: number; close?: number; volume?: number }>>>(
+            if (pending) return
+            pending = true
+            const r = await fetchRailway<Record<string, QuoteBar[]>>(
                 `chart/${ticker}?type=${chartType}`
             )
-            if (stop || !r.ok) return
-            const rows = r.data[chartType]
-            if (!Array.isArray(rows)) return
-            const cs: Candle[] = rows
-                .map((x) => ({
-                    t: x.time
-                        ? String(x.time)
-                        : String(x.date || "").length === 8
-                          ? `${String(x.date).slice(4, 6)}.${String(x.date).slice(6, 8)}`
-                          : String(x.date || ""),
-                    o: Number(x.open) || 0,
-                    h: Number(x.high) || 0,
-                    l: Number(x.low) || 0,
-                    c: Number(x.close) || 0,
-                    v: Number(x.volume) || 0,
-                }))
-                .filter((x) => x.h > 0)
-            setCandles(cs)
+            pending = false
+            if (stop) return
+            const rows = r.ok ? r.data?.[chartType] : null
+            setChart({ ticker, period: chartType, bars: Array.isArray(rows) ? priceCandles(rows) : [] })
         }
         pull()
         if (chartType === "minute") {
@@ -257,11 +247,11 @@ export default function Workspace({
                             KIS · {chartType === "minute" ? "당일 분봉 · 30초 갱신" : "SMA5 · SMA20"}
                         </span>
                     </div>
-                    {candles.length > 5 ? (
+                    {candles && candles.length >= 2 ? (
                         <ProChart candles={candles} dec={0} height={340} showRanges={chartType !== "minute"} />
                     ) : (
                         <div style={{ height: 120, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11.5, color: c.faint, background: c.hi, borderRadius: 12 }}>
-                            차트 불러오는 중… (장외 분봉은 빈 값일 수 있음)
+                            {candles === null ? "차트 불러오는 중…" : "표시할 차트 데이터가 충분하지 않습니다."}
                         </div>
                     )}
                 </div>

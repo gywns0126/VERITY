@@ -8,7 +8,8 @@ import { useEffect, useState } from "react"
 import { useDark, palette, FONT, NUM, type Palette } from "@/lib/theme"
 import { fetchRailway } from "@/lib/api"
 import type { MarketExplain } from "@/lib/types"
-import ProChart, { type Candle } from "./ProChart"
+import ProChart from "./ProChart"
+import { priceCandles, type Candle, type QuoteBar } from "../../lib/chartCandles"
 
 export type ChartTarget = {
     kind: "macro" | "crypto" | "krindex" | "usindex"
@@ -39,7 +40,9 @@ export default function ChartModal({ target, onClose }: { target: ChartTarget; o
     const dark = useDark()
     const c = palette(dark)
     const [interval_, setInterval_] = useState("1m")
-    const [candles, setCandles] = useState<Candle[]>([])
+    const [result, setResult] = useState<{ target: ChartTarget; interval: string; bars: Candle[] } | null>(null)
+    const loadedBars = result?.target === target && result.interval === interval_ ? result.bars : null
+    const candles = loadedBars ?? []
 
     useEffect(() => {
         function onKey(e: KeyboardEvent) {
@@ -57,85 +60,45 @@ export default function ChartModal({ target, onClose }: { target: ChartTarget; o
     // 데이터 — 크립토(klines OHLCV 5초 폴) / KR지수(KIS 일봉 30초 폴) / macro(시계열 → 의사 캔들 없음, 라인)
     useEffect(() => {
         let stop = false
-        setCandles([])
-        async function pullCrypto() {
-            if (!target.symbol) return
-            const iv = INTERVALS.find((x) => x.k === interval_) || INTERVALS[0]
+        let pending = false
+        async function pull() {
+            if (pending) return
+            pending = true
             try {
-                const r = await fetch(
-                    `https://data-api.binance.vision/api/v3/klines?symbol=${target.symbol}&interval=${iv.k}&limit=${iv.limit}`,
-                    { cache: "no-store" }
-                )
-                if (!r.ok) return
-                const d = await r.json()
-                if (stop || !Array.isArray(d)) return
-                const cs: Candle[] = d
-                    .map((row: unknown[]) => ({
-                        t: fmtT(Number(row[0]), iv.k),
-                        o: parseFloat(String(row[1])),
-                        h: parseFloat(String(row[2])),
-                        l: parseFloat(String(row[3])),
-                        c: parseFloat(String(row[4])),
-                        v: parseFloat(String(row[5])),
-                    }))
-                    .filter((x: Candle) => isFinite(x.h) && x.h > 0)
-                setCandles(cs)
-            } catch {}
-        }
-        async function pullIndex() {
-            if (!target.indexCd) return
-            const r = await fetchRailway<{ candles?: Array<{ date?: string; open?: number; high?: number; low?: number; close?: number; volume?: number }> }>(
-                `index_daily/${target.indexCd}`
-            )
-            if (stop || !r.ok || !Array.isArray(r.data.candles)) return
-            const cs: Candle[] = r.data.candles
-                .map((x) => ({
-                    t: String(x.date || "").length === 8 ? `${String(x.date).slice(4, 6)}.${String(x.date).slice(6, 8)}` : String(x.date || ""),
-                    o: Number(x.open) || 0,
-                    h: Number(x.high) || 0,
-                    l: Number(x.low) || 0,
-                    c: Number(x.close) || 0,
-                    v: Number(x.volume) || 0,
-                }))
-                .filter((x) => x.h > 0)
-            setCandles(cs)
-        }
-        if (target.kind === "crypto") {
-            pullCrypto()
-            const t = setInterval(pullCrypto, 5000)
-            return () => {
-                stop = true
-                clearInterval(t)
+                let bars: QuoteBar[] = []
+                if (target.kind === "crypto" && target.symbol) {
+                    const iv = INTERVALS.find((x) => x.k === interval_) || INTERVALS[0]
+                    const r = await fetch(
+                        `https://data-api.binance.vision/api/v3/klines?symbol=${target.symbol}&interval=${iv.k}&limit=${iv.limit}`,
+                        { cache: "no-store" }
+                    )
+                    const data = r.ok ? await r.json() : []
+                    if (Array.isArray(data)) {
+                        bars = data.flatMap((row) => {
+                            if (!Array.isArray(row) || typeof row[0] !== "number" || !Number.isFinite(new Date(row[0]).getTime())) return []
+                            return [{ time: fmtT(row[0], iv.k), open: row[1], high: row[2], low: row[3], close: row[4], volume: row[5] }]
+                        })
+                    }
+                } else {
+                    const path = target.kind === "krindex" && target.indexCd ? `index_daily/${target.indexCd}`
+                        : target.kind === "usindex" && target.usKey ? `us_index_daily/${target.usKey}` : null
+                    if (path) {
+                        const r = await fetchRailway<{ candles?: QuoteBar[] }>(path)
+                        if (r.ok && Array.isArray(r.data.candles)) bars = r.data.candles
+                    }
+                }
+                if (!stop) setResult({ target, interval: interval_, bars: priceCandles(bars) })
+            } catch {
+                if (!stop) setResult({ target, interval: interval_, bars: [] })
+            } finally {
+                pending = false
             }
         }
-        async function pullUs() {
-            if (!target.usKey) return
-            const r = await fetchRailway<{ candles?: Array<{ date?: string; open?: number; high?: number; low?: number; close?: number; volume?: number }> }>(
-                `us_index_daily/${target.usKey}`
-            )
-            if (stop || !r.ok || !Array.isArray(r.data.candles)) return
-            setCandles(
-                r.data.candles
-                    .map((x) => ({
-                        t: String(x.date || "").length === 8 ? `${String(x.date).slice(4, 6)}.${String(x.date).slice(6, 8)}` : String(x.date || ""),
-                        o: Number(x.open) || 0, h: Number(x.high) || 0, l: Number(x.low) || 0,
-                        c: Number(x.close) || 0, v: Number(x.volume) || 0,
-                    }))
-                    .filter((x) => x.h > 0)
-            )
-        }
-        if (target.kind === "usindex") {
-            pullUs()
-            const t = setInterval(pullUs, 120000)
-            return () => { stop = true; clearInterval(t) }
-        }
-        if (target.kind === "krindex") {
-            pullIndex()
-            const t = setInterval(pullIndex, 30000)
-            return () => {
-                stop = true
-                clearInterval(t)
-            }
+        if (target.kind !== "macro") {
+            pull()
+            const delay = target.kind === "crypto" ? 5000 : target.kind === "krindex" ? 30000 : 120000
+            const timer = setInterval(pull, delay)
+            return () => { stop = true; clearInterval(timer) }
         }
         return () => {
             stop = true
@@ -147,8 +110,11 @@ export default function ChartModal({ target, onClose }: { target: ChartTarget; o
     const last = candles.length ? candles[candles.length - 1] : null
     const first = candles.length ? candles[0] : null
     const rangeCp = last && first && first.o > 0 ? ((last.c - first.o) / first.o) * 100 : null
-    const headPx = last ? last.c : target.value ?? null
-    const headCp = isCrypto ? rangeCp : target.changePct ?? null
+    const cardPx = typeof target.value === "number" && Number.isFinite(target.value)
+        && (target.kind === "macro" || target.value > 0) ? target.value : null
+    const useCandlePrice = !!last && (isCrypto || cardPx === null)
+    const headPx = useCandlePrice ? last.c : cardPx
+    const headCp = useCandlePrice ? (isCrypto ? rangeCp : null) : (cardPx !== null ? target.changePct ?? null : null)
     const col = headCp == null ? c.faint : headCp > 0 ? c.up : headCp < 0 ? c.down : c.faint
     const dec = isCrypto && (headPx || 0) < 1000 ? 2 : isIndex ? 2 : 0
     const fmt = (v: number) => (isCrypto ? "$" : "") + v.toLocaleString(undefined, { maximumFractionDigits: dec }) + (target.unit || "")
@@ -169,15 +135,15 @@ export default function ChartModal({ target, onClose }: { target: ChartTarget; o
                     <span style={{ fontSize: 21, fontWeight: 800, color: c.ink, ...NUM }}>{headPx != null ? fmt(headPx) : "—"}</span>
                     <span style={{ fontSize: 13, fontWeight: 700, color: col, ...NUM }}>
                         {headCp != null ? `${headCp > 0 ? "+" : ""}${headCp.toFixed(2)}%` : ""}
-                        {isCrypto ? <span style={{ color: c.faint, fontWeight: 500 }}> 구간</span> : null}
+                        {isCrypto && useCandlePrice && rangeCp !== null ? <span style={{ color: c.faint, fontWeight: 500 }}> 구간</span> : null}
                     </span>
                     {last ? (
                         <span style={{ fontSize: 10.5, color: c.sub, ...NUM }}>
-                            시 {fmt(last.o)} · 고 <span style={{ color: c.up }}>{fmt(last.h)}</span> · 저 <span style={{ color: c.down }}>{fmt(last.l)}</span> · 종 {fmt(last.c)}
+                            최근 봉 {last.t} · 시 {fmt(last.o)} · 고 <span style={{ color: c.up }}>{fmt(last.h)}</span> · 저 <span style={{ color: c.down }}>{fmt(last.l)}</span> · 종 {fmt(last.c)}
                         </span>
                     ) : null}
                     <span style={{ marginLeft: "auto", fontSize: 10, color: c.faint }}>
-                        {isCrypto ? "실시간 · Binance · 5초" : isIndex ? (target.kind === "usindex" ? "KIS 해외지수 일봉 · 100봉" : "KIS 일봉 · 100봉 · 30초 갱신") : "수집 시계열 · 약 30분 주기"}
+                        {isCrypto ? "Binance · 5초 조회" : isIndex ? (target.kind === "usindex" ? "KIS 해외지수 일봉 · 100봉" : "KIS 일봉 · 100봉 · 30초 갱신") : "수집 시계열 · 약 30분 주기"}
                     </span>
                     <button onClick={onClose} style={{ border: "none", background: c.hi, color: c.sub, borderRadius: 999, padding: "5px 12px", fontSize: 11, fontWeight: 800, cursor: "pointer", fontFamily: FONT }}>
                         닫기 (Esc)
@@ -198,13 +164,13 @@ export default function ChartModal({ target, onClose }: { target: ChartTarget; o
                     </div>
                 ) : null}
 
-                {candles.length > 5 ? (
+                {candles.length >= 2 ? (
                     <ProChart candles={candles} dec={dec} height={360} />
                 ) : macroSeries.length > 1 ? (
                     <LineChart c={c} data={macroSeries} color={col} />
                 ) : (
                     <div style={{ height: 320, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12.5, color: c.faint }}>
-                        차트 불러오는 중…
+                        {loadedBars === null && target.kind !== "macro" ? "차트 불러오는 중…" : "표시할 차트 데이터가 충분하지 않습니다."}
                     </div>
                 )}
 

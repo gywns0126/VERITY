@@ -732,6 +732,11 @@ def fetch_index(index_cd: str = "0001") -> dict:
         return {"price": 0.0, "change": 0.0, "change_pct": 0.0, "volume": 0.0, "error": str(e)[:120]}
 
 
+def _valid_price_bar(open_price: float, high: float, low: float, close: float) -> bool:
+    # The provider can leave individual fields empty on a partially reported day.
+    return math.isfinite(high) and 0 < low <= open_price <= high and low <= close <= high
+
+
 def fetch_index_daily(index_cd: str = "0001") -> list:
     """업종 일자별 지수(일봉) — FHPUP02120000 (kis_broker.get_index_daily 미러, 90일).
 
@@ -772,7 +777,7 @@ def fetch_index_daily(index_cd: str = "0001") -> list:
             l = _f(r, "bstp_nmix_lwpr")
             cl = _f(r, "bstp_nmix_prpr")
             v = _f(r, "acml_vol")
-            if h > 0:
+            if _valid_price_bar(o, h, l, cl) and math.isfinite(v) and v >= 0:
                 candles.append({
                     "date": r.get("stck_bsop_date", "") or "",
                     "open": o, "high": h, "low": l, "close": cl, "volume": v,
@@ -832,15 +837,15 @@ def fetch_us_index_daily(key: str = "nasdaq", days: int = 200) -> list:
             if not isinstance(r, dict):
                 continue
             h = _f(r, "ovrs_nmix_hgpr", "stck_hgpr")
-            if h <= 0:
+            o = _f(r, "ovrs_nmix_oprc", "stck_oprc")
+            low = _f(r, "ovrs_nmix_lwpr", "stck_lwpr")
+            close = _f(r, "ovrs_nmix_prpr", "stck_clpr")
+            volume = _f(r, "acml_vol")
+            if not _valid_price_bar(o, h, low, close) or not math.isfinite(volume) or volume < 0:
                 continue
             out.append({
                 "date": r.get("stck_bsop_date", "") or r.get("xymd", ""),
-                "open": _f(r, "ovrs_nmix_oprc", "stck_oprc"),
-                "high": h,
-                "low": _f(r, "ovrs_nmix_lwpr", "stck_lwpr"),
-                "close": _f(r, "ovrs_nmix_prpr", "stck_clpr"),
-                "volume": _f(r, "acml_vol"),
+                "open": o, "high": h, "low": low, "close": close, "volume": volume,
             })
         return out
     except Exception as e:

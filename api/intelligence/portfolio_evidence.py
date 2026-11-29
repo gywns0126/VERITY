@@ -9,14 +9,14 @@ ownership record. Co-mentions remain materials; no verified event is synthesized
 from __future__ import annotations
 
 from copy import deepcopy
-from datetime import date as calendar_date
+from datetime import date as calendar_date, datetime, timedelta, timezone
 from decimal import Decimal
 import hashlib
 import json
 import math
 import re
 import unicodedata
-from typing import Any, Literal, Mapping, Sequence, TypedDict
+from typing import Any, Iterable, Literal, Mapping, Sequence, TypedDict
 
 from .portfolio_annual_customer_tables import validate_annual_customer_capture
 from .portfolio_sec_relationships import validate_sec_capture
@@ -35,6 +35,7 @@ _EVENT_ID = re.compile(r"event:dart:[0-9]{14}:[0-9]+-[0-9]+:[0-9a-f]{8}\Z", re.A
 _RELATION_ID = re.compile(r"relation:group-structure:[0-9a-f]{8}\Z", re.ASCII)
 _CORRECTION_ID = re.compile(r"correction:[0-9]{14}\Z", re.ASCII)
 _CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+_MISSING_HOLDER_FIELDS = {"", "-", "–", "—", "―", "n/a", "해당없음", "미기재"}
 _ARTIFACT_MARKETS = {"KR", "US", "KONEX", "ETF", "ETN", "채권", "지수", "원자재"}
 
 _TOP_LEVEL_FIELDS = {
@@ -150,16 +151,17 @@ def _legal_name(value: str | None) -> str:
     return re.sub(r"^(?:주식회사|\(주\))|(?:주식회사|\(주\))$", "", name)
 
 
-def _identity_names(ticker_index: Mapping[str, Any]) -> dict[str, list[str]]:
-    result: dict[str, list[str]] = {}
-    for key, row in ticker_index.items():
-        if key.startswith(("KR:", "KONEX:")):
-            result.setdefault(_legal_name(row["issuer"]["name"]), []).append(key)
+def _identity_names(companies: Iterable[tuple[str, Iterable[str]]]) -> dict[str, set[str]]:
+    result: dict[str, set[str]] = {}
+    for identifier, names in companies:
+        if identifier.startswith(("KR:", "KONEX:")):
+            for name in names:
+                result.setdefault(_legal_name(name), set()).add(identifier)
     return result
 
 
 def _reported_decision(relation: Mapping[str, Any], source: Mapping[str, Any],
-                       names: Mapping[str, list[str]]) -> str:
+                       names: Mapping[str, set[str]]) -> str:
     if source["kind"] != "dart-structured-relation" or "sourceRow" not in relation:
         return "missing-source-row"
     fields = relation["sourceRow"]["fields"]
@@ -167,19 +169,38 @@ def _reported_decision(relation: Mapping[str, Any], source: Mapping[str, Any],
         return "source-row-provenance-mismatch"
     if not source["settlementDate"] or fields["stlm_dt"] != source["settlementDate"]:
         return "missing-or-mismatched-settlement-date"
+    receipt = source["receiptNo"]
+    try:
+        filed = calendar_date(int(receipt[:4]), int(receipt[4:6]), int(receipt[6:8]))
+    except ValueError:
+        return "invalid-receipt-date"
+    if calendar_date.fromisoformat(source["settlementDate"]) > filed:
+        return "settlement-after-filing"
+    # Compare with the source observation, so replaying a frozen bundle is deterministic.
+    try:
+        observed = datetime.fromisoformat(source["artifactObservedAt"].replace("Z", "+00:00"))
+    except ValueError:
+        return "unknown-source-observation-date"
+    if observed.utcoffset() is None:
+        return "unknown-source-observation-date"
+    if filed > observed.astimezone(timezone(timedelta(hours=9))).date():
+        return "filing-after-source-observation"
     major = relation["type"] == "reported-major-shareholder-entry"
     issuer, other = relation["to" if major else "from"], relation["from" if major else "to"]
     if issuer == other:
         return "self-relation"
     for name, expected in ((fields["corp_name"], issuer), (fields["nm" if major else "inv_prm"], other)):
-        matches = names.get(_legal_name(name), [])
+        matches = names.get(_legal_name(name), set())
         if len(matches) > 1:
             return "ambiguous-legal-name"
-        if matches != [expected]:
+        if matches != {expected}:
             return "source-row-identity-mismatch"
-    if major and (not fields["relate"] or not fields["stock_knd"]
-                  or not fields["stock_knd"].strip() or fields["relate"] != relation["role"]):
-        return "missing-or-mismatched-holder-role-or-stock-kind"
+    if major:
+        if fields["relate"] != relation["role"] or any(
+            "".join((fields[key] or "").split()).casefold() in _MISSING_HOLDER_FIELDS
+            for key in ("relate", "stock_knd")
+        ):
+            return "missing-or-mismatched-holder-role-or-stock-kind"
     raw = (fields["trmend_posesn_stock_qota_rt" if major else "trmend_blce_qota_rt"] or "").strip()
     if not re.fullmatch(r"(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]+)?", raw):
         return "missing-numeric-ownership"
@@ -491,7 +512,8 @@ def _project_source(source: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def project_portfolio_evidence(
-    artifact: Mapping[str, Any], positions: Sequence[Position]
+    artifact: Mapping[str, Any], positions: Sequence[Position], *,
+    current_companies: Mapping[str, Any] | None = None,
 ) -> PortfolioEvidenceProjection:
     """Project automatic public evidence for a private identifier-only window.
 
@@ -519,13 +541,15 @@ def project_portfolio_evidence(
 
     # A relation-free selection has no issuer names to disambiguate.
     identity_names = None
+    current_names = None
     used_source_ids: set[str] = set()
     relationships: list[dict[str, Any]] = []
     for relation in artifact["relations"].values():
         if relation["from"] not in selected and relation["to"] not in selected:
             continue
         if identity_names is None:
-            identity_names = _identity_names(ticker_index)
+            identity_names = _identity_names((key, (row["issuer"]["name"],))
+                                             for key, row in ticker_index.items())
         used_source_ids.add(relation["sourceId"])
         projected_source = _project_source(artifact["sources"][relation["sourceId"]])
         projected = {
@@ -542,13 +566,25 @@ def project_portfolio_evidence(
         if "reportedOwnershipPct" in relation:
             projected["evidence"]["reported_ownership_pct"] = relation["reportedOwnershipPct"]
         decision = _reported_decision(relation, artifact["sources"][relation["sourceId"]], identity_names)
-        projected["decision_reason"] = decision
-        # A mapping change (including a new ambiguous name) invalidates the read revision.
-        projected["identity_revision"] = _revision([
+        identity_basis = [
             {"id": key, "name": ticker_index[key]["issuer"]["name"],
-             "matches": identity_names.get(_legal_name(ticker_index[key]["issuer"]["name"]), [])}
+             "matches": sorted(identity_names.get(_legal_name(ticker_index[key]["issuer"]["name"]), ()))}
             for key in (relation["from"], relation["to"])
-        ])
+        ]
+        if decision == "bound-source-row" and current_companies is not None:
+            # A retained filing can predate the company catalog shown in this response.
+            if current_names is None:
+                current_names = _identity_names(
+                    (key, row.get("source_names") or (row["name"],))
+                    for key, row in current_companies.items()
+                )
+            for identity in identity_basis:
+                owners = current_names.get(_legal_name(identity["name"]), set())
+                if owners != {_canonical_entity(identity["id"])}:
+                    identity["current_matches"] = sorted(owners)
+                    decision = "current-catalog-identity-mismatch"
+        projected["decision_reason"] = decision
+        projected["identity_revision"] = _revision(identity_basis)
         if decision == "bound-source-row":
             projected.update(status="accepted_reported", label="공시상 지분 관계 · 결산기준",
                              verification="reported-source-row",

@@ -10,7 +10,8 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useDark, palette, FONT, NUM, type Palette } from "@/lib/theme"
 
-export type Candle = { t: string; o: number; h: number; l: number; c: number; v: number }
+import type { Candle } from "../../lib/chartCandles"
+export type { Candle } from "../../lib/chartCandles"
 
 const RANGES: Array<{ k: string; label: string; n: number }> = [
     { k: "1m", label: "1개월", n: 22 },

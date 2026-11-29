@@ -860,3 +860,16 @@ test("balance: HTTP 403 broker configuration diagnosis survives to the UI withou
     assert.equal(calls, 1)
     cleanup()
 })
+
+test("candles keep valid flat and zero-volume bars and omit missing or impossible prices", () => {
+    const { priceCandles } = load("lib/chartCandles.ts")
+    const bar = { date: "20261125", open: "100", high: "101", low: "99", close: "100", volume: 0 }
+    const result = priceCandles([
+        bar, { ...bar, close: "" }, { ...bar, close: null }, { ...bar, high: Infinity },
+        { ...bar, high: 99.5 }, { ...bar, low: "NaN" }, { ...bar, close: true },
+        { ...bar, volume: -1 }, { ...bar, time: "10:00", open: 100, high: 100, low: 100, close: 100 },
+    ])
+    assert.deepEqual(Array.from(result, r => [r.t, r.o, r.h, r.l, r.c, r.v]), [
+        ["11.25", 100, 101, 99, 100, 0], ["10:00", 100, 100, 100, 100, 0],
+    ])
+})

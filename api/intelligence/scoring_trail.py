@@ -11,14 +11,17 @@ def read_trail(path: str) -> List[Dict[str, Any]]:
         return []
     out: List[Dict[str, Any]] = []
     with open(path, encoding="utf-8") as f:
-        for line in f:
+        for number, line in enumerate(f, 1):
             line = line.strip()
             if not line:
                 continue
             try:
-                out.append(json.loads(line))
-            except json.JSONDecodeError:
-                continue
+                entry = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"{os.path.basename(path)}:{number}: invalid JSON") from exc
+            if not isinstance(entry, dict):
+                raise ValueError(f"{os.path.basename(path)}:{number}: expected a JSON object")
+            out.append(entry)
     return out
 
 
