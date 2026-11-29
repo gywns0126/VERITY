@@ -29,10 +29,20 @@ def test_log_anthropic_writes_usage_and_cost(tmp_path, monkeypatch):
     assert e["input_tokens"] == 1_000_000 and e["cost_usd"] == 5.0  # $5/1M input
 
 
-def test_log_anthropic_never_raises_on_garbage(tmp_path, monkeypatch):
-    _ledger(tmp_path, monkeypatch)
-    lc.log_anthropic(None, "unit")
-    lc.log_anthropic(object(), "unit")  # usage 없음 — 무기록/무예외면 합격
+def test_log_anthropic_ignores_responses_without_usage_counts(tmp_path, monkeypatch):
+    p = _ledger(tmp_path, monkeypatch)
+    for response in (None, object(), NS(model="synthetic", usage=NS())):
+        lc.log_anthropic(response, "unit")
+    assert not p.exists()
+
+
+def test_log_anthropic_records_explicit_zero_or_partial_usage(tmp_path, monkeypatch):
+    p = _ledger(tmp_path, monkeypatch)
+    for usage in (NS(input_tokens=0, output_tokens=0), NS(input_tokens=3), NS(output_tokens=4)):
+        lc.log_anthropic(NS(model="synthetic", usage=usage), "unit")
+    assert [(e["input_tokens"], e["output_tokens"]) for e in _read(p)] == [
+        (0, 0), (3, 0), (0, 4),
+    ]
 
 
 def test_log_perplexity_prefers_actual_cost(tmp_path, monkeypatch):

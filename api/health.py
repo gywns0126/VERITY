@@ -512,6 +512,7 @@ def _probe_all(
     타임아웃된 스레드는 회수하지 않고 버림(데몬이라 프로세스 종료를 막지 않음).
     """
     limit = probe_timeout if probe_timeout is not None else _PROBE_TIMEOUT_DEFAULT
+    join_deadline = time.monotonic() + limit
     boxes = []
     for key, label, fn in specs:
         box: dict = {"key": key, "label": label, "result": None}
@@ -535,7 +536,7 @@ def _probe_all(
     checks = {}
     for box, t in boxes:
         if t is not None:
-            remaining = limit
+            remaining = max(0.0, join_deadline - time.monotonic())
             if deadline_ts is not None:
                 remaining = min(remaining, max(0.0, deadline_ts - time.time()))
             t.join(remaining)

@@ -34,7 +34,6 @@ def _run_bonds(portfolio: dict) -> dict:
 
     print("[BOND] 채권 분석 실행")
     analysis = run_bond_analysis(bonds_raw)
-    portfolio.setdefault("bond_analysis", {})
     portfolio["bond_analysis"] = analysis
     regime = analysis.get("bond_regime", {})
     if regime:

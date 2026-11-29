@@ -50,9 +50,12 @@ def log_anthropic(resp: Any, call_type: str) -> None:
     2026-08-04 Task#9: 장부가 Gemini 전용이던 관측 갭 해소 — 7개 호출부 공통 진입점."""
     try:
         u = getattr(resp, "usage", None)
+        input_tokens = getattr(u, "input_tokens", None)
+        output_tokens = getattr(u, "output_tokens", None)
+        if input_tokens is None and output_tokens is None:
+            return
         log_call("anthropic", str(getattr(resp, "model", "") or ""), call_type,
-                 int(getattr(u, "input_tokens", 0) or 0),
-                 int(getattr(u, "output_tokens", 0) or 0))
+                 int(input_tokens or 0), int(output_tokens or 0))
     except Exception:  # noqa: BLE001
         pass
 

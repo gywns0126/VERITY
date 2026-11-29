@@ -230,8 +230,8 @@ class handler(BaseHTTPRequestHandler):
         if (qs.get("stats", [""])[0] or "").strip() in ("1", "true"):
             return self._stats(ticker)
         try:
-            limit = max(1, min(_FEED_LIMIT_MAX, int(qs.get("limit", ["0"])[0] or 0))) or _FEED_LIMIT
-        except Exception:
+            limit = max(1, min(_FEED_LIMIT_MAX, int(qs.get("limit", [_FEED_LIMIT])[0])))
+        except ValueError:
             limit = _FEED_LIMIT
         try:
             offset = max(0, min(_FEED_OFFSET_MAX, int(qs.get("offset", ["0"])[0] or 0)))

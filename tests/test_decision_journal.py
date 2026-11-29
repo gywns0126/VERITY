@@ -188,8 +188,11 @@ def test_fingerprint_changes_when_as_of_changes():
     assert a != b
 
 
-def test_fingerprint_stable_for_same_input():
-    assert dj.facts_fingerprint(_facts()) == dj.facts_fingerprint(_facts())
+def test_fingerprint_stable_when_equivalent_data_keys_are_reordered():
+    first, second = _facts(), _facts()
+    first["sections"][0]["data"] = {"close": 71500, "volume": {"buy": 12, "sell": 8}}
+    second["sections"][0]["data"] = {"volume": {"sell": 8, "buy": 12}, "close": 71500}
+    assert dj.facts_fingerprint(first) == dj.facts_fingerprint(second)
 
 
 # ── 조용한 실패 금지 ─────────────────────────────────────────────────────────

@@ -3963,7 +3963,7 @@ export default function PublicHoldingsTab(props: Props) {
                                                             "us"
                                                         return (
                                                             <div
-                                                                key={s.ticker}
+                                                                key={`${s.market}:${s.ticker}`}
                                                                 onClick={() =>
                                                                     goStock(s)
                                                                 }

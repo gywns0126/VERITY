@@ -13,21 +13,41 @@
 """
 from __future__ import annotations
 
-import datetime as dt
 import json
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "api" / "builders" / "calendar_public_builder.py"
 OUT = ROOT / "data" / "calendar_public.json"
 
 
-def test_builder_has_past_window():
-    s = SRC.read_text(encoding="utf-8")
-    assert "PAST_WINDOW_DAYS" in s, "과거 창 상수가 사라졌다 — 화석 이벤트가 되돌아온다"
-    assert "dropped_past" in s, "잘라낸 건수 자기신고가 사라졌다"
+def test_builder_preserves_cutoff_and_all_future_events(tmp_path, monkeypatch):
+    from api.builders import calendar_public_builder as builder
+
+    monkeypatch.setattr(builder, "_now", lambda: "2026-11-29T09:00:00+09:00")
+    inputs = {
+        "NAMES_PATH": {},
+        "DISCLOSURE_PATH": {"items": []},
+        "DIVIDENDS_PATH": {"123456": [{"ex_date": "2026-08-30"}, {"ex_date": "2026-08-31"}]},
+        "IPO_PATH": {"watch": [{"corp_name": "A", "offering": {
+            "subscribe_start": "2026-12-01", "payment_date": "2027-03-12",
+        }}]},
+    }
+    for name, payload in inputs.items():
+        source = tmp_path / (name + ".json")
+        source.write_text(json.dumps(payload), encoding="utf-8")
+        monkeypatch.setattr(builder, name, str(source))
+
+    result = builder.build()
+    assert [(e["type"], e["date"], e["ticker"] or e["name"]) for e in result["events"]] == [
+        ("dividend", "2026-08-31", "123456"),
+        ("ipo", "2026-12-01", "A"),
+        ("ipo", "2027-03-12", "A"),
+    ]
+    assert result["_meta"]["past_cutoff"] == "2026-08-31"
+    assert result["_meta"]["dropped_past"] == {"dividend": 1}
+    assert result["_meta"]["dropped_total"] == 1
 
 
 def test_output_selfreports_window():
@@ -46,19 +66,6 @@ def test_no_event_older_than_cutoff():
     cut = d["_meta"]["past_cutoff"]
     old = [e for e in d["events"] if e["date"] < cut]
     assert not old, f"창 밖 이벤트가 {len(old)}건 남아 있다: {old[:3]}"
-
-
-def test_future_events_are_not_windowed():
-    """🚨 미래는 자르면 안 된다 — IPO·예정 공시가 사라진다."""
-    if not OUT.exists():
-        pytest.skip("산출물 없음")
-    d = json.loads(OUT.read_text(encoding="utf-8"))
-    today = dt.date.today().isoformat()
-    fut = [e for e in d["events"] if e["date"] > today]
-    # 미래 이벤트가 하나라도 있으면 창이 미래를 안 자른다는 뜻(IPO 는 보통 존재)
-    if not fut:
-        pytest.skip("오늘 기준 미래 이벤트가 없는 날 — 판정 불가")
-    assert len(fut) > 0
 
 
 def test_single_day_does_not_dominate():

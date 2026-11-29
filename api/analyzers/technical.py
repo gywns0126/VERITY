@@ -337,10 +337,13 @@ def analyze_technical(ticker_yf: str) -> dict:
         hist["Low"].dropna(),
         hist["Volume"].dropna(),
         ticker=ticker_yf,
+        observation_ohlc=hist,
     )
 
 
-def analyze_technical_from_ohlcv(close, high, low, volume, ticker: str = "") -> dict:
+def analyze_technical_from_ohlcv(
+    close, high, low, volume, ticker: str = "", *, observation_ohlc=None
+) -> dict:
     """OHLCV 만으로 기술적 지표 산출 — I/O 없는 순수 함수.
 
     🚨 2026-08-08 분리: `analyze_technical` 이 함수 안에서 yfinance 를 직접 호출해
@@ -355,6 +358,7 @@ def analyze_technical_from_ohlcv(close, high, low, volume, ticker: str = "") -> 
     Args:
         close/high/low/volume: pandas Series (시간 오름차순, dropna 완료)
         ticker: ATR 마이그레이션 로그용 식별자. 계산에는 쓰지 않는다.
+        observation_ohlc: 시가까지 있는 원본 봉. 제공된 경우에만 별도 TA-Lib 관측에 사용한다.
     """
     if len(close) < 5:
         return _empty_result()
@@ -495,13 +499,15 @@ def analyze_technical_from_ohlcv(close, high, low, volume, ticker: str = "") -> 
     score = max(0, min(100, score))
 
     # TA-Lib observation-only 계측 (2026-06-09 착수, 점수 미반영). guarded.
-    try:
-        from api.analyzers.talib_observations import compute_talib_observations
-        _talib_obs = compute_talib_observations(
-            hist, self_rsi=rsi, self_macd_hist=macd_hist, self_atr=atr_14d
-        )
-    except Exception:
-        _talib_obs = {"available": False}
+    _talib_obs = {"available": False}
+    if observation_ohlc is not None:
+        try:
+            from api.analyzers.talib_observations import compute_talib_observations
+            _talib_obs = compute_talib_observations(
+                observation_ohlc, self_rsi=rsi, self_macd_hist=macd_hist, self_atr=atr_14d
+            )
+        except Exception:
+            log.debug("TA-Lib observation unavailable", exc_info=True)
 
     return {
         "price": round(price, 0),

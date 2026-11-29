@@ -40,6 +40,10 @@ _STATUSES = {"open", "answered", "closed"}
 _PUBLIC_LIMIT = 50
 _MINE_LIMIT = 100
 _ADMIN_LIMIT = 200
+_ADMIN_ITEM_FIELDS = (
+    "id", "kind", "title", "body", "publish_consent", "status", "answer",
+    "answered_at", "hidden", "created_at", "updated_at",
+)
 
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
 SUPABASE_ANON_KEY = os.environ.get("SUPABASE_ANON_KEY", "")
@@ -214,7 +218,7 @@ def _audit(actor: dict, action: str, target_id: str, detail: Optional[dict] = No
 
 def _admin_list(status_filter: str) -> list:
     params = {
-        "select": "id,user_id,kind,title,body,publish_consent,status,answer,answered_at,hidden,created_at,updated_at",
+        "select": "user_id," + ",".join(_ADMIN_ITEM_FIELDS),
         "order": "created_at.desc",
         "limit": str(_ADMIN_LIMIT),
     }
@@ -273,14 +277,18 @@ def _admin_update(actor: dict, data: dict) -> Tuple[Optional[dict], Optional[str
     response = requests.patch(
         f"{SUPABASE_URL}/rest/v1/community_support",
         headers=_service_headers({"Prefer": "return=representation"}),
-        params={"id": f"eq.{support_id}"},
+        params={"id": f"eq.{support_id}", "select": ",".join(_ADMIN_ITEM_FIELDS)},
         json=patch,
         timeout=8,
     )
     response.raise_for_status()
     rows = response.json()
+    if rows == []:
+        return None, None
+    if not isinstance(rows, list) or len(rows) != 1 or not isinstance(rows[0], dict) or not rows[0].get("id"):
+        raise ValueError("Unexpected support update response")
     _audit(actor, f"support_{action}", support_id, {"fields": sorted(patch.keys())})
-    return (rows[0] if isinstance(rows, list) and rows else {"id": support_id, **patch}), None
+    return {key: value for key, value in rows[0].items() if key in _ADMIN_ITEM_FIELDS}, None
 
 
 class handler(BaseHTTPRequestHandler):
@@ -356,7 +364,11 @@ class handler(BaseHTTPRequestHandler):
                 return _json(self, {"error": "service_role_unconfigured"}, 503)
             try:
                 row, error = _admin_update(actor, data)
-                return _json(self, {"error": error}, 400) if error else _json(self, row or {})
+                if error:
+                    return _json(self, {"error": error}, 400)
+                if row is None:
+                    return _json(self, {"error": "접수 건을 찾을 수 없어요"}, 404)
+                return _json(self, row)
             except Exception as exc:
                 _logger.error("support admin POST: %s\n%s", exc, traceback.format_exc())
                 return _json(self, {"error": "답변을 저장하지 못했어요"}, 500)

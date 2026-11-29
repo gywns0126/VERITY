@@ -1,6 +1,4 @@
 """공통 pytest fixture — DATA_DIR 격리 + 환경변수 초기화."""
-import ast
-import functools
 import importlib
 import os
 import sys
@@ -9,45 +7,6 @@ import pytest
 _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
-
-_WRITE_SUFFIX = (".jsonl", ".log")
-
-
-@functools.lru_cache(maxsize=1)
-def _data_write_constants():
-    """`api/` 전수에서 `NAME = os.path.join(DATA_DIR, ..., "*.jsonl|log")` 꼴 수집.
-
-    반환 = ((모듈, 상수명, data/ 기준 상대경로), ...). AST 라 import 부작용이 없고,
-    lru_cache 로 세션당 1회만 훑는다. `test_no_production_data_writes` 가 같은 탐지를
-    쓰며 누락을 검증한다 — 한쪽만 고치면 그 테스트가 실패한다.
-    """
-    out = []
-    for root, _dirs, files in os.walk(os.path.join(_REPO_ROOT, "api")):
-        for fn in files:
-            if not fn.endswith(".py"):
-                continue
-            p = os.path.join(root, fn)
-            try:
-                tree = ast.parse(open(p, encoding="utf-8").read())
-            except (OSError, SyntaxError):
-                continue
-            for node in tree.body:                       # 모듈 최상위 대입만
-                if not isinstance(node, ast.Assign) or len(node.targets) != 1:
-                    continue
-                tgt = node.targets[0]
-                if not isinstance(tgt, ast.Name) or "DATA_DIR" not in ast.dump(node.value):
-                    continue
-                lits = [n.value for n in ast.walk(node.value)
-                        if isinstance(n, ast.Constant) and isinstance(n.value, str)]
-                tail = [v for v in lits if str(v).endswith(_WRITE_SUFFIX)]
-                if not tail:
-                    continue
-                # DATA_DIR 뒤에 붙은 리터럴만 이어 상대경로를 만든다 (예: metadata/x.jsonl)
-                rel = os.path.join(*[v for v in lits if not v.startswith("/")]) if lits else tail[0]
-                mod = os.path.relpath(p, _REPO_ROOT)[:-3].replace(os.sep, ".")
-                out.append((mod, tgt.id, rel))
-    return tuple(sorted(set(out)))
-
 
 @pytest.fixture(autouse=True)
 def _isolate_data_dir(tmp_path, monkeypatch):
