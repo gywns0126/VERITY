@@ -24,6 +24,8 @@ from typing import Any, Dict, List, Optional
 
 import requests
 
+from api.chat_hybrid.paid_sources import billing_hold
+
 logger = logging.getLogger(__name__)
 
 
@@ -90,6 +92,10 @@ def search(
     api_key = os.environ.get("PERPLEXITY_API_KEY", "")
     if not api_key:
         return {"ok": False, "error": "PERPLEXITY_API_KEY 미설정", "latency_ms": 0}
+
+    hold = billing_hold("perplexity")
+    if hold:
+        return {"ok": False, "status": "billing_hold", "error": hold, "latency_ms": 0}
 
     model = _select_model(complexity)
 

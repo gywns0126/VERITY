@@ -8,6 +8,7 @@ import requests
 from datetime import datetime, timedelta
 from typing import Dict, List
 
+from api.chat_hybrid.paid_sources import billing_hold
 from api.mocks import mockable
 
 logger = logging.getLogger(__name__)
@@ -17,6 +18,10 @@ _SESSION = requests.Session()
 
 
 def _get(endpoint: str, params: dict, api_key: str, timeout: int = 10) -> dict:
+    hold = billing_hold("newsapi")
+    if hold:
+        logger.info("NewsAPI %s: %s", endpoint, hold)
+        return {}
     params["apiKey"] = api_key
     try:
         r = _SESSION.get(f"{_BASE}/{endpoint}", params=params, timeout=timeout)
