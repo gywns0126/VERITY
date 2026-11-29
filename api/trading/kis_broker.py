@@ -678,10 +678,10 @@ class KISBroker:
         if os.environ.get("KIS_GIT_ISSUANCE_RESERVATION") == "1":
             from api.trading.kis_issuance_reservation import reserve_issuance
             with reserve_issuance(self.broker_slug):
-                return self._request_new_token(now, today_str)
-        return self._request_new_token(now, today_str)
+                return self._request_new_token(now)
+        return self._request_new_token(now)
 
-    def _request_new_token(self, now: datetime, today_str: str) -> str:
+    def _request_new_token(self, now: datetime) -> str:
         url = f"{self.base_url}/oauth2/tokenP"
         body = {
             "grant_type": "client_credentials",
@@ -699,20 +699,19 @@ class KISBroker:
         reserved = os.environ.get("KIS_GIT_ISSUANCE_RESERVATION") == "1"
         if reserved and (not isinstance(token, str) or not token.strip()):
             raise RuntimeError("KIS provider acceptance unconfirmed")
-        self._token = token
-        self._last_auth_issued = True
         expires_str = data.get("access_token_token_expired", "")
         if expires_str:
-            self._token_expires = datetime.strptime(
-                expires_str, "%Y-%m-%d %H:%M:%S"
-            ).replace(tzinfo=KST)
+            expiry = datetime.strptime(expires_str, "%Y-%m-%d %H:%M:%S").replace(tzinfo=KST)
         else:
-            self._token_expires = now + timedelta(hours=20)
+            expiry = now + timedelta(hours=20)
         if reserved:
             accepted = datetime.now(KST)
-            if not expires_str or not accepted < self._token_expires <= accepted + timedelta(hours=24, minutes=1):
+            if not expires_str or not accepted < expiry <= accepted + timedelta(hours=24, minutes=1):
                 raise RuntimeError("KIS provider expiry unconfirmed")
             now = accepted
+        self._token = token
+        self._token_expires = expiry
+        self._last_auth_issued = True
         self._issued_date = now.strftime("%Y-%m-%d")
         logger.info(
             "KIS 토큰 신규 발급 완료 (만료: %s, 발급일: %s)",

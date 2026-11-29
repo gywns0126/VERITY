@@ -231,7 +231,7 @@ def test_reserved_issuer_rejects_unconfirmed_provider_metadata(broker, monkeypat
     post = Mock(return_value=result)
     monkeypatch.setattr(kb.requests, "post", post)
     with pytest.raises(RuntimeError, match="unconfirmed"):
-        broker._request_new_token(NOW, NOW.date().isoformat())
+        broker._request_new_token(NOW)
     post.assert_called_once()
     broker._save_cached_token.assert_not_called()
     broker._mark_issued_today.assert_not_called()
@@ -254,9 +254,12 @@ def test_reserved_issuer_waits_through_24h_after_unknown_legacy_time(broker, mon
     assert not broker._is_recently_issued(hours=24)
 
 
-@pytest.mark.parametrize("code", [201, 302, 307])
+@pytest.mark.parametrize("code,expiry", [
+    (201, "2026-10-15 18:00:00"), (302, "2026-10-15 18:00:00"),
+    (307, "2026-10-15 18:00:00"), (200, ""), (200, "2026-10-14 19:00:00"),
+])
 @pytest.mark.parametrize("force_refresh", [True, False])
-def test_unconfirmed_oauth_status_keeps_pending_without_publication(broker, monkeypatch, tmp_path, code, force_refresh):
+def test_unconfirmed_oauth_status_keeps_pending_without_publication(broker, monkeypatch, tmp_path, code, expiry, force_refresh):
     import subprocess
     import json
 
@@ -270,18 +273,21 @@ def test_unconfirmed_oauth_status_keeps_pending_without_publication(broker, monk
     monkeypatch.setattr(kb, "_kis_load_shared_token", Mock(return_value=None))
     monkeypatch.setattr(kb, "_kis_shared_fp_conflict", Mock(return_value=None))
     output = Mock(status_code=code)
-    output.json.return_value = {"access_token": "synthetic",
-                                "access_token_token_expired": (NOW + timedelta(hours=20)).strftime("%Y-%m-%d %H:%M:%S")}
+    output.json.return_value = {"access_token": "synthetic", "access_token_token_expired": expiry}
     post, publish = Mock(return_value=output), Mock()
     monkeypatch.setattr(kb.requests, "post", post)
     monkeypatch.setattr(kb, "_kis_publish_shared_token", publish)
-    with pytest.raises(RuntimeError, match="acceptance unconfirmed"):
+    before = (broker._token, broker._token_expires, broker._issued_date)
+    with pytest.raises(RuntimeError, match="unconfirmed"):
         broker.authenticate(force_refresh=force_refresh)
+    assert (broker._token, broker._token_expires, broker._issued_date) == before
+    assert not broker._last_auth_issued
     with pytest.raises(kis_issuance_reservation.IssuanceReservationError, match="미확인"):
         broker.authenticate(force_refresh=not force_refresh)
     post.assert_called_once()
     assert post.call_args.kwargs["allow_redirects"] is False
-    output.json.assert_not_called()
+    if code != 200:
+        output.json.assert_not_called()
     broker._save_cached_token.assert_not_called()
     broker._mark_issued_today.assert_not_called()
     publish.assert_not_called()
