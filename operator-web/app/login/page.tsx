@@ -1,24 +1,13 @@
 "use client"
-// /login — 로그인 전용 페이지 (PM 결함 #6: 메인과 로그인 동거 금지). 구글 온리 +
-// 비상 세션복구(접힘). 인증되면 즉시 / 로. 메인(/)은 미인증 시 여기로 리다이렉트.
-import { useEffect, useState } from "react"
+// Google 로그인 후 세션을 저장하고 터미널로 돌아간다.
 import { useDark, palette, cardStyle, FONT } from "@/lib/theme"
-import { isAuthed } from "@/lib/auth"
-import { captureOAuthHash, googleAuthUrl } from "@/lib/supabase"
+import { useOperatorSession } from "@/lib/useOperatorSession"
+import { googleAuthUrl } from "@/lib/supabase"
 
 export default function Login() {
     const dark = useDark()
     const c = palette(dark)
-    const [ready, setReady] = useState(false)
-
-    useEffect(() => {
-        captureOAuthHash()
-        if (isAuthed()) {
-            window.location.replace("/")
-            return
-        }
-        setReady(true)
-    }, [])
+    const ready = useOperatorSession("login")
 
     function google() {
         window.location.href = googleAuthUrl(window.location.origin + "/login")

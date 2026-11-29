@@ -30,13 +30,19 @@ export default function StockSearch({ placeholder = "종목명·티커 검색", 
     const [query, setQuery] = useState("")
     const [idx, setIdx] = useState(-1)   // 키보드 탐색 (토스 검색 문법: 상하 이동·Enter 선택·ESC 지우기)
     const [recent, setRecent] = useState<Stock[]>([])
+    const [status, setStatus] = useState<"loading" | "ok" | "error">("loading")
 
     useEffect(() => {
         setRecent(loadRecent())
         let cancelled = false
         fetchPublic<{ stocks?: Stock[] }>("universe_search.json").then((r) => {
             if (cancelled) return
-            setUniverse(r.ok && r.data.stocks ? r.data.stocks : [])
+            if (r.ok && Array.isArray(r.data?.stocks)) {
+                setUniverse(r.data.stocks)
+                setStatus("ok")
+            } else {
+                setStatus("error")
+            }
         })
         return () => {
             cancelled = true
@@ -158,6 +164,9 @@ export default function StockSearch({ placeholder = "종목명·티커 검색", 
                 style={{ width: "100%", boxSizing: "border-box", background: inputBg, color: c.ink, border: "none", borderRadius: floating ? 10 : 12, padding: floating ? "9px 13px" : "13px 15px", fontSize: floating ? 13.5 : 15, fontFamily: FONT, outline: "none" }}
             />
             {resultsBox}
+            {norm && results.length === 0 && <div role="status" style={{ background: c.card, color: c.sub, padding: "8px 11px", fontSize: 12, ...(floating ? { position: "absolute" as const, left: 0, right: 0, zIndex: 60, borderRadius: 10 } : {}) }}>
+                {status === "loading" ? "종목 목록을 불러오는 중입니다." : status === "error" ? "종목 목록을 불러오지 못했습니다." : "일치하는 종목이 없습니다."}
+            </div>}
             {!floating && results.length === 0 && recent.length > 0 ? (
                 <div style={{ marginTop: 10 }}>
                     <div style={{ fontSize: 11, color: c.faint, marginBottom: 7, paddingLeft: 2 }}>최근 검색</div>

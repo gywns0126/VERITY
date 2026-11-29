@@ -6,7 +6,7 @@
 //   (localStorage JWT = XSS 노출면). 현 v1 = 기존 백엔드(/api/admin Bearer) 즉시 호환 우선.
 import { refreshIfNeeded } from "./supabase"
 
-const SESSION_KEY = "verity_supabase_session"
+export const SESSION_KEY = "verity_supabase_session"
 let pendingRefresh: Promise<boolean> | null = null
 
 export function getJwt(): string | null {
@@ -28,6 +28,29 @@ export function authHeaders(): Record<string, string> {
 
 export function isAuthed(): boolean {
     return getJwt() !== null
+}
+
+/** Stable UI namespace only. The server still authorizes every Bearer request. */
+export function operatorTokenOwner(token: unknown): string | null {
+    try {
+        if (typeof token !== "string" || token.length > 16_384) return null
+        const parts = token.split(".")
+        if (parts.length !== 3 || parts.some(part => !/^[A-Za-z0-9_-]+$/.test(part))) return null
+        const payload = parts[1].replace(/-/g, "+").replace(/_/g, "/")
+        const { sub } = JSON.parse(atob(payload.padEnd(Math.ceil(payload.length / 4) * 4, "=")))
+        return typeof sub === "string" && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(sub)
+            ? sub : null
+    } catch {
+        return null
+    }
+}
+
+export function getStoredOperatorOwner(): string | null {
+    try {
+        return operatorTokenOwner(JSON.parse(localStorage.getItem(SESSION_KEY) || "null")?.access_token)
+    } catch {
+        return null
+    }
 }
 
 /** 만료 세션도 갱신 후 판정. StrictMode 재실행은 진행 중인 갱신을 함께 기다린다. */

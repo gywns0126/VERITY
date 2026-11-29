@@ -9,9 +9,9 @@
 //    자체 fetch 는 blob 소스인 콕핏·시스템 맵과 authed 탭 전환형인 Brain 관측만 예외로 둔다.
 import { useEffect, useState } from "react"
 import { useDark, palette, FONT } from "@/lib/theme"
-import { isAuthed } from "@/lib/auth"
+import { useOperatorSession } from "@/lib/useOperatorSession"
+import { getStoredOperatorOwner } from "@/lib/auth"
 import { fetchPortfolioSlim } from "@/lib/api"
-import { captureOAuthHash, refreshIfNeeded } from "@/lib/supabase"
 import { useDataRefreshEpoch } from "@/lib/useDataRefreshEpoch"
 import type { PortfolioFull } from "@/lib/types"
 import TopBar from "../components/TopBar"
@@ -29,37 +29,30 @@ import PanelBoundary from "../components/PanelBoundary"
 
 export default function SystemPage() {
     const dark = useDark()
+    const owner = useOperatorSession("private")
+    if (!owner) return <main style={{ minHeight: "100vh", background: palette(dark).bg }} />
+    return <SystemContent key={owner} owner={owner} dark={dark} />
+}
+
+function SystemContent({ owner, dark }: { owner: string; dark: boolean }) {
     const c = palette(dark)
-    const [authed, setAuthed] = useState<boolean | null>(null)
     const [pf, setPf] = useState<PortfolioFull | null>(null)
     const refreshEpoch = useDataRefreshEpoch()
     const [pfStatus, setPfStatus] = useState<"loading" | "ok" | "error">("loading")
 
     useEffect(() => {
-        captureOAuthHash()
-        if (!isAuthed()) {
-            window.location.replace("/login")
-            return
-        }
-        setAuthed(true)
-        refreshIfNeeded()
-        const iv = setInterval(() => refreshIfNeeded(), 60_000)
-        return () => clearInterval(iv)
-    }, [])
-
-    useEffect(() => {
-        if (!authed) return
-        let cancelled = false
+        const controller = new AbortController()
+        const current = () => !controller.signal.aborted && getStoredOperatorOwner() === owner
         setPfStatus("loading")
         async function load() {
-            let r = await fetchPortfolioSlim<PortfolioFull>()
+            let r = await fetchPortfolioSlim<PortfolioFull>(controller.signal, owner)
             // 상류의 일시 실패가 영구 로딩으로 남지 않게 한 번만 자동 재시도한다.
-            if (!r.ok && r.error !== "auth") {
+            if (current() && !r.ok && r.error !== "auth") {
                 await new Promise((resolve) => setTimeout(resolve, 1200))
-                if (cancelled) return
-                r = await fetchPortfolioSlim<PortfolioFull>()
+                if (!current()) return
+                r = await fetchPortfolioSlim<PortfolioFull>(controller.signal, owner)
             }
-            if (cancelled) return
+            if (!current()) return
             if (r.ok) {
                 setPf(r.data)
                 setPfStatus("ok")
@@ -68,14 +61,8 @@ export default function SystemPage() {
             }
         }
         load()
-        return () => {
-            cancelled = true
-        }
-    }, [authed, refreshEpoch])
-
-    if (authed === null) {
-        return <main style={{ minHeight: "100vh", background: c.bg }} />
-    }
+        return () => controller.abort()
+    }, [owner, refreshEpoch])
 
     return (
         <main style={{ minHeight: "100vh", background: c.bg, color: c.ink, fontFamily: FONT, WebkitFontSmoothing: "antialiased" }}>

@@ -40,6 +40,7 @@ function hooks(initial = []) {
             return [state[i], next => { writes++; state[i] = typeof next === "function" ? next(state[i]) : next }] },
             useRef(value) { const i = cursor++; if (!(i in state)) state[i] = { current: value }; return state[i] },
             useCallback(fn) { return fn },
+            useSyncExternalStore(_subscribe, getSnapshot) { return getSnapshot() },
             useEffect(fn) { effects.push(fn) } },
     }
 }
@@ -72,27 +73,80 @@ test("failed refresh preserves a valid session, rejects an expired session", asy
     assert.equal(await auth.refreshAuth(), false)
 })
 
+test("previous owner's read cannot use the new owner's token after shared refresh", async () => {
+    const refresh = deferred()
+    let owner = "fixture-A", gets = 0
+    const client = api(async () => { gets++; return response() }, undefined, {}, {
+        getStoredOperatorOwner: () => owner,
+        refreshAuth: () => refresh.promise,
+    })
+    const read = client.fetchPortfolioSlim(undefined, owner)
+    owner = "fixture-B"
+    refresh.resolve(true)
+    assert.equal((await read).error, "auth")
+    assert.equal(gets, 0)
+})
+
+test("a previous owner's late endpoint response cannot trigger a full portfolio fallback", async () => {
+    const pending = deferred()
+    let owner = "fixture-A", gets = 0
+    const client = api(() => { gets++; return pending.promise }, undefined, {}, {
+        getStoredOperatorOwner: () => owner,
+        operatorTokenOwner: () => owner,
+    })
+    const read = client.fetchPortfolioSlim(undefined, owner)
+    await flush()
+    assert.equal(gets, 1)
+    owner = "fixture-B"
+    pending.resolve(response(404))
+    assert.equal((await read).error, "auth")
+    assert.equal(gets, 1)
+})
+
+test("an old view cannot send a request with a token from a different owner", async () => {
+    let gets = 0
+    const client = api(async () => { gets++; return response() }, undefined, {}, {
+        getStoredOperatorOwner: () => "fixture-A",
+        operatorTokenOwner: () => "fixture-B",
+    })
+    assert.equal((await client.fetchPortfolioSlim(undefined, "fixture-A")).error, "auth")
+    assert.equal(gets, 0)
+})
+
 for (const teardown of [true, false]) for (const allowed of [true, false]) test(`Home awaits auth (${allowed}), teardown=${teardown}`, async () => {
     const pending = deferred(), h = hooks(), redirects = [], timers = [], listeners = []
+    const owner = "00000000-0000-0000-0000-000000000001"
     const imports = { react: h.react, "@/lib/theme": theme,
-        "@/lib/auth": { refreshAuth: () => pending.promise },
+        "@/lib/auth": { refreshAuth: () => pending.promise, getStoredOperatorOwner: () => owner },
         "@/lib/supabase": { captureOAuthHash() {} }, "@/lib/api": {},
         "@/lib/useDataRefreshEpoch": { useDataRefreshEpoch: () => 0 } }
     const source = fs.readFileSync(path.resolve(__dirname, "../operator-web/app/page.tsx"), "utf8")
     for (const [, name] of source.matchAll(/from "(\.\/components\/[^\"]+)"/g)) imports[name] = { default: () => null }
-    const Home = load("app/page.tsx", imports, { window: {
+    const globals = { window: {
         location: { replace: value => redirects.push(value) },
         addEventListener: name => listeners.push(name), removeEventListener() {},
-    }, setInterval: fn => { timers.push(fn); return 1 }, clearInterval() {} }).default
+    }, setInterval: fn => { timers.push(fn); return 1 }, clearInterval() {} }
+    imports["@/lib/useOperatorSession"] = load("lib/useOperatorSession.ts", {
+        react: h.react, "./auth": imports["@/lib/auth"], "./supabase": imports["@/lib/supabase"],
+    }, globals)
+    const Home = load("app/page.tsx", imports, globals).default
     Home()
     const cleanup = h.effects[0]()
     assert.equal(h.writes, 0)
     if (teardown) cleanup()
     pending.resolve(allowed)
     await flush()
-    assert.equal(h.writes, !teardown && allowed ? 1 : 0)
+    assert.equal(h.writes, teardown ? 0 : 1)
     assert.deepEqual(redirects, !teardown && !allowed ? ["/login"] : [])
     assert.equal(timers.length, !teardown && allowed ? 1 : 0)
+    if (!teardown && allowed) {
+        h.reset()
+        const protectedContent = Home()
+        assert.equal(protectedContent.key, owner)
+        h.reset()
+        protectedContent.type(protectedContent.props)
+        h.effects[0]()
+    }
     assert.deepEqual(listeners, !teardown && allowed ? ["keydown"] : [])
     if (!teardown) cleanup()
 })
@@ -705,6 +759,7 @@ for (const [label, payload] of [
     ["missing holdings", { rt_cd: "0", output2: emptyBalance().output2 }],
     ["invalid holding", { ...emptyBalance(), output1: [null] }],
     ["invalid quantity", { ...emptyBalance(), output1: [{ hldg_qty: "unknown" }] }],
+    ["negative quantity", { ...emptyBalance(), output1: [{ hldg_qty: "-1" }] }],
 ]) test(`balance: ${label} renders unavailable, never zero or no holdings`, async () => {
     let calls = 0
     const panel = balancePanel(api(async () => { calls++; return response(200, payload) }))
@@ -858,5 +913,71 @@ test("balance: HTTP 403 broker configuration diagnosis survives to the UI withou
     assert.ok(html.includes(`조회 불가 — ${message}`))
     assert.doesNotMatch(html, /조회 불가 — auth|실계좌 보유 종목 없음/)
     assert.equal(calls, 1)
+    cleanup()
+})
+
+const hudHolding = { ticker: "000001", quantity: 2, buy_price: 100 }
+const otherHudHolding = { ticker: "000002", quantity: 1, buy_price: 50 }
+const hudCases = [
+    ["live gains and losses use matching costs", [{ ...hudHolding, current_price: 105 }, otherHudHolding],
+        { "000001": { price: 120 }, "000002": { price: 45 } }, "+35원 (+14.00%)", "", 30],
+    ["all prices missing", [hudHolding, otherHudHolding], {}, "—", ""],
+    ["only covered costs enter the denominator", [hudHolding, otherHudHolding, { ...otherHudHolding, ticker: "MSFT" }],
+        { "000001": { price: 120 } }, "+40원 (+20.00%)", "1/2"],
+    ["stored price when live is absent", [{ ...hudHolding, current_price: 90 }], {}, "-20원 (-10.00%)", ""],
+    ["zero live price falls back to stored", [{ ...hudHolding, current_price: 90 }],
+        { "000001": { price: 0 } }, "-20원 (-10.00%)", ""],
+    ["both prices zero", [{ ...hudHolding, current_price: 0 }], { "000001": { price: 0 } }, "—", ""],
+    ["valid live price with zero stored price", [{ ...hudHolding, current_price: 0 }],
+        { "000001": { price: 100 } }, "+0원 (+0.00%)", ""],
+    ["nonfinite live and invalid stored prices", [{ ...hudHolding, current_price: -1 }],
+        { "000001": { price: Infinity } }, "—", ""],
+    ["missing cost excluded from both sums", [hudHolding, { ...otherHudHolding, buy_price: 0 }],
+        { "000001": { price: 120 }, "000002": { price: 45 } }, "+40원 (+20.00%)", "1/2"],
+    ["valid loss still updates total alongside an invalid quote", [
+        { ...hudHolding, current_price: 100 }, { ...otherHudHolding, current_price: 50 },
+    ], { "000001": { price: 90 }, "000002": { price: Infinity } }, "-20원 (-8.00%)", "", -20],
+]
+
+for (const invalid of [0, -1, NaN, Infinity]) {
+    hudCases.push(
+        [`invalid live price ${invalid} with stored price`, [{ ...hudHolding, current_price: 90 }],
+            { "000001": { price: invalid } }, "-20원 (-10.00%)", ""],
+        [`invalid stored price ${invalid} with live price`, [{ ...hudHolding, current_price: invalid }],
+            { "000001": { price: 120 } }, "+40원 (+20.00%)", ""],
+        [`invalid quantity ${invalid}`, [{ ...hudHolding, quantity: invalid, current_price: 90 }],
+            { "000001": { price: 120 } }, "—", ""],
+    )
+}
+
+for (const [name, holdings, q, expected, coverage, expectedDelta = 0] of hudCases) {
+    test(`AccountHud pricing: ${name}`, () => {
+        const Hud = load("app/components/AccountHud.tsx", {
+            "@/lib/theme": theme,
+            "@/lib/quotes": { useQuotes: () => ({ q, asof: "" }) },
+        }).default
+        const vams = { holdings, total_asset: 10_000, total_return_pct: 1.25 }
+        const html = renderToStaticMarkup(appRequire("react").createElement(Hud, { vams, status: "ok" }))
+        const total = html.match(/총평가 자산[^<]*<span[^>]*>[^<]*<\/span><\/span><span[^>]*>([^<]*)<\/span>/)
+        assert.equal(total?.[1], (vams.total_asset + expectedDelta).toLocaleString() + "원")
+        assert.match(html, /누적 수익률<\/span><span[^>]*>\+1\.25%<\/span>/)
+        const stat = html.match(/>(KR 보유손익[^<]*)<\/span><span[^>]*>([^<]*)<\/span>/)
+        assert.ok(stat, "KR profit statistic rendered")
+        assert.equal(stat[2], expected)
+        assert.equal(stat[1].match(/\d+\/\d+/)?.[0] || "", coverage)
+    })
+}
+
+test("balance row distinguishes missing price and return from a reported zero return", async () => {
+    const base = { pdno: "000001", hldg_qty: "2" }
+    const panel = balancePanel({ fetchBalance: async () => ({ ok: true, data: {
+        ...emptyBalance(), output1: [base, { ...base, pdno: "000002", prpr: "100", pchs_avg_pric: "0", evlu_pfls_rt: "0" }],
+    } }) })
+    const cleanup = panel.start()
+    await flush()
+    const html = panel.html()
+    assert.equal((html.match(/미확인/g) || []).length, 3)
+    assert.match(html, /평단 0/)
+    assert.match(html, />0.0%<\//)
     cleanup()
 })

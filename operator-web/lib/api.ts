@@ -1,7 +1,7 @@
 "use client"
 // 데이터 fetch 단일 소스 — 프레이머의 fetchJson 복붙(16파일) 제거.
 // authed(/api/admin) = 오퍼레이터 데이터 · public(blob) = 사실만(사실은 공개 OK).
-import { authHeaders, refreshAuth } from "./auth"
+import { authHeaders, getStoredOperatorOwner, operatorTokenOwner, refreshAuth } from "./auth"
 
 export const API_BASE = "https://project-yw131.vercel.app"
 export const BLOB = "https://rte5guenhonw9fzn.public.blob.vercel-storage.com"
@@ -27,8 +27,10 @@ async function authenticatedRead<T>(url: string, signal?: AbortSignal, options: 
     retryTransient?: boolean
     preserveForbiddenError?: boolean
     timeoutMs?: number
+    expectedOwner?: string
 } = {}): Promise<FetchResult<T>> {
-    const { valid, retryTransient = false, preserveForbiddenError = false, timeoutMs = READ_TIMEOUT_MS } = options
+    const { valid, retryTransient = false, preserveForbiddenError = false,
+        timeoutMs = READ_TIMEOUT_MS, expectedOwner } = options
     const controller = new AbortController()
     const onAbort = () => controller.abort(signal?.reason)
     const cancelled = new Promise<never>((_, reject) => {
@@ -37,14 +39,20 @@ async function authenticatedRead<T>(url: string, signal?: AbortSignal, options: 
     const timer = setTimeout(() => controller.abort(new DOMException("Read timed out", "TimeoutError")), timeoutMs)
     signal?.addEventListener("abort", onAbort, { once: true })
     if (signal?.aborted) onAbort()
+    const sameOwner = () => expectedOwner === undefined || getStoredOperatorOwner() === expectedOwner
+    const authDenied = { ok: false, status: 401, error: "auth" } as const
     const read = async (): Promise<FetchResult<T>> => {
         controller.signal.throwIfAborted()
         // auth -> supabase only; cancellation of one read does not cancel shared refresh.
         await refreshAuth()
         for (let attempt = 0; attempt < (retryTransient ? 2 : 1); attempt++) {
             controller.signal.throwIfAborted()
+            if (!sameOwner()) return authDenied
             const headers = authHeaders()
-            if (!headers.Authorization) return { ok: false, status: 401, error: "auth" }
+            if (!headers.Authorization) return authDenied
+            if (expectedOwner !== undefined && operatorTokenOwner(headers.Authorization.slice("Bearer ".length)) !== expectedOwner) {
+                return authDenied
+            }
             // Keep synchronous request construction errors outside transport retry handling.
             const request = fetch(url, { method: "GET", headers, cache: "no-store", signal: controller.signal })
             let r: Response
@@ -57,6 +65,7 @@ async function authenticatedRead<T>(url: string, signal?: AbortSignal, options: 
                 throw e
             }
             controller.signal.throwIfAborted()
+            if (!sameOwner()) return authDenied
             if (r.status === 401 || (r.status === 403 && !preserveForbiddenError)) return { ok: false, status: r.status, error: "auth" }
             let data: T & { error?: unknown }
             try {
@@ -66,6 +75,7 @@ async function authenticatedRead<T>(url: string, signal?: AbortSignal, options: 
                 return { ok: false, status: r.status, error: r.ok ? "invalid_response" : "http" }
             }
             controller.signal.throwIfAborted()
+            if (!sameOwner()) return authDenied
             if (!r.ok) {
                 if (retryTransient && attempt === 0 && [502, 503, 504].includes(r.status)) continue
                 return { ok: false, status: r.status, error: typeof data?.error === "string" ? data.error : "http" }
@@ -87,8 +97,9 @@ async function authenticatedRead<T>(url: string, signal?: AbortSignal, options: 
 }
 
 // 오퍼레이터 authed — /api/admin?type=<name>. 미로그인/401 → auth 상태로 구분.
-export function fetchOperator<T = unknown>(type: string, signal?: AbortSignal): Promise<FetchResult<T>> {
-    return authenticatedRead<T>(`${API_BASE}/api/admin?type=${encodeURIComponent(type)}`, signal, { retryTransient: true })
+export function fetchOperator<T = unknown>(type: string, signal?: AbortSignal, expectedOwner?: string): Promise<FetchResult<T>> {
+    return authenticatedRead<T>(`${API_BASE}/api/admin?type=${encodeURIComponent(type)}`, signal,
+        { retryTransient: true, expectedOwner })
 }
 
 /** KIS balance read only: auth wait and deadline, deliberately no automatic retries. */
@@ -98,10 +109,10 @@ export function fetchBalance(signal?: AbortSignal): Promise<FetchResult<unknown>
 }
 
 /** 터미널 포트폴리오 — 슬림 라우트 우선(full 3.57MB = Safari 메모리 킬), 미배포 전환기만 full 폴백. */
-export async function fetchPortfolioSlim<T = unknown>(): Promise<FetchResult<T>> {
-    const r = await fetchOperator<T>("portfolio_terminal")
+export async function fetchPortfolioSlim<T = unknown>(signal?: AbortSignal, expectedOwner?: string): Promise<FetchResult<T>> {
+    const r = await fetchOperator<T>("portfolio_terminal", signal, expectedOwner)
     if (r.ok || !(r.status === 404 || (r.status === 400 && r.error === "unknown_endpoint"))) return r
-    return fetchOperator<T>("portfolio_full")
+    return fetchOperator<T>("portfolio_full", signal, expectedOwner)
 }
 
 // 공개 사실 blob (사실만 — 크라운주얼 아님). 인증 불필요.

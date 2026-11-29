@@ -10,8 +10,8 @@
 import { useEffect, useState } from "react"
 import { useDark, palette, FONT } from "@/lib/theme"
 import { fetchPortfolioSlim, fetchPublic } from "@/lib/api"
-import { refreshAuth } from "@/lib/auth"
-import { captureOAuthHash } from "@/lib/supabase"
+import { getStoredOperatorOwner } from "@/lib/auth"
+import { useOperatorSession } from "@/lib/useOperatorSession"
 import { useDataRefreshEpoch } from "@/lib/useDataRefreshEpoch"
 import type { AlertItem, MarketExplain, PortfolioFull } from "@/lib/types"
 import TopBar from "./components/TopBar"
@@ -35,19 +35,21 @@ import SavedCompanies from "./components/SavedCompanies"
 
 export default function Home() {
     const dark = useDark()
+    const owner = useOperatorSession("private")
+    if (!owner) return <main style={{ minHeight: "100vh", background: palette(dark).bg }} />
+    return <HomeContent key={owner} owner={owner} dark={dark} />
+}
+
+function HomeContent({ owner, dark }: { owner: string; dark: boolean }) {
     const c = palette(dark)
-    const [authed, setAuthed] = useState<boolean | null>(null)
     const [pf, setPf] = useState<PortfolioFull | null>(null)
     const [pfStatus, setPfStatus] = useState<"loading" | "ok" | "error">("loading")
     const [alerts, setAlerts] = useState<AlertItem[]>([])
-    const [alertsLoaded, setAlertsLoaded] = useState(false)
+    const [alertsStatus, setAlertsStatus] = useState<"loading" | "ok" | "error">("loading")
+    const [alertsReadAt, setAlertsReadAt] = useState<string | null>(null)
     const refreshEpoch = useDataRefreshEpoch()
 
-    // 인증 게이트 — 미인증 = /login
     useEffect(() => {
-        let cancelled = false
-        let iv: ReturnType<typeof setInterval> | undefined
-        captureOAuthHash()
         function onKey(e: KeyboardEvent) {
             const tag = (e.target as HTMLElement)?.tagName?.toLowerCase()
             if (e.key === "/" && tag !== "input" && tag !== "textarea") {
@@ -55,29 +57,16 @@ export default function Home() {
                 document.getElementById("af-search")?.focus()
             }
         }
-        void refreshAuth().then((allowed) => {
-            if (cancelled) return
-            if (!allowed) {
-                window.location.replace("/login")
-                return
-            }
-            setAuthed(true)
-            iv = setInterval(() => { void refreshAuth() }, 60_000)
-            window.addEventListener("keydown", onKey)
-        })
-        return () => {
-            cancelled = true
-            if (iv !== undefined) clearInterval(iv)
-            window.removeEventListener("keydown", onKey)
-        }
+        window.addEventListener("keydown", onKey)
+        return () => window.removeEventListener("keydown", onKey)
     }, [])
 
     // 데이터 1회 소유 fetch — 하위 컴포넌트 중복 fetch 금지
     useEffect(() => {
-        if (!authed) return
-        let cancelled = false
-        fetchPortfolioSlim<PortfolioFull>().then((r) => {
-            if (cancelled) return
+        const controller = new AbortController()
+        const current = () => !controller.signal.aborted && getStoredOperatorOwner() === owner
+        fetchPortfolioSlim<PortfolioFull>(controller.signal, owner).then((r) => {
+            if (!current()) return
             if (r.ok) {
                 setPf(r.data)
                 setPfStatus("ok")
@@ -86,18 +75,17 @@ export default function Home() {
             }
         })
         fetchPublic<{ alerts?: AlertItem[] }>("urgent_alerts.json").then((r) => {
-            if (cancelled) return
-            setAlerts(r.ok && r.data.alerts ? r.data.alerts : [])
-            setAlertsLoaded(true)
+            if (!current()) return
+            if (r.ok && Array.isArray(r.data?.alerts)) {
+                setAlerts(r.data.alerts)
+                setAlertsReadAt(new Date().toISOString())
+                setAlertsStatus("ok")
+            } else {
+                setAlertsStatus("error")
+            }
         })
-        return () => {
-            cancelled = true
-        }
-    }, [authed, refreshEpoch])
-
-    if (authed === null) {
-        return <main style={{ minHeight: "100vh", background: c.bg }} />
-    }
+        return () => controller.abort()
+    }, [owner, refreshEpoch])
 
     const holdings = pf?.vams?.holdings || []
     const recs = pf?.recommendations || []
@@ -154,7 +142,7 @@ export default function Home() {
                             <summary>VAMS 모의 운용 · 실제 계좌와 별개</summary>
                             <div className="af-console-stack">
                                 <AccountHud vams={pf?.vams} status={pfStatus} updatedAt={pf?.updated_at} />
-                                <P0Line alerts={alerts} holdTickers={holdT} />
+                                <P0Line alerts={alertsStatus === "ok" ? alerts : []} holdTickers={holdT} />
                                 <PanelBoundary name="모의 보유"><HoldingsTable holdings={holdings} status={pfStatus} /></PanelBoundary>
                                 <PanelBoundary name="블로터"><Blotter /></PanelBoundary>
                                 <PanelBoundary name="산식 후보"><PicksTable recs={recs} status={pfStatus} /></PanelBoundary>
@@ -182,7 +170,7 @@ export default function Home() {
                         </PanelBoundary>
                         <RailTitle t="이벤트 피드" n="T1 보유 · T2 후보 · T3 참고" ink={c.ink} faint={c.faint} />
                         <PanelBoundary name="피드">
-                            <FeedPanel alerts={alerts} holdTickers={holdT} recTickers={recT} loaded={alertsLoaded} />
+                            <FeedPanel alerts={alerts} holdTickers={holdT} recTickers={recT} status={alertsStatus} readAt={alertsReadAt} />
                         </PanelBoundary>
                     </aside>
                 </div>

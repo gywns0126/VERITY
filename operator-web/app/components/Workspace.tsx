@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react"
 import { useDark, palette, cardStyle, FONT, NUM, MAIN_PAD, type Palette } from "@/lib/theme"
 import { RAILWAY, fetchRailway } from "@/lib/api"
 import { useQuotes } from "@/lib/quotes"
+import { subscribeWorkspaceQuotes, type WorkspaceQuote, type WorkspaceTrade } from "@/lib/workspaceQuoteStream"
 import StockLogo from "./StockLogo"
 import ProChart, { type Candle } from "./ProChart"
 import TVChart, { tvSupported } from "./TVChart"
@@ -22,6 +23,10 @@ type Snap = {
     trades?: Trade[]
     strength_pct?: number
 }
+
+const kstTime = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+})
 
 function initialTicker(fallback: string): string {
     try {
@@ -55,8 +60,7 @@ export default function Workspace({
     const [chartType, setChartType] = useState<"minute" | "daily" | "weekly" | "monthly">("daily")
     const [candles, setCandles] = useState<Candle[]>([])
     // SSE 승급 (#14-③) — /stream/{ticker} 체결 즉시 반영. 폴링은 유지(스트림 단절 폴백).
-    const [ssePx, setSsePx] = useState<number | null>(null)
-    const [sseTrades, setSseTrades] = useState<Trade[]>([])
+    const [stream, setStream] = useState<{ ticker: string; latest: WorkspaceQuote; trades: WorkspaceTrade[] } | null>(null)
     const [ordPx, setOrdPx] = useState<number | null>(null)
     const isKR = /^\d{6}$/.test(ticker)
     const { q } = useQuotes(isKR ? [ticker] : [])
@@ -148,36 +152,28 @@ export default function Workspace({
         }
     }, [ticker, isKR, chartType])
 
-    // SSE 구독 — 이벤트 방어 파싱({type:"trade",data} 또는 snapshot 이벤트)
+    // SSE의 시장 체결·관측과 수신 가용성을 분리한다. REST/스냅샷 폴링은 유지한다.
     useEffect(() => {
-        setSsePx(null)
-        setSseTrades([])
+        setStream(null)
         if (!isKR || !ticker) return
-        let es: EventSource | null = null
         try {
-            es = new EventSource(`${RAILWAY}/stream/${ticker}`)
-            es.onmessage = (e: MessageEvent) => {
-                if (!e.data) return
-                try {
-                    const d = JSON.parse(e.data)
-                    const t = d?.type === "trade" ? d.data : null
-                    const px = t && typeof t.price === "number" ? t.price : null
-                    if (px !== null) {
-                        setSsePx(px)
-                        setSseTrades((prev) => [t as Trade, ...prev].slice(0, 8))
-                    }
-                } catch {}
-            }
-        } catch {}
-        return () => {
-            try {
-                es?.close()
-            } catch {}
+            const source = new EventSource(`${RAILWAY}/stream/${ticker}`)
+            return subscribeWorkspaceQuotes(source, ticker, latest => {
+                setStream(previous => {
+                    const trades = previous?.ticker === ticker ? previous.trades : []
+                    return { ticker, latest, trades: latest.trade ? [latest.trade, ...trades].slice(0, 8) : trades }
+                })
+            }, () => setStream(previous => previous?.ticker === ticker ? null : previous))
+        } catch {
+            return
         }
     }, [ticker, isKR])
 
+    const activeStream = stream?.ticker === ticker ? stream : null
     const pollPx = isKR ? q[ticker]?.price : undefined
-    const live = typeof ssePx === "number" ? ssePx : pollPx
+    const live = activeStream?.latest.price ?? pollPx
+    const streamTime = activeStream?.latest.trade?.time
+    const quoteObservedAt = activeStream?.latest.quoteObservedAt
     const cp = isKR ? q[ticker]?.change_pct : undefined
     const dir = typeof live === "number" && prevPx.current !== null && live !== prevPx.current ? (live > prevPx.current ? "up" : "dn") : ""
     useEffect(() => {
@@ -192,7 +188,7 @@ export default function Workspace({
     const maxVol = Math.max(1, ...asks.map((l) => l.volume || 0), ...bids.map((l) => l.volume || 0))
     const strength = typeof snap?.strength_pct === "number" ? snap.strength_pct : null
     const snapTrades = (snap?.trades || []).filter((t) => typeof t.price === "number").slice(0, 8)
-    const trades = sseTrades.length ? sseTrades : snapTrades
+    const trades = activeStream?.trades.length ? activeStream.trades : snapTrades
 
     if (!ticker) return null
 
@@ -213,6 +209,11 @@ export default function Workspace({
                         <span style={{ fontSize: 13, fontWeight: 700, color: cpCol, ...NUM }}>
                             {typeof cp === "number" ? `${cp > 0 ? "+" : ""}${cp.toFixed(2)}%` : ""}
                         </span>
+                        {activeStream && <span style={{ fontSize: 9.5, color: c.faint }}>
+                            {streamTime ? `체결 ${streamTime} · ` : quoteObservedAt
+                                ? `관측 ${kstTime.format(new Date(quoteObservedAt))} · ` : ""}
+                            수신 {kstTime.format(activeStream.latest.receivedAt)} KST
+                        </span>}
                     </div>
                 ) : (
                     <span style={{ fontSize: 11, color: c.faint }}>US 시세 = 전일종가 스냅샷 · 차트 = TradingView 지연</span>

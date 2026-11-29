@@ -41,7 +41,7 @@ export function P0Line({ alerts, holdTickers }: { alerts: AlertItem[]; holdTicke
     )
 }
 
-export default function FeedPanel({ alerts, holdTickers, recTickers, loaded }: { alerts: AlertItem[]; holdTickers: string[]; recTickers: string[]; loaded: boolean }) {
+export default function FeedPanel({ alerts, holdTickers, recTickers, status, readAt }: { alerts: AlertItem[]; holdTickers: string[]; recTickers: string[]; status: "loading" | "ok" | "error"; readAt: string | null }) {
     const dark = useDark()
     const c = palette(dark)
     const hold = new Set(holdTickers)
@@ -52,12 +52,17 @@ export default function FeedPanel({ alerts, holdTickers, recTickers, loaded }: {
         .sort((x, y) => x.tier - y.tier || x.i - y.i)
     const shown = sorted.slice(0, 9)
 
-    if (loaded && shown.length === 0) {
+    if (status === "ok" && shown.length === 0) {
         return <div style={{ ...cardStyle(c), fontFamily: FONT, fontSize: 12.5, color: c.sub }}>현재 고영향 이벤트 없음 — 조용한 장.</div>
     }
 
     return (
         <div style={{ ...cardStyle(c, "10px 16px 12px"), fontFamily: FONT }}>
+            {status !== "ok" && <div role="status" style={{ fontSize: 12, color: c.sub }}>
+                {status === "loading" ? "이벤트를 불러오는 중입니다." : readAt
+                    ? `이벤트 갱신 실패 · 마지막 조회 ${new Date(readAt).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" })} KST · 이전 결과 ${alerts.length}건`
+                    : "이벤트 피드를 불러오지 못했습니다."}
+            </div>}
             {shown.map(({ a, tier }, i) => (
                 <FeedRow key={(a.source_url || "") + i} c={c} a={a} tier={tier} first={i === 0} />
             ))}
