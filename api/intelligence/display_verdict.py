@@ -35,7 +35,61 @@ from __future__ import annotations
 
 from typing import Any, Dict
 
+from api.utils.source_alignment import finite
+
 GRADE_ORDER = ["STRONG_BUY", "BUY", "WATCH", "CAUTION", "AVOID"]
+BUY_GRADES = ("STRONG_BUY", "BUY")
+
+
+def brain_grade(stock: Dict[str, Any]) -> str | None:
+    """원시 Brain 등급. 과거 포맷은 최상위 grade에 저장했다."""
+    brain = stock.get("verity_brain")
+    return brain.get("grade") if isinstance(brain, dict) else stock.get("grade")
+
+
+def brain_score(stock: Dict[str, Any]) -> float | None:
+    brain = stock.get("verity_brain")
+    value = brain.get("brain_score") if isinstance(brain, dict) else None
+    if not finite(value):
+        value = stock.get("brain_score")
+    return float(value) if finite(value) else None
+
+
+def recommendation_grade(stock: Dict[str, Any]) -> str | None:
+    """저장된 최종 판정을 읽고, 판정 필드가 없는 구형 자료만 Brain 등급을 쓴다."""
+    if not isinstance(stock, dict):
+        return None
+    if "recommendation" in stock:
+        return stock["recommendation"]
+    if "display_verdict" in stock:
+        verdict = stock["display_verdict"]
+        return verdict.get("final") if isinstance(verdict, dict) else None
+    return brain_grade(stock)
+
+
+def recommendation_quality(stock: Dict[str, Any]) -> str:
+    """Short operator note from the row's recorded provenance."""
+    notes = []
+    verdict = stock.get("display_verdict")
+    owner = verdict.get("owner") if isinstance(verdict, dict) else None
+    if owner == "unavailable":
+        notes.append("최종 판정 보류 · 입력 오류")
+    elif owner == "analyst_fallback":
+        notes.append("Brain 미채점 · 기존 분석 의견 사용")
+    prediction = stock.get("prediction")
+    if isinstance(prediction, dict) and prediction.get("method") == "rule_based":
+        notes.append("상승 추정치 · 규칙 기반 대체")
+    mf = stock.get("multi_factor")
+    if isinstance(mf, dict) and mf.get("grade") == "N/A" and mf.get("multi_score") == 50:
+        notes.append("멀티팩터 계산 대체값")
+    consensus = stock.get("consensus")
+    if isinstance(consensus, dict) and consensus.get("score_source") == "flow_fallback":
+        notes.append("컨센서스 미확인 · 수급 점수 대체")
+    elif "consensus" in stock and (
+            not isinstance(consensus, dict) or consensus.get("consensus_available") is False
+            or not consensus.get("score_source")):
+        notes.append("컨센서스 출처 미확인")
+    return " / ".join(notes)
 
 # 🚨 2026-08-18 정정 — 종전 문구는 "가설 — 자체 산식 미검증(2027-05) 미검증" 이었다.
 #    그 게이트는 **폐기됐다** (`docs/VALIDATION_METHODOLOGY.md` §7-1, PM 결정 2026-08-15:
