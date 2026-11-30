@@ -7,7 +7,7 @@
   3. 브로커 success=False → FAILED 기록 + 잔고 불변
   4. 일일 한도에 오늘 누적 매수 반영 (하루 2회 실행 시 한도 초과 방지)
   5. 빈 orders 리스트 방어 (no-op 확인)
-  6. history 파일 손상 → 빈 리스트 복구 + 사이클 진행
+  6. history 파일 손상 → 매매 중단 및 원본 보존
 """
 from datetime import datetime, timedelta, timezone
 
@@ -196,23 +196,17 @@ def test_empty_orders_safe_noop(_isolate_data_dir):
 
 
 # ──────────────────────────────────────────────
-# 6. history 파일 손상 → 빈 리스트 복구
+# 6. history 손상 시 기존 주문 상태를 보존한다.
 # ──────────────────────────────────────────────
 
-def test_corrupt_history_file_recovers_to_empty(_isolate_data_dir):
-    """깨진 JSON → load_history() 가 예외 대신 빈 리스트 반환. 사이클 진행 가능."""
+def test_corrupt_history_stops_orders_and_preserves_original(_isolate_data_dir):
     hist_path = _isolate_data_dir / "auto_trade_history.json"
-    hist_path.write_text("{{{ corrupt json here", encoding="utf-8")
+    corrupt = b"{{{ corrupt json here"
+    hist_path.write_bytes(corrupt)
 
-    # load_history 가 빈 리스트로 안전 복구
-    assert load_history() == []
-
-    # execute 는 이 상태에서도 정상 동작 (새 레코드 덮어쓰기)
     broker = MockKISBroker(initial_cash=10_000_000, price_map={"005930": 70000})
-    orders = [TradeOrder(side="BUY", ticker="005930", name="삼성", qty=1,
-                         price=70000, market="KR")]
-    results = execute(orders, broker, dry_run=False)
-    assert results[0]["status"] == "FILLED"
-
-    # history 는 1건 (깨진 상태 무시하고 덮어씀)
-    assert len(load_history()) == 1
+    order = TradeOrder(side="BUY", ticker="005930", name="fixture", qty=1, price=70000)
+    with pytest.raises(ValueError):
+        execute([order], broker, dry_run=False)
+    assert broker.cash == 10_000_000
+    assert hist_path.read_bytes() == corrupt

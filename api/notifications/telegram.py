@@ -1026,34 +1026,40 @@ def send_auto_trade_intent(orders: List[Dict[str, Any]], dry_run: bool = False) 
 
 def send_auto_trade_filled(results: List[Dict[str, Any]]) -> bool:
     """실거래 주문 체결 후 알림."""
-    if not results:
-        return False
-
-    lines = ["<b>✅ 자동매매 체결 완료</b>", ""]
-
+    lines = []
     for r in results:
-        side = r.get("side", "?").upper()
+        if not isinstance(r, dict) or r.get("execution_mode") != "live" or r.get("fill_source") != "live":
+            continue
+        side, status = r.get("side"), r.get("status")
+        qty, requested, price = r.get("filled_qty"), r.get("qty"), r.get("filled_price")
+        order_id = r.get("order_id")
+        if (side not in ("BUY", "SELL") or r.get("success") is not True
+                or not isinstance(order_id, str) or not order_id.strip()
+                or type(qty) is not int or type(requested) is not int or not 0 < qty <= requested
+                or type(price) not in (int, float) or not math.isfinite(price) or price <= 0):
+            continue
+        if status != ("FILLED" if qty == requested else "PARTIALLY_FILLED"):
+            continue
+
         name = _html_escape(str(r.get("name", r.get("ticker", "?"))))
         ticker = _html_escape(str(r.get("ticker", "")))
-        qty = r.get("filled_qty", r.get("qty", 0))
-        price = r.get("filled_price", r.get("price", 0))
-        order_id = r.get("order_id", "")
-        market = r.get("market", "KR")
-        currency = "USD" if market == "US" else "KRW"
+        currency = "USD" if r.get("market") == "US" else "KRW"
         price_str = f"${price:,.2f}" if currency == "USD" else f"{int(price):,}원"
-
         icon = "🟢" if side == "BUY" else "🔴"
         lines.append(f"{icon} <b>{side}</b> {name} ({ticker})")
-        lines.append(f"   체결: {qty}주 @ {price_str}")
-        if order_id:
-            lines.append(f"   주문번호: <code>{order_id}</code>")
+        label = "전량 체결" if qty == requested else f"부분 체결 (주문 {requested}주)"
+        lines.append(f"   {label}: {qty}주 @ {price_str}")
+        lines.append(f"   주문번호: <code>{_html_escape(order_id)}</code>")
 
         pnl = r.get("pnl")
-        if pnl is not None and side == "SELL":
+        if side == "SELL" and type(pnl) in (int, float) and math.isfinite(pnl):
             emoji = "💰" if pnl >= 0 else "💀"
             lines.append(f"   {emoji} 실현손익: {pnl:+,.0f}원")
         lines.append("")
 
+    if not lines:
+        return False
+    lines[:0] = ["<b>✅ 자동매매 체결</b>", ""]
     return send_message("\n".join(lines), bypass_quiet=True, notification_kind="essential")
 
 

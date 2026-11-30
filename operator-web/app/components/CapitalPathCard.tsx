@@ -120,7 +120,7 @@ export default function CapitalPathCard({ vams, status = "ok" }: { vams?: Vams; 
                 <span style={{ fontSize: 12.5, color: c.sub, ...NUM }}>{fmtKRW(totalAsset)}</span>
                 {typeof totalReturnPct === "number" ? (
                     <span style={{ fontSize: 11.5, fontWeight: 800, ...NUM, color: totalReturnPct >= 0 ? c.up : c.down }}>
-                        {totalReturnPct >= 0 ? "+" : ""}{totalReturnPct.toFixed(2)}%
+                        추가 비용 공제 전 {totalReturnPct >= 0 ? "+" : ""}{totalReturnPct.toFixed(2)}%
                     </span>
                 ) : null}
                 <span style={{ marginLeft: "auto", fontSize: 10, color: c.faint }}>성숙도 함수 · 자본은 부산물</span>

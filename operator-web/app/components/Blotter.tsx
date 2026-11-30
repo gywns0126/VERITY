@@ -71,11 +71,12 @@ export default function Blotter() {
                         <span style={{ fontSize: 12, fontWeight: 700, color: c.ink, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.name || r.ticker}</span>
                         <span style={{ fontSize: 10.5, fontWeight: 800, color: sideCol }}>{r.side === "BUY" ? "매수" : "매도"}</span>
                         <span style={{ fontSize: 11, color: c.sub, ...NUM }}>
-                            {r.qty.toLocaleString()}주{r.price ? ` @ ${r.price.toLocaleString()}` : " 시장가"}
+                            요청 {r.qty.toLocaleString()}주{r.price ? ` @ ${r.price.toLocaleString()}` : " 시장가"}
                         </span>
                         <span style={{ marginLeft: "auto", fontSize: 10, fontWeight: 800, color: ok ? c.green : c.up, background: ok ? c.greenS : c.upS, borderRadius: 6, padding: "2px 7px", flexShrink: 0 }} title={r.msg || ""}>
                             {r.status}
                         </span>
+                        {r.brokerOrderId ? <span style={{ fontSize: 10, color: c.sub }}>주문번호 {r.brokerOrderId}</span> : null}
                         {r.status === "결과 미확인" && !r.reviewed ? (
                             <button type="button" disabled={(r.pendingUntil || 0) > Date.now()} onClick={() => {
                                 const owner = getOrderOwner()
@@ -92,7 +93,7 @@ export default function Blotter() {
                     </div>
                 )
             })}
-            <div style={{ fontSize: 9.5, color: c.faint }}>이 브라우저의 주문 응답 기록 · 결과 미확인은 증권사 주문 내역에서 확인</div>
+            <div style={{ fontSize: 9.5, color: c.faint }}>이 브라우저의 주문 응답 기록 · 체결 수량과 가격은 증권사 체결 내역에서 확인</div>
         </div>
     )
 }

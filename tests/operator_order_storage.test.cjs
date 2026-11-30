@@ -16,7 +16,13 @@ function fixture() {
 }
 test('explicit broker success, refusal, and unknown transport remain distinct', () => {
     const {api:a} = fixture()
-    assert.equal(a.classifyOrderOutcome(true,{success:true,order_id:'123'}).status,'접수')
+    const received = a.classifyOrderOutcome(true,{success:true,order_id:'00123',raw:{rt_cd:'0', output:{ODNO:'00123'}}})
+    assert.equal(received.status,'접수')
+    assert.equal(received.brokerOrderId,'00123')
+    assert.equal(a.classifyOrderOutcome(true,{success:true,order_id:'00123',raw:{rt_cd:'0',output:{ODNO:' 00123 '}}}).brokerOrderId,'00123')
+    assert.equal(a.classifyOrderOutcome(true,{success:true,order_id:'0000'}).status,'결과 미확인')
+    assert.equal(a.classifyOrderOutcome(true,{success:true,order_id:'00123',raw:{rt_cd:'0',output:{}}}).status,'결과 미확인')
+    assert.equal(a.classifyOrderOutcome(true,{success:true,order_id:'123',raw:{output:{ODNO:'456'}}}).status,'결과 미확인')
     assert.equal(a.classifyOrderOutcome(true,{success:false,raw:{rt_cd:'1'},message:'거절'}).status,'거부')
     for (const body of [null,{},[],true,{success:true},{success:true,order_id:'123',raw:{rt_cd:'1'}},{success:false,raw:{rt_cd:''}},{success:false,message:'upstream returned non-JSON'}, {success:'true',order_id:'123'}]) {
         assert.equal(a.classifyOrderOutcome(true,body).status,'결과 미확인')

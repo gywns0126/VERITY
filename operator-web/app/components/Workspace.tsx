@@ -315,7 +315,7 @@ export default function Workspace({
                         )}
                         {trades.length ? (
                             <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 2 }}>
-                                <span style={{ fontSize: 9.5, fontWeight: 700, color: c.faint, padding: "0 4px" }}>최근 체결</span>
+                                <span style={{ fontSize: 9.5, fontWeight: 700, color: c.faint, padding: "0 4px" }}>시장 최근 체결</span>
                                 {trades.map((t, i) => (
                                     <div key={i} style={{ display: "flex", justifyContent: "space-between", fontSize: 10.5, color: c.sub, padding: "1px 4px", ...NUM }}>
                                         <span style={{ color: c.faint }}>{String(t.time || "").slice(0, 8)}</span>

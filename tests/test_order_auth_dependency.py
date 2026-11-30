@@ -241,7 +241,7 @@ def test_auth_success_and_failure_are_never_cached(order):
     requests.post.assert_not_called()
 
 
-@pytest.mark.parametrize("gate,expected", [("allow", 200), ("policy", 409), ("ledger", 429)])
+@pytest.mark.parametrize("gate,expected", [("allow", 200), ("policy", 409), ("ledger", 429), ("redirect", 502)])
 def test_authenticated_post_keeps_policy_and_ledger_gates(order, monkeypatch, gate, expected):
     monkeypatch.setattr(order, "_kr_market_open", lambda: gate != "policy")
     monkeypatch.setattr(order, "_download_moderation", Mock(return_value=None))
@@ -251,15 +251,18 @@ def test_authenticated_post_keeps_policy_and_ledger_gates(order, monkeypatch, ga
         response({"quotes": {"005930": {"price": 70000}}, "asof": order.datetime.now(order.timezone.utc).isoformat()}),
     ]
     requests.post.side_effect = [
-        response({"ok": gate != "ledger", "reason": "daily_limit"}), response({"success": True}),
+        response({"ok": gate != "ledger", "reason": "daily_limit"}), response({"success": True}, 307 if gate == "redirect" else 200),
     ]
     result, _ = dispatch(order, "POST")
     assert result[0] == expected
-    assert requests.post.call_count == {"allow": 2, "policy": 0, "ledger": 1}[gate]
+    assert requests.post.call_count == {"allow": 2, "redirect": 2, "policy": 0, "ledger": 1}[gate]
     if gate != "policy":
         reserve = requests.post.call_args_list[0]
         assert reserve.args[0].endswith("/rest/v1/rpc/reserve_order_slot")
         assert reserve.kwargs["json"]["p_daily_limit"] == PROFILE["daily_order_count_limit"]
+    if gate == "redirect":
+        assert result[1]["success"] is False
+        assert requests.post.call_args_list[1].kwargs["allow_redirects"] is False
     if gate == "allow":
         executed = requests.post.call_args_list[1]
         assert executed.args[0] == order._RAILWAY_URL + "/api/order"

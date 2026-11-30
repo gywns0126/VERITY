@@ -1,20 +1,17 @@
-"""
-백테스트 vs 실거래(시뮬레이션) 갭 측정 — Monthly~Annual 리포트.
+"""신호·모형과 기록 결과의 차이 — 장기 관리자 리포트.
 
-백테스트는 정확한 진입가/청산가 가정. 실제 운영은:
-  - 슬리피지 (시장가 매수 시 호가 갭)
-  - 타이밍 지연 (신호 발생 → 실거래 사이 lag)
-  - 부분 체결 (대량 주문 분할)
-  - 호가 단위 반올림
+기존 가격·수익률 필드는 기록값이다. 구조화된 증권사 체결 응답이 있는 행만
+신호가와 체결가 비교에 사용한다. 계좌 원장과의 독립 대사는 별도다.
 
-검증 정책 살아있어 실거래 없지만, **시뮬레이션 갭**이라도 추적해야 검증 종료 후 신뢰성 확보.
-
-저장: data/metadata/backtest_gap.jsonl
+모형·기존 기록은 backtest_gap.jsonl, 증권사 체결 상세는 Git이 무시하는 비공개 파일에 저장한다.
 """
 from __future__ import annotations
 
 import json
+import math
 import os
+from datetime import date, timedelta
+from statistics import mean
 from typing import Any, Dict, List, Optional
 
 from api.config import DATA_DIR, now_kst
@@ -28,17 +25,23 @@ _PATH = os.environ.get("VERITY_BACKTEST_GAP_PATH") or os.path.join(
 
 def log_gap(
     ticker: str,
-    backtest_entry_price: float,
-    sim_entry_price: float,
+    backtest_entry_price: Optional[float],
+    sim_entry_price: Optional[float],
     backtest_exit_price: Optional[float] = None,
     sim_exit_price: Optional[float] = None,
     backtest_return_pct: Optional[float] = None,
     sim_return_pct: Optional[float] = None,
     note: str = "",
+    *,
+    side: Optional[str] = None,
+    execution_mode: Optional[str] = None,
+    price_source: Optional[str] = None,
+    receipt_status: Optional[str] = None,
+    filled_qty: Optional[int] = None,
 ) -> Dict[str, Any]:
     """1건 갭 로깅."""
     os.makedirs(os.path.dirname(_PATH), exist_ok=True)
-    entry_slippage_pct = round((sim_entry_price - backtest_entry_price) / backtest_entry_price * 100, 4) if backtest_entry_price else None
+    entry_slippage_pct = round((sim_entry_price - backtest_entry_price) / backtest_entry_price * 100, 4) if backtest_entry_price and sim_entry_price is not None else None
     exit_slippage_pct = None
     if backtest_exit_price and sim_exit_price:
         exit_slippage_pct = round((sim_exit_price - backtest_exit_price) / backtest_exit_price * 100, 4)
@@ -60,45 +63,100 @@ def log_gap(
         "sim_return_pct": sim_return_pct,
         "return_gap_pct": return_gap,
         "note": note,
+        "side": side,
+        "execution_mode": execution_mode,
+        "price_source": price_source,
+        "receipt_status": receipt_status,
+        "filled_qty": filled_qty,
     }
-    with open(_PATH, "a", encoding="utf-8") as f:
+    if execution_mode in ("live", "kis_paper"):
+        # Create the private journal owner-only and follow the test/path override.
+        private_path = f"{_PATH}.private"
+        fd = os.open(private_path, os.O_APPEND | os.O_CREAT | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
+        journal = os.fdopen(fd, "a", encoding="utf-8")
+    else:
+        journal = open(_PATH, "a", encoding="utf-8")
+    with journal as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
     return entry
 
 
-def summarize_gap(days: int = 30) -> Dict[str, Any]:
-    """기간 요약 — 평균 슬리피지 + 누적 갭."""
-    if not os.path.exists(_PATH):
-        return {"days": days, "samples": 0}
+def _broker_adverse_gap(row: Dict[str, Any]) -> Optional[float]:
+    """Signed price disadvantage per confirmed live receipt, before costs."""
+    if (row.get("execution_mode") != "live" or row.get("price_source") != "broker_reported_fill"
+            or row.get("receipt_status") not in ("PARTIALLY_FILLED", "FILLED")
+            or type(row.get("filled_qty")) is not int or row["filled_qty"] <= 0):
+        return None
+    side = row.get("side")
+    if side == "BUY":
+        signal, fill = row.get("backtest_entry"), row.get("sim_entry")
+    elif side == "SELL":
+        signal, fill = row.get("backtest_exit"), row.get("sim_exit")
+    else:
+        return None
+    try:
+        if not all(type(p) in (int, float) and math.isfinite(p) and p > 0 for p in (signal, fill)):
+            return None
+        delta = (fill - signal) / signal * 100
+        if math.isfinite(delta):
+            return delta if side == "BUY" else -delta
+    except OverflowError:
+        pass
+    return None
 
-    cutoff = (now_kst().date() - __import__("datetime").timedelta(days=days)).strftime("%Y-%m-%d")
+
+def summarize_gap(days: int = 30) -> Dict[str, Any]:
+    """유효한 기록값을 지표별로 집계한다. 수익률 차이의 단위는 %p다."""
+    today = now_kst().date()
+    cutoff = today - timedelta(days=days)
     entry_slips: List[float] = []
     exit_slips: List[float] = []
     return_gaps: List[float] = []
-
-    with open(_PATH, "r", encoding="utf-8") as f:
-        for line in f:
-            try:
-                e = json.loads(line)
-                if e.get("date", "") < cutoff:
+    broker_gaps: List[float] = []
+    observations = {
+        "entry_slippage_pct": entry_slips,
+        "exit_slippage_pct": exit_slips,
+        "return_gap_pct": return_gaps,
+    }
+    for path in (_PATH, f"{_PATH}.private"):
+        try:
+            journal = open(path, "r", encoding="utf-8")
+        except FileNotFoundError:
+            continue
+        with journal as f:
+            for line in f:
+                try:
+                    row = json.loads(line)
+                    if not isinstance(row, dict):
+                        continue
+                    observed_day = date.fromisoformat(row.get("date", ""))
+                except (TypeError, ValueError):
                     continue
-                if e.get("entry_slippage_pct") is not None:
-                    entry_slips.append(e["entry_slippage_pct"])
-                if e.get("exit_slippage_pct") is not None:
-                    exit_slips.append(e["exit_slippage_pct"])
-                if e.get("return_gap_pct") is not None:
-                    return_gaps.append(e["return_gap_pct"])
-            except json.JSONDecodeError:
-                continue
+                if not cutoff <= observed_day <= today:
+                    continue
+                broker_gap = _broker_adverse_gap(row)
+                if broker_gap is not None:
+                    broker_gaps.append(broker_gap)
+                for field, values in observations.items():
+                    value = row.get(field)
+                    if type(value) not in (int, float):
+                        continue
+                    try:
+                        if math.isfinite(value):
+                            values.append(value)
+                    except OverflowError:
+                        continue
 
-    def _avg(xs):
-        return round(sum(xs) / len(xs), 4) if xs else None
-
+    avg_return_gap_pp = round(mean(return_gaps), 4) if return_gaps else None
     return {
         "days": days,
-        "samples": len(entry_slips),
-        "avg_entry_slippage_pct": _avg(entry_slips),
-        "avg_exit_slippage_pct": _avg(exit_slips),
-        "avg_return_gap_pct": _avg(return_gaps),
-        "total_return_gap_pct_sum": round(sum(return_gaps), 2) if return_gaps else 0,
+        "samples": len(entry_slips),  # Historical recorded-entry values, including unknown sources.
+        "recorded_exit_samples": len(exit_slips),
+        "broker_fill_samples": len(broker_gaps),
+        "avg_broker_adverse_gap_pct": round(mean(broker_gaps), 4) if broker_gaps else None,
+        "return_samples": len(return_gaps),
+        "avg_entry_slippage_pct": round(mean(entry_slips), 4) if entry_slips else None,
+        "avg_exit_slippage_pct": round(mean(exit_slips), 4) if exit_slips else None,
+        "avg_return_gap_pct": avg_return_gap_pp,  # Legacy key for a percentage-point difference.
+        "avg_return_gap_pp": avg_return_gap_pp,
     }

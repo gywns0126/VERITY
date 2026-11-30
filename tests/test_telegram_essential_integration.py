@@ -119,7 +119,10 @@ def test_routine_producers_do_not_send(call, tmp_path):
 @pytest.mark.parametrize("call", [
     lambda: telegram.send_deadman_alert(["synthetic"]),
     lambda: telegram.send_auto_trade_intent([{}]),
-    lambda: telegram.send_auto_trade_filled([{}]),
+    lambda: telegram.send_auto_trade_filled([{
+        "status": "FILLED", "success": True, "execution_mode": "live", "fill_source": "live",
+        "side": "BUY", "order_id": "fixture", "qty": 1, "filled_qty": 1, "filled_price": 100,
+    }]),
     lambda: telegram.send_auto_trade_failed({}, "synthetic"),
     lambda: telegram.send_auto_trade_blocked([{}]),
 ])

@@ -153,3 +153,14 @@ for (const [description, reported, stage, expected] of [
         assert.doesNotMatch(renderToStaticMarkup(result), /NaN%/)
     })
 }
+
+test("cost-adjusted simulation return requires a matching valuation, including measured zero", () => {
+    const Hud = load("app/components/AccountHud.tsx", { "@/lib/theme": theme, "@/lib/quotes": { useQuotes: () => ({ q: {} }) } }).default
+    const vams = { total_asset: 1010, total_return_pct: 1 }
+    const adjusted = { computed_at: "2026-11-30 17:00", raw_return_pct: 1, adjusted_total_asset: 1000, deductions: { total: 10 }, adjusted_return_pct: 0 }
+    const text = value => plain(Hud({ vams: { ...vams, adjusted_performance: value }, status: "ok" }))
+    assert.match(text(adjusted), /비용 추정 후 모의 수익률 \+0\.00% \(11-30 17:00 KST\)/)
+    for (const row of [undefined, { ...adjusted, raw_return_pct: 2 }, { ...adjusted, adjusted_total_asset: 999 }, { ...adjusted, computed_at: "" }, { ...adjusted, computed_at: "invalid-clock" }]) {
+        assert.match(text(row), /비용 추정 후 모의 수익률 미측정/)
+    }
+})

@@ -732,7 +732,11 @@ class handler(BaseHTTPRequestHandler):
                 json=upstream_order,
                 headers=self._proxy_headers(user),
                 timeout=12,
+                allow_redirects=False,
             )
+            if 300 <= r.status_code < 400:
+                self._json(502, {"success": False, "message": "주문 결과 미확인"})
+                return
             try:
                 payload = r.json()
             except Exception:

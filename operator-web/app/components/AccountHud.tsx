@@ -50,6 +50,18 @@ export default function AccountHud({ vams, status, updatedAt }: { vams?: Vams; s
     const liveTotal = totalAsset !== null ? totalAsset + liveDelta : null
     const exposure = liveTotal !== null && cash !== null && liveTotal > 0 ? ((liveTotal - cash) / liveTotal) * 100 : null
     const cum = typeof vams?.total_return_pct === "number" ? vams.total_return_pct : null
+    const adjusted = vams?.adjusted_performance
+    const net = adjusted?.adjusted_return_pct
+    const nav = adjusted?.adjusted_total_asset
+    const cost = adjusted?.deductions?.total
+    // The engine writes its valuation clock in KST to minute precision.
+    const clock = adjusted?.computed_at
+    const clockValid = typeof clock === "string" && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(clock) &&
+        Number.isFinite(Date.parse(clock.replace(" ", "T") + ":00+09:00"))
+    const sameValuation = totalAsset !== null && cum !== null && adjusted?.raw_return_pct === cum &&
+        typeof nav === "number" && typeof cost === "number" &&
+        Math.abs(nav + cost - totalAsset) <= 0.02 && clockValid
+    const costReturn = sameValuation && typeof net === "number" && Number.isFinite(net) ? net : null
     const krPnlPct = krCost > 0 ? (krPnl / krCost) * 100 : null
     const pnlLabel = valuedPositions > 0 && valuedPositions < krPositions
         ? `KR 보유손익 (평가 ${valuedPositions}/${krPositions}종목)`
@@ -70,7 +82,8 @@ export default function AccountHud({ vams, status, updatedAt }: { vams?: Vams; s
                 )}
             </div>
 
-            <Stat c={c} k="누적 수익률" v={cum !== null ? `${cum >= 0 ? "+" : ""}${cum.toFixed(2)}%` : "—"} col={cum === null ? c.faint : cum > 0 ? c.up : cum < 0 ? c.down : c.faint} />
+            <Stat c={c} k="비용 추정 후 모의 수익률" v={costReturn === null ? "미측정" : `${costReturn >= 0 ? "+" : ""}${costReturn.toFixed(2)}% (${clock?.slice(5)} KST)`} col={costReturn === null || costReturn === 0 ? c.faint : costReturn > 0 ? c.up : c.down} />
+            <Stat c={c} k="추가 비용 공제 전 누적 수익률" v={cum !== null ? `${cum >= 0 ? "+" : ""}${cum.toFixed(2)}%` : "—"} col={cum === null ? c.faint : cum > 0 ? c.up : cum < 0 ? c.down : c.faint} />
             <Stat c={c} k={pnlLabel} v={krCost > 0 ? `${krPnl >= 0 ? "+" : ""}${Math.round(krPnl).toLocaleString()}원${krPnlPct !== null ? ` (${krPnlPct >= 0 ? "+" : ""}${krPnlPct.toFixed(2)}%)` : ""}` : "—"} col={krCost === 0 ? c.faint : krPnl > 0 ? c.up : krPnl < 0 ? c.down : c.faint} />
             <Stat c={c} k="현금" v={cash !== null ? won(cash) : "—"} col={c.ink} />
 

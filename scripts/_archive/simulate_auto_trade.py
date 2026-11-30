@@ -30,7 +30,6 @@ os.environ.setdefault("USE_MOCK_BROKER", "true")
 from api.config import PORTFOLIO_PATH, RECOMMENDATIONS_PATH, DATA_DIR  # noqa: E402
 from api.notifications.telegram import (  # noqa: E402
     send_auto_trade_blocked,
-    send_auto_trade_filled,
     send_auto_trade_intent,
     send_timing_signal_alert,
 )
@@ -173,15 +172,15 @@ def main():
         send_auto_trade_blocked(result["blocks"])
 
     if result["results"]:
-        print("\n  [ 체결 결과 ]")
+        print("\n  [ 모의 주문 · 미제출 ]" if result["dry_run"] else "\n  [ 모의 체결·주문 결과 ]")
         _print_table(
             [{"side": r["side"], "ticker": r["ticker"],
-              "qty": r.get("filled_qty", 0), "price": f"{r.get('filled_price', 0):.0f}",
+              "qty": r["filled_qty"] if type(r.get("filled_qty")) is int else "미확인",
+              "price": f"{r['filled_price']:.0f}" if type(r.get("filled_price")) in (int, float) else "미확인",
               "status": r["status"], "order_id": r.get("order_id", "")}
              for r in result["results"][:20]],
             ["side", "ticker", "qty", "price", "status", "order_id"],
         )
-        send_auto_trade_filled(result["results"])
 
     _print_header("4) MockBroker 최종 스냅샷")
     snap = broker.snapshot()

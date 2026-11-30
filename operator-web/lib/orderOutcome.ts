@@ -2,20 +2,23 @@ export type OrderStatus = "접수" | "거부" | "결과 미확인"
 export type OrderEntry = {
     id?: string; ts: string; ticker: string; name?: string; side: "BUY" | "SELL"
     order_type?: string; qty: number; price: number
-    status: OrderStatus; msg?: string; broker?: string; reviewed?: boolean; pendingUntil?: number
+    status: OrderStatus; msg?: string; broker?: string; brokerOrderId?: string; reviewed?: boolean; pendingUntil?: number
 }
 
-export function classifyOrderOutcome(httpOk: boolean, payload: unknown): { status: OrderStatus; message: string } {
+export function classifyOrderOutcome(httpOk: boolean, payload: unknown): { status: OrderStatus; message: string; brokerOrderId?: string } {
     const unknown = { status: "결과 미확인" as const, message: "증권사 주문 내역을 확인해 주세요. 확인 전 다시 제출하지 마세요." }
     if (!httpOk || !payload || typeof payload !== "object" || Array.isArray(payload)) return unknown
     const d = payload as Record<string, unknown>
     const message = typeof d.message === "string" ? d.message.slice(0, 200) : ""
+    if (d.raw !== undefined && (!d.raw || typeof d.raw !== "object" || Array.isArray(d.raw))) return unknown
     const raw = d.raw as Record<string, unknown> | undefined
-    if (d.success === true && !d.error && typeof d.order_id === "string" && d.order_id.trim() && (!raw || raw.rt_cd === undefined || raw.rt_cd === "0")) {
-        return { status: "접수", message: message || "주문 접수" }
+    if (d.success === true && !d.error && typeof d.order_id === "string" && d.order_id.trim() && !/^0+$/.test(d.order_id.trim()) && (!raw || raw.rt_cd === "0")) {
+        const odno = (raw?.output as Record<string, unknown> | undefined)?.ODNO
+        if (raw && (typeof odno !== "string" || !/^\d+$/.test(odno.trim()) || odno.trim() !== d.order_id.trim())) return unknown
+        return { status: "접수", message: message || "주문 접수", brokerOrderId: d.order_id.trim() }
     }
     // 프록시의 파싱/통신 실패도 success:false를 쓰므로 명시적인 브로커 거절만 확정한다.
-    if (d.success === false && raw && typeof raw.rt_cd === "string" && /^\d+$/.test(raw.rt_cd) && raw.rt_cd !== "0") {
+    if (d.success === false && raw?.rt_cd === "1") {
         return { status: "거부", message: message || "증권사 주문 거절" }
     }
     return unknown
@@ -48,6 +51,7 @@ export function loadOrderEntries(owner: string): OrderEntry[] {
         (r.reviewed === undefined || typeof r.reviewed === "boolean") &&
         (r.pendingUntil === undefined || (typeof r.pendingUntil === "number" && Number.isFinite(r.pendingUntil))) &&
         (r.broker === undefined || typeof r.broker === "string") &&
+        (r.brokerOrderId === undefined || typeof r.brokerOrderId === "string") &&
         (r.id === undefined || (typeof r.id === "string" && !!r.id)))) {
         throw new Error("주문 기록을 읽을 수 없습니다. 기존 기록을 확인해 주세요.")
     }

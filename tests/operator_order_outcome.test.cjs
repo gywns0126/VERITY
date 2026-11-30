@@ -113,6 +113,7 @@ for(const [name,reply,status] of [
     assert.equal(h.posts.length,1);assert.match(h.text(),new RegExp(status));assert.equal(h.rows().length,1)
     assert.equal(h.rows()[0].status,status);assert.ok(h.rows()[0].id)
     assert.equal(h.rows()[0].pendingUntil,undefined)
+    assert.equal(h.rows()[0].brokerOrderId,status==="접수" ? "fixture-id" : undefined)
     assert.equal(h.button().props.disabled,status==="결과 미확인")
 })
 
@@ -275,7 +276,7 @@ test("balance distinguishes confirmed zero holdings from unknown sell capacity",
         await h.settle()
         const ok = expected !== "잔고 조회 실패"
         assert.equal(h.rowValue("예수금"), ok ? "500원" : "잔고 조회 실패", name)
-        assert.equal(h.rowValue("체결 후 평단(실계좌)"), expected === "가능 3주" ? "80 → 88" : undefined, name)
+        assert.equal(h.rowValue("전량 체결 시 예상 평단"), expected === "가능 3주" ? "80 → 88" : undefined, name)
         assert.equal(h.text().includes("중용 목표"), ok, name)
         await h.labeledButton("매도").props.onClick()
         await h.settle()
