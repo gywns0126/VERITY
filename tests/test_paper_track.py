@@ -574,3 +574,78 @@ def test_after_close_run_does_not_finalize_rows_collected_before_close(tmp_path,
 
     assert result["pending"] == 0 and result["market_sessions"] == 0
     assert "waiting_new_market_snapshot" in result["flags"]
+
+
+def test_later_in_band_trade_can_move_after_eligibility_was_confirmed(tmp_path, monkeypatch):
+    _run([_rec()], tmp_path)
+    _clock(monkeypatch, "2026-09-04T13:00:00+09:00")
+    checked = _run([_rec(price=10_100, avg_vol=200_000)], tmp_path)
+    assert checked["trades_total"] == 0 and checked["pending"] == 1
+
+    _clock(monkeypatch, "2026-09-04T13:01:00+09:00")
+    filled = _run([_rec(price=10_110, avg_vol=200_050)], tmp_path)
+    assert filled["trades_total"] == 1 and filled["pending"] == 0
+
+    event = next(event for event in _events(tmp_path) if event["type"] == "fill_buy")
+    confirmation = event["order"]["entry_confirmation"]
+    assert confirmation["at"] == "2026-09-04T13:00:00+09:00"
+    assert confirmation["inputs"]["price"] == 10_100
+    assert confirmation["inputs"]["avg_volume_1m"] == 200_000
+    assert event["price"] == event["execution_observation"]["price"] == 10_110
+    assert event["execution_observation"]["observed_at"] > confirmation["at"]
+
+
+@pytest.mark.parametrize(("changed", "reason"), [
+    (_rec(final="AVOID", price=10_110), "entry_condition_grade_below_watch"),
+    (_rec(price=10_110, avg_vol=1), "entry_condition_liquidity"),
+])
+def test_later_observation_cannot_fill_after_eligibility_is_lost(tmp_path, monkeypatch, changed, reason):
+    _run([_rec()], tmp_path)
+    _clock(monkeypatch, "2026-09-04T13:00:00+09:00")
+    _run([_rec(price=10_100)], tmp_path)
+    _clock(monkeypatch, "2026-09-04T13:01:00+09:00")
+
+    result = _run([changed], tmp_path)
+
+    assert result["trades_total"] == 0 and result["pending"] == 0
+    assert [event["reason"] for event in _events(tmp_path) if event["type"] == "cancel"] == [reason]
+
+
+def test_legacy_order_remains_pending_after_four_verified_missing_sessions(tmp_path, monkeypatch):
+    _run([_rec()], tmp_path)
+    state_path = tmp_path / "exec_paper_state.json"
+    state = json.loads(state_path.read_text())
+    pending = state["pending"][0]
+    pending.pop("fill_evidence_version", None)
+    pending.pop("created_at", None)
+    state_path.write_text(json.dumps(state))
+
+    for missing, day in enumerate(("2026-09-04", "2026-09-07", "2026-09-08", "2026-09-09"), start=1):
+        _clock(monkeypatch, f"{day}T18:00:00+09:00")
+        report = _run([_rec(tk="000660")], tmp_path)
+        assert report["pending"] == 1 and report["trades_total"] == 0
+        assert report["pending_entry_observations"] == [{
+            "ticker": "005930", "reason": "analysis_row_missing",
+            "last_session": day, "missing_sessions": missing,
+        }]
+    assert not any(event["type"] == "cancel" for event in _events(tmp_path))
+
+
+def test_recovered_analysis_requires_a_later_quote_again(tmp_path, monkeypatch):
+    _run([_rec()], tmp_path)
+    _clock(monkeypatch, "2026-09-04T13:00:00+09:00")
+    _run([_rec(price=10_100)], tmp_path)
+    _clock(monkeypatch, "2026-09-04T13:01:00+09:00")
+    missing = _run([_rec(price=10_110, avg_vol=None)], tmp_path)
+    assert missing["pending_entry_observations"][0]["reason"] == "avg_volume"
+
+    _clock(monkeypatch, "2026-09-04T13:02:00+09:00")
+    recovered = _run([_rec(price=10_110)], tmp_path)
+    assert recovered["trades_total"] == 0 and recovered["pending"] == 1
+    assert recovered["pending_entry_observations"][0]["reason"] == "quote_predates_reconfirmation"
+
+    _clock(monkeypatch, "2026-09-04T13:03:00+09:00")
+    filled = _run([_rec(price=10_120)], tmp_path)
+    assert filled["trades_total"] == 1
+    event = next(event for event in _events(tmp_path) if event["type"] == "fill_buy")
+    assert event["order"]["entry_confirmation"]["at"] == "2026-09-04T13:02:00+09:00"

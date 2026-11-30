@@ -59,21 +59,27 @@ def _execution_quote(quote, session, now):
 
 
 def _entry_confirmation(order, row, now):
-    """Attest the exact gate inputs before a later quote can execute the order."""
-    inputs = [
-        row.get("name"),
-        base._brain_score(row),
-        (row.get("display_verdict") or {}).get("final") or row.get("recommendation"),
-        bool(((row.get("verity_brain") or {}).get("red_flags") or {}).get("has_critical")),
-        base._price(row),
-        float(row["trends"]["1m"]["avg_volume"]),
-    ]
+    """Keep the first passing review while its analysis decision is unchanged."""
+    decision = {
+        "name": row.get("name"),
+        "brain_score": base._brain_score(row),
+        "grade": (row.get("display_verdict") or {}).get("final") or row.get("recommendation"),
+        "critical_risk": bool(((row.get("verity_brain") or {}).get("red_flags") or {}).get("has_critical")),
+    }
     prior = order.get("entry_confirmation") or {}
     at = aware_time(prior.get("at"))
-    if at is None or at.date() != now.date() or prior.get("inputs") != inputs:
-        order["entry_confirmation"] = {"at": now.isoformat(), "inputs": inputs}
-        return now
-    return at
+    inputs = prior.get("inputs")
+    if (at is not None and at.date() == now.date() and isinstance(inputs, dict)
+            and all(key in inputs and inputs[key] == value for key, value in decision.items())):
+        return at
+    # The caller has rechecked liquidity at the latest price. Record the original
+    # passing measures for audit without requiring the execution price to match them.
+    order["entry_confirmation"] = {
+        "at": now.isoformat(),
+        "inputs": {**decision, "price": base._price(row),
+                   "avg_volume_1m": float(row["trends"]["1m"]["avg_volume"])},
+    }
+    return now
 
 
 def _defer_entry(order, today, reason, ledger):
@@ -461,7 +467,8 @@ def _run_cycle(analyzed, data_dir, now_fn, observed_quotes_fn, exposure_fn, sour
                 ledger.record({"type": "cancel", "ticker": tk,
                                "reason": "left_rank_target", "order": od})
                 continue
-            if (int(od.get("entry_missing_sessions") or 0) >= MAX_MISSING_ENTRY_SESSIONS
+            if (od.get("fill_evidence_version") == FILL_EVIDENCE_VERSION
+                    and int(od.get("entry_missing_sessions") or 0) >= MAX_MISSING_ENTRY_SESSIONS
                     and od.get("entry_missing_last_session") != today):
                 ledger.record({"type": "cancel", "ticker": tk, "date": today,
                                "reason": "entry_observation_expired", "order": od})
@@ -474,6 +481,9 @@ def _run_cycle(analyzed, data_dir, now_fn, observed_quotes_fn, exposure_fn, sour
                     gap = "analysis_session_unverified"
             if gap is None and not gate_live:
                 gap = "display_verdict_absent"
+            if gap is not None:
+                # Restored analysis is new decision evidence; recheck it before executing.
+                od.pop("entry_confirmation", None)
             if gap is None and opening <= decision_at < closing and observed_at is None:
                 gap = "regular_trade_observation_missing"
             if gap is None and tk not in current_rows:
@@ -628,6 +638,7 @@ def _run_cycle(analyzed, data_dir, now_fn, observed_quotes_fn, exposure_fn, sour
             continue
         order = {
             "side": "buy", "ticker": tk, "created": today, "created_at": run_now.isoformat(),
+            "fill_evidence_version": FILL_EVIDENCE_VERSION,
             "ref_price": ref_price, "alloc_krw": round(alloc),
             "signal_snapshot": {
                 "formula_version": base.FORMULA_VERSION,
