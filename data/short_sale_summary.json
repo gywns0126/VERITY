@@ -1,7 +1,7 @@
 {
- "as_of": "2026-11-28T17:06:01+09:00",
+ "as_of": "2026-11-30T17:41:57+09:00",
  "version": "short_sale_trail_v0",
- "n_observations": 11155,
+ "n_observations": 11230,
  "window_start": null,
  "thresholds_observed": {
   "kr_auto_avoid": 15.0,
@@ -10,7 +10,7 @@
  },
  "KR": {
   "auto_avoid": {
-   "n_observations": 176,
+   "n_observations": 177,
    "n_tickers": 56,
    "fwd_20d": {
     "n_tickers": 56,
@@ -30,7 +30,7 @@
    }
   },
   "downgrade": {
-   "n_observations": 500,
+   "n_observations": 503,
    "n_tickers": 93,
    "fwd_20d": {
     "n_tickers": 93,
@@ -50,7 +50,7 @@
    }
   },
   "clean": {
-   "n_observations": 991,
+   "n_observations": 992,
    "n_tickers": 210,
    "fwd_20d": {
     "n_tickers": 210,
@@ -70,8 +70,8 @@
    }
   },
   "missing": {
-   "n_observations": 2746,
-   "n_tickers": 441,
+   "n_observations": 2776,
+   "n_tickers": 452,
    "fwd_20d": {
     "n_tickers": 260,
     "n_observations": 1981,
@@ -132,8 +132,8 @@
    }
   },
   "clean": {
-   "n_observations": 3837,
-   "n_tickers": 611,
+   "n_observations": 3860,
+   "n_tickers": 613,
    "fwd_20d": {
     "n_tickers": 0,
     "n_observations": 0,
@@ -152,8 +152,8 @@
    }
   },
   "missing": {
-   "n_observations": 2846,
-   "n_tickers": 419,
+   "n_observations": 2863,
+   "n_tickers": 420,
    "fwd_20d": {
     "n_tickers": 0,
     "n_observations": 0,
@@ -175,8 +175,8 @@
  "labels": [
   "예비 결과 — auto_avoid 종목 N=56 < 100",
   "🚨 auto_avoid 종목이 clean 보다 높다 (-2.56% vs -6.21%, 종목 N=56) — 규칙이 수익을 깎고 있을 가능성. 임계 조정이 아니라 지표 교체(등록 §4-나) 검토",
-  "US 지표 결측 2846건 — clean 과 분리 집계됨(무혐의 통과 아님)",
-  "KR 지표 결측 2746건 — 수집 이전 기간 포함. clean 과 분리 집계"
+  "US 지표 결측 2863건 — clean 과 분리 집계됨(무혐의 통과 아님)",
+  "KR 지표 결측 2776건 — 수집 이전 기간 포함. clean 과 분리 집계"
  ],
  "brain_input": false,
  "note": "공매도 규칙 사후 수익률 관측 — 임계·강도 재판단의 판정 근거. 점수·집행 입력 0. KR=거래량 비중(흐름) / US=숏인터레스트(포지션) 로 측정 대상이 다르므로 시장 간 수치를 비교하지 말 것. 수익률은 KR 전용(US 일봉 레이크 미도달)."
