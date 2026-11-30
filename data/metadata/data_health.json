@@ -1,11 +1,11 @@
 {
  "_meta": {
-  "generated_at": "2026-12-01T01:13:13.604754+09:00",
+  "generated_at": "2026-12-01T02:13:28.554472+09:00",
   "source": "data_health_builder — 데이터 무결 신호 집계(판정·수정 0)"
  },
  "status": "red",
  "reasons": [
-  "P0 stale 1건",
+  "P0 stale 2건",
   "연간 재무 수집 실패 38/88칸",
   "연간 재무 미해결 수집 오류 38칸",
   "연간 재무 원천 기간 공란 1칸",
@@ -14,7 +14,7 @@
  ],
  "evidence": {
   "publish_verify": {
-   "generated_at": "2026-12-01T01:13:13.543862+09:00",
+   "generated_at": "2026-12-01T02:13:28.479969+09:00",
    "max_age_h": 3,
    "age_h": 0.0,
    "status": "fresh"
@@ -22,19 +22,19 @@
   "coverage": {
    "generated_at": "2026-11-30T19:49:26.885733+09:00",
    "max_age_h": 96,
-   "age_h": 5.396,
+   "age_h": 6.4,
    "status": "fresh"
   },
   "freshness": {
-   "generated_at": "2026-12-01T01:13:05.259038+09:00",
+   "generated_at": "2026-12-01T02:13:19.091837+09:00",
    "max_age_h": 3,
-   "age_h": 0.002,
+   "age_h": 0.003,
    "status": "fresh"
   },
   "annual_backfill": {
    "generated_at": "2026-11-29T20:32:34.232323+00:00",
    "max_age_h": 48,
-   "age_h": 19.678,
+   "age_h": 20.682,
    "status": "fresh"
   }
  },
@@ -43,11 +43,11 @@
   "recent": []
  },
  "publish_verify": {
-  "generated_at": "2026-12-01T01:13:13.543862+09:00",
+  "generated_at": "2026-12-01T02:13:28.479969+09:00",
   "ok": true,
   "failed": 0,
   "checked": 4,
-  "max_cdn_age_s": 36027,
+  "max_cdn_age_s": 39641,
   "files": [
    {
     "file": "stock_report_public.json",
@@ -57,7 +57,7 @@
      "PBR": 95.5
     },
     "total": 2568,
-    "cdn_age_s": 26399,
+    "cdn_age_s": 30013,
     "error": null
    },
    {
@@ -68,7 +68,7 @@
      "PBR": 76.7
     },
     "total": 5271,
-    "cdn_age_s": 19194,
+    "cdn_age_s": 22809,
     "error": null
    },
    {
@@ -79,7 +79,7 @@
      "PBR": 74.5
     },
     "total": 4001,
-    "cdn_age_s": 36027,
+    "cdn_age_s": 39641,
     "error": null
    },
    {
@@ -108,16 +108,16 @@
   "last_run_at": "2026-11-30T19:49:27.040996+09:00"
  },
  "freshness": {
-  "generated_at": "2026-12-01T01:13:05.259038+09:00",
+  "generated_at": "2026-12-01T02:13:19.091837+09:00",
   "summary": {
-   "fresh": 57,
-   "stale": 3,
+   "fresh": 56,
+   "stale": 4,
    "closed": 3,
    "discontinued": 3,
    "unmeasured": 1,
    "p0": {
     "total": 8,
-    "fresh": 4,
+    "fresh": 3,
     "closed": 3,
     "active": 5,
     "unmeasured": 0
@@ -149,7 +149,7 @@
   "producer_evidence": {
    "news_flash": {
     "status": "bound_query_complete",
-    "completed_at": "2026-12-01T01:03:15.745753+09:00",
+    "completed_at": "2026-12-01T02:02:42.230087+09:00",
     "clock_kind": "source_query_attempt",
     "asset_binding": "verified_sha256",
     "source_freshness_verified": false,
@@ -157,7 +157,7 @@
     "outcome": "complete",
     "expected_feeds": 3,
     "successful_feeds": 3,
-    "new_rows": 0
+    "new_rows": 1
    },
    "dividends_kr": {
     "status": "bound_query_complete",
@@ -198,9 +198,14 @@
   },
   "stale_p0": [
    {
+    "id": "crypto",
+    "label": "크립토 시세·파생",
+    "age_min": 130.2
+   },
+   {
     "id": "macro_snapshot",
     "label": "매크로 스냅샷",
-    "age_min": 10.2
+    "age_min": 10.3
    }
   ],
   "stale_other": [
@@ -211,13 +216,13 @@
    {
     "id": "ipo_watch",
     "last_ts": "2026-11-16T12:06:02.066408+09:00",
-    "age_eff_min": 20947.1,
+    "age_eff_min": 21007.3,
     "max_age_min": 12960
    },
    {
     "id": "us_disclosure_feed",
     "last_ts": "2026-11-28T23:19:28.528024+09:00",
-    "age_eff_min": 2993.6,
+    "age_eff_min": 3053.8,
     "max_age_min": 2160
    }
   ]
