@@ -48,7 +48,7 @@ from api.config import (
     VERITY_MODE,
     VERITY_STAGING_REAL_KEYS,
 )
-from api.collectors.stock_data import get_market_index, get_equity_last_price
+from api.collectors.stock_data import get_market_index
 from api.collectors.krx_openapi import (
     collect_krx_openapi_snapshot,
     collect_krx_tiers,
@@ -506,7 +506,7 @@ def _build_cost_monitor(
 _KIS_BROKER_SINGLETON = None
 
 def _get_kis_broker():
-    """KIS 브로커 프로세스-레벨 싱글턴. 토큰 발급은 캐시 미스 시 1회만."""
+    """분석 프로세스에서는 단일 발급원이 저장한 토큰만 재사용한다."""
     global _KIS_BROKER_SINGLETON
     if _KIS_BROKER_SINGLETON is not None:
         return _KIS_BROKER_SINGLETON
@@ -517,7 +517,7 @@ def _get_kis_broker():
         print("  ⚠ 실제 거래 시 KIS_OPENAPI_BASE_URL=https://openapi.koreainvestment.com:9443 설정 필요")
     try:
         from api.trading.kis_broker import KISBroker
-        broker = KISBroker()
+        broker = KISBroker(cache_only=True)
         if broker.is_configured:
             broker.authenticate()  # 캐시 히트 시 내부에서 API 호출 생략
             _KIS_BROKER_SINGLETON = broker
@@ -528,29 +528,19 @@ def _get_kis_broker():
 
 
 def build_price_map(portfolio: dict, kis_broker=None) -> dict:
-    """
-    보유 + recommendations에 등장하는 티커의 현재가 맵.
-    KR: KIS API 우선 → pykrx → yfinance 폴백.
-    US: 티커 그대로 키 (yfinance).
-    """
-    seen = set()
-    entries = []
+    """Bounded quote lookup for holdings and recommendations, with provider trade clocks."""
+    from api.cron.price_pulse import _latest_kis_quote
+    from api.vams.quotes import assess_quote, latest_session, symbol_for, yahoo_quote
 
-    def add_entry(raw_ticker, ticker_yf=None, currency=None):
-        if raw_ticker is None:
-            return
-        is_us = currency == "USD"
-        t = str(raw_ticker) if is_us else str(raw_ticker).zfill(6)
-        if t in seen:
-            return
-        seen.add(t)
-        yf_t = ticker_yf or (t if is_us else f"{t}.KS")
-        entries.append((t, yf_t, is_us))
-
-    for holding in portfolio.get("vams", {}).get("holdings", []) or []:
-        add_entry(holding.get("ticker"), holding.get("ticker_yf"), holding.get("currency"))
-    for stock in portfolio.get("recommendations", []) or []:
-        add_entry(stock.get("ticker"), stock.get("ticker_yf"), stock.get("currency"))
+    entries = {}
+    for row in (portfolio.get("vams", {}).get("holdings") or []) + (portfolio.get("recommendations") or []):
+        currency = row.get("currency") or "KRW"
+        ticker = str(row.get("ticker") or "")
+        if currency == "KRW":
+            ticker = ticker.zfill(6)
+        symbol = symbol_for(ticker, currency)
+        if symbol:
+            entries[ticker] = (symbol, currency)
 
     # 2026-06-10: 루프 전체 누적 예산 + fail-fast circuit breaker (realtime watchdog SIGTERM 재발 방어).
     #   6/9 per-ticker 8s cap 은 단일 ticker 무한 hang 만 막음 — 데이터 소스 전역 저하 시 N×(KIS 10s + yf 8s)
@@ -566,7 +556,7 @@ def build_price_map(portfolio: dict, kis_broker=None) -> dict:
     _loop_start = time.monotonic()
     _consecutive_fail = 0
     _circuit_open = False
-    for t, yf_t, is_us in entries:
+    for t, (symbol, currency) in entries.items():
         if _circuit_open:
             continue  # circuit open — 잔여 ticker 가격 호출 skip (부분 반환)
         if time.monotonic() - _loop_start >= _PRICE_BUDGET:
@@ -577,25 +567,26 @@ def build_price_map(portfolio: dict, kis_broker=None) -> dict:
                 f"(watchdog SIGTERM 방어)\n"
             )
             continue
-        got = False
-        if not is_us and kis_broker:
-            try:
-                snap = kis_broker.get_current_price(t)  # _get: requests timeout=10
-                p = int(snap.get("stck_prpr", 0) or 0)
-                if p > 0:
-                    price_map[t] = float(p)
-                    got = True
-            except Exception:
-                pass
-        if not got:
-            # 2026-06-09: per-ticker safe_collect 래핑 (8s thread cap). yfinance socket hang(fast_info/
-            #   history)이 무로그 무한 대기로 예산 소진 → SIGTERM. safe_yf_call 은 예외(429)만 잡고 소켓
-            #   hang 은 못 막음 → ThreadPoolExecutor timeout 으로 캡. default=0.0 (이후 >0 게이트).
-            p = safe_collect(get_equity_last_price, yf_t, name=f"yf_price:{yf_t}", timeout=8, default=0.0)
-            if p is not None and p > 0:
-                price_map[t] = float(p)
-                got = True
-        if got:
+        quote = None
+        if (currency == "KRW" and getattr(kis_broker, "_cache_only", False)
+                and getattr(kis_broker, "is_paper", True) is False):
+            now = now_kst()
+            bounds = latest_session(now, currency)
+            if bounds:
+                try:
+                    clock = min(now, bounds[1]).strftime("%H%M%S")
+                    rows = kis_broker.get_minute_chart(t, time_from=clock, include_prev="Y")
+                    candidate = {**_latest_kis_quote(rows, symbol), "currency": currency}
+                    if assess_quote(t, currency, candidate, now_kst())[0]:
+                        quote = candidate
+                except Exception:
+                    pass
+        if quote is None:
+            candidate = safe_collect(yahoo_quote, symbol, currency, name=f"yf_price:{symbol}", timeout=8, default=None)
+            if assess_quote(t, currency, candidate, now_kst())[0]:
+                quote = candidate
+        if quote is not None:
+            price_map[t] = quote
             _consecutive_fail = 0
         else:
             _consecutive_fail += 1
@@ -2519,30 +2510,42 @@ def main():
     if mode in ("realtime", "realtime_us"):
         print(f"\n[3] 보유·추천 종목 시세 갱신 ({'US' if is_us_mode else 'KIS/KRX/yfinance'})")
         price_map = build_price_map(portfolio, kis_broker=kis)
-        from api.vams.engine import _get_fx_rate
-        fx_rate = _get_fx_rate(portfolio)
-        for h in portfolio["vams"]["holdings"]:
-            h_is_us = h.get("currency") == "USD"
-            tk = str(h["ticker"]) if h_is_us else str(h["ticker"]).zfill(6)
-            if tk in price_map:
-                raw = price_map[tk]
-                h["current_price"] = raw * fx_rate if h_is_us else raw
-                h["return_pct"] = round((h["current_price"] - h["buy_price"]) / h["buy_price"] * 100, 2)
-                h["highest_price"] = max(h.get("highest_price", 0), h["current_price"])
+        from api.vams.engine import update_holdings_price
+        update_holdings_price(portfolio, price_map)
         prev_recs = portfolio.get("recommendations", [])
         for stock in prev_recs:
             s_is_us = stock.get("currency") == "USD"
             tk = str(stock.get("ticker", "")) if s_is_us else str(stock.get("ticker", "")).zfill(6)
             if tk in price_map:
-                p = price_map[tk]
+                quote = price_map[tk]
+                if isinstance(quote, dict):
+                    from api.utils.kr_pulse_quote import aware_time
+                    observed = aware_time(quote["observed_at"])
+                    existing = aware_time(stock.get("price_as_of")) or aware_time(stock.get("price_timestamp"))
+                    bar = aware_time(stock.get("price_bar_as_of"))
+                    if (existing and observed <= existing) or (bar and observed < bar):
+                        quote = None
+            else:
+                quote = None
+            if quote is not None:
+                if isinstance(quote, dict):
+                    p = quote["price"]
+                    if stock.get("price_time_kind") == "daily_bar_start":
+                        stock["price_bar_source"] = stock.get("price_source")
+                        stock["price_bar_adjustment"] = stock.get("price_adjustment")
+                    stock["price_as_of"] = quote["observed_at"]
+                    stock["price_source"] = quote["source"]
+                    stock["price_time_kind"] = "minute_bar" if quote["source"] == "kis" else "trade"
+                    stock["price_adjustment"] = "unadjusted"
+                    if "price_timestamp" in stock:
+                        stock["price_timestamp"] = quote["observed_at"]
+                else:
+                    # Existing scalar display callers have no observation clock.
+                    p = quote
+                    for key in ("price_as_of", "price_timestamp", "price_source", "price_adjustment",
+                                "price_bar_as_of", "price_bar_date", "price_time_kind", "price_bar_value"):
+                        stock.pop(key, None)
                 stock["price"] = p
-                # build_price_map returns scalars without source clocks. Do not
-                # attribute this replacement quote to the previous daily bar/tick.
-                for price_meta_key in (
-                    "price_as_of", "price_timestamp", "price_source", "price_adjustment",
-                    "price_bar_as_of", "price_bar_date", "price_time_kind", "price_bar_value",
-                ):
-                    stock.pop(price_meta_key, None)
                 # 🚨 2026-08-20 — current_price 동반 갱신. 12줄 위 holdings 분기(2435)는
                 #   갱신하는데 추천만 price 에서 멈춰 있었다. 섹션 헤더가 "보유·추천 종목
                 #   시세 갱신"(2426) 이고 publish 쪽 action.yml 주석도 "recommendations
@@ -5087,10 +5090,7 @@ def main():
     for k, v in portfolio["vams_profiles"].items():
         print(f"  [{k}] {v['label']} → {len(v['picks'])}종목")
 
-    price_map = build_price_map(portfolio)
-    for stock in analyzed:
-        tnorm = str(stock["ticker"]).zfill(6)
-        price_map.setdefault(tnorm, float(stock.get("price") or 0))
+    decision_at = now_kst()
 
     active_profile = VAMS_PROFILES.get(VAMS_ACTIVE_PROFILE, VAMS_PROFILES["moderate"])
     print(f"  [VAMS] 활성 프로필: {VAMS_ACTIVE_PROFILE} ({active_profile['label']})")
@@ -5174,7 +5174,9 @@ def main():
         print(f"  [배당US] 스킵 (무시): {e}")
 
     with tracer.step("vams_cycle"):
-        portfolio, alerts = run_vams_cycle(portfolio, analyzed, price_map, profile=active_profile)
+        # Get quotes after dividend maintenance; its duration must not age an executable print.
+        price_map = build_price_map(portfolio, kis_broker=kis)
+        portfolio, alerts = run_vams_cycle(portfolio, analyzed, price_map, profile=active_profile, decision_at=decision_at)
     tracer.log_vams_decision(alerts)
 
     # ── STEP 7.5: 안정 추천 (배당주 + 국채 파킹) ──

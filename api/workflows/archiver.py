@@ -4,7 +4,7 @@ VERITY — 일일 데이터 아카이빙
 매 full/quick 분석 후 portfolio.json 스냅샷을 두 곳에 저장한다.
 
 1) history/YYYY-MM-DD.json  — 그날의 "최종본" (기존 호환, 당일 마지막 실행이 덮어씀)
-2) history/runs/YYYY-MM-DD_HHMM_{mode}.json — 실행별 감사 로그 (덮어쓰기 금지)
+2) history/runs/ — 각 실행이 기록한 시각·모드별 사본
 
 Postmortem·Evolver·backtest_archive 는 (1) 을 그대로 사용하고,
 (2) 는 Brain 점수/등급/추천의 중간 변화 추적·감사용으로 남긴다.
@@ -14,6 +14,8 @@ from __future__ import annotations
 import json
 import os
 import glob
+import tempfile
+from uuid import uuid4
 from datetime import timedelta
 from typing import Optional
 from api.config import DATA_DIR, now_kst
@@ -28,42 +30,43 @@ def _ensure_dir():
 
 
 def _atomic_write_json(path: str, payload: dict) -> None:
-    """tmp 파일에 쓴 뒤 os.replace 로 교체 (POSIX atomic rename).
-
-    2026-06-13 보강: 옛 직접 dump 는 5분 cron 부하 중 SIGTERM/crash 가 쓰기 도중
-    들이닥치면 history 최종본이 잘린 채 남아 그날 결정시점 팩터 벡터가 영구 손실됐다
-    (검증 게이트 자산 직격). 형제 모듈 brain_history._atomic_write 와 동일 패턴.
-    """
-    tmp = f"{path}.tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, default=str)
-        f.flush()
-        os.fsync(f.fileno())
-    os.replace(tmp, path)
+    fd, temp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".snapshot-")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            json.dump(payload, stream, ensure_ascii=False, default=str)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temp, path)
+    finally:
+        if os.path.exists(temp):
+            os.unlink(temp)
 
 
 def archive_daily_snapshot(portfolio: dict, mode: Optional[str] = None) -> str:
     """오늘자 portfolio 스냅샷을 저장한다.
 
     - history/YYYY-MM-DD.json 은 당일 최종본(덮어쓰기).
-    - history/runs/YYYY-MM-DD_HHMM_{mode}.json 은 실행별 감사 로그(보존).
+    - history/runs/ 아래에는 매번 고유한 이름으로 같은 시점의 사본을 보존한다.
 
     반환값은 기존 호환을 위해 "당일 최종본" 경로.
     """
     _ensure_dir()
     now = now_kst()
     today = now.strftime("%Y-%m-%d")
-    stamp = now.strftime("%H%M")
+    stamp = now.strftime("%H%M%S%f")
     safe_mode = (mode or "run").replace("/", "_").replace(" ", "_")
-
     canonical = os.path.join(HISTORY_DIR, f"{today}.json")
-    _atomic_write_json(canonical, portfolio)
-
-    run_path = os.path.join(RUNS_DIR, f"{today}_{stamp}_{safe_mode}.json")
-    try:
-        _atomic_write_json(run_path, portfolio)
-    except Exception:
-        pass
+    # This is when this process captured the document. Job completion and external
+    # delivery have separate receipts. Leave their timestamps and states intact.
+    snapshot = {**portfolio, "snapshot_provenance": {
+        "captured_at": now.isoformat(), "mode": mode,
+        "workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
+        "workflow_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+        "workflow_event_sha": os.environ.get("GITHUB_SHA"),
+    }}
+    _atomic_write_json(canonical, snapshot)
+    run_path = os.path.join(RUNS_DIR, f"{today}_{stamp}_{safe_mode}_{uuid4().hex}.json")
+    _atomic_write_json(run_path, snapshot)
 
     return canonical
 

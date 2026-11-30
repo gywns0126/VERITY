@@ -43,7 +43,7 @@ def test_gate_does_not_read_regime_into_verdict():
     from api.vams import validation
 
     src = inspect.getsource(validation)
-    assert '"regime_context": _regime_context_safe()' in src, "국면 맥락이 산출물에 없다"
+    assert '"regime_context": _regime_context_safe(window["start"], window["end"])' in src, "국면 맥락이 산출물에 없다"
     # regime_context 결과가 pass/verdict 계산에 흘러들지 않는지 — 변수로 받지 않는다
     assert "regime_ctx =" not in src and "rc =" not in src, (
         "국면 값을 변수로 받으면 판정에 섞일 통로가 생긴다 — 산출물에만 넣을 것")
@@ -82,3 +82,29 @@ def test_empty_window_reports_error_not_zero():
     """🚨 관측 0일을 '시장 0%' 로 내지 않는다 — 판정 불가는 에러로."""
     r = regime_context.describe(19000101, 19000102)
     assert "error" in r and "market_return_pct" not in r
+
+
+def test_explicit_regime_window_uses_in_window_close_and_records_partial_coverage(monkeypatch):
+    days = list(range(20260101, 20260128))
+    daily_returns = [0.0] * len(days)
+    daily_returns[22:25] = [.50, .10, -.20]
+    monkeypatch.setattr(regime_context, "_market_series", lambda: (days, daily_returns))
+
+    result = regime_context.describe(20260123, 20260130)
+
+    assert result["requested_window"] == [20260123, 20260130]
+    assert result["window"] == [20260123, 20260127]
+    assert result["coverage"] == "partial"
+    assert result["market_return_pct"] == -12.0  # The first date's .50 belongs to the preceding interval.
+    assert result["momentum_days_known"] == 5
+
+
+def test_regime_single_observation_does_not_claim_zero_period_return(monkeypatch):
+    days = list(range(20260101, 20260128))
+    monkeypatch.setattr(regime_context, "_market_series", lambda: (days, [0.0] * len(days)))
+
+    result = regime_context.describe(20260127, 20260130)
+
+    assert result["window"] == [20260127, 20260127]
+    assert result["coverage"] == "partial"
+    assert result["market_return_pct"] is None

@@ -32,13 +32,16 @@ CALENDAR_SOURCE = "https://global.krx.co.kr/contents/GLB/06/0602/0602010201/GLB0
 HOLIDAY_SOURCE = "https://www.kasa.go.kr/prog/bbsArticle/BBSMSTR_000000000010/view.do?bbsId=BBSMSTR_000000000010&nttId=B000000001860Pe2zT3"
 HOLIDAYS = frozenset("2026-09-24 2026-09-25 2026-10-05 2026-10-09 2026-12-25 2026-12-31".split())
 SPECIAL_UNVERIFIED = frozenset({"2026-11-19"})
-US_CALENDAR_VERSION = "NYSE-2026-verified-20261006"
+US_CALENDAR_VERSION = "NYSE-2026-2027-verified-20261130"
 US_CALENDAR_FROM = date(2026, 1, 1)
-US_CALENDAR_TO = date(2026, 12, 31)
+US_CALENDAR_TO = date(2027, 12, 31)
 US_CALENDAR_SOURCE = "https://www.nyse.com/trade/hours-calendars"
 US_HOLIDAY_SOURCE = "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx"
-US_HOLIDAYS = frozenset("2026-01-01 2026-01-19 2026-02-16 2026-04-03 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26 2026-12-25".split())
-US_EARLY_CLOSES = {"2026-11-27": 780, "2026-12-24": 780}
+US_HOLIDAYS = frozenset((
+    "2026-01-01 2026-01-19 2026-02-16 2026-04-03 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26 2026-12-25 "
+    "2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24"
+).split())
+US_EARLY_CLOSES = {"2026-11-27": 780, "2026-12-24": 780, "2027-11-26": 780}
 CATEGORIES = frozenset({"market_recap", "us_filings", "earnings", "disclosures", "insider", "flow"})
 # Existing public payloads predate section IDs. Exact known titles only; do not
 # infer arbitrary categories or manufacture any missing historic source fields.
@@ -65,7 +68,7 @@ def calendar_contract(market: str = "KR") -> dict:
                 "unknown_dates": [], "open_minute": 570, "close_minute": 960,
                 "early_closes": dict(US_EARLY_CLOSES),
                 "source_urls": [US_CALENDAR_SOURCE, US_HOLIDAY_SOURCE],
-                "verified_at": "2026-10-06", "version": US_CALENDAR_VERSION}
+                "verified_at": "2026-11-30", "version": US_CALENDAR_VERSION}
     if market != "KR":
         raise ValueError("Unsupported briefing market")
     return {"valid_from": CALENDAR_FROM.isoformat(), "valid_until": CALENDAR_TO.isoformat(),

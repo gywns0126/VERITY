@@ -33,8 +33,11 @@ import hashlib
 import math
 import os
 import statistics
+import tempfile
 import urllib.request
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 _KST = timezone(timedelta(hours=9))
@@ -70,6 +73,110 @@ def _append_ledger(path: str, event: Dict[str, Any]) -> None:
     event["ts"] = _now().isoformat(timespec="seconds")
     with open(path, "a", encoding="utf-8") as f:
         f.write(json.dumps(event, ensure_ascii=False) + "\n")
+
+
+class _PaperCommit:
+    """The saved account also holds the exact JSONL suffix for its last change."""
+
+    def __init__(self, directory, directory_fd):
+        self.directory_fd = directory_fd
+        self.state_path = directory / "exec_paper_state.json"
+        self.trail_path = directory / "exec_paper_trail.jsonl"
+        self.lines = []
+        try:
+            self.trail = self.trail_path.read_bytes()
+        except FileNotFoundError:
+            self.trail = b""
+        try:
+            self.state = json.loads(self.state_path.read_bytes())
+        except FileNotFoundError:
+            if self.trail:
+                raise ValueError("paper state missing for existing trail")
+            self.state = None
+            return
+        if not isinstance(self.state, dict) or (self.trail and not self.state):
+            raise ValueError("invalid paper state")
+        if "_trail_commit" in self.state:
+            self._recover(self.state["_trail_commit"])
+        elif self.trail:
+            # Accept a legacy final record with or without a newline. A new-format
+            # trail paired with a restored pre-cutover state would repeat trades.
+            last = json.loads(self.trail.rstrip(b"\n").rsplit(b"\n", 1)[-1])
+            if not isinstance(last, dict) or last.get("paper_commit_version") == 1:
+                raise ValueError("paper state does not match existing trail")
+
+    def _replace_state(self, data):
+        path = self.state_path
+        with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".exec-paper-", delete=False) as tmp:
+            try:
+                if path.exists():
+                    os.fchmod(tmp.fileno(), path.stat().st_mode & 0o777)
+                tmp.write(data)
+                tmp.flush()
+                os.fsync(tmp.fileno())
+                tmp.close()
+                os.replace(tmp.name, path)
+                os.fsync(self.directory_fd)
+            finally:
+                Path(tmp.name).unlink(missing_ok=True)
+
+    def _recover(self, batch):
+        if not isinstance(batch, dict) or not isinstance(batch.get("jsonl"), str):
+            raise ValueError("invalid paper trail commit")
+        offset = batch.get("offset")
+        if type(offset) is not int or not 0 <= offset <= len(self.trail):
+            raise ValueError("paper trail prefix missing")
+        prefix = self.trail[:offset]
+        expected = batch["jsonl"].encode("utf-8")
+        actual = self.trail[offset:]
+        if hashlib.sha256(prefix).hexdigest() != batch.get("prefix_sha256") or not expected.startswith(actual):
+            raise ValueError("paper trail conflicts with committed state")
+        if expected:
+            # Also sync a matching suffix: a previous append may have succeeded
+            # before its fsync failed. Never retire that batch on unflushed bytes.
+            with self.trail_path.open("ab" if actual != expected else "rb") as f:
+                if actual != expected:
+                    f.write(expected[len(actual):])
+                    f.flush()
+                os.fsync(f.fileno())
+            os.fsync(self.directory_fd)
+            self.trail = prefix + expected
+
+    def record(self, event):
+        # Freeze nested order details now; the execution loop can mutate them later.
+        line = json.dumps({**event, "ts": _now().isoformat(timespec="seconds"), "paper_commit_version": 1},
+                          ensure_ascii=False)
+        self.lines.append(line + "\n")
+
+    def save(self, state):
+        suffix = "".join(self.lines)
+        if suffix and self.trail and not self.trail.endswith(b"\n"):
+            suffix = "\n" + suffix
+        if suffix or "_trail_commit" not in state:
+            state["_trail_commit"] = {
+                "offset": len(self.trail), "prefix_sha256": hashlib.sha256(self.trail).hexdigest(),
+                "jsonl": suffix,
+            }
+        # Commit the account and outbox first. A restart can finish the projection
+        # without re-evaluating the signal, even when it receives different prices.
+        self._replace_state(json.dumps(state, ensure_ascii=False, indent=1).encode("utf-8"))
+        if suffix:
+            self._recover(state["_trail_commit"])
+        self.lines.clear()
+
+
+@contextmanager
+def _paper_cycle(data_dir):
+    import fcntl
+
+    directory = Path(data_dir)
+    fd = os.open(directory, os.O_RDONLY)
+    try:
+        # Lock the stable directory inode across load, evaluation, state replace and append.
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield _PaperCommit(directory, fd)
+    finally:
+        os.close(fd)
 
 
 def _fetch_moderation_exposure() -> Optional[float]:
@@ -408,6 +515,37 @@ def _live_quotes(tickers: List[str]) -> Dict[str, float]:
     return out
 
 
+def _observed_quotes(
+    tickers: List[str], data_dir: str, now: datetime,
+) -> Dict[str, Dict[str, Any]]:
+    """Reuse recorded KIS observations; fetch at most once per missing active ticker."""
+    from api.cron.price_pulse import fetch_kis_prices
+    from api.utils.kr_pulse_quote import publishable_quotes, read_listings, valid_kr_quote
+
+    listed = read_listings()
+    pulse = _load(os.path.join(data_dir, "price_pulse.json"), {})
+    prices = {
+        ticker: {**quote, "available_at": pulse["updated_at"]}
+        for ticker, quote in publishable_quotes(pulse, listed, now).items()
+        if quote["source"] == "kis"
+    } if isinstance(pulse, dict) else {}
+    missing = {}
+    for ticker in dict.fromkeys(tickers):
+        listing = listed.get(ticker)
+        market = listing.get("market") if isinstance(listing, dict) else None
+        if ticker not in prices and market in ("KS", "KQ"):
+            missing[ticker] = f"{ticker}.{market}"
+    if missing:
+        fresh = fetch_kis_prices(missing)
+        available = _now()
+        if available.date() == now.date():
+            for ticker, quote in fresh.items():
+                if (ticker in missing and quote.get("source") == "kis"
+                        and valid_kr_quote(ticker, quote.get("price"), quote, listed, available)):
+                    prices[ticker] = {**quote, "available_at": available.isoformat()}
+    return prices
+
+
 def _run_paper_track_v0(analyzed: List[Dict[str, Any]], data_dir: str) -> Dict[str, Any]:
     """등록 규칙 가상 집행 1사이클. 반환 = portfolio["exec_paper"] 요약 (오퍼레이터 전용)."""
     state_path = os.path.join(data_dir, "exec_paper_state.json")
@@ -611,11 +749,16 @@ def run_paper_track(
     """v1 전향 운용 진입점. v0 함수는 과거 trail 해석용으로만 남긴다."""
     from api.execution.paper_track_v1 import run_paper_track_v1
 
+    # Copy the publisher alias for this consumer; do not alter other analysis inputs.
+    rows = [
+        dict(row, current_price=row["price"]) if row.get("price") is not None else row
+        for row in analyzed
+    ]
     return run_paper_track_v1(
-        analyzed,
+        rows,
         data_dir,
         now_fn=_now,
-        live_quotes_fn=_live_quotes,
+        observed_quotes_fn=_observed_quotes,
         exposure_fn=_fetch_moderation_exposure,
         source_as_of=source_as_of,
     )
