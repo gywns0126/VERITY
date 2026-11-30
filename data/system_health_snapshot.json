@@ -1,73 +1,73 @@
 {
   "system_health": {
     "status": "ok",
-    "checked_at": "2026-11-30T18:10:33+09:00",
+    "checked_at": "2026-11-30T19:10:06+09:00",
     "version": "v8.2.0",
-    "elapsed_ms": 30702,
+    "elapsed_ms": 21730,
     "api_health": {
       "dart": {
         "status": "ok",
-        "latency_ms": 1322,
+        "latency_ms": 1152,
         "detail": "정상",
         "attempts": 1
       },
       "fred": {
         "status": "ok",
-        "latency_ms": 691,
+        "latency_ms": 274,
         "detail": "정상",
         "attempts": 1
       },
       "telegram": {
         "status": "ok",
-        "latency_ms": 288,
+        "latency_ms": 261,
         "detail": "@verity_stock_bot",
         "attempts": 1
       },
       "kipris": {
         "status": "ok",
-        "latency_ms": 1016,
+        "latency_ms": 788,
         "detail": "정상",
         "attempts": 1
       },
       "public_data": {
         "status": "ok",
-        "latency_ms": 1107,
+        "latency_ms": 1073,
         "detail": "정상",
         "attempts": 1
       },
       "reports_signed_url": {
         "status": "ok",
-        "latency_ms": 1217,
+        "latency_ms": 1487,
         "detail": "signed URL + fetch 정상",
         "attempts": 1
       },
       "krx_open_api": {
         "status": "ok",
-        "latency_ms": 29866,
+        "latency_ms": 21100,
         "detail": "ok 18/18, 권한없음 0, 오류 0, 빈데이터 0 (basDd=20261127)",
         "attempts": 1
       },
       "ecos": {
         "status": "ok",
-        "latency_ms": 735,
+        "latency_ms": 952,
         "detail": "정상",
         "attempts": 1
       },
       "finnhub": {
         "status": "ok",
-        "latency_ms": 103,
+        "latency_ms": 100,
         "detail": "정상",
         "attempts": 1
       },
       "polygon": {
         "status": "ok",
-        "latency_ms": 93,
+        "latency_ms": 37,
         "detail": "정상",
         "attempts": 1
       },
       "sec_edgar": {
         "status": "ok",
-        "latency_ms": 161,
+        "latency_ms": 32,
         "detail": "정상",
         "attempts": 1
       },
@@ -86,11 +86,11 @@
     },
     "github_worker": {
       "status": "running",
-      "conclusion": "in_progress",
-      "workflow": "Cron Health Monitor",
-      "started_at": "2026-11-30T09:10:05Z",
-      "url": "https://github.com/gywns0126/VERITY/actions/runs/46387991865",
-      "detail": "Cron Health Monitor: in_progress"
+      "conclusion": "queued",
+      "workflow": "Cockpit Aggregate (5분 cron)",
+      "started_at": "2026-11-30T10:10:04Z",
+      "url": "https://github.com/gywns0126/VERITY/actions/runs/46397412729",
+      "detail": "Cockpit Aggregate (5분 cron): queued"
     },
     "data_recency": {
       "status": "ok",
@@ -98,44 +98,44 @@
       "files": {
         "portfolio": {
           "status": "fresh",
-          "last_updated": "2026-11-30 18:08",
-          "age_hours": 0.03,
+          "last_updated": "2026-11-30 19:08",
+          "age_hours": 0.02,
           "threshold_hours": 24
         },
         "trade_analysis": {
           "status": "fresh",
-          "last_updated": "2026-11-30 18:08",
-          "age_hours": 0.03,
+          "last_updated": "2026-11-30 19:08",
+          "age_hours": 0.02,
           "threshold_hours": 48
         },
         "raw_data": {
           "status": "fresh",
-          "last_updated": "2026-11-30 18:08",
-          "age_hours": 0.03,
+          "last_updated": "2026-11-30 19:08",
+          "age_hours": 0.02,
           "threshold_hours": 8760
         },
         "history": {
           "status": "event_based",
-          "last_updated": "2026-11-30 18:08",
-          "age_hours": 0.03,
+          "last_updated": "2026-11-30 19:08",
+          "age_hours": 0.02,
           "threshold_hours": null
         },
         "universe_candidates": {
           "status": "fresh",
-          "last_updated": "2026-11-30 18:08",
-          "age_hours": 0.03,
+          "last_updated": "2026-11-30 19:08",
+          "age_hours": 0.02,
           "threshold_hours": 26
         },
         "dart_fundamentals_kr": {
           "status": "fresh",
-          "last_updated": "2026-11-30 18:08",
-          "age_hours": 0.03,
+          "last_updated": "2026-11-30 19:08",
+          "age_hours": 0.02,
           "threshold_hours": 192
         },
         "macro_snapshot": {
           "status": "fresh",
-          "last_updated": "2026-11-30 18:08",
-          "age_hours": 0.03,
+          "last_updated": "2026-11-30 19:08",
+          "age_hours": 0.02,
           "threshold_hours": 1
         }
       }
@@ -143,10 +143,10 @@
     "version_sync": {
       "local_version": "v8.2.0",
       "status": "ok",
-      "remote_sha": "f58b6f6",
-      "remote_message": "🎯 cockpit 2026-11-30T18:07",
-      "remote_date": "2026-11-30T09:07:03Z",
-      "local_sha": "f58b6f6"
+      "remote_sha": "f30f5f4",
+      "remote_message": "🎯 cockpit 2026-11-30T19:06",
+      "remote_date": "2026-11-30T10:06:46Z",
+      "local_sha": "f30f5f4"
     },
     "errors": [],
     "warnings": [],
@@ -159,7 +159,7 @@
     },
     "overall_status": "ok"
   },
-  "updated_at": "2026-11-30T18:10:42+09:00",
+  "updated_at": "2026-11-30T19:10:13+09:00",
   "schema_version": "1.0",
   "source": "main.py save_portfolio (C3 split)"
 }
