@@ -6,7 +6,8 @@ evidence diagnostics; fixed sample counts do not authorize a verdict.
 
 입력:
   - data/history/YYYY-MM-DD.json 일일 스냅샷
-    · vams.total_asset        → VAMS 자산 시계열
+    · vams.adjusted_performance → 보정 자산·평가 시각
+    · vams.total_asset          → 같은 평가의 원시 자산 (비용 비교)
     · market_summary.kospi.value → 벤치마크 시계열
   - history.json 매매 이력 (SELL.pnl → 승률·손익비)
 
@@ -17,7 +18,7 @@ evidence diagnostics; fixed sample counts do not authorize a verdict.
   4) profit_loss_ratio   평균수익 / |평균손실|
   5) sharpe              연율 샤프 (rf=0)
   6) regime_coverage     벤치마크가 -X% 조정 도달 여부
-  7) expectancy          완료 거래 기대값(R)
+  7) expectancy          청산 손익 기대값 (사후 평균 손실 단위)
   8) sqn                 완료 거래 품질
   9) cost_efficiency     비용 누수가 초과수익을 잠식하는지
 
@@ -33,8 +34,8 @@ import json
 import math
 import statistics
 import os
-from datetime import datetime
-from typing import List, Optional, Tuple
+from datetime import datetime, timedelta, timezone
+from typing import List, NamedTuple, Optional
 
 from api.config import (
     DATA_DIR,
@@ -57,6 +58,8 @@ from api.config import (
 
 _DEFAULT_SNAPSHOTS_DIR = os.path.join(DATA_DIR, "history")
 _TRADING_DAYS_PER_YEAR = 252
+_KST = timezone(timedelta(hours=9))
+_NOMINAL_R_BASIS = "pnl_per_average_realized_loss"
 _GATE_METRIC_KEYS = (
     "cumulative_return",
     "mdd",
@@ -83,23 +86,21 @@ def _parse_start_date(start_date: Optional[str]) -> Optional[datetime]:
 def _load_daily_snapshots(
     snapshots_dir: str,
     start_date: Optional[str] = None,
+    end_date: Optional[str] = None,
 ) -> List[dict]:
     """data/history/YYYY-MM-DD.json 을 날짜순 로드. runs/ 같은 하위 디렉토리는 glob 패턴으로 자동 제외.
-    start_date('YYYY-MM-DD')가 주어지면 그 날짜 이전 스냅샷은 제외."""
+    날짜 범위가 주어지면 범위 밖 스냅샷은 제외."""
     if not os.path.isdir(snapshots_dir):
         return []
     paths = sorted(glob.glob(os.path.join(snapshots_dir, "????-??-??.json")))
     start_dt = _parse_start_date(start_date)
+    end_dt = _parse_start_date(end_date)
     out = []
     for p in paths:
-        date_str = os.path.basename(p).replace(".json", "")
-        if start_dt is not None:
-            try:
-                file_dt = datetime.strptime(date_str, "%Y-%m-%d")
-                if file_dt < start_dt:
-                    continue
-            except ValueError:
-                continue
+        date_str = os.path.basename(p).removesuffix(".json")
+        file_dt = _parse_start_date(date_str)
+        if file_dt is None or (start_dt and file_dt < start_dt) or (end_dt and file_dt > end_dt):
+            continue
         try:
             with open(p, "r", encoding="utf-8") as f:
                 data = json.load(f)
@@ -109,34 +110,75 @@ def _load_daily_snapshots(
     return out
 
 
-def _extract_series(
-    snapshots: List[dict],
-) -> Tuple[List[str], List[float], List[float]]:
-    """(dates, vams_adjusted_asset, kospi_value) 시계열.
+class _Valuation(NamedTuple):
+    at: datetime
+    adjusted: float
+    raw: Optional[float]
+    kospi: float
 
-    보정 자산(adjusted_total_asset)이 있으면 우선 사용, 없으면 total_asset 폴백.
-    사용자 정의 "진짜 합격 기준"(adjusted > benchmark) 에 맞추기 위함.
-    """
-    dates, vams_vals, bench_vals = [], [], []
+
+def _positive_number(value) -> Optional[float]:
+    try:
+        number = float(value) if not isinstance(value, bool) else 0.0
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return number if math.isfinite(number) and number > 0 else None
+
+
+def _kst_timestamp(value) -> Optional[datetime]:
+    # The VAMS writer's legacy minute clock is explicitly KST.
+    if not isinstance(value, str) or len(value.strip()) < 16:
+        return None
+    try:
+        timestamp = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+        return timestamp.astimezone(_KST) if timestamp.utcoffset() is not None else timestamp.replace(tzinfo=_KST)
+    except (ValueError, OverflowError):
+        return None
+
+
+def _valuation_point(data: dict, expected_day: str, as_of: datetime) -> Optional[_Valuation]:
+    if not isinstance(data, dict):
+        return None
+    vams = data.get("vams") or {}
+    if not isinstance(vams, dict):
+        return None
+    adjusted = vams.get("adjusted_performance") or {}
+    market = data.get("market_summary") or {}
+    kospi = (market.get("kospi") or {}) if isinstance(market, dict) else {}
+    if not isinstance(adjusted, dict) or not isinstance(kospi, dict):
+        return None
+    at = _kst_timestamp(adjusted.get("computed_at"))
+    if at is None or at.date().isoformat() != expected_day or at > as_of:
+        return None
+    nav = _positive_number(adjusted.get("adjusted_total_asset"))
+    benchmark = _positive_number(kospi.get("value"))
+    if nav is None or benchmark is None:
+        return None
+    return _Valuation(at, nav, _positive_number(vams.get("total_asset")), benchmark)
+
+
+def _current_in_window(snapshots, portfolio, start_date, now):
+    points = {}
     for snap in snapshots:
-        d = snap["data"]
-        try:
-            vams = d.get("vams", {}) or {}
-            adjusted_asset = (
-                vams.get("adjusted_performance", {}) or {}
-            ).get("adjusted_total_asset")
-            vams_v = float(adjusted_asset if adjusted_asset is not None
-                           else vams.get("total_asset", 0) or 0)
-            bench_v = float(
-                d.get("market_summary", {}).get("kospi", {}).get("value", 0) or 0
-            )
-            if vams_v > 0 and bench_v > 0:
-                dates.append(snap["date"])
-                vams_vals.append(vams_v)
-                bench_vals.append(bench_v)
-        except (TypeError, ValueError):
-            continue
-    return dates, vams_vals, bench_vals
+        day = snap["date"]
+        point = _valuation_point(snap["data"], day, now)
+        if point is not None and (day not in points or point.at > points[day].at):
+            points[day] = point
+    today = now.date().isoformat()
+    start = _parse_start_date(start_date)
+    current = _valuation_point(portfolio, today, now)
+    previous = points.get(today)
+    started_at = _kst_timestamp(portfolio.get("updated_at")) if isinstance(portfolio, dict) else None
+    # Use the writer's minute precision when checking that the in-flight valuation
+    # belongs to this analysis. A tied archive timestamp cannot prove it is newer.
+    used = (
+        current is not None and current.raw is not None and (start is None or now.date() >= start.date())
+        and (started_at is None or started_at.replace(second=0, microsecond=0) <= current.at)
+        and (previous is None or current.at > previous.at)
+    )
+    if used:
+        points[today] = current
+    return points, used
 
 
 def _cumulative_return_pct(series: List[float]) -> float:
@@ -293,14 +335,13 @@ def _trade_stats(history: List[dict], start_date: Optional[str] = None) -> dict:
     }
 
 
-def _regime_context_safe() -> dict:
-    """국면 맥락 조회 — 실패해도 게이트 산출을 죽이지 않는다.
-
-    🚨 advisory only. 이 값은 어떤 pass/verdict 에도 반영되지 않는다.
-    """
+def _regime_context_safe(start: Optional[str], end: Optional[str]) -> dict:
+    """국면 맥락은 지표와 동일한 요청창의 참고 데이터다."""
+    if not start or not end or start == end:
+        return {"advisory_only": True, "error": "평가 기간 미확정"}
     try:
         from api.vams.regime_context import describe
-        return describe()
+        return describe(int(start.replace("-", "")), int(end.replace("-", "")))
     except Exception as e:
         return {"advisory_only": True, "error": f"국면 맥락 산출 실패: {str(e)[:120]}"}
 
@@ -319,8 +360,13 @@ def compute_validation_report(
     if start_date is None:
         start_date = VAMS_VALIDATION_START_DATE or None
     snapshots_dir = snapshots_dir or _DEFAULT_SNAPSHOTS_DIR
-    snapshots = _load_daily_snapshots(snapshots_dir, start_date=start_date)
-    dates, vams_series, bench_series = _extract_series(snapshots)
+    now = now_kst()
+    now = now.astimezone(_KST) if now.utcoffset() is not None else now.replace(tzinfo=_KST)
+    snapshots = _load_daily_snapshots(snapshots_dir, start_date=start_date, end_date=now.date().isoformat())
+    points, current_used = _current_in_window(snapshots, portfolio, start_date, now)
+    dates = sorted(points)
+    vams_series = [points[day].adjusted for day in dates]
+    bench_series = [points[day].kospi for day in dates]
 
     window = {
         "validation_start_configured": start_date,  # 사용자 지정 공식 시작일 (없으면 None)
@@ -328,6 +374,9 @@ def compute_validation_report(
         "end": dates[-1] if dates else None,
         "days": len(dates),
         "snapshot_count": len(snapshots),
+        "current_valuation_used": current_used,
+        "first_valuation_at": points[dates[0]].at.isoformat() if dates else None,
+        "last_valuation_at": points[dates[-1]].at.isoformat() if dates else None,
         "rule_version": VAMS_GATE_RULE_VERSION,
         "used_by_gate": True,
     }
@@ -335,7 +384,7 @@ def compute_validation_report(
     trade = _trade_stats(history, start_date=start_date)
     days_ok = window["days"] >= VAMS_VALIDATION_MIN_DAYS
     trades_ok = trade["trades"] >= VAMS_VALIDATION_MIN_TRADES
-    series_ok = bool(vams_series) and bool(bench_series)
+    series_ok = len(dates) >= 2
 
     # ---- 지표 계산 ----
     vams_ret = _cumulative_return_pct(vams_series)
@@ -397,6 +446,8 @@ def compute_validation_report(
     # ⚠️ 게이트는 N 충분(trades_ok) 시에만 활성 — VAMS 5/17 리셋, 65거래일 게이트 ~8월까지 pass=None.
     m_expectancy = {
         "expectancy_r": trade["expectancy_r"],
+        "r_basis": _NOMINAL_R_BASIS,
+        "entry_risk_expectancy_r": None,
         "threshold": VAMS_MIN_EXPECTANCY_R,
         "pass": _p(
             trade["expectancy_r"] is not None and trade["expectancy_r"] >= VAMS_MIN_EXPECTANCY_R,
@@ -407,6 +458,7 @@ def compute_validation_report(
     # expectancy 일관성(σ)+표본(N) 동시 반영 — raw expectancy 보다 robust한 품질 게이트.
     m_sqn = {
         "sqn": trade["sqn"],
+        "r_basis": _NOMINAL_R_BASIS,
         "threshold": VAMS_MIN_SQN,
         "pass": _p(
             trade["sqn"] is not None and trade["sqn"] >= VAMS_MIN_SQN,
@@ -483,24 +535,28 @@ def compute_validation_report(
     # [[feedback_metavalidation_decompose]] 정합 — 요소별 분해
     m_sharpe["empyrical_cross_simple"] = extra_risk.get("sharpe")
 
-    # cost_efficiency — 비용이 알파를 먹지 않는지.
-    # 합격: gap_pp_total < 0.5 × alpha_vs_benchmark  AND  alpha > 0
-    # 알파가 0 이하면 애초에 벤치마크 미달이라 의미 없음 → pass=False 직행
-    adj_perf = (portfolio.get("vams", {}) or {}).get("adjusted_performance", {}) or {}
-    gap_pp_total = adj_perf.get("gap_pp")
-    alpha = excess_pp
-    cost_ratio = None
-    if gap_pp_total is not None and alpha > 0:
-        cost_ratio = round(float(gap_pp_total) / alpha, 3)
+    # Compare raw and adjusted returns between the same endpoints as benchmark excess.
+    raw_period_pct = adjusted_period_pct = gap_pp_total = None
+    if series_ok:
+        first, last = points[dates[0]], points[dates[-1]]
+        if first.raw is not None and last.raw is not None:
+            raw_period_pct = (last.raw / first.raw - 1) * 100
+            adjusted_period_pct = (last.adjusted / first.adjusted - 1) * 100
+            gap_pp_total = round(raw_period_pct - adjusted_period_pct, 2)
+    alpha = excess_pp if series_ok else None
+    cost_ratio = (round(gap_pp_total / alpha, 3)
+                  if gap_pp_total is not None and alpha is not None and alpha > 0 else None)
     m_cost = {
         "gap_pp_total": gap_pp_total,
         "alpha_pp": alpha,
         "cost_to_alpha_ratio": cost_ratio,
+        "raw_return_pct": round(raw_period_pct, 2) if raw_period_pct is not None else None,
+        "adjusted_return_pct": round(adjusted_period_pct, 2) if adjusted_period_pct is not None else None,
+        "window_start": window["start"],
+        "window_end": window["end"],
+        "basis": "raw_minus_adjusted_return_same_window",
         "threshold_ratio_max": 0.5,
-        "pass": _p(
-            alpha > 0 and gap_pp_total is not None and cost_ratio is not None and cost_ratio < 0.5,
-            not series_ok or gap_pp_total is None,
-        ),
+        "pass": _p(cost_ratio is not None and cost_ratio < 0.5, gap_pp_total is None),
     }
 
     metrics = {
@@ -546,15 +602,10 @@ def compute_validation_report(
         overall = "FAIL"
 
     n_trades = trade["trades"]
-    if n_trades < 30:
-        evidence_status = "STATISTICALLY_UNINFORMATIVE"
-    elif n_trades < 100:
-        evidence_status = "PRELIMINARY"
-    else:
-        evidence_status = "MATURE"
-    detection_floor = None
+    evidence_status = ("STATISTICALLY_UNINFORMATIVE" if n_trades < 30 else "INDEPENDENCE_UNMEASURED")
+    nominal_floor_if_independent = None
     if n_trades >= 2 and trade.get("r_std") is not None:
-        detection_floor = round(3.0 * float(trade["r_std"]) / math.sqrt(n_trades), 3)
+        nominal_floor_if_independent = round(3.0 * float(trade["r_std"]) / math.sqrt(n_trades), 3)
 
     return {
         "_meta": {
@@ -565,10 +616,12 @@ def compute_validation_report(
             },
             "min_detectable": {
                 "method": "abs_t_3",
-                "unit": "R",
-                "n": n_trades,
+                "unit": _NOMINAL_R_BASIS,
+                "n": None,
+                "observed_closed_episodes": n_trades,
                 "sigma_r": trade.get("r_std"),
-                "effect_r": detection_floor,
+                "effect_r": None,
+                "effect_r_if_independent": nominal_floor_if_independent,
             },
             "evidence_status": evidence_status,
             "gate_metrics": {
@@ -614,6 +667,6 @@ def compute_validation_report(
         #    대신 판정문에 국면을 병기해 "국면 탓" 과 "실력 탓" 을 사후 분리 가능하게 한다.
         #    소급 불가한 정보이므로 지금 기록을 시작하는 것이 핵심.
         #    상세 = docs/KR_REGIME_WATCH_ASSESSMENT_2026_08_18.md
-        "regime_context": _regime_context_safe(),
-        "computed_at": now_kst().strftime("%Y-%m-%d %H:%M"),
+        "regime_context": _regime_context_safe(window["start"], window["end"]),
+        "computed_at": now.strftime("%Y-%m-%d %H:%M"),
     }

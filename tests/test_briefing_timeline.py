@@ -222,17 +222,17 @@ def mixed_briefing(at="2026-10-07T00:30:00+09:00"):
     return out
 
 
-@pytest.mark.parametrize("day", "2026-01-01 2026-01-19 2026-02-16 2026-04-03 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26 2026-12-25".split())
+@pytest.mark.parametrize("day", "2026-01-01 2026-01-19 2026-02-16 2026-04-03 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26 2026-12-25 2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24".split())
 def test_us_verified_holidays_and_contract_leave_kr_calendar_unchanged(day):
     kr = deepcopy(timeline.calendar_contract())
     result = timeline.trading_day(date.fromisoformat(day), "US")
     assert (result["status"], result["reason"]) == ("closed", "holiday")
     us = timeline.calendar_contract("US")
     assert us["timezone"] == "America/New_York"
-    assert (us["valid_from"], us["valid_until"]) == ("2026-01-01", "2026-12-31")
+    assert (us["valid_from"], us["valid_until"]) == ("2026-01-01", "2027-12-31")
     assert (us["open_minute"], us["close_minute"]) == (570, 960)
-    assert us["early_closes"] == {"2026-11-27": 780, "2026-12-24": 780}
-    assert us["verified_at"] == "2026-10-06"
+    assert us["early_closes"] == {"2026-11-27": 780, "2026-12-24": 780, "2027-11-26": 780}
+    assert us["verified_at"] == "2026-11-30"
     assert us["source_urls"] == [timeline.US_CALENDAR_SOURCE, timeline.US_HOLIDAY_SOURCE]
     assert timeline.calendar_contract() == kr
     assert "timezone" not in kr and "early_closes" not in kr
@@ -251,7 +251,7 @@ def test_us_session_uses_new_york_dst(at, phase):
     assert timeline.session_phase(now, calendar) == phase
 
 
-@pytest.mark.parametrize("day", ["2026-11-27", "2026-12-24"])
+@pytest.mark.parametrize("day", ["2026-11-27", "2026-12-24", "2027-11-26"])
 def test_us_early_close_ends_core_session_at_1300(day):
     calendar = timeline.trading_day(date.fromisoformat(day), "US")
     assert calendar["status"] == "open" and calendar["close_minute"] == 780
@@ -261,7 +261,7 @@ def test_us_early_close_ends_core_session_at_1300(day):
 
 @pytest.mark.parametrize("day,status,reason", [
     ("2025-12-31", "unknown", "outside_verified_range"),
-    ("2027-01-01", "unknown", "outside_verified_range"),
+    ("2028-01-01", "unknown", "outside_verified_range"),
     ("2026-10-10", "closed", "weekend"),
 ])
 def test_us_weekend_and_unknown_range_have_no_false_open_phase(day, status, reason):
@@ -332,7 +332,7 @@ def test_us_fall_back_chronology_compares_instants_and_seals_with_next_offset(tm
 def test_us_unknown_and_holiday_snapshots_do_not_create_intraday_cards(tmp_path):
     closed = timeline.record_us_briefing(mixed_briefing("2026-11-26T12:00:00-05:00"), tmp_path)
     assert closed["cards"]["closed"] and not any(closed["cards"][p] for p in ("pre", "open", "post"))
-    unknown = timeline.record_us_briefing(mixed_briefing("2027-01-04T12:00:00-05:00"), tmp_path)
+    unknown = timeline.record_us_briefing(mixed_briefing("2028-01-04T12:00:00-05:00"), tmp_path)
     assert unknown["snapshots"][0]["phase"] == "unknown" and not any(unknown["cards"].values())
 
 

@@ -15,7 +15,7 @@
 
 ## 소스와 한계
 
-`data/recommendations.json` (보유는 전부 추천을 거쳐 매수됨 — 2026-08-11 실측 11/11 매칭):
+해당 분석이 엔진에 넘긴 portfolio.recommendations에서 현재 세대의 종목만 사용한다.
   · sector          — 시간 불변에 가까워 소급 안전
   · quant_factors   — 🚨 **현재 스코어이지 매수 시점 스코어가 아니다.** 가드는 현재
                       포트폴리오 쏠림을 보므로 현재값이 오히려 정합. 출처·시점을 행에 남긴다.
@@ -27,30 +27,26 @@
 """
 from __future__ import annotations
 
-import json
-import os
+import math
 from typing import Any, Dict
 
-from api.config import DATA_DIR, now_kst
+from api.config import now_kst
 
-_REC_PATH = os.path.join(DATA_DIR, "recommendations.json")
 _FACTOR_KEYS = ("momentum", "quality", "volatility", "mean_reversion")
 
 
-def _rec_index() -> Dict[str, Dict[str, Any]]:
-    try:
-        with open(_REC_PATH, encoding="utf-8") as f:
-            d = json.load(f)
-    except (OSError, json.JSONDecodeError):
-        return {}
-    recs = d if isinstance(d, list) else (d.get("recommendations") or [])
-    return {str(r.get("ticker")): r for r in recs if isinstance(r, dict) and r.get("ticker")}
+def _finite(value):
+    return type(value) in (int, float) and math.isfinite(value)
 
 
 def run(portfolio: Dict[str, Any]) -> Dict[str, Any]:
     """보유의 sector / beta / multi_factor.quant_factors 결측을 recommendations 로 채운다."""
     holdings = (portfolio.get("vams") or {}).get("holdings") or []
-    idx = _rec_index()
+    recommendations = portfolio.get("recommendations")
+    by_ticker = {}
+    for row in recommendations if isinstance(recommendations, list) else ():
+        if isinstance(row, dict) and row.get("ticker") and not row.get("_carried"):
+            by_ticker.setdefault(str(row["ticker"]), []).append(row)
     filled = 0
     missing_source = []
     for h in holdings:
@@ -60,10 +56,13 @@ def run(portfolio: Dict[str, Any]) -> Dict[str, Any]:
         need_beta = h.get("beta") is None
         if not (need_sector or need_qf or need_beta):
             continue
-        src = idx.get(str(h.get("ticker")))
-        if not src:
+        candidates = by_ticker.get(str(h.get("ticker")), [])
+        if h.get("currency"):
+            candidates = [r for r in candidates if r.get("currency") == h["currency"]]
+        if len(candidates) != 1:
             missing_source.append(h.get("ticker"))
             continue
+        src = candidates[0]
         changed = False
         if need_sector and src.get("sector"):
             h["sector"] = src["sector"]
@@ -71,21 +70,22 @@ def run(portfolio: Dict[str, Any]) -> Dict[str, Any]:
         if need_qf:
             sqf = (src.get("multi_factor") or {}).get("quant_factors") or {}
             slim = {k: v for k, v in sqf.items()
-                    if k in _FACTOR_KEYS and isinstance(v, (int, float))}
+                    if k in _FACTOR_KEYS and _finite(v)}
             if slim:
-                h.setdefault("multi_factor", {})["quant_factors"] = slim
+                h["multi_factor"] = {**(h.get("multi_factor") or {}), "quant_factors": slim}
                 changed = True
         if need_beta:
             beta = src.get("beta")
             if beta is None:
                 beta = (src.get("backtest") or {}).get("beta")
-            if isinstance(beta, (int, float)):
+            if _finite(beta):
                 h["beta"] = float(beta)
                 changed = True
         if changed:
             # 출처·시점 명시 — 소급값(quant_factors 는 현재 스코어)임을 숨기지 않는다
-            h["meta_backfill"] = {"source": "recommendations.json",
-                                  "at": now_kst().strftime("%Y-%m-%dT%H:%M:%S+09:00")}
+            h["meta_backfill"] = {"source": "portfolio.recommendations",
+                                  "analysis_run_id": (portfolio.get("analysis_provenance") or {}).get("analysis_run_id"),
+                                  "at": now_kst().isoformat(timespec="seconds")}
             filled += 1
     return {
         "filled": filled,

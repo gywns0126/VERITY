@@ -83,6 +83,7 @@ def describe(window_start: Optional[int] = None,
         "advisory_only": True,
         "not_a_gate": "판정에 쓰지 않는다. 국면 탓과 실력 탓을 사후 분리하기 위한 기록이다.",
         "source": "자체 일봉 동일가중 프록시 (kr_chart_daily)",
+        "requested_window": [window_start, window_end],
     }
     try:
         dates, rets = _market_series()
@@ -105,30 +106,44 @@ def describe(window_start: Optional[int] = None,
         out["error"] = f"창 {lo}~{hi} 에 관측 0일"
         return out
 
-    mkt = 1.0
-    for i in idx:
-        mkt *= (1 + rets[i])
+    # For a report window, start from the first in-window close, as NAV returns do.
+    if window_start is not None or window_end is not None:
+        mkt = eq[idx[-1]] / eq[idx[0]] if len(idx) >= 2 else None
+    else:
+        mkt = eq[idx[-1]]
 
-    weak = ma_above = ma_known = 0
+    weak = momentum_known = ma_above = ma_known = 0
     for i in idx:
-        if i >= MOM_SHORT and eq[i] / eq[i - MOM_SHORT] - 1 <= 0:
-            weak += 1
+        if i >= MOM_SHORT:
+            momentum_known += 1
+            if eq[i] / eq[i - MOM_SHORT] - 1 <= 0:
+                weak += 1
         if i >= MA_LONG - 1:
             ma_known += 1
             if eq[i] > sum(eq[i - MA_LONG + 1:i + 1]) / MA_LONG:
                 ma_above += 1
 
+    actual = [dates[idx[0]], dates[idx[-1]]]
+    partial = (window_start is not None and window_start != actual[0]
+               or window_end is not None and window_end != actual[1])
     out.update({
-        "window": [dates[idx[0]], dates[idx[-1]]],
+        "window": actual,
+        "coverage": "partial" if partial else "within_requested_bounds",
         "trading_days": len(idx),
-        "market_return_pct": round((mkt - 1) * 100, 2),
-        "momentum_weak_ratio": round(weak / len(idx) * 100, 1),
+        "market_return_pct": round((mkt - 1) * 100, 2) if mkt is not None else None,
+        "momentum_weak_ratio": round(weak / momentum_known * 100, 1) if momentum_known else None,
+        "momentum_days_known": momentum_known,
         "ma200_above_ratio": (round(ma_above / ma_known * 100, 1) if ma_known else None),
         "ma200_days_known": ma_known,
     })
+    change = out["market_return_pct"]
+    weak_ratio = out["momentum_weak_ratio"]
     out["note"] = (
-        f"창 {out['window'][0]}~{out['window'][1]} · 시장 {out['market_return_pct']:+.2f}% · "
-        f"{MOM_SHORT}일 모멘텀 약세 {out['momentum_weak_ratio']:.0f}%"
+        f"관측 {actual[0]}~{actual[1]}"
+        + (f" (요청 {window_start or lo}~{window_end or hi}의 일부)" if partial else "")
+        + (f" · 시장 {change:+.2f}%" if change is not None else " · 기간 수익률 미측정")
+        + (f" · {MOM_SHORT}일 모멘텀 약세 {weak_ratio:.0f}%" if weak_ratio is not None
+           else f" · {MOM_SHORT}일 모멘텀 미측정")
         + (f" · 200d MA 위 {out['ma200_above_ratio']:.0f}%" if out["ma200_above_ratio"] is not None else "")
         + " — 🚨 참고용. 200d MA 는 2026-06~08 창을 100% 강세로 오판한 전력이 있다"
           "(급등 직후 급락을 후행 지표가 못 잡음)."

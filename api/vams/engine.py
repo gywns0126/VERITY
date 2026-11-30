@@ -11,9 +11,14 @@ import json
 import math
 import os
 import shutil
+import tempfile
+from uuid import uuid4
 import time
 from contextlib import contextmanager
+from copy import deepcopy
+from zoneinfo import ZoneInfo
 from datetime import datetime
+from decimal import Decimal
 from typing import Any, Dict, Optional, List, Tuple
 
 try:
@@ -62,6 +67,9 @@ from api.config import (
     now_kst,
     ATR_METHOD as _ATR_METHOD_RUNTIME,  # Phase 0 P-03 (audit fallback)
 )
+from api.vams.trade_ledger import reconstruct
+from api.utils.kr_pulse_quote import aware_time
+from api.vams.quotes import assess_quote, positive, valuation_fx
 
 
 _KR_ETF_KEYWORDS = (
@@ -240,6 +248,13 @@ def load_history() -> list:
     return []
 
 
+def _assert_ledger_batch(vams: dict, history: list) -> None:
+    latest_batch = next((row["vams_batch_id"] for row in reversed(history)
+                         if row.get("vams_batch_id")), None)
+    if latest_batch != vams.get("ledger_batch_id"):
+        raise RuntimeError("VAMS portfolio/history 저장 세대 불일치 — 현금 이동 중단")
+
+
 def _assert_exit_state_matches_ledger(portfolio: dict, history: list) -> None:
     """오래된 portfolio 로 이미 청산된 종목을 다시 매도하는 cross-run race 차단.
 
@@ -248,17 +263,24 @@ def _assert_exit_state_matches_ledger(portfolio: dict, history: list) -> None:
     다시 SELL 로 기록할 수 있다. 원장은 이미 닫혔는데 portfolio 에만 남은 종목은
     저장하면 안 되는 stale snapshot 이므로, 어떤 자금 이동보다 먼저 중단한다.
     """
-    holdings = ((portfolio.get("vams") or {}).get("holdings")) or []
+    vams = portfolio.get("vams") or {}
+    _assert_ledger_batch(vams, history)
+    holdings = vams.get("holdings") or []
+    if not history and any(h.get("position_id") for h in holdings):
+        raise RuntimeError("VAMS 신규 포지션에 대응하는 매매 원장이 없습니다")
     if not holdings or not history:
         return
-    from api.vams.trade_ledger import reconstruct
-    open_positions = reconstruct(history)["open_positions"]
+    replay = reconstruct(history)
+    open_positions = replay["open_positions"]
     stale_closed = []
     for holding in holdings:
         ticker = str(holding.get("ticker") or holding.get("name") or "")
         if not ticker:
             continue
-        if float(open_positions.get(ticker, 0) or 0) <= 0:
+        quantity = open_positions.get(ticker, 0)
+        if quantity <= 0 or (holding.get("position_id") and
+                (holding["position_id"] != replay["open_position_ids"].get(ticker)
+                 or quantity != holding.get("quantity"))):
             stale_closed.append(ticker)
     if stale_closed:
         raise RuntimeError(
@@ -344,11 +366,13 @@ def save_portfolio(portfolio: dict):
         portfolio["_verity_mode"] = VERITY_MODE
     else:
         dest_path = PORTFOLIO_PATH
+        if isinstance(portfolio.get("vams"), dict):
+            _assert_ledger_batch(portfolio["vams"], load_history())
 
     public = {k: v for k, v in portfolio.items() if k not in _PRIVATE_KEYS}
 
     full_recs = public.get("recommendations")
-    if isinstance(full_recs, list) and full_recs:
+    if isinstance(full_recs, list):
         clean_full = _sanitize_nan(full_recs)
         rec_dest = RECOMMENDATIONS_PATH if VERITY_MODE == "prod" else RECOMMENDATIONS_PATH.replace(".json", ".dev.json")
         rec_tmp = rec_dest + ".tmp"
@@ -362,19 +386,25 @@ def save_portfolio(portfolio: dict):
     backup_path = dest_path + ".bak"
     tmp_path = dest_path + ".tmp"
 
-    if os.path.exists(dest_path):
-        shutil.copy2(dest_path, backup_path)
-
     try:
         with open(tmp_path, "w", encoding="utf-8") as f:
             json.dump(clean, f, ensure_ascii=False, indent=2, default=str, allow_nan=False)
+        if os.path.exists(dest_path):
+            # A previous read may have recovered from .bak. Never overwrite that
+            # good backup with a malformed primary during the following save.
+            try:
+                with open(dest_path, encoding="utf-8") as current:
+                    valid_primary = isinstance(json.load(current), dict)
+            except (UnicodeError, ValueError):
+                valid_primary = False
+            if valid_primary:
+                shutil.copy2(dest_path, backup_path + ".tmp")
+                os.replace(backup_path + ".tmp", backup_path)
         os.replace(tmp_path, dest_path)
-    except Exception:
-        if os.path.exists(backup_path):
-            shutil.copy2(backup_path, dest_path)
-        if os.path.exists(tmp_path):
-            os.remove(tmp_path)
-        raise
+    finally:
+        for path in (tmp_path, backup_path + ".tmp"):
+            if os.path.exists(path):
+                os.remove(path)
 
 
 def save_history(history: list):
@@ -383,8 +413,18 @@ def save_history(history: list):
     # 2026-07-20 감사 P0: dev-mode 사이클이 prod history.json 에 phantom 매도 기록 →
     # mode별 경로 분리(rec 패턴 engine.py:325 정합). prod 매매이력 오염 차단(win_rate 왜곡 근원).
     dest = HISTORY_PATH if VERITY_MODE == "prod" else HISTORY_PATH.replace(".json", ".dev.json")
-    with open(dest, "w", encoding="utf-8") as f:
-        json.dump(clean, f, ensure_ascii=False, indent=2, allow_nan=False)
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile("w", dir=os.path.dirname(dest) or ".",
+                                         encoding="utf-8", delete=False) as f:
+            tmp = f.name
+            json.dump(clean, f, ensure_ascii=False, indent=2, allow_nan=False)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, dest)
+    finally:
+        if tmp and os.path.exists(tmp):
+            os.unlink(tmp)
 
 
 def _get_profile(profile: Optional[dict] = None) -> dict:
@@ -972,11 +1012,27 @@ def _effective_max_per_stock(profile_abs: float, vams: dict) -> tuple:
     return float(profile_abs), "max_per_stock_abs"
 
 
+def _commission_krw(gross_krw: float) -> int:
+    """편도 수수료를 원 단위로 절사하되 이진 부동소수점 경계 오차를 피한다."""
+    return int(Decimal(str(gross_krw)) * Decimal(str(VAMS_COMMISSION_RATE)))
+
+
+def _still_tradable(portfolio, asset, record):
+    if record is None:
+        return True  # The low-level accounting helpers also serve explicit legacy simulations.
+    ticker = asset["ticker"]
+    _, allowed, reason = assess_quote(ticker, asset.get("currency") or "KRW", record, now_kst())
+    if not allowed:
+        portfolio["vams"].setdefault("quote_status", {})[ticker] = reason
+    return allowed
+
+
 def execute_buy(
     portfolio: dict,
     stock: dict,
     history: list,
     profile: Optional[dict] = None,
+    *, price_evidence: Optional[dict] = None,
 ) -> Optional[dict]:
     """프로필 기반 가상 매수 (USD 종목은 원화 환산 후 동일 로직). 슬리피지 반영.
     V6: Half-Kelly 스케일링 적용."""
@@ -1030,7 +1086,7 @@ def execute_buy(
         return None
 
     total_cost = quantity * price
-    commission = int(total_cost * VAMS_COMMISSION_RATE)
+    commission = _commission_krw(total_cost)
     actual_cost = total_cost + commission
 
     if actual_cost > cash:
@@ -1126,19 +1182,21 @@ def execute_buy(
         else:
             inferred_mode = "moderate"
 
+    # An observed market mark excludes the simulation's execution slippage.
+    entry_mark = base_price if price_evidence is not None else price
     holding = {
         "ticker": stock["ticker"],
-        "ticker_yf": stock.get("ticker_yf", f"{stock['ticker']}.KS"),
+        "ticker_yf": price_evidence["symbol"] if price_evidence is not None else stock.get("ticker_yf", f"{stock['ticker']}.KS"),
         "name": stock["name"],
         "currency": stock.get("currency", "KRW"),
         "asset_class": asset_class,
         "buy_price": price,
         "buy_price_original": stock["price"],
-        "current_price": price,
-        "highest_price": price,
+        "current_price": entry_mark,
+        "highest_price": entry_mark,
         "quantity": quantity,
         "total_cost": actual_cost,
-        "return_pct": 0.0,
+        "return_pct": round((entry_mark / price - 1) * 100, 2),
         "buy_date": now_kst().strftime("%Y-%m-%d"),
         "buy_reason": _buy_reason_with_basis(stock),
         # 🚨 2026-08-23 신설 — 체결 근거 자기신고. 되돌리지 말 것.
@@ -1200,9 +1258,6 @@ def execute_buy(
         }},
     }
 
-    portfolio["vams"]["cash"] -= actual_cost
-    portfolio["vams"]["holdings"].append(holding)
-
     # Capital 3-Tier hard cap (CAPITAL_3TIER_HARD_CAP_ENABLED=true 시 활성, Perplexity Q3).
     # tier 별 자본 초과 매수 차단. False (default) = soft (mode_tag 추적만, sub-PnL 누적).
     try:
@@ -1223,6 +1278,18 @@ def execute_buy(
     except (ImportError, KeyError):
         pass  # config 미설정 또는 vams 구조 옛 — silent
 
+    # Sizing may read the historical ledger. Re-check at the cash mutation boundary.
+    if not _still_tradable(portfolio, stock, price_evidence):
+        return None
+    holding["position_id"] = uuid4().hex
+    holding["entry_quantity"] = quantity
+    entry_clock = now_kst()
+    if is_us:
+        entry_clock = entry_clock.astimezone(ZoneInfo("America/New_York"))
+    holding["entry_market_date"] = entry_clock.date().isoformat()
+    portfolio["vams"]["cash"] -= actual_cost
+    portfolio["vams"]["holdings"].append(holding)
+
     # FOMO Score 산출 정합 (api/quant/fomo_score.py):
     # rule_id 설정되어 있으면 auto (rule-based), 없으면 manual (사용자 override). VAMS engine 호출 =
     # 모두 auto (verdict 기반). 외부 호출 (수동 매매 endpoint) = rule_id 미설정 → manual 분리.
@@ -1238,6 +1305,8 @@ def execute_buy(
         "slippage_bps": round(slippage_bps, 2),
         "quantity": quantity,
         "total": actual_cost,
+        "commission_krw": commission,
+        "position_id": holding["position_id"],
         "reason": holding["buy_reason"],
         "decision_basis": holding.get("decision_basis"),
         "rule_id": f"verdict_{stock.get('recommendation', 'BUY')}",  # FOMO 정합
@@ -1323,8 +1392,13 @@ def _append_exit_log(record: dict) -> None:
 
 
 def execute_sell(portfolio: dict, holding: dict, reason: str, history: list,
-                  profile: Optional[dict] = None, adv: float = 0) -> dict:
-    """가상 매도 실행 (슬리피지 반영)"""
+                  profile: Optional[dict] = None, adv: float = 0, *,
+                  automatic_stop: bool = False, exit_records: Optional[list] = None,
+                  price_evidence: Optional[dict] = None) -> Optional[dict]:
+    """가상 매도 실행 (슬리피지 반영)."""
+    matches = [h for h in portfolio["vams"]["holdings"] if h.get("ticker") == holding["ticker"]]
+    if len(matches) != 1 or matches[0] != holding:
+        raise RuntimeError("VAMS stale holding — 전량 청산 전 보유 상태 불일치")
     p = _get_profile(profile)
     base_price = holding["current_price"]
     quantity = holding["quantity"]
@@ -1335,11 +1409,13 @@ def execute_sell(portfolio: dict, holding: dict, reason: str, history: list,
     price = base_price * (1 - slippage_bps / 10000)
 
     total_revenue = quantity * price
-    commission = int(total_revenue * VAMS_COMMISSION_RATE)
+    commission = _commission_krw(total_revenue)
     actual_revenue = total_revenue - commission
 
     pnl = actual_revenue - holding["total_cost"]
 
+    if not _still_tradable(portfolio, holding, price_evidence):
+        return None
     portfolio["vams"]["cash"] += actual_revenue
     portfolio["vams"]["holdings"] = [
         h for h in portfolio["vams"]["holdings"]
@@ -1355,7 +1431,11 @@ def execute_sell(portfolio: dict, holding: dict, reason: str, history: list,
 
     # FOMO Score 정합 — reason 기반 rule_id 추정.
     # auto: "verdict_to_AVOID" / "stop_loss" / "exit_target_*" 등. manual: "manual" / "user_override"
-    _rule_id_inferred = (
+    _automatic_stop = next((rule for prefix, rule in (
+        ("고정 손절 (", "fixed_stop"), ("기간 손절 (", "time_stop"),
+        ("트레일링 스톱 (", "trailing_stop"),
+    ) if automatic_stop and (reason or "").startswith(prefix)), None)
+    _rule_id_inferred = _automatic_stop or (
         reason if reason and any(k in (reason or "").lower() for k in
                                  ["verdict", "stop", "exit", "trail", "atr", "circuit"])
         else None  # manual = rule_id None
@@ -1372,21 +1452,24 @@ def execute_sell(portfolio: dict, holding: dict, reason: str, history: list,
         "slippage_bps": round(slippage_bps, 2),
         "quantity": quantity,
         "total": actual_revenue,
+        "commission_krw": commission,
         "pnl": pnl,
         "reason": reason,
+        "position_id": holding.get("position_id"),
         "rule_id": _rule_id_inferred,  # FOMO Score 정합 (None = manual)
         "mode_tag": holding.get("mode_tag", "moderate"),  # Capital 3-Tier
     })
 
     # Step A: exit_reason 영속 로그 (actual_stop_hit_rate 산출용). stop_loss trigger 식별.
-    _is_stop = bool(_rule_id_inferred and any(
-        k in (_rule_id_inferred or "").lower() for k in ["stop", "atr", "circuit"]))
+    _is_stop = bool(_automatic_stop or (_rule_id_inferred and any(
+        k in (_rule_id_inferred or "").lower() for k in ["stop", "atr", "circuit"])))
     _total_cost = holding.get("total_cost") or 0
-    _append_exit_log({
+    exit_record = {
         "ts": now_kst().isoformat(timespec="seconds"),
         "date": now_kst().strftime("%Y-%m-%d"),
         "ticker": holding["ticker"],
         "name": holding["name"],
+        "position_id": holding.get("position_id"),
         "exit_type": "full",
         "reason": reason,
         "rule_id": _rule_id_inferred,
@@ -1396,7 +1479,11 @@ def execute_sell(portfolio: dict, holding: dict, reason: str, history: list,
         "stop_loss_method": holding.get("stop_loss_method"),
         "stop_loss_pct_individual": holding.get("stop_loss_pct_individual"),
         "mode_tag": holding.get("mode_tag", "moderate"),
-    })
+    }
+    if exit_records is None:
+        _append_exit_log(exit_record)
+    else:
+        exit_records.append(exit_record)
 
     print(f"[VAMS] 매도: {holding['name']} {quantity}주 @ {price:,.0f}원 (슬리피지 {slippage_bps:.1f}bp, 손익: {pnl:+,}원) | 사유: {reason}")
     return {"ticker": holding["ticker"], "name": holding["name"], "pnl": pnl, "slippage_bps": round(slippage_bps, 2), "reason": reason}
@@ -1413,18 +1500,33 @@ def execute_partial_sell(
     target: dict,
     history: list,
     profile: Optional[dict] = None,
+    *, price_evidence: Optional[dict] = None,
 ) -> dict:
     """부분 청산 — holding 은 portfolio 에 유지 (남은 수량). exit_history 에 row append.
 
     Returns: {target_id, sold_qty, sold_price, r_multiple, partial_pnl}
     """
+    already_executed = any(
+        row.get("target_id") == target_id and row.get("status") == "executed"
+        for row in holding.get("exit_history", [])
+    )
+    if not already_executed and history:
+        open_targets = reconstruct(history)["open_partial_targets"]
+        already_executed = target_id in open_targets.get(str(holding["ticker"]), ())
+    if already_executed:
+        return {"target_id": target_id, "sold_qty": 0, "status": "already_executed"}
+
     p = _get_profile(profile)
     base_price = holding["current_price"]
     total_quantity = holding["quantity"]
     exit_pct = target.get("exit_pct", 0)
 
     # 청산 수량 계산 (정수 round down)
+    # Preserve the running strategy: each target uses the then-remaining
+    # quantity. entry_quantity records the opening denominator for later analysis.
     shares_to_sell = int(total_quantity * exit_pct / 100)
+    if shares_to_sell > 0 and shares_to_sell >= total_quantity:
+        return {"target_id": target_id, "sold_qty": 0, "status": "invalid_partial_quantity"}
     if shares_to_sell <= 0:
         # 너무 작아서 청산 불가 — 감사 기록만 남긴다.
         # 🚨 2026-08-06 — 이 기록은 **차단이 아니다**. "지금 수량이 안 나눠진다"는 일시적
@@ -1454,13 +1556,16 @@ def execute_partial_sell(
     slippage_bps = _estimate_slippage(order_value, effective_adv, p)
     sold_price = base_price * (1 - slippage_bps / 10000)
     total_revenue = shares_to_sell * sold_price
-    commission = int(total_revenue * VAMS_COMMISSION_RATE)
+    commission = _commission_krw(total_revenue)
     actual_revenue = total_revenue - commission
 
     # 부분 손익 = 매도분 revenue - 매도분 cost (per-share)
     cost_per_share = holding["total_cost"] / total_quantity if total_quantity > 0 else 0
     partial_cost = cost_per_share * shares_to_sell
     partial_pnl = actual_revenue - partial_cost
+
+    if not _still_tradable(portfolio, holding, price_evidence):
+        return {"target_id": target_id, "sold_qty": 0, "status": "quote_expired"}
 
     # holding 갱신 — 잔여 수량으로 차감
     holding["quantity"] = total_quantity - shares_to_sell
@@ -1499,17 +1604,20 @@ def execute_partial_sell(
 
     history.append({
         "type": "PARTIAL_SELL",
+        "position_id": holding.get("position_id"),
         "target_id": target_id,
         "date": now_kst().strftime("%Y-%m-%d %H:%M"),
         "timestamp": now_kst().isoformat(timespec="seconds"),
         "ticker": holding["ticker"],
         "name": holding["name"],
+        "asset_class": holding.get("asset_class") or classify_asset(holding),
         "price": base_price,
         "effective_price": round(sold_price, 2),
         "slippage_bps": round(slippage_bps, 2),
         "quantity": shares_to_sell,
         "remaining_quantity": holding["quantity"],
         "total": actual_revenue,
+        "commission_krw": commission,
         "partial_pnl": round(partial_pnl, 2),
         "r_multiple": r_multiple,
         "reason": target.get("reason", f"{target_id} reached"),
@@ -1537,6 +1645,7 @@ def check_partial_exit(
     holding: dict,
     history: list,
     profile: Optional[dict] = None,
+    *, price_evidence: Optional[dict] = None,
 ) -> list[dict]:
     """holding 의 exit_targets 평가. 도달한 미실행 target 부분 청산.
 
@@ -1634,29 +1743,56 @@ def check_partial_exit(
             )
             if target_id == "target_2" or _all_tranches_zero:
                 holding["trailing_active"] = True
-            r = execute_partial_sell(portfolio, holding, target_id, target, history, profile)
+            r = execute_partial_sell(portfolio, holding, target_id, target, history, profile,
+                                     price_evidence=price_evidence)
             results.append(r)
 
     return results
 
 
+def _equity_quote(portfolio, asset, price_map):
+    """Bind one session print to its asset; preserve the previously verified observation."""
+    now = now_kst()
+    ticker = str(asset.get("ticker") or "")
+    currency = asset.get("currency") or "KRW"
+    if currency == "KRW":
+        ticker = ticker.zfill(6)
+    quote = price_map.get(ticker)
+    mark, trade, reason = assess_quote(ticker, currency, quote, now)
+    if mark:
+        previous = asset.get("mark_evidence")
+        previous = previous if isinstance(previous, dict) else {}
+        previous_time = aware_time(previous.get("observed_at"))
+        observed = aware_time(quote["observed_at"])
+        if previous_time and (observed < previous_time or
+                (observed == previous_time and previous.get("price") != quote["price"])):
+            mark, trade, reason = False, False, "older_or_conflicting_quote"
+    fx = valuation_fx(portfolio, now) if currency == "USD" and mark else 1.0
+    if mark and (not fx or not positive(quote["price"] * fx)):
+        mark, trade, reason = False, False, "missing_verified_fx"
+    portfolio["vams"].setdefault("quote_status", {})[ticker] = reason
+    if not mark:
+        return None, False
+    record = {key: quote[key] for key in ("symbol", "source", "currency", "price", "observed_at")}
+    if currency == "USD":
+        fx_row = portfolio["macro"]["usd_krw"]
+        record.update(fx_rate=fx, fx_source=fx_row["source"], fx_as_of=fx_row["source_as_of"])
+    return record, trade
+
+
 def update_holdings_price(portfolio: dict, price_map: dict):
-    """보유 종목 현재가 업데이트 (KR: 6자리 코드, US: 티커 그대로)"""
-    fx_rate = _get_fx_rate(portfolio)
+    """Preserve the last mark on missing data. A valid close may mark without allowing a fill."""
+    portfolio["vams"]["quote_status"] = {}
     for holding in portfolio["vams"]["holdings"]:
-        is_us = holding.get("currency") == "USD"
-        tk = str(holding["ticker"])
-        if not is_us:
-            tk = tk.zfill(6)
-        if tk in price_map:
-            raw_price = price_map[tk]
-            new_price = raw_price * fx_rate if is_us else raw_price
-            holding["current_price"] = new_price
-            if new_price > holding.get("highest_price", 0):
-                holding["highest_price"] = new_price
-            holding["return_pct"] = round(
-                ((new_price - holding["buy_price"]) / holding["buy_price"]) * 100, 2
-            )
+        record, _ = _equity_quote(portfolio, holding, price_map)
+        if record is None:
+            continue
+        new_price = record["price"] * record.get("fx_rate", 1.0)
+        holding["mark_evidence"] = record
+        holding["current_price"] = new_price
+        holding["highest_price"] = max(holding.get("highest_price") or 0, new_price)
+        if positive(holding.get("buy_price")):
+            holding["return_pct"] = round((new_price / holding["buy_price"] - 1) * 100, 2)
 
 
 def recalculate_total(portfolio: dict):
@@ -1693,7 +1829,8 @@ def compute_adjusted_return(portfolio: dict, history: list) -> dict:
       - VAMS 본체는 이미 수수료(VAMS_COMMISSION_RATE)·시장충격 슬리피지(Almgren-Chriss)를 반영.
         따라서 중복 차감하지 않고, 누락된 3항목만 추가로 차감한다.
       - **세율은 종목 타입별 분기** (KR 일반주 / KR ETF / US 주식·ETF)
-      - 실현 매도: history.SELL 각 엔트리의 asset_class로 세율 선택 (누락 시 'KR_STOCK' 기본)
+      - 실현 매도: 재생으로 확인된 SELL/PARTIAL_SELL에 포함된 자산 분류로 세율 선택.
+        분류가 남아 있지 않은 행은 자산별 보정 대상에서 분리한다.
       - 미실현 보유: holdings 각 종목의 asset_class로 세율 선택 (매도 가정)
       - 매수 시 거래세는 0 — 집계 자체에 BUY를 포함하지 않음
       - 배당: portfolio.vams.dividend_received 필드가 있을 때만 과세. 배당 수집기 미구현 시 0.
@@ -1709,16 +1846,45 @@ def compute_adjusted_return(portfolio: dict, history: list) -> dict:
     sell_tax_realized = 0.0
     spread_realized = 0.0
     sell_tax_by_class: dict = {}
-    for h in history:
-        if h.get("type") != "SELL":
-            continue
+    realized_us_pnl = 0.0
+    us_fx_cost_realized = 0.0
+    realized_kr_pnl = 0.0
+    unclassified_sales = 0
+    _US_CLASSES = ("US_STOCK", "US_ETF")
+    reset_at = (vams.get("reset_meta") or {}).get("reset_at")
+    account_history = history
+    if reset_at:
+        def event_clock(stamp):
+            clock = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+            return clock if clock.tzinfo is not None else clock.replace(tzinfo=now_kst().tzinfo)
+        reset_clock = event_clock(reset_at)
+        account_history = []
+        for row in history:
+            try:
+                if event_clock(row.get("timestamp") or row.get("date")) >= reset_clock:
+                    account_history.append(row)
+            except (ValueError, TypeError):
+                continue  # unknown timestamp cannot prove a post-reset fill
+    ledger = reconstruct(account_history)
+    for h in ledger["sale_events"]:
         total = float(h.get("total", 0) or 0)
-        ac = h.get("asset_class") or "KR_STOCK"
-        tax_rate = _SELL_TAX_BY_CLASS.get(ac, VAMS_SELL_TAX_KR_STOCK)
+        spread_realized += total * spread_rate
+        ac = h.get("asset_class")
+        if ac not in _SELL_TAX_BY_CLASS:
+            unclassified_sales += 1
+            continue
+        tax_rate = _SELL_TAX_BY_CLASS[ac]
         tax = total * tax_rate
         sell_tax_realized += tax
-        spread_realized += total * spread_rate
         sell_tax_by_class[ac] = sell_tax_by_class.get(ac, 0.0) + tax
+        pnl = h.get("partial_pnl") if h["type"] == "PARTIAL_SELL" else h.get("pnl")
+        if pnl is None:
+            pnl = h.get("pnl")
+        if ac in _US_CLASSES:
+            realized_us_pnl += float(pnl or 0)
+            us_fx_cost_realized += total * VAMS_US_FX_COST_RATE
+        else:
+            realized_kr_pnl += float(pnl or 0)
 
     # 미실현 보유: 매도 가정 → 종목 타입별 거래세 + 스프레드
     sell_tax_unrealized = 0.0
@@ -1761,20 +1927,6 @@ def compute_adjusted_return(portfolio: dict, history: list) -> dict:
     # US 양도세 — realized (SELL + PARTIAL_SELL) + unrealized (holdings) 손익통산.
     # 250만 공제 = realized 우선 적용, 잔여만 unrealized 에 적용. KR 양도세는 0% (비과세) 가정.
     # US 환전 비용 (δ_FX) 도 함께 차감 (매도 시 1회).
-    _US_CLASSES = ("US_STOCK", "US_ETF")
-    realized_us_pnl = 0.0
-    us_fx_cost_realized = 0.0
-    for h in history:
-        if h.get("type") not in ("SELL", "PARTIAL_SELL"):
-            continue
-        if h.get("asset_class") not in _US_CLASSES:
-            continue
-        pnl = h.get("pnl")
-        if pnl is None:
-            pnl = h.get("partial_pnl")
-        realized_us_pnl += float(pnl or 0)
-        us_fx_cost_realized += float(h.get("total", 0) or 0) * VAMS_US_FX_COST_RATE
-
     unrealized_us_pnl = 0.0
     us_fx_cost_unrealized = 0.0
     for h in holdings:
@@ -1800,18 +1952,6 @@ def compute_adjusted_return(portfolio: dict, history: list) -> dict:
     #   1. VAMS_KR_MAJORITY_SHAREHOLDER=True → 대주주 세율 (20%/25%/30%, 보유기간 미수집 시 누진만 적용)
     #   2. VAMS_KR_GEUMTU_RESTORED=True → 금투세 재시행 fallback (5000만 공제 / 22%·27.5% 누진)
     # 두 toggle 동시 활성 시 = 대주주 우선 (현 정책 우선순위, 금투세 시행 시 통합 재정의 큐)
-    _KR_CLASSES = ("KR_STOCK", "KR_ETF")
-    realized_kr_pnl = 0.0
-    for h in history:
-        if h.get("type") not in ("SELL", "PARTIAL_SELL"):
-            continue
-        if h.get("asset_class") not in _KR_CLASSES:
-            continue
-        pnl_h = h.get("pnl")
-        if pnl_h is None:
-            pnl_h = h.get("partial_pnl")
-        realized_kr_pnl += float(pnl_h or 0)
-
     kr_capital_gains_tax = 0.0
     kr_tax_mode = "none"  # 표기용: "none" / "majority" / "geumtu"
     if VAMS_KR_MAJORITY_SHAREHOLDER and realized_kr_pnl > 0:
@@ -1885,6 +2025,14 @@ def compute_adjusted_return(portfolio: dict, history: list) -> dict:
             "us_capital_gains_unrealized_pnl_krw": round(unrealized_us_pnl, 2),
             "us_fx_cost_rate_pct": round(VAMS_US_FX_COST_RATE * 100, 4),
             "kr_capital_gains_realized_pnl_krw": round(realized_kr_pnl, 2),
+            "cost_window_start": reset_at,
+            "outside_or_undated_cost_window_rows": len(history) - len(account_history),
+            "unreconciled_full_sales": len(ledger["invalid_full_sales"]),
+            "unreconciled_prior_positions": len(ledger["unresolved_prior_positions"]),
+            "verified_realized_sales": len(ledger["sale_events"]),
+            "unclassified_realized_sales": unclassified_sales,
+            "excluded_full_sales": len(ledger["phantoms"]),
+            "excluded_partial_sales": len(ledger["invalid_partials"]),
             "kr_tax_mode": kr_tax_mode,
             "isa_active": is_isa,
             "isa_deduction_krw": VAMS_ISA_DEDUCTION_KRW if is_isa else None,
@@ -1915,6 +2063,7 @@ def run_vams_cycle(
     analyzed_stocks: List[dict],
     price_map: dict,
     profile: Optional[dict] = None,
+    *, decision_at: Optional[datetime] = None,
 ) -> Tuple[dict, List[dict]]:
     """
     VAMS 프로필 기반 사이클.
@@ -1925,10 +2074,16 @@ def run_vams_cycle(
     """
     p = _get_profile(profile)
     history = load_history()
+    original_history_length = len(history)
+    exit_records = []
     alerts = []
 
     # cross-run stale snapshot 은 이후 매도·현금 이동 전에 차단해야 한다.
     _assert_exit_state_matches_ledger(portfolio, history)
+    # A failed save or watchdog signal must not expose uncommitted in-memory
+    # cash/holdings to main's graceful-save reference.
+    source_portfolio = portfolio
+    portfolio = {**portfolio, "vams": deepcopy(portfolio["vams"])}
 
     # 0. β FX 헷지 pending 진입 1회 소비 (cash→reserve, holdings 외 = auto-sell 제외)
     _consume_pending_fx_hedge(portfolio)
@@ -1955,6 +2110,19 @@ def run_vams_cycle(
     except Exception as _e:  # noqa: BLE001 — 백필 실패가 사이클을 죽이지 않는다
         print(f"[meta_backfill] skipped: {type(_e).__name__}: {_e}")
 
+    # Rights use the starting shares, before a same-day sale or purchase.
+    cycle_clock = now_kst()
+    cycle_date = cycle_clock.date().isoformat()
+    us_cycle_date = cycle_clock.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+    entitled = {}
+    for held in portfolio["vams"]["holdings"]:
+        entry_day = held.get("entry_market_date") or held.get("buy_date")
+        market_day = us_cycle_date if held.get("currency") == "USD" else cycle_date
+        if held.get("ticker") and isinstance(entry_day, str) and entry_day < market_day:
+            entitled[held["ticker"]] = dict(held)
+    credited = {(row.get("ticker"), row.get("ex_date")) for row in history
+                if row.get("type") == "DIVIDEND"}
+
     # 1. 가격 업데이트
     update_holdings_price(portfolio, price_map)
 
@@ -1974,9 +2142,16 @@ def run_vams_cycle(
 
     # 2. 손절/익절 체크
     for holding in list(portfolio["vams"]["holdings"]):
+        record, tradable = _equity_quote(portfolio, holding, price_map)
+        if not tradable:
+            continue
         should_sell, reason = check_stop_loss(holding, p)
         if should_sell:
-            sell_result = execute_sell(portfolio, holding, reason, history, profile=p)
+            sell_result = execute_sell(portfolio, holding, reason, history, profile=p,
+                                       automatic_stop=True, exit_records=exit_records, price_evidence=record)
+            if sell_result is None:
+                continue
+            history[-1]["price_evidence"] = record
             alerts.append({
                 "type": "STOP_LOSS",
                 "level": "CRITICAL",
@@ -1985,7 +2160,13 @@ def run_vams_cycle(
 
     # 2.5. Phase 1.2 — R-multiple 부분 익절 (살아남은 holding 만)
     for holding in portfolio["vams"]["holdings"]:
-        partial_results = check_partial_exit(portfolio, holding, history, profile=p)
+        record, tradable = _equity_quote(portfolio, holding, price_map)
+        if not tradable:
+            continue
+        previous_count = len(history)
+        partial_results = check_partial_exit(portfolio, holding, history, profile=p, price_evidence=record)
+        for sale in history[previous_count:]:
+            sale["price_evidence"] = record
         for pr in partial_results:
             if pr.get("sold_qty", 0) > 0:
                 alerts.append({
@@ -2020,10 +2201,11 @@ def run_vams_cycle(
     buy_candidates = [
         s for s in analyzed_stocks
         if s.get("recommendation") in allowed_recs
+        and not s.get("_carried")
         and _gate_pass(s)
         and len(s.get("detected_risk_keywords") or []) <= max_risk_kw
         and s.get("ticker") not in held_tickers
-        and s.get("price", 0) > 0
+        and positive(s.get("price"))
     ]
 
     # 🚨 정렬 = brain_score (safety 내림차순 폐지 — 측정: safety 상위 구간 승자보존
@@ -2046,6 +2228,14 @@ def run_vams_cycle(
         if bought >= max_buy:
             break
 
+        record, tradable = _equity_quote(portfolio, stock, price_map)
+        if not tradable:
+            continue
+        # A recently observed print may still precede this batch's investment decision.
+        if (not isinstance(decision_at, datetime) or decision_at.utcoffset() is None
+                or aware_time(record["observed_at"]) < decision_at):
+            portfolio["vams"]["quote_status"][str(stock["ticker"])] = "no_post_decision_quote"
+            continue
         exposure = _check_portfolio_exposure(portfolio, stock)
         if exposure.get("blocked"):
             alerts.append({
@@ -2055,8 +2245,11 @@ def run_vams_cycle(
             })
             continue
 
-        result = execute_buy(portfolio, stock, history, p)
+        result = execute_buy(portfolio, {**stock, "price": record["price"]}, history, p,
+                             price_evidence=record)
         if result:
+            result["mark_evidence"] = record
+            history[-1]["price_evidence"] = {**record, "decision_at": decision_at.isoformat()}
             bought += 1
             alerts.append({
                 "type": "NEW_BUY",
@@ -2069,7 +2262,7 @@ def run_vams_cycle(
     try:
         from api.collectors.dividend_kr import get_ex_dates_today
         kr_tickers = [
-            h["ticker"] for h in portfolio["vams"]["holdings"]
+            h["ticker"] for h in entitled.values()
             if h.get("currency", "KRW") == "KRW" and h.get("ticker")
         ]
         due_today = get_ex_dates_today(kr_tickers)
@@ -2077,15 +2270,22 @@ def run_vams_cycle(
             vams_dict = portfolio.setdefault("vams", {})
             for div in due_today:
                 tk = div.get("ticker")
-                amount_per_share = float(div.get("announced_amount_per_share") or 0)
-                if amount_per_share <= 0:
+                key = (tk, div.get("ex_date"))
+                if (key in credited or key[1] != cycle_date or div.get("ex_date_estimated")
+                        or div.get("is_confirmed") is not True):
                     continue
-                hold = next((h for h in portfolio["vams"]["holdings"] if h.get("ticker") == tk), None)
+                amount = div.get("confirmed_amount_per_share")
+                amount_per_share = float(amount if amount is not None else
+                                         div.get("announced_amount_per_share") or 0)
+                if not math.isfinite(amount_per_share) or amount_per_share <= 0:
+                    continue
+                hold = entitled.get(tk)
                 if not hold:
                     continue
                 total_amount = amount_per_share * float(hold.get("quantity", 0) or 0)
-                if total_amount <= 0:
+                if not math.isfinite(total_amount) or total_amount <= 0:
                     continue
+                credited.add(key)
                 vams_dict["dividend_received"] = float(vams_dict.get("dividend_received", 0) or 0) + total_amount
                 vams_dict["cash"] = float(vams_dict.get("cash", 0) or 0) + total_amount  # 배당 수령 = 현금 증가
                 history.append({
@@ -2115,11 +2315,11 @@ def run_vams_cycle(
     try:
         from api.collectors.dividend_us import get_ex_dates_today as get_ex_us
         us_tickers = [
-            h["ticker"] for h in portfolio["vams"]["holdings"]
+            h["ticker"] for h in entitled.values()
             if (h.get("asset_class") in ("US_STOCK", "US_ETF") or h.get("currency", "").upper() == "USD")
             and h.get("ticker")
         ]
-        due_today_us = get_ex_us(us_tickers)
+        due_today_us = get_ex_us(us_tickers, us_cycle_date)
         if due_today_us:
             vams_dict = portfolio.setdefault("vams", {})
             macro = portfolio.get("macro") or {}
@@ -2130,17 +2330,22 @@ def run_vams_cycle(
             )
             for div in due_today_us:
                 tk = div.get("ticker")
-                amount_per_share_usd = float(div.get("amount_per_share_usd") or 0)
-                if amount_per_share_usd <= 0:
+                key = (tk, div.get("ex_date"))
+                if (key in credited or key[1] != us_cycle_date or div.get("ex_date_estimated")
+                        or div.get("is_confirmed") is not True):
                     continue
-                hold = next((h for h in portfolio["vams"]["holdings"] if h.get("ticker") == tk), None)
+                amount_per_share_usd = float(div.get("amount_per_share_usd") or 0)
+                if not math.isfinite(amount_per_share_usd) or amount_per_share_usd <= 0:
+                    continue
+                hold = entitled.get(tk)
                 if not hold:
                     continue
                 qty = float(hold.get("quantity", 0) or 0)
                 total_usd = amount_per_share_usd * qty
                 total_krw = total_usd * float(fx_rate)
-                if total_krw <= 0:
+                if not math.isfinite(total_krw) or total_krw <= 0:
                     continue
+                credited.add(key)
                 vams_dict["dividend_received_us"] = float(vams_dict.get("dividend_received_us", 0) or 0) + total_krw
                 vams_dict["cash"] = float(vams_dict.get("cash", 0) or 0) + total_krw  # 배당 = 현금 증가
                 history.append({
@@ -2185,6 +2390,14 @@ def run_vams_cycle(
     # 프로필 이름 기록
     portfolio["vams"]["active_profile"] = VAMS_ACTIVE_PROFILE
 
-    save_history(history)
+    if len(history) > original_history_length:
+        batch_id = uuid4().hex
+        for row in history[original_history_length:]:
+            row["vams_batch_id"] = batch_id
+        save_history(history)
+        portfolio["vams"]["ledger_batch_id"] = batch_id
+        for record in exit_records:
+            _append_exit_log({**record, "vams_batch_id": batch_id})
     print(f"[VAMS] 사이클 완료 — 프로필: {p['label']} | 매도: {sum(1 for a in alerts if a['type'] == 'STOP_LOSS')}건 | 매수: {bought}건 | 후보: {len(buy_candidates)}종목")
-    return portfolio, alerts
+    source_portfolio["vams"] = portfolio["vams"]
+    return source_portfolio, alerts
