@@ -76,6 +76,13 @@ export type Vams = {
     cash?: number
     holdings?: Holding[]
     total_return_pct?: number
+    adjusted_performance?: {
+        computed_at?: string
+        raw_return_pct?: number
+        adjusted_return_pct?: number
+        adjusted_total_asset?: number
+        deductions?: { total?: number }
+    }
     validation_report?: {
         _meta?: {
             evidence_status?: string

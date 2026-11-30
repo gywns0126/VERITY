@@ -52,3 +52,27 @@ def test_consumer_mode_blocks_without_opt_in(monkeypatch):
         with pytest.raises(RuntimeError):
             k._get_token()
         assert not mp.called
+
+
+@pytest.mark.parametrize("market", ["kr", "us"])
+@pytest.mark.parametrize("status,payload,accepted", [
+    (200, {"rt_cd": "0", "output": {"ODNO": "00123"}}, True),
+    (200, {"rt_cd": "0", "output": {"KRX_FWDG_ORD_ORGNO": "00123"}}, False),
+    (200, {"rt_cd": "0", "output": {"ODNO": "0000"}}, False),
+    (200, {"rt_cd": "1"}, False),
+    (307, {"rt_cd": "0", "output": {"ODNO": "00123"}}, False),
+    (200, [], False),
+])
+def test_order_post_no_redirect_and_receipt_requires_broker_number(monkeypatch, market, status, payload, accepted):
+    from server import kis_rest_client as k
+    monkeypatch.setattr(k, "_headers", lambda *args: {})
+    monkeypatch.setattr(k, "_account_parts_for", lambda broker: ("fixture", "fixture"))
+    post = m.Mock(return_value=m.Mock(status_code=status, json=lambda: payload))
+    monkeypatch.setattr(k.requests, "post", post)
+    if market == "kr":
+        result = k.place_kr_order("000001", "buy", 2, 100, "00")
+    else:
+        result = k.place_us_order("NASD", "TEST", "buy", 2, 100, "00")
+    assert result["success"] is accepted
+    assert result.get("order_id") == ("00123" if accepted else None)
+    assert post.call_count == 1 and post.call_args.kwargs["allow_redirects"] is False

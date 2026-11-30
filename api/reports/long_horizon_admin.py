@@ -239,36 +239,31 @@ def _render_chap2_system(pdf, period, analysis, portfolio):
         pdf.text_block("Brain 학습 추이 데이터 부족", color=pdf.GRAY)
 
     # 본인 vs 시스템 적중률 (Quarterly+ 핵심 KPI)
-    pdf.subsection_title("2-G. 본인 vs 시스템 적중률")
+    pdf.subsection_title("2-G. 행동 기록과 시스템 판단 일치")
     try:
         from api.metadata import user_actions
-        ua = user_actions.summarize(days=days)
-        total = ua.get("total_actions", 0)
-        if total > 0:
-            pdf.text_block(f"본인 액션 {total}건 / 시스템 일치 {ua['agreement_count']}건 "
-                          f"({ua['agreement_rate']}%)")
-            disagree_buy = ua.get("user_buy_system_avoid", 0)
-            disagree_sell = ua.get("user_sell_system_buy", 0)
-            if disagree_buy or disagree_sell:
-                pdf.text_block(f"불일치 — 본인 BUY/시스템 AVOID: {disagree_buy}건 · "
-                              f"본인 SELL/시스템 BUY: {disagree_sell}건")
-        else:
-            pdf.text_block("본인 액션 누적 데이터 부족 (검증 정책상 실거래 시 누적)", color=pdf.GRAY)
+        for line in user_actions.report_lines(user_actions.summarize(days=days)):
+            pdf.text_block(line)
     except Exception:
         pdf.text_block("user_actions 데이터 부족", color=pdf.GRAY)
 
-    # 백테스트 vs 실거래 갭
-    pdf.subsection_title("2-H. 백테스트-실거래 갭")
+    pdf.subsection_title("2-H. 신호·기록 결과 차이")
     try:
         from api.metadata import backtest_gap
         gap = backtest_gap.summarize_gap(days=days)
-        if gap.get("samples", 0) > 0:
-            pdf.text_block(f"표본 {gap['samples']}건 / 평균 진입 슬리피지 {gap.get('avg_entry_slippage_pct', '-')}% / "
-                          f"누적 갭 {gap.get('total_return_gap_pct_sum', 0):+.2f}%")
-        else:
-            pdf.text_block("백테스트-실거래 갭 데이터 부족 (실거래 또는 시뮬레이션 시 누적)", color=pdf.GRAY)
+        entry = gap["avg_entry_slippage_pct"]
+        entry_text = f"평균 {entry:+.2f}%" if entry is not None else "미측정"
+        pdf.text_block(f"신호가 대비 기록가격 차이 {entry_text} ({gap['samples']}건) · 모형·출처 미확인 포함")
+
+        broker_gap = gap["avg_broker_adverse_gap_pct"]
+        broker_text = f"평균 {broker_gap:+.2f}%" if broker_gap is not None else "미측정"
+        pdf.text_block(f"증권사 체결 응답과 신호가 차이 {broker_text} ({gap['broker_fill_samples']}건, +는 불리한 가격)")
+        returns = gap["avg_return_gap_pp"]
+        return_text = f"평균 {returns:+.2f}%p" if returns is not None else "미측정"
+        pdf.text_block(f"수익률 차이 {return_text} ({gap['return_samples']}건)")
     except Exception:
-        pdf.text_block("backtest_gap 데이터 부족", color=pdf.GRAY)
+        pdf.text_block("신호·기록 결과 자료 확인 불가", color=pdf.GRAY)
+    pdf.text_block("실제 체결 대조 미측정", color=pdf.GRAY)
 
 
 def _render_chap3_macro(pdf, period, analysis):

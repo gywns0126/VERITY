@@ -370,9 +370,12 @@ def _post(path: str, tr_id: str, body: dict, broker: str = "operator") -> dict:
             headers=_headers(tr_id, broker),
             json=body,
             timeout=8,
+            allow_redirects=False,
         )
-        r.raise_for_status()
-        return r.json()
+        if not 200 <= r.status_code < 300:
+            return {}
+        data = r.json()
+        return data if isinstance(data, dict) else {}
     except Exception as e:
         logger.warning("KIS REST POST 실패 %s: %s", path, e)
         return {}
@@ -870,6 +873,19 @@ def fetch_program_trade(market: str = "K") -> dict:
     return d
 
 
+def _order_receipt(data: dict) -> dict:
+    code = data.get("rt_cd")
+    output = data.get("output")
+    number = output.get("ODNO") if isinstance(output, dict) else None
+    if isinstance(number, str):
+        number = number.strip()
+    if code == "0" and isinstance(number, str) and number.isascii() and number.isdigit() and number.strip("0"):
+        return {"success": True, "order_id": number.strip(), "message": data.get("msg1") or "주문 접수", "raw": data}
+    if code == "1":
+        return {"success": False, "message": data.get("msg1") or "증권사 주문 거절", "raw": data}
+    return {"success": False, "message": "주문 결과 미확인", "raw": data}
+
+
 # ── 국내 주문 ──
 
 def place_kr_order(ticker: str, side: str, qty: int, price: int, order_type: str,
@@ -889,10 +905,7 @@ def place_kr_order(ticker: str, side: str, qty: int, price: int, order_type: str
         },
         broker,
     )
-    if data.get("rt_cd") != "0":
-        return {"success": False, "message": data.get("msg1", "주문 실패"), "raw": data}
-    output = data.get("output", {})
-    return {"success": True, "order_id": output.get("ODNO", ""), "message": data.get("msg1", "주문 접수"), "raw": data}
+    return _order_receipt(data)
 
 
 # ── 해외 주문 ──
@@ -915,10 +928,7 @@ def place_us_order(excd: str, ticker: str, side: str, qty: int, price: float, or
         },
         broker,
     )
-    if data.get("rt_cd") != "0":
-        return {"success": False, "message": data.get("msg1", "주문 실패"), "raw": data}
-    output = data.get("output", {})
-    return {"success": True, "order_id": output.get("ODNO", ""), "message": data.get("msg1", "주문 접수"), "raw": data}
+    return _order_receipt(data)
 
 
 # ── 잔고 조회 ──

@@ -337,7 +337,7 @@ function TicketForm({ ticker, name, presetPrice, livePrice, owner, broker, profi
                 try {
                     const read = async () => {
                         const r = await fetch(`${API_BASE}/api/order`, {
-                            method: "POST", signal: controller.signal,
+                            method: "POST", redirect: "error", signal: controller.signal,
                             headers: { ...headers, "Content-Type": "application/json" },
                             body: JSON.stringify({ ticker: entry.ticker, side: entry.side, order_type: entry.order_type,
                                 qty: entry.qty, price: entry.price, market: "kr" }),
@@ -354,7 +354,7 @@ function TicketForm({ ticker, name, presetPrice, livePrice, owner, broker, profi
                 finally { clearTimeout(timeout) }
                 const summary = `${entry.ticker} ${entry.side === "BUY" ? "매수" : "매도"} ${entry.qty}주${entry.price ? ` @ ${entry.price.toLocaleString()}` : " (시장가)"}`
                 try {
-                    appendOrderEntry(orderOwner, { ...entry, pendingUntil: undefined, status: outcome.status, msg: outcome.message })
+                    appendOrderEntry(orderOwner, { ...entry, pendingUntil: undefined, status: outcome.status, msg: outcome.message, brokerOrderId: outcome.brokerOrderId })
                 } catch {
                     if (getOrderOwner() === orderOwner) setMsg({ ok: false, text: `${summary} · 주문 결과 저장 실패. ${verifyOrder}` })
                     return
@@ -532,7 +532,7 @@ function TicketForm({ ticker, name, presetPrice, livePrice, owner, broker, profi
                     <Row c={c} k="주문 후 잔여" v={Math.round(cash - netCost).toLocaleString() + "원"} />
                 ) : null}
                 {avgAfter !== null && acct && acct.qty > 0 && acct.avgPrice !== null && acct.avgPrice > 0 ? (
-                    <Row c={c} k="체결 후 평단(실계좌)" v={`${Math.round(acct.avgPrice).toLocaleString()} → ${Math.round(avgAfter).toLocaleString()}`} />
+                    <Row c={c} k="전량 체결 시 예상 평단" v={`${Math.round(acct.avgPrice).toLocaleString()} → ${Math.round(avgAfter).toLocaleString()}`} />
                 ) : null}
             </div>
 

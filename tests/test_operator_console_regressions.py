@@ -60,9 +60,13 @@ def test_actual_portfolio_is_separate_from_collapsed_vams_group():
     group = simulation.group()
     assert not re.search(r'\bopen(?:\s|=|>)', group.split('>', 1)[0])
     assert "VAMS 모의 운용 · 실제 계좌와 별개" in group
-    for component in ('<AccountHud ', '<HoldingsTable ', '<Blotter ', '<PicksTable '):
+    for component in ('<AccountHud ', '<HoldingsTable ', '<PicksTable '):
         assert component in group
         assert src.count(component) == group.count(component)
+    assert '<Blotter ' not in group
+    assert src.count('<Blotter ') == 1
+    account = re.search(r'<summary>증권사 계좌·주문 기록</summary>(.*?)</details>', src, re.S)
+    assert account and '<BalanceCard ' in account[1] and '<Blotter ' in account[1]
     assert '<PersonalPortfolio />' not in group
     assert src.index('<PersonalPortfolio />') < simulation.start()
 

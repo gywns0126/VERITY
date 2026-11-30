@@ -135,8 +135,11 @@ function HomeContent({ owner, dark }: { owner: string; dark: boolean }) {
                         </PanelBoundary>
                         </div>
                         <details className="af-console-disclosure" style={{ background: c.card, borderRadius: 16, padding: 12 }}>
-                            <summary>실계좌 조회</summary>
-                            <div className="af-console-stack"><PanelBoundary name="실계좌"><BalanceCard /></PanelBoundary></div>
+                            <summary>증권사 계좌·주문 기록</summary>
+                            <div className="af-console-stack">
+                                <PanelBoundary name="실계좌"><BalanceCard /></PanelBoundary>
+                                <PanelBoundary name="증권사 주문 요청"><Blotter /></PanelBoundary>
+                            </div>
                         </details>
                         <details className="af-console-disclosure" data-console-simulation="v1" style={{ background: c.card, borderRadius: 16, padding: 12 }}>
                             <summary>VAMS 모의 운용 · 실제 계좌와 별개</summary>
@@ -144,7 +147,6 @@ function HomeContent({ owner, dark }: { owner: string; dark: boolean }) {
                                 <AccountHud vams={pf?.vams} status={pfStatus} updatedAt={pf?.updated_at} />
                                 <P0Line alerts={alertsStatus === "ok" ? alerts : []} holdTickers={holdT} />
                                 <PanelBoundary name="모의 보유"><HoldingsTable holdings={holdings} status={pfStatus} /></PanelBoundary>
-                                <PanelBoundary name="블로터"><Blotter /></PanelBoundary>
                                 <PanelBoundary name="산식 후보"><PicksTable recs={recs} status={pfStatus} /></PanelBoundary>
                             </div>
                         </details>

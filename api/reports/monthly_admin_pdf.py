@@ -1004,15 +1004,11 @@ def _render_chap8_postmortem_horizon(pdf: VerityPDF, analysis: Dict[str, Any]):
         pdf.text_block("market_horizon 데이터 부족", color=pdf.GRAY)
 
     # 8-3. 본인 vs 시스템
-    pdf.subsection_title("8-3. 본인 vs 시스템 적중률")
+    pdf.subsection_title("8-3. 행동 기록과 시스템 판단 일치")
     try:
         from api.metadata import user_actions
-        ua = user_actions.summarize(days=30)
-        if ua.get("total_actions", 0) > 0:
-            pdf.text_block(f"본인 액션 {ua['total_actions']}건 · 시스템 일치 "
-                          f"{ua['agreement_count']}건 ({ua['agreement_rate']}%)")
-        else:
-            pdf.text_block("본인 액션 누적 데이터 부족", color=pdf.GRAY)
+        for line in user_actions.report_lines(user_actions.summarize(days=30)):
+            pdf.text_block(line)
     except Exception:
         pdf.text_block("user_actions 데이터 부족", color=pdf.GRAY)
 

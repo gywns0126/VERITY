@@ -296,6 +296,24 @@ class OrderResult:
     filled_qty: int = 0
     filled_price: float = 0.0
     raw: Dict[str, Any] = field(default_factory=dict)
+    rt_cd: Optional[str] = None
+
+    @classmethod
+    def from_order_response(cls, response):
+        if not isinstance(response, dict):
+            return cls(success=False, message="KIS 주문 응답 형식 미확인")
+        code = response.get("rt_cd")
+        code = code if isinstance(code, str) and code.isascii() and code.isdigit() else None
+        output = response.get("output")
+        output = output if isinstance(output, dict) else {}
+        output = {key: value for key, value in output.items() if key != "rt_cd"}
+        number = output.get("ODNO")
+        if isinstance(number, str):
+            number = number.strip()
+        order_id = (number if isinstance(number, str) and number.isascii()
+                    and number.isdigit() and number.strip("0") else None)
+        return cls(success=bool(code == "0" and order_id), order_id=order_id, message=response.get("msg1", ""),
+                   raw=output, rt_cd=code)
 
 
 class KISBroker:
@@ -805,7 +823,17 @@ class KISBroker:
             raise
         resp.raise_for_status()
         self._cb_record_ok()
-        return resp.json()
+        payload = resp.json()
+        if path.endswith("/trading/inquire-balance"):
+            # KIS returns F/M in the response header before the last page.
+            marker = resp.headers.get("tr_cont", "").strip().upper()
+            if marker not in ("", "D", "E"):
+                raise RuntimeError("KIS 잔고 목록 전체 페이지 미확인")
+            if not marker and isinstance(payload, dict):
+                for key, value in payload.items():
+                    if str(key).lower() in ("ctx_area_nk100", "ctx_area_nk200") and str(value or "").strip():
+                        raise RuntimeError("KIS 잔고 목록의 마지막 페이지 미확인")
+        return payload
 
     def _post(self, path: str, tr_id: str, body: Dict[str, str]) -> Dict[str, Any]:
         self._cb_check_open()
@@ -814,11 +842,21 @@ class KISBroker:
         headers["tr_id"] = self._tr_id(tr_id)
         headers["custtype"] = "P"
         try:
-            resp = requests.post(url, headers=headers, json=body, timeout=10)
+            resp = requests.post(url, headers=headers, json=body, timeout=10, allow_redirects=False)
         except (requests.ConnectionError, requests.Timeout):
             self._cb_record_conn_fail()
             raise
-        resp.raise_for_status()
+        if not 200 <= resp.status_code < 300:
+            if 400 <= resp.status_code < 500:
+                try:
+                    rejection = resp.json()
+                except ValueError:
+                    rejection = None
+                if (isinstance(rejection, dict) and isinstance(rejection.get("rt_cd"), str)
+                        and rejection["rt_cd"].isascii() and rejection["rt_cd"].isdigit()
+                        and int(rejection["rt_cd"]) > 0):
+                    return rejection
+            raise RuntimeError(f"KIS 주문 응답 미확인 (HTTP {resp.status_code})")
         self._cb_record_ok()
         return resp.json()
 
@@ -891,13 +929,22 @@ class KISBroker:
     # 계좌
     # ──────────────────────────────────────────────
 
+    @staticmethod
+    def _holdings_from_response(data: Any) -> List[Dict[str, Any]]:
+        if not isinstance(data, dict) or data.get("rt_cd") != "0":
+            raise RuntimeError("KIS 잔고 응답 미확인")
+        rows = data.get("output1")
+        if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+            raise RuntimeError("KIS 잔고 목록 형식 미확인")
+        return rows
+
     def get_balance(self) -> Dict[str, Any]:
         """계좌 잔고 조회. 반환: {holdings: [...], summary: {...}}."""
         if not self.has_account:
             raise RuntimeError("KIS_ACCOUNT_NO 미설정 (8+2자리)")
         data = self._get(
             "/uapi/domestic-stock/v1/trading/inquire-balance",
-            "TTTC8434R",
+            "VTTC8434R" if self.is_paper else "TTTC8434R",
             {
                 "CANO": self.account_cano,
                 "ACNT_PRDT_CD": self.account_prdt,
@@ -912,9 +959,7 @@ class KISBroker:
                 "CTX_AREA_NK100": "",
             },
         )
-        if data.get("rt_cd") != "0":
-            raise RuntimeError(f"KIS balance 실패: {data.get('msg1', data)}")
-        holdings = data.get("output1", [])
+        holdings = self._holdings_from_response(data)
         summary = data.get("output2", [{}])
         return {"holdings": holdings, "summary": summary[0] if summary else {}}
 
@@ -957,22 +1002,10 @@ class KISBroker:
 
         try:
             data = self._post("/uapi/domestic-stock/v1/trading/order-cash", tr_id, body)
+            result = OrderResult.from_order_response(data)
         except Exception as e:
-            return OrderResult(success=False, message=str(e))
-
-        ok = data.get("rt_cd") == "0"
-        output = data.get("output", {})
-        result = OrderResult(
-            success=ok,
-            order_id=output.get("ODNO", output.get("KRX_FWDG_ORD_ORGNO", "")),
-            message=data.get("msg1", ""),
-            raw=output,
-        )
-
-        # 주문 성공 시 메타데이터 자동 로깅 (Layer 1 — KIS_AUTO)
-        if ok:
-            self._log_trade_action(ticker, side, qty, price, context, result)
-
+            result = OrderResult(success=False, message=str(e))
+        self._log_trade_action(ticker, side, qty, price, context, result)
         return result
 
     def _log_trade_action(
@@ -984,26 +1017,35 @@ class KISBroker:
         context: Optional[Dict[str, Any]],
         result: OrderResult,
     ) -> None:
-        """주문 성공 시 메타데이터 로깅. context.source 로 KIS_AUTO/VERCEL_MANUAL/VAMS_SIGNAL 구분."""
+        """주문 요청 결과와 요청 수량·단가를 기록한다."""
         try:
             from api.metadata.user_actions import log_action
             ctx = context or {}
             # context 가 source 명시했으면 그대로, 없으면 KIS_AUTO 기본 (auto_trader / cron 경로)
             source = ctx.get("source", "KIS_AUTO")
+            status = "unknown"
+            if result.rt_cd == "0" and result.order_id:
+                status = "accepted"
+            elif result.rt_cd == "1":
+                status = "rejected"
             log_action(
                 source=source,
                 ticker=ticker,
                 action="BUY" if side == OrderSide.BUY else "SELL",
-                qty=qty,
-                price=float(price) if price else None,
-                reason=ctx.get("reason") or f"KIS order_id={result.order_id}",
+                order_status=status,
+                order_id=result.order_id,
+                execution_mode=({_PROD_URL: "live", "https://openapivts.koreainvestment.com:29443":
+                                 "kis_paper"}.get(self.base_url, "unverified")),
+                requested_qty=qty,
+                requested_price=float(price) if price else None,
+                reason=ctx.get("reason") or "KIS 주문 요청",
                 brain_grade=ctx.get("brain_grade"),
                 brain_score=ctx.get("brain_score"),
                 regime=ctx.get("regime"),
                 vams_profile=ctx.get("vams_profile"),
             )
         except Exception as e:
-            logger.warning("trade_log 실패 (주문은 성공): %s", e)
+            logger.warning("trade_log 기록 실패: %s", type(e).__name__)
 
     def get_order_history(self, start_date: str = "", end_date: str = "") -> List[Dict[str, Any]]:
         """주문 체결 내역 조회."""
@@ -2165,47 +2207,19 @@ class KISBroker:
         }
         try:
             data = self._post("/uapi/overseas-stock/v1/trading/order", tr_id, body)
+            result = OrderResult.from_order_response(data)
         except Exception as e:
-            return OrderResult(success=False, message=str(e))
-        ok = data.get("rt_cd") == "0"
-        output = data.get("output", {})
-        result = OrderResult(
-            success=ok,
-            order_id=output.get("ODNO", output.get("KRX_FWDG_ORD_ORGNO", "")),
-            message=data.get("msg1", ""),
-            raw=output,
-        )
-
-        # 해외주식 주문 성공 시 메타데이터 자동 로깅 (Layer 1)
-        if ok:
-            try:
-                from api.metadata.user_actions import log_action
-                ctx = context or {}
-                source = ctx.get("source", "KIS_AUTO")
-                log_action(
-                    source=source,
-                    ticker=ticker,
-                    action="BUY" if side.lower() == "buy" else "SELL",
-                    qty=qty,
-                    price=float(price) if price else None,
-                    reason=ctx.get("reason") or f"KIS overseas {excd} order_id={result.order_id}",
-                    brain_grade=ctx.get("brain_grade"),
-                    brain_score=ctx.get("brain_score"),
-                    regime=ctx.get("regime"),
-                    vams_profile=ctx.get("vams_profile"),
-                )
-            except Exception as e:
-                logger.warning("overseas trade_log 실패 (주문은 성공): %s", e)
-
+            result = OrderResult(success=False, message=str(e))
+        self._log_trade_action(ticker, OrderSide(side), qty, price, context, result)
         return result
 
     def overseas_balance(self) -> List[Dict]:
-        """해외주식 잔고 조회."""
+        """USD NASD 잔고. 실전은 미국 전체, 증권사 모의는 나스닥만 조회한다."""
         if not self.has_account:
             raise RuntimeError("KIS_ACCOUNT_NO 미설정")
         data = self._get(
             "/uapi/overseas-stock/v1/trading/inquire-balance",
-            "TTTS3012R",
+            "VTTS3012R" if self.is_paper else "TTTS3012R",
             {
                 "CANO": self.account_cano,
                 "ACNT_PRDT_CD": self.account_prdt,
@@ -2215,7 +2229,7 @@ class KISBroker:
                 "CTX_AREA_NK200": "",
             },
         )
-        return data.get("output1", []) or []
+        return self._holdings_from_response(data)
 
     def overseas_order_history(self, start_date: str = "", end_date: str = "") -> List[Dict]:
         """해외주식 체결 내역."""
