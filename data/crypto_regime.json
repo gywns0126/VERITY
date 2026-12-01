@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-01T13:32:43+09:00",
+  "collected_at": "2026-12-01T14:03:04+09:00",
   "schema_version": "v0",
   "spec": "crypto_regime_synthesis_v0 (사전등록 2026-06-24, PM 승인: 역발상+채점 지금)",
   "composite": {
@@ -16,7 +16,7 @@
       "active": true,
       "drivers": {
         "fng": 12.0,
-        "search_trend_pct": -23.6
+        "search_trend_pct": -22.5
       },
       "rule": "FNG≤25 역발상 on / ≥75 off · 검색 급등 caution"
     },
@@ -27,8 +27,8 @@
       "active": true,
       "drivers": {
         "funding_signal": "neutral",
-        "put_call_oi": 0.798,
-        "long_short_ratio": 2.7
+        "put_call_oi": 0.8,
+        "long_short_ratio": 2.64
       },
       "rule": "펀딩 과열 off · 풋콜≥1.2 역발상 on · 롱숏≥2 쏠림 off"
     },
@@ -38,9 +38,9 @@
       "read": "off",
       "active": true,
       "drivers": {
-        "btc_net_inflow_usd": -389031583.7700002,
-        "eth_net_inflow_usd": -69271003.275,
-        "combined_net_inflow_usd": -458302587.0450002
+        "btc_net_inflow_usd": -423452006.6,
+        "eth_net_inflow_usd": -130762967.68,
+        "combined_net_inflow_usd": -554214974.28
       },
       "rule": "ETF(BTC+ETH) 일일 순유입 on / 순유출 off"
     },
@@ -50,7 +50,7 @@
       "read": "neutral",
       "active": true,
       "drivers": {
-        "btc_change_pct_7d": 0.72
+        "btc_change_pct_7d": 0.37
       },
       "rule": "BTC 7d ≥+3% on / ≤−3% off (v0 proxy, 200d SMA=TIDE 브릿지 후)"
     },
@@ -61,7 +61,7 @@
       "active": false,
       "drivers": {
         "ssr": 5.01,
-        "stablecoin_supply_usd": 242656844141.77032
+        "stablecoin_supply_usd": 242645586536.07635
       },
       "rule": "스테이블 공급 추세 = 이력 누적 후 활성 · SSR 정보용"
     },
@@ -80,7 +80,7 @@
       "rule": "DeFiLlama 매출 추세=이력 누적 · 활성주소/NVT=TIDE 브릿지 후"
     }
   ],
-  "btc_price_at_call": 60452.0,
+  "btc_price_at_call": 60444.0,
   "trail": [
     {
       "date": "2026-09-03",
@@ -709,7 +709,7 @@
       "date": "2026-12-01",
       "call": "neutral",
       "net_score": -1,
-      "btc_price": 60452.0,
+      "btc_price": 60444.0,
       "active_dims": 4
     }
   ],
@@ -719,14 +719,14 @@
         "horizon_days": 7,
         "n": 69,
         "hit_rate": 0.6957,
-        "mean_realized_return": -0.006442,
+        "mean_realized_return": -0.006448,
         "label": "예비 결과"
       },
       {
         "horizon_days": 30,
         "n": 50,
         "hit_rate": 0.62,
-        "mean_realized_return": 0.04602,
+        "mean_realized_return": 0.046014,
         "label": "예비 결과"
       }
     ],
