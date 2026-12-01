@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-02T01:31:00+09:00",
+ "as_of": "2026-12-02T07:53:44+09:00",
  "version": "measurement_audit_v4",
  "status": "FAIL",
  "failing": [
@@ -41,6 +41,12 @@
      ]
     },
     {
+     "key": "equity_research_brief",
+     "modules": [
+      "fact.py"
+     ]
+    },
+    {
      "key": "kis_financial_ratio",
      "modules": [
       "fact.py",
@@ -68,16 +74,11 @@
      ]
     }
    ],
-   "thin_keys": [
-    {
-     "key": "equity_research_brief",
-     "coverage": "4/90"
-    }
-   ],
+   "thin_keys": [],
    "fallback_covered": [
     {
      "key": "close",
-     "coverage": "90/90",
+     "coverage": "63/63",
      "via": [
       "current_price",
       "price"
@@ -87,23 +88,8 @@
      ]
     },
     {
-     "key": "dart_financials",
-     "coverage": "30/90",
-     "via": [
-      "dart_report_date",
-      "dart_source"
-     ],
-     "modules": [
-      "fact.py",
-      "moat.py",
-      "quality.py",
-      "red_flags.py",
-      "value_guards.py"
-     ]
-    },
-    {
      "key": "operating_income",
-     "coverage": "54/90",
+     "coverage": "49/63",
      "via": [
       "revenue + operating_margin",
       "sec_financials.operating_income"
@@ -114,7 +100,7 @@
     },
     {
      "key": "prev_year",
-     "coverage": "90/90",
+     "coverage": "63/63",
      "via": [
       "fscore_deltas"
      ],
@@ -123,18 +109,8 @@
      ]
     },
     {
-     "key": "quant_factors",
-     "coverage": "90/90",
-     "via": [
-      "multi_factor.quant_factors"
-     ],
-     "modules": [
-      "fact.py"
-     ]
-    },
-    {
      "key": "sub_sector",
-     "coverage": "75/90",
+     "coverage": "48/63",
      "via": [
       "industry"
      ],
@@ -144,7 +120,7 @@
     },
     {
      "key": "total_debt",
-     "coverage": "40/90",
+     "coverage": "33/63",
      "via": [
       "sec_financials.total_debt",
       "total_assets + debt_ratio"
@@ -158,14 +134,14 @@
     {
      "key": "sec_risk_flags",
      "source": "portfolio.sec_risk_scan.ok",
-     "events_scanned": 12,
+     "events_scanned": 16,
      "detail": "수집·후보 매칭 정상 수행, 현재 후보와 일치한 위험 이벤트 0건",
      "modules": [
       "red_flags.py"
      ]
     }
    ],
-   "detail": "레코드에 한 번도 없는 키 6종 — 해당 채점 축이 조용히 죽어 있다",
+   "detail": "레코드에 한 번도 없는 키 7종 — 해당 채점 축이 조용히 죽어 있다",
    "status": "REGRESSION"
   },
   "price_scale": {
@@ -290,8 +266,8 @@
     }
    },
    "gate_pct_coverage": {
-    "with_pct": 52,
-    "scored": 52,
+    "with_pct": 25,
+    "scored": 25,
     "ok": true
    },
    "dead_guards": [],
