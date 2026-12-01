@@ -1,23 +1,23 @@
 {
  "_meta": {
-  "generated_at": "2026-12-01T00:29:26+09:00",
+  "generated_at": "2026-12-02T07:49:28+09:00",
   "lookback_days": 45,
-  "sessions_scanned": 28,
+  "sessions_scanned": 29,
   "sessions_missed": [
-   "2026-11-30(HTTPError)",
+   "2026-12-01(HTTPError)",
    "2026-11-11(HTTPError)"
   ],
   "counts": {
-   "filings": 676,
-   "companies": 213,
+   "filings": 698,
+   "companies": 218,
    "by_stage": {
-    "신청": 97,
-    "정정(심사중)": 89,
-    "가격확정": 10,
+    "신청": 100,
+    "정정(심사중)": 90,
+    "가격확정": 11,
     "거래소등록": 17
    },
-   "spac_likely": 15,
-   "has_ticker_now": 163,
+   "spac_likely": 16,
+   "has_ticker_now": 172,
    "priced_secondary_excluded": 10,
    "foreign_issuer": 56,
    "priced_parse_ok": 2
@@ -26,6 +26,33 @@
   "basis": "상장 전 파이프라인 관측. 단계 = 신청(S-1/F-1) → 정정 → 가격확정(424B4) → 거래소등록(8-A12B/CERT). 🚨 424B4 는 계보(S-1/F-1)가 있을 때만 가격확정으로 인정한다 — 선반 인출·채권 발행이 같은 폼을 쓴다. 🚨 2차 발행 배제는 **시점 기준**이다 — pre_existing_reporter=true(등록 이전에 이미 10-K/10-Q 를 내던 회사)면 IPO 가 아니다. '지금 티커 보유' 로 거르면 방금 상장한 진짜 IPO 가 전부 탈락한다(2026-08-17 자가 오류). SPAC 표시는 회사명 휴리스틱이지 공시 본문 판정이 아니다. watch list = 후보 신호(가설 N=0), 추천 아님 (RULE 7)."
  },
  "items": [
+  {
+   "cik": "2133939",
+   "name": "Football Manager SPAC Inc.",
+   "forms": {
+    "S-1/A": 2,
+    "8-A12B": 1
+   },
+   "first_filed": "20261028",
+   "last_filed": "20261130",
+   "lineage": true,
+   "stage": 4,
+   "stage_ko": "거래소등록",
+   "amend_count": 2,
+   "is_foreign_issuer": false,
+   "is_spac_likely": true,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2133939&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "6770",
+    "sic_desc": "Blank Checks",
+    "is_blank_check": true,
+    "ticker": "FBLL",
+    "region": "MILAN",
+    "state_of_inc": "E9"
+   }
+  },
   {
    "cik": "2101833",
    "name": "Forge Nano Holdings, Inc.",
@@ -445,33 +472,6 @@
    }
   },
   {
-   "cik": "2133939",
-   "name": "Football Manager SPAC Inc.",
-   "forms": {
-    "S-1/A": 1,
-    "8-A12B": 1
-   },
-   "first_filed": "20261028",
-   "last_filed": "20261029",
-   "lineage": true,
-   "stage": 4,
-   "stage_ko": "거래소등록",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": true,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2133939&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "6770",
-    "sic_desc": "Blank Checks",
-    "is_blank_check": true,
-    "ticker": "FBLL",
-    "region": "MILAN",
-    "state_of_inc": "E9"
-   }
-  },
-  {
    "cik": "2131303",
    "name": "SPACCircle Acquisition Corp.",
    "forms": {
@@ -570,6 +570,39 @@
     "gross_usd": 317520000,
     "source_url": "https://www.sec.gov/Archives/edgar/data/1806540/000162828026067048/lyciatherapeutics-424b4.htm",
     "note": "424B4 본문 자체 파싱(🧮) — 인수인 초과배정 미반영. 확정치는 원문 확인."
+   }
+  },
+  {
+   "cik": "2046370",
+   "name": "Uptrend Holdings Ltd",
+   "forms": {
+    "424B4": 1,
+    "F-1/A": 2
+   },
+   "first_filed": "20261023",
+   "last_filed": "20261130",
+   "lineage": true,
+   "stage": 3,
+   "stage_ko": "가격확정",
+   "amend_count": 2,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2046370&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "1540",
+    "sic_desc": "General Bldg Contractors - Nonresidential Bldgs",
+    "is_blank_check": false,
+    "ticker": null,
+    "region": "NEW TERRITORIES",
+    "state_of_inc": null
+   },
+   "pre_existing_reporter": false,
+   "pricing": {
+    "parse_ok": false,
+    "reason": "공모가 문구 없음",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/2046370/000121390026124757/ea0221953-30.htm"
    }
   },
   {
@@ -852,6 +885,59 @@
     "state_of_inc": null
    },
    "pre_existing_reporter": true
+  },
+  {
+   "cik": "832489",
+   "name": "GeoVax Labs, Inc.",
+   "forms": {
+    "S-1/A": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261104",
+   "last_filed": "20261130",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=832489&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "2834",
+    "sic_desc": "Pharmaceutical Preparations",
+    "is_blank_check": false,
+    "ticker": "GOVX",
+    "region": "SMYRNA, GA",
+    "state_of_inc": "DE"
+   }
+  },
+  {
+   "cik": "2123380",
+   "name": "Gravity Acquisition Corp.",
+   "forms": {
+    "S-1/A": 1
+   },
+   "first_filed": "20261130",
+   "last_filed": "20261130",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": true,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2123380&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "6770",
+    "sic_desc": "Blank Checks",
+    "is_blank_check": true,
+    "ticker": "GVAC",
+    "region": "CITY OF INDUSTRY, CA",
+    "state_of_inc": "E9"
+   }
   },
   {
    "cik": "2156248",
@@ -1246,7 +1332,7 @@
     "is_blank_check": false,
     "ticker": "CLRO",
     "region": "WEST JORDAN, UT",
-    "state_of_inc": "DE"
+    "state_of_inc": "NV"
    }
   },
   {
@@ -1317,7 +1403,7 @@
    "amend_count": 1,
    "is_foreign_issuer": false,
    "is_spac_likely": false,
-   "has_ticker_now": false,
+   "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2148546&type=S-1&dateb=&owner=include&count=20",
    "profile": {
     "available": true,
@@ -1659,16 +1745,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1114859&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "7372",
-    "sic_desc": "Services-Prepackaged Software",
-    "is_blank_check": false,
-    "ticker": "GLOH",
-    "region": "LAS VEGAS, NV",
-    "state_of_inc": "NV"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1114859&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1624512",
@@ -1685,16 +1762,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1624512&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "8200",
-    "sic_desc": "Services-Educational Services",
-    "is_blank_check": false,
-    "ticker": "BOXL",
-    "region": "DULUTH, GA",
-    "state_of_inc": "NV"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1624512&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2147831",
@@ -1712,16 +1780,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": true,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2147831&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "6770",
-    "sic_desc": "Blank Checks",
-    "is_blank_check": true,
-    "ticker": "UCSB",
-    "region": "GARDEN GROVE, CA",
-    "state_of_inc": "D8"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2147831&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2095509",
@@ -1859,23 +1918,6 @@
    "is_spac_likely": false,
    "has_ticker_now": false,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2071166&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "2046370",
-   "name": "Uptrend Holdings Ltd",
-   "forms": {
-    "F-1/A": 2
-   },
-   "first_filed": "20261023",
-   "last_filed": "20261112",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 2,
-   "is_foreign_issuer": true,
-   "is_spac_likely": false,
-   "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2046370&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1868419",
@@ -2682,6 +2724,74 @@
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=777917&type=S-1&dateb=&owner=include&count=20"
   },
   {
+   "cik": "1563568",
+   "name": "AZIO AI HOLDINGS, INC.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261130",
+   "last_filed": "20261130",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1563568&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "1850351",
+   "name": "Liftoff Mobile, Inc.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261130",
+   "last_filed": "20261130",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1850351&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "2098430",
+   "name": "Madison Air Solutions Corp",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261130",
+   "last_filed": "20261130",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2098430&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "1787117",
+   "name": "Reformation Inc.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261130",
+   "last_filed": "20261130",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1787117&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
    "cik": "1958133",
    "name": "Decent Holding Inc.",
    "forms": {
@@ -3052,7 +3162,7 @@
    "amend_count": 0,
    "is_foreign_issuer": false,
    "is_spac_likely": false,
-   "has_ticker_now": false,
+   "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1490171&type=S-1&dateb=&owner=include&count=20"
   },
   {
@@ -3120,7 +3230,7 @@
    "amend_count": 0,
    "is_foreign_issuer": false,
    "is_spac_likely": false,
-   "has_ticker_now": false,
+   "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2107904&type=S-1&dateb=&owner=include&count=20"
   },
   {
@@ -3222,7 +3332,7 @@
    "amend_count": 0,
    "is_foreign_issuer": true,
    "is_spac_likely": false,
-   "has_ticker_now": false,
+   "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2095898&type=S-1&dateb=&owner=include&count=20"
   },
   {
@@ -3751,23 +3861,6 @@
    "is_spac_likely": false,
    "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2128984&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "832489",
-   "name": "GeoVax Labs, Inc.",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261104",
-   "last_filed": "20261104",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=832489&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2020228",
