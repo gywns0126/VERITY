@@ -152,7 +152,7 @@ def main():
     evidence["sec_filing_excerpts"] = sorted(captures.values(), key=lambda r: (r["issuer_id"], r["accession"]))
     helper._validate_capture_fields(baseline, evidence)
     helper.write_result(args.output_dir / "manifest.json", summary)
-    helper.write_result(args.output_dir / "member_map_auto_evidence.json", evidence)
+    helper.write_result(args.output_dir / "member_map_auto_evidence.json", evidence, catalog=True)
     if args.apply_local and summary["captured"]:
         helper.write_result(args.output_dir / "local-apply.json", helper.apply_local(args.source_dir, baseline, evidence, args.output_dir))
     print(json.dumps(summary))
