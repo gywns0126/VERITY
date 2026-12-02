@@ -1,14 +1,14 @@
 {
-  "collected_at": "2026-12-02T18:33:17.228407+00:00",
+  "collected_at": "2026-12-02T19:02:12.335153+00:00",
   "schema_version": 1,
   "severity": "RED",
   "severity_reasons": [
     "data delivery RED: P0 stale 2건"
   ],
-  "n_verification_days": 98,
+  "n_verification_days": 99,
   "n_milestones": {
     "to_50": 0,
-    "to_100": 2
+    "to_100": 1
   },
   "n_trades": 55,
   "trade_milestones": {
@@ -20,12 +20,12 @@
     "to_50": 50,
     "to_100": 100
   },
-  "one_liner": "과열 (Euphoria) · 13 BUY / 57 WATCH / 28 CAUTION / 4 AVOID · VAMS 24% 현금 · 가설 N=98",
+  "one_liner": "과열 (Euphoria) · 12 BUY / 32 WATCH / 18 CAUTION / 2 AVOID · VAMS 24% 현금 · 가설 N=99",
   "ttd_recent_p50_minutes": null,
   "days_clean": {
     "kis": 0,
     "fred": 1,
-    "telegram": 0,
+    "telegram": 1,
     "vercel": null
   },
   "open_p0_p1": [],
@@ -41,8 +41,8 @@
   "alert_volume_24h": {
     "sent": 1,
     "dedupe_skip": 0,
-    "quiet_skip": 6,
-    "fp_repeat_max": 5
+    "quiet_skip": 5,
+    "fp_repeat_max": 4
   },
   "auto_action_blocked": [],
   "_inputs_snapshot": {
@@ -54,8 +54,8 @@
     "delivery_generated_at": "2026-12-03T03:23:51.903912+09:00",
     "publish_verify_ok": true,
     "publish_verify_failed": 0,
-    "runtime_mode": "quick",
-    "ramp_up_stage": 0,
+    "runtime_mode": "full_us",
+    "ramp_up_stage": 5000,
     "brain_anomaly_24h": 0,
     "vams_days_since_reset": 199,
     "validation_sample": null
