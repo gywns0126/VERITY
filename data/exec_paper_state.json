@@ -48,7 +48,7 @@
     "price_as_of": "2026-10-21T09:06:45+09:00",
     "market_clock_state": "regular_session_clock_holiday_unverified"
    },
-   "entry_missing_reason": "quote_predates_reconfirmation",
+   "entry_missing_reason": "market_closed",
    "entry_confirmation": {
     "at": "2026-12-02T13:31:01.349553+09:00",
     "inputs": {
@@ -584,13 +584,13 @@
  "target_exposure": 0.0451,
  "price_snapshot": {
   "source": "portfolio.recommendations.current_price",
-  "as_of": "2026-12-02T13:00:33+09:00",
+  "as_of": "2026-12-02T16:19:39+09:00",
   "holiday_calendar": "krx_calendar",
   "fill_evidence_version": "v1-kis-regular-observation-20261130",
-  "market_clock_state": "regular_session_clock",
-  "active_live_quotes_n": 2,
+  "market_clock_state": "after_close_clock",
+  "active_live_quotes_n": 0,
   "session_date": "2026-12-02",
-  "session_evidence": "verified_kis_regular_observation"
+  "session_evidence": "dated_collector_bar_after_close"
  },
  "last_denominator": {
   "kr_candidate_n": 35,
@@ -611,13 +611,13 @@
   "e2_next_run_fill",
   "e3_1m_proxy",
   "entry_data_unavailable",
-  "execution_waiting_post_confirmation_quote",
+  "execution_waiting_regular_session",
   "fill_live_quote_20260826",
-  "target_temporarily_ineligible"
+  "same_session_entry_retry"
  ],
  "benchmark_latest": {
-  "date": "20261130",
-  "close": 5221.17,
+  "date": "20261201",
+  "close": 5284.58,
   "source": "금융위원회 지수시세정보",
   "freshness": "T+1 EOD"
  },
