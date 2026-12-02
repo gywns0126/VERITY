@@ -1,39 +1,39 @@
 {
-  "checked_at": "2026-12-02T10:14:18.021342Z",
-  "slot": "2026-12-01T10:30:00Z",
-  "status": "delivered",
-  "severity": "PASS",
+  "checked_at": "2026-12-02T11:14:53.007008Z",
+  "slot": "2026-12-02T10:30:00Z",
+  "status": "attempt_limit",
+  "severity": "FAIL",
   "acceptance_scope": "workflow_delivery_only",
   "inspected_runs": [
     {
-      "id": 46838862015,
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "head_sha": "f3fb7ccd301c938941d0ebe3bd5046f6029be114",
-      "created_at": "2026-12-02T08:10:19Z",
-      "duplicate_noop": true
-    },
-    {
-      "id": 46627190691,
+      "id": 46864314935,
       "event": "repository_dispatch",
       "status": "completed",
-      "conclusion": "success",
-      "head_sha": "34c663feb73394fc660e37a18e00f480d09f98e7",
-      "created_at": "2026-12-01T10:30:06Z"
+      "conclusion": "failure",
+      "head_sha": "c6bd4ca830205d102c6f918913cd808120b7ba25",
+      "created_at": "2026-12-02T10:45:05Z"
+    },
+    {
+      "id": 46861794944,
+      "event": "repository_dispatch",
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "206d241208370dcfe87d553f79fc388f3ad1b723",
+      "created_at": "2026-12-02T10:30:06Z"
     }
   ],
-  "attempt_count": 1,
-  "delivery_run_id": 46627190691,
+  "attempt_count": 2,
+  "delivery_run_id": null,
   "expected_slot_count": 1,
   "inspected_run_count": 2,
-  "reason": "required_workflow_steps_delivered",
+  "reason": "attempt_limit",
   "alert_state": {
     "2026-10-19T10:30:00Z|unknown": "2026-10-19T20:14:04.764398Z",
     "2026-10-28T10:30:00Z|attempt_limit": "2026-10-28T11:14:25.868611Z",
     "2026-11-03T10:30:00Z|attempt_limit": "2026-11-03T11:14:08.273436Z",
     "2026-11-09T10:30:00Z|failed": "2026-11-09T10:42:29.744567Z",
-    "2026-11-20T10:30:00Z|attempt_limit": "2026-11-20T11:14:00.191141Z"
+    "2026-11-20T10:30:00Z|attempt_limit": "2026-11-20T11:14:00.191141Z",
+    "2026-12-02T10:30:00Z|attempt_limit": "2026-12-02T11:14:53.007008Z"
   },
-  "alert_outcome": "not_incident"
+  "alert_outcome": "sent"
 }
