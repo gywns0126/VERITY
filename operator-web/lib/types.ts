@@ -345,7 +345,37 @@ export type FormulaRun = {
     }
 }
 
+export type AnalysisInputQuality = {
+    checked_at?: string
+    new_listings?: { observed_at?: string | null; score_input?: string; horizon_signal_emitted?: boolean }
+    macro?: { status?: string; reason?: string; block_fetched_at?: string | null; fields?: Record<string, {
+        reused?: boolean; observed_at?: string | null; score_input?: string
+    }> }
+}
+
+export type UsBriefCoverage = {
+    checked_at?: string
+    input_status?: string
+    eligible_count?: number
+    attached_count?: number
+    carried_us_count?: number
+    carried_rejections?: Record<string, { status?: string; generated_at?: string | null }>
+    affected_candidates?: {
+        ticker?: string | null
+        consensus_source?: string
+        consensus_score?: number | null
+        flow_observed_fields?: string[] | null
+        fundamental_blend?: { fundamental_input?: number; merged_before_adjustments?: number } | null
+        sentiment_opinion_source?: string
+        sentiment_opinion_weighted?: boolean | null
+        sentiment_opinion_score?: number | null
+        direct_fact_consensus_weight?: number | null
+    }[]
+}
+
 export type PortfolioFull = {
+    analysis_input_quality?: AnalysisInputQuality
+    us_brief_coverage?: UsBriefCoverage
     updated_at?: string
     analysis_changes?: AnalysisChanges
     vams?: Vams

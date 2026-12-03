@@ -149,6 +149,32 @@ def test_final_capture_preserves_postprocessing_and_exact_scan_outside_git(repos
     assert paths[0].parent.parent == Path(env["RUNNER_TEMP"])
 
 
+@pytest.mark.parametrize(("quality", "briefs", "expected"), [
+    ("complete", {"input_status": "complete"}, "complete"),
+    ("complete", {"input_status": "not_applicable", "eligible_count": 0}, "complete"),
+    ("complete", {"input_status": "not_applicable", "eligible_count": 2}, "unknown"),
+    ("complete", {}, "unknown"),
+    (None, {"input_status": "partial"}, "partial"),
+    ("partial", {"input_status": "complete"}, "partial"),
+])
+def test_verified_final_capture_records_public_safe_status(repository, tmp_path, quality, briefs, expected):
+    env = context(repository, tmp_path)
+    file = repository / "data/portfolio.json"
+    portfolio = json.loads(file.read_bytes())
+    if quality:
+        portfolio["analysis_input_quality"] = {"input_status": quality, "private": "example"}
+    portfolio["us_brief_coverage"] = {**briefs, "affected_candidates": ["private ticker"]}
+    write(file, portfolio)
+    guard.capture_final_sources(repository, env, NOW)
+    guard.capture_final_sources(repository, env, NOW)
+    receipt = repository / "data/metadata/analysis_input_health/456-2.json"
+    assert json.loads(receipt.read_bytes()) == {
+        "analysis_run_id": "456", "analysis_run_attempt": 2,
+        "analysis_completed_at": portfolio["analysis_provenance"]["analysis_completed_at"],
+        "input_status": expected,
+    }
+
+
 @pytest.mark.parametrize("kind", ["staging", "foreign_run", "foreign_scan", "inside_checkout", "conflict"])
 def test_capture_rejects_foreign_partial_or_unsafe_destination(repository, tmp_path, kind):
     env = context(repository, tmp_path)
@@ -162,6 +188,7 @@ def test_capture_rejects_foreign_partial_or_unsafe_destination(repository, tmp_p
         path.write_text("foreign bytes")
     with pytest.raises(ValueError):
         guard.capture_final_sources(repository, env, NOW)
+    assert not (repository / "data/metadata/analysis_input_health").exists()
 
 
 def test_main_failure_exits_before_commit_ready(repository, tmp_path, monkeypatch):

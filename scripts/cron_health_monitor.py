@@ -40,20 +40,24 @@ def _now_kst() -> datetime:
     return datetime.now(KST)
 
 
-def _gh_run_list(workflow: str, limit: int = 5) -> List[Dict[str, Any]]:
+def _gh_run_list(workflow: str, limit: int = 5, *, since: Optional[datetime] = None) -> List[Dict[str, Any]]:
     """gh CLI 로 직전 workflow run list."""
     try:
+        scope = ["--branch", "main", "--created", f">={since.strftime('%Y-%m-%dT%H:%M:%SZ')}"] if since else []
         result = subprocess.run(
-            ["gh", "run", "list", f"--workflow={workflow}", "--limit", str(limit), "--json",
-             "databaseId,status,conclusion,createdAt,startedAt,updatedAt,event,displayTitle,headBranch"],
+            ["gh", "run", "list", f"--workflow={workflow}", "--limit", str(limit), *scope, "--json",
+             "databaseId,attempt,status,conclusion,createdAt,startedAt,updatedAt,event,displayTitle,headBranch"],
             capture_output=True, text=True, timeout=20,
         )
-        if result.returncode != 0:
-            sys.stderr.write(f"[cron_health] gh run list 실패: {result.stderr}\n")
-            return []
-        return json.loads(result.stdout) or []
+        result.check_returncode()
+        runs = json.loads(result.stdout)
+        if not isinstance(runs, list):
+            raise ValueError("Invalid workflow list")
+        return runs
     except Exception as e:
-        sys.stderr.write(f"[cron_health] gh CLI 호출 실패: {e}\n")
+        sys.stderr.write(f"[cron_health] gh CLI 호출 실패: {type(e).__name__}\n")
+        if since:
+            raise RuntimeError("Workflow list unavailable") from e
         return []
 
 
@@ -601,7 +605,16 @@ def analyze(hours_window: int = 24) -> Dict[str, Any]:
     is_weekend = _weekday >= 5  # 토/일
 
     # 1) daily_analysis_full
-    daily_runs = _gh_run_list("daily_analysis_full.yml", limit=10)
+    try:
+        daily_runs = _gh_run_list("daily_analysis_full.yml", limit=1000,
+                                  since=(_now - timedelta(hours=hours_window)).astimezone(timezone.utc))
+        daily_list_status = "truncated" if len(daily_runs) == 1000 else "available"
+    except RuntimeError:
+        daily_runs = []
+        daily_list_status = "unavailable"
+    if daily_list_status != "available":
+        severity = "WARNING"
+        findings.append("daily_analysis_full 집계 범위 미확인 (" + daily_list_status + ")")
     daily_recent = _filter_recent(daily_runs, hours_window)
     daily_full_runs = [r for r in daily_recent if r.get("status") == "completed"]
 
@@ -611,12 +624,21 @@ def analyze(hours_window: int = 24) -> Dict[str, Any]:
     daily_full_fail = _drop_resolved_fails(daily_full_runs, _real_fail_all)
     daily_cancel = _cancel_all  # cancel = 빈도 임계만, supersede 무관
     daily_summary = {
+        "list_status": daily_list_status,
         "total": len(daily_full_runs),
         "success": len([r for r in daily_full_runs if r.get("conclusion") == "success"]),
         "failure": len(daily_full_fail),
         "cancelled": len(daily_cancel),
         "resolved_fail": len(_real_fail_all) - len(daily_full_fail),
     }
+
+    if __package__:
+        from .daily_analysis_health import summarize as summarize_analysis
+    else:
+        from daily_analysis_health import summarize as summarize_analysis
+    daily_summary["analysis"] = summarize_analysis(
+        daily_full_runs, Path(_REPO_ROOT) / "data/metadata/analysis_input_health",
+    )
 
     if daily_full_fail:
         # 2026-05-18 fix — fail 의 발생 시각 (createdAt) 기준 weekday 검사.
@@ -642,7 +664,7 @@ def analyze(hours_window: int = 24) -> Dict[str, Any]:
             f"daily_analysis_full cancel {len(daily_cancel)}건/24h "
             f"(>3건 = concurrency/runner 이슈 의심)"
         )
-    elif daily_summary["total"] == 0:
+    elif daily_summary["total"] == 0 and daily_list_status == "available":
         # 2026-05-18 fix — 옛: 평일이면 무조건 WARNING. 월요일 00:00~16:07 KST 사이
         # = 직전 24h 가 일요일+토 후반 = expected=0 인데 false alarm 발화.
         # 신: schedule UTC 시각 simulate → expected=0 시 suppress.
@@ -1134,15 +1156,33 @@ def _esc(text: Any) -> str:
     return _html_escape(str(text), quote=False)
 
 
+def _daily_summary_lines(daily: Dict[str, Any]) -> List[str]:
+    if daily.get("list_status") == "unavailable":
+        return ["<b>daily_analysis_full</b> · 워크플로 목록 조회 실패 · 본 분석 처리 건수 미확인"]
+    workflow = (f"<b>daily_analysis_full 워크플로</b> · 성공 {daily['success']}/{daily['total']} (생성 회차별 최종 시도) · "
+                f"미해소 실패 {daily['failure']}")
+    if daily.get("resolved_fail"):
+        workflow += f" · 해소된 실패 {daily['resolved_fail']}"
+    if daily.get("cancelled"):
+        workflow += f" · 취소 {daily['cancelled']}"
+    if daily.get("list_status") == "truncated":
+        workflow += " · 조회 상한 도달, 부분 집계"
+    analysis = daily.get("analysis")
+    if not analysis:
+        return [workflow, "<b>본 분석</b> · 회차별 근거 미확인"]
+    counts = analysis["counts"]
+    return [workflow, f"<b>본 분석</b> · 완료 {counts['completed']} · 부분 성공 {counts['partial']} · "
+            f"건너뜀 {counts['skipped']} · 실패·중단 {counts['failed']} · 미확인 {counts['unknown']} "
+            f"(Run analysis 단계 성공 {analysis['step_success']}, 완료 품질은 신규상장·거시·미국 브리프 기준)"]
+
+
 def _format_summary(report: Dict[str, Any]) -> List[str]:
     s = report["severity"]
     lines = [
         f"<b>{_emoji(s)} cron health — {_esc(s)}</b>",
         f"<i>직전 {_esc(report['window_hours'])}h, checked {_esc(report['checked_at'])}</i>",
         "",
-        f"<b>daily_analysis_full</b>: success {report['daily_summary']['success']}/{report['daily_summary']['total']}, fail {report['daily_summary']['failure']}"
-        + (f" (resolved {report['daily_summary'].get('resolved_fail', 0)})" if report['daily_summary'].get('resolved_fail') else "")
-        + (f" / cancel {report['daily_summary'].get('cancelled', 0)}" if report['daily_summary'].get('cancelled') else ""),
+        *_daily_summary_lines(report["daily_summary"]),
         f"<b>universe_scan</b>: success {report['universe_scan_summary']['success']}/{report['universe_scan_summary']['total']}"
         + (f", fail {report['universe_scan_summary'].get('failure', 0)}" if report['universe_scan_summary'].get('failure') else "")
         + (f" (resolved {report['universe_scan_summary'].get('resolved_fail', 0)})" if report['universe_scan_summary'].get('resolved_fail') else "")
@@ -1198,6 +1238,7 @@ def _format_recovery_summary(report: Dict[str, Any]) -> List[str]:
         f"<i>checked {_esc(report['checked_at'])}</i>",
         "",
         f"이전 중요 장애가 해소됐습니다. 현재 상태: {_esc(report.get('severity') or 'unknown')}",
+        *(_daily_summary_lines(report["daily_summary"]) if report.get("daily_summary") else []),
     ]
 
 

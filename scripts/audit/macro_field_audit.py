@@ -45,16 +45,9 @@ from typing import Any, Dict, List, Tuple
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SNAP = os.path.join(_ROOT, "data", "macro_snapshot.json")
 
-# 계열별 기대 갱신 주기(일). 이 값의 EXPIRY_MULT 배를 넘으면 D3.
-EXPECTED_CADENCE_DAYS = {
-    "dgs10": 1, "dgs2": 1, "vix_close": 1, "hy_spread": 1,
-    "breakeven_inflation_10y": 1, "cape": 1, "korea_gov_10y": 1,
-    "fed_balance_sheet": 7,
-    "core_cpi": 31, "cpi_yoy": 31, "unemployment_rate": 31, "m2": 31,
-    "consumer_sentiment": 31, "us_recession_smoothed_prob": 31,
-    "gdp_growth": 31, "korea_policy_rate": 31, "korea_discount_rate": 31,
-}
-EXPIRY_MULT = 3.0          # 정상 지연과 고장을 가르는 배수. 보수적으로 넉넉히.
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+from api.utils.macro_provenance import EXPECTED_CADENCE_DAYS, EXPIRY_MULT
 
 # 🚨 D2 — 파생/프록시로 **알려진** 필드. 신규 파생이 조용히 끼어들면 감사가 잡는다.
 #   등록은 "괜찮다" 가 아니라 "이미 알고 있고 아래 위험이 문서화됐다" 는 뜻이다.
