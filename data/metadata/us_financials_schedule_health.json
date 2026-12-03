@@ -1,32 +1,24 @@
 {
-  "checked_at": "2026-12-03T10:14:34.490393Z",
-  "slot": "2026-12-02T10:30:00Z",
-  "status": "attempt_limit",
-  "severity": "FAIL",
+  "checked_at": "2026-12-03T11:14:27.844043Z",
+  "slot": "2026-12-03T10:30:00Z",
+  "status": "delivered",
+  "severity": "PASS",
   "acceptance_scope": "workflow_delivery_only",
   "inspected_runs": [
     {
-      "id": 46864314935,
+      "id": 47089159153,
       "event": "repository_dispatch",
       "status": "completed",
-      "conclusion": "failure",
-      "head_sha": "c6bd4ca830205d102c6f918913cd808120b7ba25",
-      "created_at": "2026-12-02T10:45:05Z"
-    },
-    {
-      "id": 46861794944,
-      "event": "repository_dispatch",
-      "status": "completed",
-      "conclusion": "failure",
-      "head_sha": "206d241208370dcfe87d553f79fc388f3ad1b723",
-      "created_at": "2026-12-02T10:30:06Z"
+      "conclusion": "success",
+      "head_sha": "abe2a0fb8d50526c53cff1d71e3731f88222a77c",
+      "created_at": "2026-12-03T10:45:05Z"
     }
   ],
-  "attempt_count": 2,
-  "delivery_run_id": null,
+  "attempt_count": 1,
+  "delivery_run_id": 47089159153,
   "expected_slot_count": 1,
-  "inspected_run_count": 2,
-  "reason": "attempt_limit",
+  "inspected_run_count": 1,
+  "reason": "required_workflow_steps_delivered",
   "alert_state": {
     "2026-10-19T10:30:00Z|unknown": "2026-10-19T20:14:04.764398Z",
     "2026-10-28T10:30:00Z|attempt_limit": "2026-10-28T11:14:25.868611Z",
@@ -35,5 +27,5 @@
     "2026-11-20T10:30:00Z|attempt_limit": "2026-11-20T11:14:00.191141Z",
     "2026-12-02T10:30:00Z|attempt_limit": "2026-12-02T11:14:53.007008Z"
   },
-  "alert_outcome": "already_sent"
+  "alert_outcome": "not_incident"
 }
