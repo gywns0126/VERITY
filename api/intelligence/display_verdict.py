@@ -25,7 +25,7 @@
   · 산식 점수·가중치·임계 = 무변경 (RULE 7 — 표시 집계 레이어만 신설)
   · 강등 전용이므로 배지 등급 ≤ position_guide 적용 등급 — 배지 BUY 인데 가이드가
     "WATCH 상한 3%" 인 모순(2026-08-02 GOOGL 실측)이 구조적으로 소멸
-  · 브레인 미채점 종목(grade 부재) = 게이트 불가 → 기존 rec 유지 + 미채점 표기
+  · 브레인 미채점 종목은 이번 회차의 매수 근거로 사용할 수 없다.
 
 공개 노출: display_verdict 키는 publish sanitize 의 STRIP_PAT(r"verdict") 에 자동
 포착되어 공개 blob 에서 제거된다. analyst_view 는 STRIP_KEYS 명시 추가 (동 커밋).
@@ -33,12 +33,66 @@ recommendation 문자열만 종전대로 공개 — 값이 정직해질 뿐 스�
 """
 from __future__ import annotations
 
+from collections import Counter
 from typing import Any, Dict
 
 from api.utils.source_alignment import finite
 
 GRADE_ORDER = ["STRONG_BUY", "BUY", "WATCH", "CAUTION", "AVOID"]
 BUY_GRADES = ("STRONG_BUY", "BUY")
+
+
+def buy_signal_key(stock):
+    if not isinstance(stock, dict):
+        return None
+    ticker, currency = stock.get("ticker"), stock.get("currency")
+    if isinstance(ticker, str) and ticker.strip() and currency in ("KRW", "USD"):
+        return ticker, currency
+    return None
+
+
+def auto_buy_risk_cleared(risk):
+    if not isinstance(risk, dict) or risk.get("has_critical") is not False or risk.get("auto_avoid") != []:
+        return False
+    # Expired observations remain in the producer's audit trail.
+    details = risk.get("auto_avoid_detail", [])
+    return isinstance(details, list) and all(
+        isinstance(flag, dict) and flag.get("freshness") == "EXPIRED" for flag in details
+    )
+
+
+def _score_signature(brain):
+    if not isinstance(brain, dict):
+        return None
+    grade, score, confidence = brain.get("grade"), brain.get("brain_score"), brain.get("grade_confidence")
+    if grade not in GRADE_ORDER or not finite(score) or not 0 <= score <= 100 or confidence not in ("firm", "soft"):
+        return None
+    guide = brain.get("position_guide")
+    if isinstance(guide, dict) and guide.get("rationale") == "분석 오류":
+        return None
+    return grade, score, confidence, auto_buy_risk_cleared(brain.get("red_flags"))
+
+
+def capture_scored_brains(candidates, results):
+    """Match this invocation's raw results before projection defaults or analyst overrides."""
+    # Brain emits ticker only. Even two different currencies may not share that ticker here.
+    raw = {}
+    for result in results:
+        if isinstance(result, dict) and isinstance(result.get("ticker"), str):
+            ticker = result["ticker"]
+            raw[ticker] = result if ticker not in raw else None
+    counts = Counter(row.get("ticker") for row in candidates if isinstance(row, dict)
+                     and isinstance(row.get("ticker"), str))
+    scored = {}
+    for row in candidates:
+        key = buy_signal_key(row)
+        if key is None or counts[key[0]] != 1:
+            continue
+        result = raw.get(key[0])
+        signature = _score_signature(result)
+        if signature is not None and result.get("currency", key[1]) == key[1]:
+            scored[key] = (signature, "_carried" not in row)
+    return scored
 
 
 def brain_grade(stock: Dict[str, Any]) -> str | None:
@@ -157,7 +211,8 @@ def apply_display_verdict(stock: Dict[str, Any]) -> Dict[str, Any]:
     analyst_view = stock.get("recommendation")
 
     if base not in GRADE_ORDER:
-        # 브레인 미채점 — 소유권 이전 불가. LLM rec 유지하되 출처를 정직하게 표기.
+        # Standalone readers can show a sourced analyst opinion; the analysis batch
+        # separately requires a current Brain score before admitting a new entry.
         stock["display_verdict"] = {
             "final": analyst_view, "base_grade": None, "gates": ["brain_ungraded"],
             "analyst_view": analyst_view, "aligned": False,
@@ -190,6 +245,49 @@ def apply_display_verdict(stock: Dict[str, Any]) -> Dict[str, Any]:
     if trig:
         stock["display_verdict"]["trigger_condition"] = trig
     return stock
+
+
+def _withhold_verdict(stock, analyst_view, reason, prior_final=None, scored_grade=None):
+    grades = (analyst_view, brain_grade(stock), prior_final, scored_grade)
+    final = next((grade for grade in ("AVOID", "CAUTION") if grade in grades), "WATCH")
+    stock["analyst_view"] = analyst_view
+    stock["recommendation"] = final
+    stock["display_verdict"] = {
+        "final": final, "base_grade": None, "gates": [reason], "analyst_view": analyst_view,
+        "owner": "unavailable", "aligned": False, "validation": _VALIDATION_NOTE,
+    }
+
+
+def apply_analysis_verdicts(analyzed, scored):
+    """Correct each final badge independently. Receipts live for this invocation only."""
+    counts = Counter(buy_signal_key(stock) for stock in analyzed)
+    verified = {}
+    for stock in analyzed:
+        if not isinstance(stock, dict):
+            continue  # No recommendation to display or admit.
+        key = buy_signal_key(stock)
+        analyst_view = stock.get("recommendation")
+        prior_verdict = stock.get("display_verdict")
+        prior_final = prior_verdict.get("final") if isinstance(prior_verdict, dict) else None
+        evidence = scored.get(key)
+        scored_grade = evidence[0][0] if evidence else None
+        try:
+            if not evidence or counts[key] != 1 or _score_signature(stock.get("verity_brain")) != evidence[0]:
+                _withhold_verdict(stock, analyst_view, "brain_not_scored_this_run", prior_final, scored_grade)
+                continue
+            (base, _, _, clear), fresh = evidence
+            apply_display_verdict(stock)
+            final = stock["display_verdict"]["final"]
+            if final in BUY_GRADES:
+                if not clear:
+                    _withhold_verdict(stock, analyst_view, "critical_risk_not_cleared", prior_final, scored_grade)
+                elif fresh and "_carried" not in stock:
+                    verified[key] = (base, final)
+        except Exception as exc:
+            # The display helper can already have mutated the badge before failing.
+            _withhold_verdict(stock, analyst_view, "display_verdict_error", prior_final, scored_grade)
+            print(f"  [display_verdict] {key!r}: {type(exc).__name__}")
+    return verified
 
 
 def build_system_action(portfolio: Dict[str, Any], analyzed) -> Dict[str, Any]:
