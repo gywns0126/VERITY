@@ -10,8 +10,8 @@
   },
   "funding_rate": {
     "ok": true,
-    "rate": 5.47430252871e-05,
-    "rate_pct": 0.0055,
+    "rate": 5.03868978077e-05,
+    "rate_pct": 0.005,
     "prev_rate_pct": null,
     "signal": "neutral",
     "timestamp": "1796284800000",
@@ -19,29 +19,26 @@
   },
   "kimchi_premium": {
     "ok": true,
-    "premium_pct": 2.07,
-    "upbit_krw": 79544000.0,
-    "global_usd": 59113.5,
-    "binance_usd": 59113.5,
-    "usdt_krw": 1318.3399658203125,
+    "premium_pct": 2.12,
+    "upbit_krw": 79033000.0,
+    "global_usd": 58652.4,
+    "binance_usd": 58652.4,
+    "usdt_krw": 1319.469970703125,
     "signal": "normal",
     "source": "upbit+bybit/okx"
   },
   "btc_nasdaq_corr": {
     "ok": true,
-    "correlation": -0.078,
+    "correlation": -0.077,
     "period_days": 30,
     "signal": "decoupled",
-    "btc_last_price": 59113.5
+    "btc_last_price": 58652.4
   },
   "stablecoin_mcap": {
-    "ok": true,
-    "total_mcap_usd": 241632437325.23495,
-    "total_mcap_b": 241.6,
-    "usdt_mcap_b": 173.1,
-    "usdc_mcap_b": 68.5
+    "ok": false,
+    "error": "429 Client Error: Too Many Requests for url: https://api.coingecko.com/api/v3/simple/price?ids=tether%2Cusd-coin&vs_curr"
   },
-  "ok_count": 5,
+  "ok_count": 4,
   "total": 5,
   "composite": {
     "score": 39,
@@ -51,10 +48,10 @@
       "크립토 극단적 공포"
     ]
   },
-  "collected_at": "2026-12-03T13:32:54+09:00",
+  "collected_at": "2026-12-03T14:02:45+09:00",
   "schema_version": "v0",
   "diagnostics": {
-    "ok_count": 5,
+    "ok_count": 4,
     "used_prev_snapshot": false
   }
 }
