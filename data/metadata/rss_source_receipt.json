@@ -2,11 +2,11 @@
   "schema_version": 1,
   "producer": "RSSScout",
   "clock_kind": "source_query_attempt",
-  "started_at": "2026-12-04T21:32:34.644681+09:00",
-  "finished_at": "2026-12-04T21:32:34.986634+09:00",
-  "run_id": "47334810817",
+  "started_at": "2026-12-04T22:02:51.647254+09:00",
+  "finished_at": "2026-12-04T22:02:52.100942+09:00",
+  "run_id": "47339471606",
   "run_attempt": "1",
-  "input_commit": "aeb080f67b694b0d6928887d119c104a1a5e6b2e",
+  "input_commit": "15be651776598d9278d9f7fe8923611117ead6c8",
   "scope": {
     "kind": "configured_rss_feed_query",
     "expected_feeds": 3,
@@ -14,47 +14,47 @@
     "asset_scope": "filtered incremental headlines; retained rows not revalidated"
   },
   "outcome": "complete",
-  "new_rows": 1,
+  "new_rows": 0,
   "feeds": [
     {
       "source": "SEC 공식 발표",
       "url": "https://www.sec.gov/news/pressreleases.rss",
-      "started_at": "2026-12-04T21:32:34.699197+09:00",
+      "started_at": "2026-12-04T22:02:51.731523+09:00",
       "outcome": "success",
       "entries": 25,
       "usable_entries": 25,
       "entries_without_source_date": 0,
       "http_status": 200,
-      "finished_at": "2026-12-04T21:32:34.802938+09:00"
+      "finished_at": "2026-12-04T22:02:51.942183+09:00"
     },
     {
       "source": "CNBC",
       "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-      "started_at": "2026-12-04T21:32:34.803180+09:00",
+      "started_at": "2026-12-04T22:02:51.942524+09:00",
       "outcome": "success",
       "entries": 30,
       "usable_entries": 30,
       "entries_without_source_date": 0,
       "http_status": 200,
-      "finished_at": "2026-12-04T21:32:34.897559+09:00"
+      "finished_at": "2026-12-04T22:02:52.038542+09:00"
     },
     {
       "source": "Fed 공식 발표",
       "url": "https://www.federalreserve.gov/feeds/press_all.xml",
-      "started_at": "2026-12-04T21:32:34.897706+09:00",
+      "started_at": "2026-12-04T22:02:52.038790+09:00",
       "outcome": "success",
       "entries": 20,
       "usable_entries": 20,
       "entries_without_source_date": 0,
       "http_status": 200,
-      "finished_at": "2026-12-04T21:32:34.973571+09:00",
+      "finished_at": "2026-12-04T22:02:52.095692+09:00",
       "warning_type": "CharacterEncodingOverride"
     }
   ],
   "new_rows_scope": "selected before retention limit; not a full-file refresh",
   "asset": {
     "path": "data/news_flash.json",
-    "disposition": "atomically_replaced",
+    "disposition": "unchanged_no_new_rows",
     "status": "bound",
     "sha256": "124fc60ad194e3e5138104309f79023a38369f30f2f442028cb50d8e3ed6fc09",
     "rows": 200
