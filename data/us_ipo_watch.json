@@ -1,23 +1,23 @@
 {
  "_meta": {
-  "generated_at": "2026-12-03T13:04:20+09:00",
+  "generated_at": "2026-12-04T14:37:46+09:00",
   "lookback_days": 45,
   "sessions_scanned": 31,
   "sessions_missed": [
    "2026-11-11(HTTPError)"
   ],
   "counts": {
-   "filings": 745,
-   "companies": 224,
+   "filings": 739,
+   "companies": 223,
    "by_stage": {
-    "신청": 102,
+    "신청": 99,
     "정정(심사중)": 90,
-    "가격확정": 11,
-    "거래소등록": 21
+    "가격확정": 14,
+    "거래소등록": 20
    },
-   "spac_likely": 18,
-   "has_ticker_now": 180,
-   "priced_secondary_excluded": 10,
+   "spac_likely": 17,
+   "has_ticker_now": 178,
+   "priced_secondary_excluded": 13,
    "foreign_issuer": 58,
    "priced_parse_ok": 2
   },
@@ -25,6 +25,34 @@
   "basis": "상장 전 파이프라인 관측. 단계 = 신청(S-1/F-1) → 정정 → 가격확정(424B4) → 거래소등록(8-A12B/CERT). 🚨 424B4 는 계보(S-1/F-1)가 있을 때만 가격확정으로 인정한다 — 선반 인출·채권 발행이 같은 폼을 쓴다. 🚨 2차 발행 배제는 **시점 기준**이다 — pre_existing_reporter=true(등록 이전에 이미 10-K/10-Q 를 내던 회사)면 IPO 가 아니다. '지금 티커 보유' 로 거르면 방금 상장한 진짜 IPO 가 전부 탈락한다(2026-08-17 자가 오류). SPAC 표시는 회사명 휴리스틱이지 공시 본문 판정이 아니다. watch list = 후보 신호(가설 N=0), 추천 아님 (RULE 7)."
  },
  "items": [
+  {
+   "cik": "2133939",
+   "name": "Football Manager SPAC Inc.",
+   "forms": {
+    "CERT": 1,
+    "S-1/A": 2,
+    "8-A12B": 1
+   },
+   "first_filed": "20261028",
+   "last_filed": "20261203",
+   "lineage": true,
+   "stage": 4,
+   "stage_ko": "거래소등록",
+   "amend_count": 2,
+   "is_foreign_issuer": false,
+   "is_spac_likely": true,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2133939&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "6770",
+    "sic_desc": "Blank Checks",
+    "is_blank_check": true,
+    "ticker": "FBLL",
+    "region": "MILAN",
+    "state_of_inc": "E9"
+   }
+  },
   {
    "cik": "2137779",
    "name": "Research Alliance Corp V",
@@ -112,7 +140,7 @@
     "sic": "6792",
     "sic_desc": "Oil Royalty Traders",
     "is_blank_check": false,
-    "ticker": null,
+    "ticker": "PBT",
     "region": "ABILENE, TX",
     "state_of_inc": "TX"
    }
@@ -143,33 +171,6 @@
     "ticker": "GUER",
     "region": "GREENSBORO, NC",
     "state_of_inc": "DE"
-   }
-  },
-  {
-   "cik": "2133939",
-   "name": "Football Manager SPAC Inc.",
-   "forms": {
-    "S-1/A": 2,
-    "8-A12B": 1
-   },
-   "first_filed": "20261028",
-   "last_filed": "20261130",
-   "lineage": true,
-   "stage": 4,
-   "stage_ko": "거래소등록",
-   "amend_count": 2,
-   "is_foreign_issuer": false,
-   "is_spac_likely": true,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2133939&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "6770",
-    "sic_desc": "Blank Checks",
-    "is_blank_check": true,
-    "ticker": "FBLL",
-    "region": "MILAN",
-    "state_of_inc": "E9"
    }
   },
   {
@@ -591,40 +592,6 @@
    }
   },
   {
-   "cik": "2131303",
-   "name": "SPACCircle Acquisition Corp.",
-   "forms": {
-    "424B4": 1,
-    "CERT": 1,
-    "S-1/A": 1
-   },
-   "first_filed": "20261019",
-   "last_filed": "20261027",
-   "lineage": true,
-   "stage": 4,
-   "stage_ko": "거래소등록",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": true,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2131303&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "6770",
-    "sic_desc": "Blank Checks",
-    "is_blank_check": true,
-    "ticker": "SCQC",
-    "region": "SACRAMENTO, CA",
-    "state_of_inc": "E9"
-   },
-   "pre_existing_reporter": false,
-   "pricing": {
-    "parse_ok": false,
-    "reason": "공모가 문구 없음",
-    "source_url": "https://www.sec.gov/Archives/edgar/data/2131303/000118518526005030/spac424b4102626.htm"
-   }
-  },
-  {
    "cik": "2103076",
    "name": "OPAY Ltd",
    "forms": {
@@ -690,6 +657,91 @@
     "source_url": "https://www.sec.gov/Archives/edgar/data/1806540/000162828026067048/lyciatherapeutics-424b4.htm",
     "note": "424B4 본문 자체 파싱(🧮) — 인수인 초과배정 미반영. 확정치는 원문 확인."
    }
+  },
+  {
+   "cik": "1671584",
+   "name": "Aptevo Therapeutics Inc.",
+   "forms": {
+    "424B4": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261120",
+   "last_filed": "20261203",
+   "lineage": true,
+   "stage": 3,
+   "stage_ko": "가격확정",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1671584&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "2834",
+    "sic_desc": "Pharmaceutical Preparations",
+    "is_blank_check": false,
+    "ticker": "APVO",
+    "region": "SEATTLE, WA",
+    "state_of_inc": "DE"
+   },
+   "pre_existing_reporter": true
+  },
+  {
+   "cik": "1850351",
+   "name": "Liftoff Mobile, Inc.",
+   "forms": {
+    "424B4": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261130",
+   "last_filed": "20261203",
+   "lineage": true,
+   "stage": 3,
+   "stage_ko": "가격확정",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1850351&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "7374",
+    "sic_desc": "Services-Computer Processing & Data Preparation",
+    "is_blank_check": false,
+    "ticker": "LFTO",
+    "region": "PALO ALTO, CA",
+    "state_of_inc": "DE"
+   },
+   "pre_existing_reporter": true
+  },
+  {
+   "cik": "1787117",
+   "name": "Reformation Inc.",
+   "forms": {
+    "424B4": 1,
+    "S-1MEF": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261130",
+   "last_filed": "20261203",
+   "lineage": true,
+   "stage": 3,
+   "stage_ko": "가격확정",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1787117&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "2330",
+    "sic_desc": "Women's, Misses':  and Juniors Outerwear",
+    "is_blank_check": false,
+    "ticker": "REF",
+    "region": "VERNON, CA",
+    "state_of_inc": "DE"
+   },
+   "pre_existing_reporter": true
   },
   {
    "cik": "2046370",
@@ -1004,6 +1056,85 @@
     "state_of_inc": null
    },
    "pre_existing_reporter": true
+  },
+  {
+   "cik": "1930510",
+   "name": "VCI Global Ltd",
+   "forms": {
+    "F-1/A": 2
+   },
+   "first_filed": "20261103",
+   "last_filed": "20261203",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 2,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1930510&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "8744",
+    "sic_desc": "Services-Facilities Support Management Services",
+    "is_blank_check": false,
+    "ticker": "VCIG",
+    "region": "KUALA LUMPUR",
+    "state_of_inc": "N8"
+   }
+  },
+  {
+   "cik": "2032545",
+   "name": "CALLAN JMB INC.",
+   "forms": {
+    "S-1/A": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261202",
+   "last_filed": "20261203",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2032545&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "7389",
+    "sic_desc": "Services-Business Services, NEC",
+    "is_blank_check": false,
+    "ticker": "CJMB",
+    "region": "SPRING BRANCH, TX",
+    "state_of_inc": "NV"
+   }
+  },
+  {
+   "cik": "1838003",
+   "name": "Encore Medical, Inc.",
+   "forms": {
+    "S-1/A": 2
+   },
+   "first_filed": "20261116",
+   "last_filed": "20261203",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 2,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1838003&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "3841",
+    "sic_desc": "Surgical & Medical Instruments & Apparatus",
+    "is_blank_check": false,
+    "ticker": "EMI",
+    "region": "EAGAN, MN",
+    "state_of_inc": "MN"
+   }
   },
   {
    "cik": "2066836",
@@ -1627,16 +1758,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1894954&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "3690",
-    "sic_desc": "Miscellaneous Electrical Machinery, Equipment & Supplies",
-    "is_blank_check": false,
-    "ticker": "XPON",
-    "region": "REDMOND, OR",
-    "state_of_inc": "NV"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1894954&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1695295",
@@ -1654,16 +1776,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1695295&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "5190",
-    "sic_desc": "Wholesale-Miscellaneous Nondurable Goods",
-    "is_blank_check": false,
-    "ticker": "HYFM",
-    "region": "SHOEMAKERSVILLE, PA",
-    "state_of_inc": "DE"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1695295&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2148546",
@@ -1680,42 +1793,24 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2148546&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "4812",
-    "sic_desc": "Radiotelephone Communications",
-    "is_blank_check": false,
-    "ticker": null,
-    "region": "GRAPEVINE, TX",
-    "state_of_inc": "TX"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2148546&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1888014",
    "name": "AKANDA CORP.",
    "forms": {
-    "F-1/A": 3
+    "F-1/A": 2
    },
-   "first_filed": "20261019",
+   "first_filed": "20261106",
    "last_filed": "20261120",
    "lineage": true,
    "stage": 2,
    "stage_ko": "정정(심사중)",
-   "amend_count": 3,
+   "amend_count": 2,
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1888014&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "4899",
-    "sic_desc": "Communications Services, NEC",
-    "is_blank_check": false,
-    "ticker": "AKAN",
-    "region": "NEW ROMNEY, X0",
-    "state_of_inc": "A6"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1888014&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1895249",
@@ -1732,16 +1827,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1895249&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "1700",
-    "sic_desc": "Construction - Special Trade Contractors",
-    "is_blank_check": false,
-    "ticker": "CNTM",
-    "region": "MARLBOROUGH, MA",
-    "state_of_inc": "DE"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1895249&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1973276",
@@ -1985,23 +2071,6 @@
    "is_spac_likely": false,
    "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2074973&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "1838003",
-   "name": "Encore Medical, Inc.",
-   "forms": {
-    "S-1/A": 1
-   },
-   "first_filed": "20261116",
-   "last_filed": "20261116",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1838003&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2153476",
@@ -2359,23 +2428,6 @@
    "is_spac_likely": false,
    "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1425627&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "1930510",
-   "name": "VCI Global Ltd",
-   "forms": {
-    "F-1/A": 1
-   },
-   "first_filed": "20261103",
-   "last_filed": "20261103",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": true,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1930510&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2079000",
@@ -2773,23 +2825,6 @@
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2143060&type=S-1&dateb=&owner=include&count=20"
   },
   {
-   "cik": "1652935",
-   "name": "ACTUATE THERAPEUTICS, INC.",
-   "forms": {
-    "S-1/A": 1
-   },
-   "first_filed": "20261019",
-   "last_filed": "20261019",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1652935&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
    "cik": "777917",
    "name": "PRUCO LIFE INSURANCE CO",
    "forms": {
@@ -2806,6 +2841,40 @@
    "is_spac_likely": false,
    "has_ticker_now": false,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=777917&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "1986247",
+   "name": "Park Ha Biological Technology Co., Ltd.",
+   "forms": {
+    "F-1": 1
+   },
+   "first_filed": "20261203",
+   "last_filed": "20261203",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1986247&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "1893899",
+   "name": "Alaska Silver Corp.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261203",
+   "last_filed": "20261203",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1893899&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1875091",
@@ -2842,23 +2911,6 @@
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1614744&type=S-1&dateb=&owner=include&count=20"
   },
   {
-   "cik": "2032545",
-   "name": "CALLAN JMB INC.",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261202",
-   "last_filed": "20261202",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2032545&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
    "cik": "2160342",
    "name": "Fairmount Biotech Opportunities Corp.",
    "forms": {
@@ -2893,24 +2945,6 @@
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2033264&type=S-1&dateb=&owner=include&count=20"
   },
   {
-   "cik": "1787117",
-   "name": "Reformation Inc.",
-   "forms": {
-    "S-1MEF": 1,
-    "S-1": 1
-   },
-   "first_filed": "20261130",
-   "last_filed": "20261202",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1787117&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
    "cik": "1756064",
    "name": "Our Bond, Inc.",
    "forms": {
@@ -2943,23 +2977,6 @@
    "is_spac_likely": false,
    "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1563568&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "1850351",
-   "name": "Liftoff Mobile, Inc.",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261130",
-   "last_filed": "20261130",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1850351&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2098430",
@@ -3523,23 +3540,6 @@
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1985554&type=S-1&dateb=&owner=include&count=20"
   },
   {
-   "cik": "1671584",
-   "name": "Aptevo Therapeutics Inc.",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261120",
-   "last_filed": "20261120",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1671584&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
    "cik": "2064307",
    "name": "ContextLogic Holdings Inc.",
    "forms": {
@@ -3640,6 +3640,23 @@
    "is_spac_likely": false,
    "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1402328&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "2149773",
+   "name": "Xiasan Dynasty Co",
+   "forms": {
+    "S-1": 3
+   },
+   "first_filed": "20261113",
+   "last_filed": "20261117",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2149773&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2152975",
@@ -4490,40 +4507,6 @@
    "is_spac_likely": false,
    "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1435617&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "2100713",
-   "name": "iStep Learning plc",
-   "forms": {
-    "F-1": 1
-   },
-   "first_filed": "20261019",
-   "last_filed": "20261019",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": true,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2100713&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "2096362",
-   "name": "AIAI Holdings Corp",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261019",
-   "last_filed": "20261019",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2096362&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "910739",
