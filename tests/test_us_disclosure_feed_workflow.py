@@ -421,6 +421,44 @@ def test_data_only_commit_still_skips_vercel_deployment(repos):
     assert ignored.returncode == 0, ignored.stdout + ignored.stderr
 
 
+def test_changed_publisher_blocks_push_and_retains_original_build(repos):
+    recovery = next(step for step in STEPS if step.get("id") == "recovery")
+    upload = next(step for step in STEPS if step.get("uses") == "actions/upload-artifact@v4")
+    assert STEPS.index(BUILD) < STEPS.index(recovery) < STEPS.index(DURABLE) < STEPS.index(upload)
+    assert upload["if"] == "${{ failure() && steps.recovery.outcome == 'success' && steps.durable.outcome == 'failure' }}"
+    assert upload["with"]["path"] == "${{ runner.temp }}/us-disclosure-recovery/"
+    original = repos.prepare()
+    repos.run_env["RUNNER_TEMP"] = str(repos.root)
+    assert repos.run(recovery["run"]).returncode == 0
+    publisher = ".github/actions/publish-data/action.yml"
+    repos.race(path=publisher)
+    result = repos.run(DURABLE["run"])
+    assert result.returncode != 0 and "Publication blocked" in result.stdout and publisher in result.stdout
+
+    saved = repos.root / "us-disclosure-recovery"
+    assert {str(p.relative_to(saved)) for p in saved.rglob("*") if p.is_file()} == {
+        *ARTIFACTS, "build.txt", "SHA256SUMS"}
+    assert (saved / "build.txt").read_text().splitlines() == [
+        "source_head=" + repos.source_head, "us_priority_fingerprint=" + repos.run_env["US_PRIORITY_FINGERPRINT"]]
+    lines = (saved / "SHA256SUMS").read_text().splitlines()
+    checksums = {name: value for value, name in (line.split(None, 1) for line in lines)}
+    assert set(checksums) == {*ARTIFACTS, "build.txt"}
+    for name, digest in checksums.items():
+        assert hashlib.sha256((saved / name).read_bytes()).hexdigest() == digest
+    for name, expected in original.items():
+        assert (saved / name).read_bytes() == expected
+        assert repos.remote_bytes(name) == repos.payload().encode()
+
+
+def test_incomplete_recovery_snapshot_is_not_eligible_for_upload(repos):
+    recovery = next(step for step in STEPS if step.get("id") == "recovery")
+    repos.prepare()
+    (repos.worker / ARTIFACTS[-1]).unlink()
+    repos.run_env["RUNNER_TEMP"] = str(repos.root)
+    assert repos.run(recovery["run"]).returncode != 0
+    assert not (repos.root / "us-disclosure-recovery" / "SHA256SUMS").exists()
+
+
 def test_workflow_shell_blocks_are_syntactically_valid():
     for step in STEPS:
         if step.get("run"):
