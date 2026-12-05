@@ -159,6 +159,17 @@ runs:
           fi
         done
 
+        # Build the stock-study map from the same revision as the staged policy graph.
+        # Inputs never enter the public directory. The generator selects public fields only.
+        map_inputs=$(mktemp -d)
+        map_commit="$public_commit"
+        git show "$map_commit:data/member_map_official_filings.json" > "$map_inputs/filings.json"
+        git show "$map_commit:data/member_map_official_policy_bindings.json" > "$map_inputs/bindings.json"
+        git show "$map_commit:data/member_map_official_issuers.json" > "$map_inputs/issuers.json"
+        python3 scripts/member-map/build_official_evidence.py \
+          --filings "$map_inputs/filings.json" --bindings "$map_inputs/bindings.json" \
+          --issuers "$map_inputs/issuers.json" --graph _public_dist/policy_event_graph.json --output _public_dist/member_map_official_evidence.json
+
         # ── briefing_days/ (실제 관측 원본·날짜 색인, 회원별 정보 없음) ──
         # KR와 US의 날짜 파일·색인만 허용한다. 다른 중첩 자료는 발행하지 않는다.
         # 과거 본문을 재구성하지 않고 builder가 보존한 날짜 파일만 발행한다.
