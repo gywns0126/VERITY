@@ -1,4 +1,5 @@
 import base64
+import json
 import subprocess
 from contextlib import nullcontext
 from datetime import datetime, timedelta
@@ -177,6 +178,20 @@ def local_issuer(handoff, monkeypatch, tmp_path):
     monkeypatch.chdir(runner)
     monkeypatch.setattr(rotation, "reserve_issuance", reservation.reserve_issuance)
     return handoff
+
+
+def test_reservation_commits_skip_both_vercel_projects(local_issuer, tmp_path):
+    with reservation.reserve_issuance("operator"):
+        pass
+
+    ref = "refs/heads/verity-kis-issuer/operator"
+    git = ["git", "--git-dir", str(tmp_path / "local.git"), "show"]
+    for commit, status in [(ref + "^", "pending"), (ref, "confirmed")]:
+        state = json.loads(subprocess.check_output([*git, f"{commit}:reservation.json"]))
+        assert state["status"] == status
+        for project in ("vercel-api", "operator-web"):
+            config = json.loads(subprocess.check_output([*git, f"{commit}:{project}/vercel.json"]))
+            assert config["git"]["deploymentEnabled"] is False
 
 
 @pytest.mark.parametrize("state", ["pending", "confirmed"])
