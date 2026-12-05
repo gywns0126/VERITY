@@ -53,7 +53,15 @@ def _advance(ref: str, parent: str | None, status: str) -> str:
         "nonce": uuid4().hex,
     }
     blob = _git("hash-object", "-w", "--stdin", body=json.dumps(state))
-    tree = _git("mktree", body=f"100644 blob {blob}\treservation.json\n")
+    # Vercel reads each project's config from its root on the pushed branch.
+    # These state-only commits need both roots but no application source.
+    config = _git("hash-object", "-w", "--stdin", body='{"git":{"deploymentEnabled":false}}\n')
+    project_tree = _git("mktree", body=f"100644 blob {config}\tvercel.json\n")
+    tree = _git("mktree", body=(
+        f"040000 tree {project_tree}\toperator-web\n"
+        f"100644 blob {blob}\treservation.json\n"
+        f"040000 tree {project_tree}\tvercel-api\n"
+    ))
     ancestry = ("-p", parent) if parent else ()
     commit = _git(
         "-c", "user.name=VERITY KIS issuer", "-c", "user.email=verity-kis-issuer@users.noreply.github.com",
