@@ -534,7 +534,7 @@ def main(argv=None):
     helper.write_result(args.output_dir / "manifest.json", manifest)
     try:
         helper._validate_capture_fields(baseline, evidence)
-        helper.write_result(args.output_dir / "member_map_auto_evidence.json", evidence)
+        helper.write_result(args.output_dir / "member_map_auto_evidence.json", evidence, catalog=True)
         helper.write_result(args.output_dir / "member_map_annual_capture_attempts.json",
                             proposed_ledger)
         if args.apply_local:

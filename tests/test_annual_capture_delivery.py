@@ -101,3 +101,26 @@ console.log('retained');
                             text=True, capture_output=True, timeout=30)
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip() == 'retained'
+
+
+def test_compact_catalog_byte_limit_applies_to_exact_persisted_bytes(tmp_path, monkeypatch):
+    helper = module('capture-contract-facts')
+    baseline = fixture()
+    evidence = dict(baseline, annual_customer_tables=[compact()])
+    encoded = json.dumps(evidence, ensure_ascii=False, separators=(',', ':')).encode()
+    assert len(encoded) < len(json.dumps(evidence, ensure_ascii=False, indent=2).encode())
+    target = tmp_path / 'member_map_auto_evidence.json'
+    previous = json.dumps(baseline, ensure_ascii=False, indent=2).encode()
+    target.write_bytes(previous)
+    output = tmp_path / 'capture'
+    output.mkdir()
+    monkeypatch.setattr(helper, '_JSON_LIMIT', len(encoded) - 1)
+    with pytest.raises(ValueError, match='local-evidence-too-large'):
+        helper.apply_local(tmp_path, baseline, evidence, output)
+    assert target.read_bytes() == previous
+    monkeypatch.setattr(helper, '_JSON_LIMIT', len(encoded))
+    helper.apply_local(tmp_path, baseline, evidence, output)
+    assert target.read_bytes() == encoded
+    assert (output / 'member_map_auto_evidence.before-apply.json').read_bytes() == previous
+    helper.write_result(output / target.name, evidence, catalog=True)
+    assert (output / target.name).read_bytes() == encoded
