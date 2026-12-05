@@ -21,6 +21,7 @@ import HoldingsTable from "./components/HoldingsTable"
 import WatchTable from "./components/WatchTable"
 import MacroPanel from "./components/MacroPanel"
 import Workspace from "./components/Workspace"
+import AnalysisInputs from "./components/AnalysisInputs"
 import Blotter from "./components/Blotter"
 import PicksTable from "./components/PicksTable"
 import FeedPanel, { P0Line } from "./components/FeedPanel"
@@ -131,6 +132,7 @@ function HomeContent({ owner, dark }: { owner: string; dark: boolean }) {
                         </PanelBoundary>
                         <div id="console-analysis" style={{ scrollMarginTop: 16 }}>
                         <PanelBoundary name="워크스페이스">
+                            {pf && <AnalysisInputs quality={pf.analysis_input_quality} briefs={pf.us_brief_coverage} />}
                             <Workspace defaultTicker={holdT.find((t) => /^\d{6}$/.test(t)) || "005930"} names={names} recs={recs} holdings={holdings} analysisChanges={pf?.analysis_changes} />
                         </PanelBoundary>
                         </div>

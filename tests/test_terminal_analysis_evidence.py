@@ -22,11 +22,16 @@ def test_private_terminal_keeps_identity_and_differences_without_input_snapshots
             "inputs": {"changed_fields": ["roe"], "raw_inputs": "omit"}, "unexpected": {"private": "omit"}}},
         "verity_brain": {"fact_score": {"coverage_scope": scope}},
     }
+    quality = {"new_listings": {"score_input": "excluded"}}
+    briefs = {"affected_candidates": [{"ticker": "TEST", "direct_fact_consensus_weight": 0}]}
     monkeypatch.setattr(admin, "fetch_portfolio", lambda: {
+        "analysis_input_quality": quality, "us_brief_coverage": briefs,
         "recommendations": [rec], "analysis_changes": {"current_count": 1, "unresolved_count": 0, "raw": "omit"},
     })
     response = admin.handle_portfolio_terminal(None)
     assert response["_status"] == 200
+    assert response["_body"]["analysis_input_quality"] == quality
+    assert response["_body"]["us_brief_coverage"] == briefs
     out = response["_body"]["recommendations"][0]
     assert out["evidence_snapshot"]["run"] == run
     assert out["evidence_snapshot"]["input_hash"] == "frozen-hash"

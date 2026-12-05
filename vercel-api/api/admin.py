@@ -1501,6 +1501,7 @@ def handle_portfolio_full(request_handler) -> dict:
 
 # 터미널 화면이 실제 쓰는 키만 — full(3.57MB) 대비 ≈ 4~6%. (2026-08-03 Safari 메모리 킬 대응)
 _TERMINAL_KEYS = (
+    "analysis_input_quality", "us_brief_coverage",
     "updated_at", "analysis_provenance", "vams", "briefing", "sector_rotation", "global_events",
     "headlines", "bloomberg_google_headlines", "market_horizon", "daily_report",
     "sectors", "macro",

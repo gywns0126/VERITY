@@ -20,7 +20,8 @@ import zlib
 PRIVATE_ANALYSIS_KEYS = frozenset({
     "source_alignment", "fundamental_source_evidence", "_source_evidence", "_source_identity",
     "analysis_change", "analysis_changes", "evidence_snapshot", "rec_price_evidence",
-    "input_snapshot", "input_field_hashes",
+    "input_snapshot", "input_field_hashes", "analysis_input_quality", "us_brief_coverage",
+    "flow_input", "us_flow_observed_fields", "fundamental_blend_receipt", "consensus_opinion_source",
 })
 
 
@@ -57,6 +58,30 @@ def _exclusive_copy(path: Path, body: bytes):
             raise ValueError("private capture conflicts with existing bytes") from None
 
 
+def record_input_health(root: Path, portfolio: dict) -> None:
+    """Publish only the input verdict for an already verified production run."""
+    proof = portfolio["analysis_provenance"]
+    quality = portfolio.get("analysis_input_quality") or {}
+    briefs = portfolio.get("us_brief_coverage") or {}
+    quality_status = quality.get("input_status") if isinstance(quality, dict) else None
+    brief_status = briefs.get("input_status") if isinstance(briefs, dict) else None
+    if "partial" in (quality_status, brief_status):
+        status = "partial"
+    elif quality_status == "complete" and (brief_status == "complete" or
+            (brief_status == "not_applicable" and briefs.get("eligible_count") == 0)):
+        status = "complete"
+    else:
+        status = "unknown"
+    row = {"analysis_run_id": str(proof["analysis_run_id"]),
+           "analysis_run_attempt": int(proof["analysis_run_attempt"]),
+           "analysis_completed_at": proof["analysis_completed_at"], "input_status": status}
+    # Unique paths survive the workflow's concurrent git rebase without append conflicts.
+    path = (root / "data/metadata/analysis_input_health"
+            / f"{row['analysis_run_id']}-{row['analysis_run_attempt']}.json")
+    body = (json.dumps(row, separators=(",", ":")) + "\n").encode("utf-8")
+    _exclusive_copy(path, body)
+
+
 def capture_final_sources(root: Path, env: dict, now: datetime) -> tuple:
     from scripts.ci.operator_portfolio_delivery import prepare_portfolio_delivery
     portfolio = (root / "data/portfolio.json").read_bytes()
@@ -71,6 +96,7 @@ def capture_final_sources(root: Path, env: dict, now: datetime) -> tuple:
                                env.get("GITHUB_RUN_ID", ""), env.get("GITHUB_RUN_ATTEMPT", ""))
     for path, body in zip(paths, (portfolio, snapshot)):
         _exclusive_copy(path, body)
+    record_input_health(root, json.loads(portfolio))
     return paths
 
 
