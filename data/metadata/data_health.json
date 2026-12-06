@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated_at": "2026-12-06T23:13:07.041475+09:00",
+  "generated_at": "2026-12-07T00:13:02.227790+09:00",
   "source": "data_health_builder — 데이터 무결 신호 집계(판정·수정 0)"
  },
  "status": "red",
@@ -14,7 +14,7 @@
  ],
  "evidence": {
   "publish_verify": {
-   "generated_at": "2026-12-06T23:13:06.965384+09:00",
+   "generated_at": "2026-12-07T00:13:02.143512+09:00",
    "max_age_h": 3,
    "age_h": 0.0,
    "status": "fresh"
@@ -22,19 +22,19 @@
   "coverage": {
    "generated_at": "2026-12-05T16:58:05.210551+09:00",
    "max_age_h": 96,
-   "age_h": 30.251,
+   "age_h": 31.249,
    "status": "fresh"
   },
   "freshness": {
-   "generated_at": "2026-12-06T23:12:56.753500+09:00",
+   "generated_at": "2026-12-07T00:12:54.824736+09:00",
    "max_age_h": 3,
-   "age_h": 0.003,
+   "age_h": 0.002,
    "status": "fresh"
   },
   "annual_backfill": {
    "generated_at": "2026-12-05T20:33:00.568883+00:00",
    "max_age_h": 48,
-   "age_h": 17.668,
+   "age_h": 18.667,
    "status": "fresh"
   }
  },
@@ -43,11 +43,11 @@
   "recent": []
  },
  "publish_verify": {
-  "generated_at": "2026-12-06T23:13:06.965384+09:00",
+  "generated_at": "2026-12-07T00:13:02.143512+09:00",
   "ok": true,
   "failed": 0,
   "checked": 4,
-  "max_cdn_age_s": 109813,
+  "max_cdn_age_s": 113688,
   "files": [
    {
     "file": "stock_report_public.json",
@@ -57,7 +57,7 @@
      "PBR": 95.5
     },
     "total": 2568,
-    "cdn_age_s": 19190,
+    "cdn_age_s": 21875,
     "error": null
    },
    {
@@ -68,7 +68,7 @@
      "PBR": 76.4
     },
     "total": 5260,
-    "cdn_age_s": 109813,
+    "cdn_age_s": 113688,
     "error": null
    },
    {
@@ -79,7 +79,7 @@
      "PBR": 74.1
     },
     "total": 3985,
-    "cdn_age_s": 0,
+    "cdn_age_s": 10789,
     "error": null
    },
    {
@@ -108,32 +108,32 @@
   "last_run_at": "2026-12-05T16:58:05.360405+09:00"
  },
  "freshness": {
-  "generated_at": "2026-12-06T23:12:56.753500+09:00",
+  "generated_at": "2026-12-07T00:12:54.824736+09:00",
   "summary": {
-   "fresh": 25,
+   "fresh": 55,
    "stale": 5,
-   "closed": 33,
+   "closed": 3,
    "discontinued": 3,
    "unmeasured": 1,
    "p0": {
     "total": 8,
-    "fresh": 1,
-    "closed": 6,
-    "active": 2,
+    "fresh": 4,
+    "closed": 3,
+    "active": 5,
     "unmeasured": 0
    },
    "p1": {
     "total": 22,
-    "fresh": 8,
-    "closed": 12,
-    "active": 8,
+    "fresh": 20,
+    "closed": 0,
+    "active": 20,
     "unmeasured": 0
    },
    "p2": {
     "total": 37,
-    "fresh": 16,
-    "closed": 15,
-    "active": 21,
+    "fresh": 31,
+    "closed": 0,
+    "active": 36,
     "unmeasured": 1
    }
   },
@@ -213,25 +213,25 @@
    {
     "id": "broker_guide",
     "last_ts": "2026-11-01T16:37:22.931169+09:00",
-    "age_eff_min": 50795.6,
+    "age_eff_min": 50855.5,
     "max_age_min": 50400
    },
    {
     "id": "equity_research",
     "last_ts": "2026-11-23T10:14:19+09:00",
-    "age_eff_min": 19498.6,
+    "age_eff_min": 19558.6,
     "max_age_min": 12960
    },
    {
     "id": "ipo_watch",
     "last_ts": "2026-11-16T12:06:02.066408+09:00",
-    "age_eff_min": 29466.9,
+    "age_eff_min": 29526.9,
     "max_age_min": 12960
    },
    {
     "id": "new_listings",
     "last_ts": "2026-11-23T12:42:38+09:00",
-    "age_eff_min": 19350.3,
+    "age_eff_min": 19410.3,
     "max_age_min": 12960
    }
   ]
