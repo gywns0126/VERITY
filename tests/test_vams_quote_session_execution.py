@@ -205,12 +205,17 @@ def test_real_cycle_waits_for_fresh_decision_and_regular_print(monkeypatch, tmp_
 
     pf = engine._empty_portfolio()
     stock = {"ticker": "005930", "name": "synthetic KR", "currency": "KRW", "recommendation": "BUY",
-             "safety_pct": 100, "price": 12000}
-    def run(at, q, candidate=stock, decision=None):
+             "safety_pct": 100, "price": 12000,
+             "verity_brain": {"grade": "BUY", "red_flags": {"has_critical": False, "auto_avoid": []}},
+             "display_verdict": {"owner": "brain", "base_grade": "BUY", "final": "BUY"}}
+    signals = {("005930", "KRW"): ("BUY", "BUY")}
+    def run(at, q, candidate=stock, decision=None, *, receipts=signals):
         now = ts(at)
         monkeypatch.setattr(engine, "now_kst", lambda: now)
-        return engine.run_vams_cycle(pf, [candidate] if candidate else [], {"005930": q},
-                                     decision_at=ts(decision) if decision else now-timedelta(seconds=10))
+        candidates = candidate if isinstance(candidate, list) else ([candidate] if candidate else [])
+        return engine.run_vams_cycle(pf, candidates, {"005930": q},
+                                     decision_at=ts(decision) if decision else now-timedelta(seconds=10),
+                                     verified_buy_signals=receipts)
 
     friday = "2026-11-27T15:30:00+09:00"
     run("2026-11-28T10:00:00+09:00", quote(at=friday))
@@ -219,6 +224,9 @@ def test_real_cycle_waits_for_fresh_decision_and_regular_print(monkeypatch, tmp_
     run(monday, quote(at=friday))
     run(monday, quote(at="2026-11-30T09:59:40+09:00"))
     run(monday, quote(), {**stock, "_carried": {"reason": "opposite_market_scope"}})
+    run(monday, quote(), receipts=None)
+    run(monday, quote(), receipts={("005930", "USD"): ("BUY", "BUY")})
+    run(monday, quote(), candidate=[stock, stock.copy()])
     assert engine.load_history() == []
     run(monday, quote())
     buys = engine.load_history()
@@ -238,7 +246,7 @@ def test_real_cycle_waits_for_fresh_decision_and_regular_print(monkeypatch, tmp_
     assert len(engine.load_history()) == 1 and not maybe_exited
     monkeypatch.setattr(engine, "check_partial_exit", original)
     next_open = "2026-12-01T09:03:00+09:00"
-    run(next_open, quote(4900, next_open), None)
+    run(next_open, quote(4900, next_open), None, receipts=None)
     history = engine.load_history()
     assert [row["type"] for row in history] == ["BUY", "SELL"]
     assert history[-1]["price_evidence"]["observed_at"] == next_open and history[-1]["price"] == 4900

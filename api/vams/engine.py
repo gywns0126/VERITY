@@ -14,12 +14,14 @@ import shutil
 import tempfile
 from uuid import uuid4
 import time
+from collections import Counter
 from contextlib import contextmanager
 from copy import deepcopy
 from zoneinfo import ZoneInfo
 from datetime import datetime
 from decimal import Decimal
 from typing import Any, Dict, Optional, List, Tuple
+from api.intelligence.display_verdict import auto_buy_risk_cleared, buy_signal_key
 
 try:
     import fcntl  # POSIX only
@@ -2058,12 +2060,34 @@ def compute_adjusted_return(portfolio: dict, history: list) -> dict:
     }
 
 
+def _auto_buy_block_reason(stock: dict, current_grades: Optional[Tuple[str, str]]) -> Optional[str]:
+    """Return why a buy lacks usable decision evidence, or None when verified."""
+    if stock.get("_carried"):
+        return "carried"
+    brain = stock.get("verity_brain")
+    display = stock.get("display_verdict")
+    if not isinstance(brain, dict) or not isinstance(display, dict):
+        return "missing_brain_or_display"
+    risk = brain.get("red_flags")
+    if not auto_buy_risk_cleared(risk):
+        return "active_or_unverified_critical_risk"
+    base, final = brain.get("grade"), stock.get("recommendation")
+    if (display.get("owner") != "brain" or display.get("base_grade") != base
+            or display.get("final") != final
+            or (base, final) not in (("BUY", "BUY"), ("STRONG_BUY", "BUY"), ("STRONG_BUY", "STRONG_BUY"))):
+        return "inconsistent_display"
+    if current_grades != (base, final):
+        return "missing_or_mismatched_current_signal"
+    return None
+
+
 def run_vams_cycle(
     portfolio: dict,
     analyzed_stocks: List[dict],
     price_map: dict,
     profile: Optional[dict] = None,
     *, decision_at: Optional[datetime] = None,
+    verified_buy_signals: Optional[Dict[Tuple[str, str], Tuple[str, str]]] = None,
 ) -> Tuple[dict, List[dict]]:
     """
     VAMS 프로필 기반 사이클.
@@ -2180,7 +2204,6 @@ def run_vams_cycle(
                 })
 
     # 3. 신규 매수 — 프로필 기준 필터링 + V6 포트폴리오 노출 제어
-    allowed_recs = set(p["recommendations"])
     min_safety = p["min_safety"]
     max_risk_kw = p["max_risk_keywords"]
     max_buy = p.get("max_buy_per_cycle", 5)
@@ -2198,15 +2221,29 @@ def run_vams_cycle(
             return pct >= GATE_BOTTOM_PCT
         return s.get("safety_score", 0) >= min_safety
 
-    buy_candidates = [
-        s for s in analyzed_stocks
-        if s.get("recommendation") in allowed_recs
-        and not s.get("_carried")
-        and _gate_pass(s)
-        and len(s.get("detected_risk_keywords") or []) <= max_risk_kw
-        and s.get("ticker") not in held_tickers
-        and positive(s.get("price"))
-    ]
+    # A candidate duplicated within the buying batch has ambiguous decision evidence.
+    identities = Counter(buy_signal_key(s) for s in analyzed_stocks)
+    current_signals = verified_buy_signals or {}
+    buy_candidates = []
+    rejected = []
+    for s in analyzed_stocks:
+        if not isinstance(s, dict) or s.get("recommendation") not in p["recommendations"]:
+            continue
+        key = buy_signal_key(s)
+        if key is None:
+            reason = "missing_identity"
+        elif identities[key] > 1:
+            reason = "duplicate_identity"
+        else:
+            reason = _auto_buy_block_reason(s, current_signals.get(key))
+        if reason:
+            rejected.append(f"{s.get('ticker')}({s.get('currency')}):{reason}")
+            continue
+        if (_gate_pass(s) and len(s.get("detected_risk_keywords") or []) <= max_risk_kw
+                and s.get("ticker") not in held_tickers and positive(s.get("price"))):
+            buy_candidates.append(s)
+    if rejected:
+        print("[VAMS] 신규매수 판정 제외 " + ", ".join(rejected))
 
     # 🚨 정렬 = brain_score (safety 내림차순 폐지 — 측정: safety 상위 구간 승자보존
     #   0.746 = 무작위(1.0) 이하. 그 구간을 선호해서 사는 키였다). brain 정렬은 미검증
