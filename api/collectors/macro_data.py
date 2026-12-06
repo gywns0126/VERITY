@@ -125,6 +125,8 @@ def get_macro_indicators() -> dict:
     fred = _stage("fred", get_fred_macro_block, {"available": False})
     ecos = _stage("ecos", get_ecos_macro_block, {"available": False})
     merge_ecos_into_fred(fred, ecos)
+    # A missing CAPE still degrades source quality when no previous row exists.
+    fred.setdefault("cape", {"source": "Shiller CAPE", "status": "fail", "stale": True})
     result["fred"] = fred
     result["ecos"] = ecos
     if fred.get("available") and fred.get("dgs10"):
