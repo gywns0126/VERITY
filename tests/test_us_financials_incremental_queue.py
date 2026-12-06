@@ -276,16 +276,33 @@ def test_collection_budget_preserves_unattempted(isolated, monkeypatch, capsys):
     assert "checked=1/2" in capsys.readouterr().err
 
 
-def test_current_serializer_output_passes_gate(isolated):
+@pytest.mark.parametrize("series,metric,tag,start,end,filed,form,fp", [
+    ("series_quarterly", "gross_profit", "GrossProfit",
+     "2026-07-01", "2026-09-30", "2026-10-01", "10-Q", "Q3"),
+    ("series_annual", "capex", "PaymentsToAcquirePropertyPlantAndEquipment",
+     "2025-01-01", "2025-12-31", "2026-03-27", "10-K", "FY"),
+])
+def test_current_serializer_output_passes_gate(isolated, series, metric, tag,
+                                               start, end, filed, form, fp):
+    raw = {"start": start, "end": end, "filed": filed, "fy": int(end[:4]),
+           "fp": fp, "form": form, "val": 100, "accn": "0000000002-26-000001"}
+    same_day = {**raw, "start": end, "val": 5, "accn": "0000000002-26-000002"}
+    missing_start = {**same_day, "accn": "0000000002-26-000003"}
+    del missing_start["start"]
+    facts = {"cik": 2, "facts": {"us-gaap": {
+        tag: {"units": {"USD": [raw, same_day, missing_start]}},
+        "Assets": {"units": {"USD": [missing_start]}},
+    }}}
     from api.intelligence import us_financials as usf
-    raw = {"start": "2026-07-01", "end": "2026-09-30", "filed": "2026-10-01",
-           "fy": 2026, "fp": "Q3", "form": "10-Q", "val": 100,
-           "accn": "0000000002-26-000001"}
-    # Exercise the actual serialization contract, not a hand-built normalized row.
-    doc = usf.build_ticker_snapshot("Z", 2, facts={"cik": 2, "facts": {
-        "us-gaap": {"Revenues": {"units": {"USD": [raw]}}}}}, sic_pair=(None, None))
-    assert doc["series_quarterly"]["revenue"]
+
+    doc = usf.build_ticker_snapshot("Z", 2, facts=facts, sic_pair=(None, None))
     assert inc._snapshot_errors(doc, "Z") == []
+    [flow] = doc[series][metric]
+    assert (flow["start"], flow["end"], flow["val"], flow["accn"]) == (
+        start, end, 100, raw["accn"])
+    [balance] = doc[series]["total_assets"]
+    assert (balance["end"], balance["val"], balance["accn"]) == (
+        end, 5, missing_start["accn"])
 
 
 @pytest.mark.parametrize("filled,fatal", [(70, False), (10, True)])

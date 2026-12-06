@@ -219,9 +219,9 @@ def _classify_period(
     start: str, end: str, form: str, fp: str, fy_hint: Optional[int],
     is_instant: bool,
 ) -> Optional[Period]:
-    """row span → Period. cumulative quarterly 제외.
+    """Classify by metric type and duration, excluding cumulative quarters.
 
-    is_instant: balance-sheet (start == end). span 분류 우회.
+    Only point-in-time metrics can bypass the duration requirement.
     """
     s = _parse_iso(start) if start else None
     e = _parse_iso(end)
@@ -230,7 +230,7 @@ def _classify_period(
     fy = fy_hint or e.year
 
     # 40-F/20-F = 외국 사기업(캐나다·유럽 등) 연차보고서 = 10-K 짝. 외국 상장 종목 재무 추출 (2026-07-09).
-    if is_instant or (s and s == e):
+    if is_instant:
         if form in _ANNUAL_FORMS:
             is_annual = True
             fp_out = "FY"
