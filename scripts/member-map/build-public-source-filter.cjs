@@ -276,7 +276,7 @@ function buildPublicCatalog({ priorCaptures, ...options } = {}) {
 function writePublicCatalog({ output, ...options } = {}) {
   if (typeof output !== 'string' || !output.trim()) throw Error('Explicit output path required');
   const catalog = buildPublicCatalog(options); // validate before touching prior-good bytes
-  const body = Buffer.from(JSON.stringify(catalog, null, 2) + '\n');
+  const body = Buffer.from(JSON.stringify(catalog));
   if (body.length > MAX_PUBLIC_BYTES) throw Error('Invalid enriched public catalog: byte limit');
   const destination = path.resolve(output);
   const directory = path.dirname(destination);
