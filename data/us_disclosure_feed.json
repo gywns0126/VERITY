@@ -1,22 +1,22 @@
 {
   "_meta": {
-    "generated_at": "2026-12-05T23:24:40.864067+09:00",
+    "generated_at": "2026-12-06T23:33:22.279073+09:00",
     "source_collection": {
       "endpoint": "https://data.sec.gov/submissions/CIK{cik10}.json",
       "scope": "submissions.filings.recent; excludes ticker-map request and historical files",
       "status": "partial",
-      "attempted_at": "2026-12-05T23:07:17.129655+09:00",
-      "completed_at": "2026-12-05T23:24:40.864067+09:00",
+      "attempted_at": "2026-12-06T23:17:02.759007+09:00",
+      "completed_at": "2026-12-06T23:33:22.279073+09:00",
       "successful_checked_at": null,
-      "requests": 5155,
-      "requests_succeeded": 5155,
+      "requests": 5171,
+      "requests_succeeded": 5171,
       "requests_failed": 0,
-      "reused_cik_tickers": 128,
-      "universe_n": 5350,
-      "processed_n": 5283,
+      "reused_cik_tickers": 126,
+      "universe_n": 5342,
+      "processed_n": 5297,
       "empty_n": 271,
       "unavailable_n": 0,
-      "unresolved_n": 67,
+      "unresolved_n": 45,
       "deferred_n": 0,
       "universe_complete": false,
       "whole_market_coverage": false
@@ -33,19 +33,19 @@
       "40-F/A"
     ],
     "market": "US",
-    "count": 5116,
-    "disclosure_count": 14793,
+    "count": 5156,
+    "disclosure_count": 14938,
     "window_days": 90,
     "max_per_ticker": 5,
-    "covered_this_run": 5283,
-    "processed_n": 5283,
-    "unresolved_n": 67,
+    "covered_this_run": 5297,
+    "processed_n": 5297,
+    "unresolved_n": 45,
     "unavailable_n": 0,
     "unprocessed_n": 0,
     "note": "공시 사실·일정만 — 점수·등급·추천 아님 (RULE 7). 제목은 SEC 원문, 링크는 EDGAR. 유니버스=combined(S&P 1500 + Polygon 소형주) + 공개 US 보고서·검색 catalog 동일 식별자, 기존 페이지 회전+carry-forward 누적. processed=SEC submissions 정상 파싱, unavailable=원천 응답·파싱 실패, unresolved=CIK 미확인. date·filing_date=filingDate, report_date=reportDate, acceptance_datetime=acceptanceDateTime 원문; 수집 범위=filings.recent만(과거 파일 추가 요청 없음). generated_at은 빌더 생성 시각이며 공시 원천 시각이 아님."
   },
   "_coverage": {
-    "universe_n": 5350,
+    "universe_n": 5342,
     "processed_tickers": [
       "A",
       "AA",
@@ -206,6 +206,7 @@
       "AGRO",
       "AGRZ",
       "AGX",
+      "AGXI",
       "AGYS",
       "AHCO",
       "AHMA",
@@ -362,6 +363,7 @@
       "ANNX",
       "ANPA",
       "ANRO",
+      "ANT",
       "ANTA",
       "ANTX",
       "ANVS",
@@ -474,7 +476,6 @@
       "ASTS",
       "ASUR",
       "ASYS",
-      "ATCH",
       "ATCX",
       "ATEC",
       "ATEN",
@@ -484,7 +485,6 @@
       "ATHR",
       "ATI",
       "ATLC",
-      "ATLCL",
       "ATLCZ",
       "ATLO",
       "ATLQ",
@@ -543,6 +543,7 @@
       "AVX",
       "AVXL",
       "AVY",
+      "AVZO",
       "AWI",
       "AWK",
       "AWR",
@@ -661,6 +662,7 @@
       "BFAM",
       "BFC",
       "BFH",
+      "BFLR",
       "BFLY",
       "BFRG",
       "BFRI",
@@ -714,7 +716,6 @@
       "BJRI",
       "BKD",
       "BKE",
-      "BKHA",
       "BKKT",
       "BKNG",
       "BKR",
@@ -817,6 +818,7 @@
       "BRNX",
       "BRO",
       "BROS",
+      "BRRK",
       "BRSL",
       "BRSP",
       "BRT",
@@ -972,7 +974,6 @@
       "CCEL",
       "CCEP",
       "CCG",
-      "CCHH",
       "CCI",
       "CCII",
       "CCJ",
@@ -1125,6 +1126,7 @@
       "CLW",
       "CLWT",
       "CLX",
+      "CLYD",
       "CLYM",
       "CM",
       "CMBT",
@@ -1263,7 +1265,7 @@
       "CRM",
       "CRMD",
       "CRML",
-      "CRMT",
+      "CRMN",
       "CRNC",
       "CRNT",
       "CRON",
@@ -1382,6 +1384,7 @@
       "CZNC",
       "CZR",
       "CZWI",
+      "CZZL",
       "D",
       "DAAQ",
       "DAC",
@@ -1515,7 +1518,6 @@
       "DRVN",
       "DSAC",
       "DSGN",
-      "DSGR",
       "DSGX",
       "DSP",
       "DSS",
@@ -1538,7 +1540,6 @@
       "DUOT",
       "DV",
       "DVA",
-      "DVLT",
       "DVN",
       "DWSN",
       "DWTX",
@@ -1559,7 +1560,6 @@
       "EBAY",
       "EBC",
       "EBF",
-      "EBMT",
       "EBON",
       "EBS",
       "ECBK",
@@ -1622,6 +1622,7 @@
       "ELOG",
       "ELOX",
       "ELPW",
+      "ELRY",
       "ELS",
       "ELTK",
       "ELTX",
@@ -1734,6 +1735,7 @@
       "EVOX",
       "EVR",
       "EVRG",
+      "EVRL",
       "EVTC",
       "EVTL",
       "EW",
@@ -1800,11 +1802,13 @@
       "FCUV",
       "FCX",
       "FDBC",
+      "FDGX",
       "FDMM",
       "FDMT",
       "FDS",
       "FDSB",
       "FDUS",
+      "FDVS",
       "FDX",
       "FDXF",
       "FE",
@@ -1882,6 +1886,7 @@
       "FMAC",
       "FMAO",
       "FMBH",
+      "FMBM",
       "FMC",
       "FMFC",
       "FMNB",
@@ -1890,7 +1895,6 @@
       "FNB",
       "FND",
       "FNF",
-      "FNGR",
       "FNKO",
       "FNLC",
       "FNRN",
@@ -2142,7 +2146,6 @@
       "GPGI",
       "GPI",
       "GPK",
-      "GPMT",
       "GPN",
       "GPOR",
       "GPRE",
@@ -2199,6 +2202,7 @@
       "GTX",
       "GTY",
       "GUAC",
+      "GUER",
       "GURE",
       "GUTS",
       "GVA",
@@ -2249,7 +2253,6 @@
       "HCKT",
       "HCMA",
       "HCSG",
-      "HCTI",
       "HCWB",
       "HD",
       "HDRN",
@@ -2290,7 +2293,6 @@
       "HLMN",
       "HLNE",
       "HLP",
-      "HLSQ",
       "HLT",
       "HLXC",
       "HMH",
@@ -2378,6 +2380,7 @@
       "HXHX",
       "HXL",
       "HY",
+      "HYAC",
       "HYFM",
       "HYFT",
       "HYLN",
@@ -2385,6 +2388,7 @@
       "HYNE",
       "HYPD",
       "HYPR",
+      "HZN",
       "HZO",
       "IA",
       "IACO",
@@ -2538,7 +2542,6 @@
       "IPVV",
       "IPW",
       "IPWR",
-      "IPXG",
       "IQST",
       "IQV",
       "IR",
@@ -2796,6 +2799,7 @@
       "LE",
       "LEA",
       "LECO",
+      "LEDR",
       "LEDS",
       "LEE",
       "LEGH",
@@ -2881,6 +2885,7 @@
       "LOOP",
       "LOPE",
       "LOVE",
+      "LOVI",
       "LOW",
       "LPA",
       "LPAA",
@@ -2947,7 +2952,6 @@
       "MAA",
       "MAAS",
       "MAC",
-      "MACI",
       "MAGH",
       "MAGN",
       "MAIA",
@@ -3009,7 +3013,6 @@
       "MCRI",
       "MCRP",
       "MCS",
-      "MCTA",
       "MCY",
       "MD",
       "MDA",
@@ -3021,6 +3024,7 @@
       "MDIA",
       "MDLN",
       "MDLZ",
+      "MDRN",
       "MDRR",
       "MDT",
       "MDU",
@@ -3210,6 +3214,7 @@
       "MTNB",
       "MTNE",
       "MTR",
+      "MTRI",
       "MTRN",
       "MTRX",
       "MTSI",
@@ -3343,6 +3348,7 @@
       "NKTX",
       "NL",
       "NLOP",
+      "NLST",
       "NLY",
       "NMAD",
       "NMAX",
@@ -3412,6 +3418,7 @@
       "NTCL",
       "NTCT",
       "NTGR",
+      "NTH",
       "NTHI",
       "NTIC",
       "NTIP",
@@ -3475,7 +3482,6 @@
       "NXTC",
       "NXTS",
       "NXTT",
-      "NXXT",
       "NYAX",
       "NYC",
       "NYT",
@@ -3489,6 +3495,7 @@
       "OBE",
       "OBIO",
       "OBK",
+      "OBMT",
       "OBT",
       "OBTC",
       "OBX",
@@ -3582,6 +3589,7 @@
       "OPEN",
       "OPFI",
       "OPHC",
+      "OPHI",
       "OPI",
       "OPK",
       "OPLN",
@@ -3644,7 +3652,6 @@
       "OXLCI",
       "OXLCL",
       "OXLCO",
-      "OXLCZ",
       "OXM",
       "OXSQ",
       "OXSQG",
@@ -3676,7 +3683,6 @@
       "PARA",
       "PARK",
       "PARR",
-      "PASG",
       "PASW",
       "PATH",
       "PATK",
@@ -3697,7 +3703,6 @@
       "PBH",
       "PBHC",
       "PBI",
-      "PBK",
       "PBLS",
       "PBM",
       "PBT",
@@ -3844,7 +3849,9 @@
       "PONO",
       "POOL",
       "POR",
+      "PORT",
       "POST",
+      "POWB",
       "POWI",
       "POWL",
       "POWW",
@@ -3904,8 +3911,6 @@
       "PSIX",
       "PSMT",
       "PSN",
-      "PSNL",
-      "PSQH",
       "PSQL",
       "PSTL",
       "PSX",
@@ -3966,6 +3971,7 @@
       "QS",
       "QSEA",
       "QSI",
+      "QSPC",
       "QSR",
       "QTEX",
       "QTI",
@@ -3976,6 +3982,7 @@
       "QUBT",
       "QUCY",
       "QUIK",
+      "QUIT",
       "QUMS",
       "QURE",
       "QVCG",
@@ -3986,6 +3993,7 @@
       "RACC",
       "RACD",
       "RACE",
+      "RACV",
       "RAIL",
       "RAIN",
       "RAL",
@@ -4112,6 +4120,7 @@
       "RMR",
       "RMSG",
       "RMTI",
+      "RMTX",
       "RNA",
       "RNAC",
       "RNAQ",
@@ -4205,7 +4214,6 @@
       "SACH",
       "SAFE",
       "SAFT",
-      "SAFX",
       "SAGT",
       "SAGU",
       "SAH",
@@ -4246,13 +4254,13 @@
       "SCHW",
       "SCI",
       "SCII",
-      "SCKT",
       "SCL",
       "SCLX",
       "SCM",
       "SCNX",
       "SCOR",
       "SCPQ",
+      "SCQC",
       "SCSC",
       "SCTX",
       "SCWO",
@@ -4319,7 +4327,6 @@
       "SHBI",
       "SHC",
       "SHEN",
-      "SHFS",
       "SHIM",
       "SHIP",
       "SHLS",
@@ -4347,7 +4354,6 @@
       "SINT",
       "SION",
       "SIRI",
-      "SITC",
       "SITE",
       "SITM",
       "SJ",
@@ -4372,7 +4378,6 @@
       "SLDB",
       "SLDE",
       "SLDP",
-      "SLE",
       "SLF",
       "SLG",
       "SLGB",
@@ -4566,6 +4571,7 @@
       "SUNC",
       "SUNE",
       "SUNS",
+      "SUPA",
       "SUPN",
       "SUPX",
       "SURG",
@@ -4851,10 +4857,12 @@
       "TWLO",
       "TWLV",
       "TWST",
+      "TXCP",
       "TXG",
       "TXMD",
       "TXN",
       "TXNM",
+      "TXR",
       "TXRH",
       "TXT",
       "TY",
@@ -4983,6 +4991,7 @@
       "VERI",
       "VERU",
       "VERX",
+      "VESI",
       "VET",
       "VFC",
       "VFF",
@@ -5049,6 +5058,7 @@
       "VRM",
       "VRNS",
       "VRRM",
+      "VRSA",
       "VRSK",
       "VRSN",
       "VRT",
@@ -5074,8 +5084,8 @@
       "VTSI",
       "VTVT",
       "VUZI",
-      "VVOS",
       "VVV",
+      "VVVV",
       "VVX",
       "VWAV",
       "VYGR",
@@ -5207,6 +5217,7 @@
       "WVE",
       "WVVI",
       "WW",
+      "WWB",
       "WWD",
       "WWR",
       "WWW",
@@ -5230,6 +5241,7 @@
       "XFLH",
       "XFOR",
       "XGN",
+      "XGPU",
       "XHLD",
       "XHR",
       "XIFR",
@@ -5316,6 +5328,7 @@
       "ZM",
       "ZNB",
       "ZNTL",
+      "ZOAR",
       "ZONE",
       "ZOOZ",
       "ZS",
@@ -5329,73 +5342,52 @@
       "ZVRA",
       "ZWS",
       "ZYBT",
-      "ZYME"
+      "ZYME",
+      "ZYN"
     ],
     "unresolved_tickers": [
       "ACA",
-      "ACHV",
-      "ALDF",
       "APGE",
       "ARI",
       "ASBH",
       "AVB",
       "AVNS",
-      "BIPC",
       "BKH",
       "BLD",
       "BLFS",
-      "BWMN",
-      "CLGN",
       "CPRX",
       "CWEN-A",
       "EA",
       "EQR",
-      "EZRA",
       "FDP",
       "FRBA",
       "GTLS",
       "HIFS",
       "HLX",
-      "IBO",
       "INDV",
-      "INM",
-      "IPFX",
       "ITGR",
       "JHG",
-      "KAZR",
-      "KNRX",
-      "KOYN",
-      "KPTI",
       "KVUE",
       "KW",
       "LEG",
-      "LXFR",
       "LXP",
-      "MERC",
       "MSGS",
       "NBN",
       "NSA",
       "NWE",
       "PCRX",
-      "PLCE",
       "PRA",
       "PSKY",
-      "PTLE",
       "QRVO",
       "RAMP",
       "RCBC",
-      "RLYB",
-      "ROKU",
       "SEM",
       "SSBI",
-      "SSTI",
       "STEL",
       "TCBI",
       "TMHC",
       "TOWN",
       "TWO",
-      "UTZ",
-      "VBNK",
       "WBD",
       "WBS",
       "WSR"
@@ -5588,7 +5580,6 @@
       "OXLCI",
       "OXLCL",
       "OXLCO",
-      "OXLCZ",
       "OZK",
       "PALO",
       "PBT",
@@ -5660,6 +5651,7 @@
       "VIRC",
       "VLOS",
       "VNME",
+      "VRSA",
       "WENC",
       "WLCO",
       "WLII",
@@ -5686,37 +5678,49 @@
       "ANY",
       "ARI",
       "ATAI",
+      "ATCH",
       "ATII",
       "ATKR",
+      "ATLCL",
       "BIPC",
       "BKH",
+      "BKHA",
       "BLFS",
       "BRR",
       "BWMN",
       "BZH",
       "CBZ",
+      "CCHH",
       "CCO",
       "CCXI",
       "CLGN",
       "COLA",
+      "CRMT",
       "CYCN",
       "DBRG",
       "DBVT",
       "DOMO",
       "DRCT",
+      "DSGR",
+      "DVLT",
       "DYNC",
+      "EBMT",
       "ELME",
       "EZRA",
       "FGNX",
+      "FNGR",
       "FSEA",
       "GBTG",
       "GCDT",
       "GCTK",
       "GETY",
+      "GPMT",
       "GREEL",
       "GWH",
       "HAVAR",
+      "HCTI",
       "HCWC",
+      "HLSQ",
       "HODO",
       "HVII",
       "HWH",
@@ -5725,6 +5729,7 @@
       "INM",
       "IPEX",
       "IPFX",
+      "IPXG",
       "ITGR",
       "KAZR",
       "KNRX",
@@ -5736,6 +5741,8 @@
       "LRHC",
       "LXFR",
       "LXP",
+      "MACI",
+      "MCTA",
       "MERC",
       "MGPI",
       "MLEC",
@@ -5746,12 +5753,17 @@
       "NHIC",
       "NSTS",
       "NWE",
+      "NXXT",
       "PAPL",
+      "PASG",
+      "PBK",
       "PCRX",
       "PERF",
       "PHGE",
       "PLCE",
       "PSKY",
+      "PSNL",
+      "PSQH",
       "PTLE",
       "QETA",
       "QNCX",
@@ -5760,8 +5772,13 @@
       "RILYN",
       "RLYB",
       "ROKU",
+      "SAFX",
       "SBXD",
+      "SCKT",
       "SDST",
+      "SHFS",
+      "SITC",
+      "SLE",
       "SLP",
       "SNYR",
       "SOBR",
@@ -5776,6 +5793,7 @@
       "VRME",
       "VSME",
       "VTAK",
+      "VVOS",
       "WBD",
       "WEAV",
       "WPRT",
@@ -23495,6 +23513,479 @@
       ]
     },
     {
+      "ticker": "ZYN",
+      "name": "Ptl Ltd Class A Ordinary Shares",
+      "latest": "2026-12-04",
+      "disclosures": [
+        {
+          "id": "SEC:2016337:000121390026126900",
+          "cik": "2016337",
+          "accession_number": "0001213900-26-126900",
+          "primary_document": "ea0314539-6k_ptl.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-12-04",
+          "filing_date": "2026-12-04",
+          "report_date": "2026-06-30",
+          "acceptance_datetime": "2026-12-04T21:30:29.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2016337/000121390026126900/ea0314539-6k_ptl.htm",
+          "item_codes": [],
+          "filer": "Ptl Ltd Class A Ordinary Shares"
+        },
+        {
+          "id": "SEC:2016337:000121390026118433",
+          "cik": "2016337",
+          "accession_number": "0001213900-26-118433",
+          "primary_document": "ea0311672-6k_ptl.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-11-12",
+          "filing_date": "2026-11-12",
+          "report_date": "2026-11-12",
+          "acceptance_datetime": "2026-11-12T13:04:07.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2016337/000121390026118433/ea0311672-6k_ptl.htm",
+          "item_codes": [],
+          "filer": "Ptl Ltd Class A Ordinary Shares"
+        },
+        {
+          "id": "SEC:2016337:000121390026101656",
+          "cik": "2016337",
+          "accession_number": "0001213900-26-101656",
+          "primary_document": "ea0305956-6k_ptl.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-09-21",
+          "filing_date": "2026-09-21",
+          "report_date": "2026-09-21",
+          "acceptance_datetime": "2026-09-21T12:00:15.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2016337/000121390026101656/ea0305956-6k_ptl.htm",
+          "item_codes": [],
+          "filer": "Ptl Ltd Class A Ordinary Shares"
+        }
+      ]
+    },
+    {
+      "ticker": "BFLR",
+      "name": "Blueflare, Inc. Common Stock",
+      "latest": "2026-12-04",
+      "disclosures": [
+        {
+          "id": "SEC:1602409:000149315226055452",
+          "cik": "1602409",
+          "accession_number": "0001493152-26-055452",
+          "primary_document": "form8-k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-12-04",
+          "filing_date": "2026-12-04",
+          "report_date": "2026-12-04",
+          "acceptance_datetime": "2026-12-04T22:15:22.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1602409/000149315226055452/form8-k.htm",
+          "item_codes": [
+            "5.07"
+          ],
+          "filer": "Blueflare, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1602409:000149315226055288",
+          "cik": "1602409",
+          "accession_number": "0001493152-26-055288",
+          "primary_document": "form8-k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-12-03",
+          "filing_date": "2026-12-03",
+          "report_date": "2026-12-01",
+          "acceptance_datetime": "2026-12-03T22:15:12.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1602409/000149315226055288/form8-k.htm",
+          "item_codes": [
+            "3.01",
+            "9.01"
+          ],
+          "filer": "Blueflare, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1602409:000149315226055046",
+          "cik": "1602409",
+          "accession_number": "0001493152-26-055046",
+          "primary_document": "form8-k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-12-02",
+          "filing_date": "2026-12-02",
+          "report_date": "2026-11-25",
+          "acceptance_datetime": "2026-12-02T22:05:23.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1602409/000149315226055046/form8-k.htm",
+          "item_codes": [
+            "5.03"
+          ],
+          "filer": "Blueflare, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1602409:000149315226045952",
+          "cik": "1602409",
+          "accession_number": "0001493152-26-045952",
+          "primary_document": "form8-k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-10-06",
+          "filing_date": "2026-10-06",
+          "report_date": "2026-10-06",
+          "acceptance_datetime": "2026-10-06T20:23:18.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1602409/000149315226045952/form8-k.htm",
+          "item_codes": [
+            "5.07"
+          ],
+          "filer": "Blueflare, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1602409:000149315226044880",
+          "cik": "1602409",
+          "accession_number": "0001493152-26-044880",
+          "primary_document": "form8-k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-09-29",
+          "filing_date": "2026-09-29",
+          "report_date": "2026-09-23",
+          "acceptance_datetime": "2026-09-29T20:45:22.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1602409/000149315226044880/form8-k.htm",
+          "item_codes": [
+            "1.01",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Blueflare, Inc. Common Stock"
+        }
+      ]
+    },
+    {
+      "ticker": "CLYD",
+      "name": "Clywedog Therapeutics Holdings, Inc. Common Stock",
+      "latest": "2026-12-04",
+      "disclosures": [
+        {
+          "id": "SEC:2094256:000110465926134790",
+          "cik": "2094256",
+          "accession_number": "0001104659-26-134790",
+          "primary_document": "tm2630931d2_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-12-04",
+          "filing_date": "2026-12-04",
+          "report_date": "2026-11-30",
+          "acceptance_datetime": "2026-12-04T21:01:30.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2094256/000110465926134790/tm2630931d2_8k.htm",
+          "item_codes": [
+            "5.02",
+            "9.01"
+          ],
+          "filer": "Clywedog Therapeutics Holdings, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:2094256:000110465926130837",
+          "cik": "2094256",
+          "accession_number": "0001104659-26-130837",
+          "primary_document": "tm2628797d6_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-23",
+          "filing_date": "2026-11-23",
+          "report_date": "2026-11-23",
+          "acceptance_datetime": "2026-11-23T12:30:31.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2094256/000110465926130837/tm2628797d6_8k.htm",
+          "item_codes": [
+            "7.01",
+            "9.01"
+          ],
+          "filer": "Clywedog Therapeutics Holdings, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:2094256:000110465926123339",
+          "cik": "2094256",
+          "accession_number": "0001104659-26-123339",
+          "primary_document": "tm2628797d3_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-05",
+          "filing_date": "2026-11-05",
+          "report_date": "2026-10-31",
+          "acceptance_datetime": "2026-11-05T21:15:42.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2094256/000110465926123339/tm2628797d3_8k.htm",
+          "item_codes": [
+            "1.01",
+            "9.01"
+          ],
+          "filer": "Clywedog Therapeutics Holdings, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:2094256:000110465926110241",
+          "cik": "2094256",
+          "accession_number": "0001104659-26-110241",
+          "primary_document": "tm2625953d2_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-09-24",
+          "filing_date": "2026-09-24",
+          "report_date": "2026-09-22",
+          "acceptance_datetime": "2026-09-24T13:19:17.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2094256/000110465926110241/tm2625953d2_8k.htm",
+          "item_codes": [
+            "1.01",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Clywedog Therapeutics Holdings, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:2094256:000110465926108353",
+          "cik": "2094256",
+          "accession_number": "0001104659-26-108353",
+          "primary_document": "tm2625583d1_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-09-17",
+          "filing_date": "2026-09-17",
+          "report_date": "2026-09-15",
+          "acceptance_datetime": "2026-09-16T23:54:59.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2094256/000110465926108353/tm2625583d1_8k.htm",
+          "item_codes": [
+            "3.03",
+            "5.03",
+            "9.01"
+          ],
+          "filer": "Clywedog Therapeutics Holdings, Inc. Common Stock"
+        }
+      ]
+    },
+    {
+      "ticker": "CZZL",
+      "name": "Cizzle Brands Corporation Common Stock",
+      "latest": "2026-12-04",
+      "disclosures": [
+        {
+          "id": "SEC:2105038:000110465926134594",
+          "cik": "2105038",
+          "accession_number": "0001104659-26-134594",
+          "primary_document": "tm2631041d3_6k.htm",
+          "title": "FORM 6-K",
+          "label": "6-K",
+          "date": "2026-12-04",
+          "filing_date": "2026-12-04",
+          "report_date": "2026-12-04",
+          "acceptance_datetime": "2026-12-04T13:00:18.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2105038/000110465926134594/tm2631041d3_6k.htm",
+          "item_codes": [],
+          "filer": "Cizzle Brands Corporation Common Stock"
+        },
+        {
+          "id": "SEC:2105038:000110465926134324",
+          "cik": "2105038",
+          "accession_number": "0001104659-26-134324",
+          "primary_document": "tm2631041d2_6k.htm",
+          "title": "FORM 6-K",
+          "label": "6-K",
+          "date": "2026-12-03",
+          "filing_date": "2026-12-03",
+          "report_date": "2026-12-03",
+          "acceptance_datetime": "2026-12-03T21:06:33.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2105038/000110465926134324/tm2631041d2_6k.htm",
+          "item_codes": [],
+          "filer": "Cizzle Brands Corporation Common Stock"
+        },
+        {
+          "id": "SEC:2105038:000110465926133613",
+          "cik": "2105038",
+          "accession_number": "0001104659-26-133613",
+          "primary_document": "tm2631041d1_6k.htm",
+          "title": "FORM 6-K",
+          "label": "6-K",
+          "date": "2026-12-02",
+          "filing_date": "2026-12-02",
+          "report_date": "2026-12-02",
+          "acceptance_datetime": "2026-12-02T13:00:12.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2105038/000110465926133613/tm2631041d1_6k.htm",
+          "item_codes": [],
+          "filer": "Cizzle Brands Corporation Common Stock"
+        },
+        {
+          "id": "SEC:2105038:000110465926132154",
+          "cik": "2105038",
+          "accession_number": "0001104659-26-132154",
+          "primary_document": "czzl-20260731x40fa.htm",
+          "title": "40-F/A",
+          "label": "40-F/A",
+          "date": "2026-11-25",
+          "filing_date": "2026-11-25",
+          "report_date": "2026-07-31",
+          "acceptance_datetime": "2026-11-25T22:00:40.000Z",
+          "is_correction": true,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2105038/000110465926132154/czzl-20260731x40fa.htm",
+          "item_codes": [],
+          "filer": "Cizzle Brands Corporation Common Stock"
+        },
+        {
+          "id": "SEC:2105038:000110465926131355",
+          "cik": "2105038",
+          "accession_number": "0001104659-26-131355",
+          "primary_document": "tm2630543d1_6k.htm",
+          "title": "FORM 6-K",
+          "label": "6-K",
+          "date": "2026-11-24",
+          "filing_date": "2026-11-24",
+          "report_date": "2026-11-24",
+          "acceptance_datetime": "2026-11-24T13:00:23.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2105038/000110465926131355/tm2630543d1_6k.htm",
+          "item_codes": [],
+          "filer": "Cizzle Brands Corporation Common Stock"
+        }
+      ]
+    },
+    {
+      "ticker": "EVRL",
+      "name": "Everli Global Holdings Inc. Class A Common Stock",
+      "latest": "2026-12-04",
+      "disclosures": [
+        {
+          "id": "SEC:2016221:000121390026126949",
+          "cik": "2016221",
+          "accession_number": "0001213900-26-126949",
+          "primary_document": "ea0314496-8k_everli.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-12-04",
+          "filing_date": "2026-12-04",
+          "report_date": "2026-11-30",
+          "acceptance_datetime": "2026-12-04T22:09:51.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2016221/000121390026126949/ea0314496-8k_everli.htm",
+          "item_codes": [
+            "3.02",
+            "9.01"
+          ],
+          "filer": "Everli Global Holdings Inc. Class A Common Stock"
+        },
+        {
+          "id": "SEC:2016221:000121390026122973",
+          "cik": "2016221",
+          "accession_number": "0001213900-26-122973",
+          "primary_document": "ea0313217-8k_everli.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-11-23",
+          "filing_date": "2026-11-23",
+          "report_date": "2026-11-20",
+          "acceptance_datetime": "2026-11-23T14:24:54.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2016221/000121390026122973/ea0313217-8k_everli.htm",
+          "item_codes": [
+            "1.01",
+            "3.02",
+            "9.01"
+          ],
+          "filer": "Everli Global Holdings Inc. Class A Common Stock"
+        },
+        {
+          "id": "SEC:2016221:000121390026112110",
+          "cik": "2016221",
+          "accession_number": "0001213900-26-112110",
+          "primary_document": "ea0309426-8k_melar1.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-10-23",
+          "filing_date": "2026-10-23",
+          "report_date": "2026-10-22",
+          "acceptance_datetime": "2026-10-23T20:10:18.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2016221/000121390026112110/ea0309426-8k_melar1.htm",
+          "item_codes": [
+            "5.07",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Everli Global Holdings Inc. Class A Common Stock"
+        },
+        {
+          "id": "SEC:2016221:000121390026109841",
+          "cik": "2016221",
+          "accession_number": "0001213900-26-109841",
+          "primary_document": "ea0308414-8k425_melar1.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-10-15",
+          "filing_date": "2026-10-15",
+          "report_date": "2026-10-14",
+          "acceptance_datetime": "2026-10-15T20:10:16.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2016221/000121390026109841/ea0308414-8k425_melar1.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Everli Global Holdings Inc. Class A Common Stock"
+        },
+        {
+          "id": "SEC:2016221:000121390026107244",
+          "cik": "2016221",
+          "accession_number": "0001213900-26-107244",
+          "primary_document": "ea0307782-8k425_melar1.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-10-06",
+          "filing_date": "2026-10-06",
+          "report_date": "2026-10-06",
+          "acceptance_datetime": "2026-10-06T20:31:11.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2016221/000121390026107244/ea0307782-8k425_melar1.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Everli Global Holdings Inc. Class A Common Stock"
+        }
+      ]
+    },
+    {
       "ticker": "HELP",
       "name": "Cybin Inc.",
       "latest": "2026-12-03",
@@ -40912,6 +41403,37 @@
       ]
     },
     {
+      "ticker": "RACV",
+      "name": "Research Alliance Corporation V Ordinary Shares",
+      "latest": "2026-12-03",
+      "disclosures": [
+        {
+          "id": "SEC:2137779:000119312526487156",
+          "cik": "2137779",
+          "accession_number": "0001193125-26-487156",
+          "primary_document": "d59242d8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-12-03",
+          "filing_date": "2026-12-03",
+          "report_date": "2026-12-01",
+          "acceptance_datetime": "2026-12-03T22:00:33.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2137779/000119312526487156/d59242d8k.htm",
+          "item_codes": [
+            "1.01",
+            "3.02",
+            "5.02",
+            "5.03",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Research Alliance Corporation V Ordinary Shares"
+        }
+      ]
+    },
+    {
       "ticker": "FCHL",
       "name": "Fitness Champs Holdings Ltd",
       "latest": "2026-12-02",
@@ -53113,6 +53635,240 @@
             "9.01"
           ],
           "filer": "Phreesia, Inc."
+        }
+      ]
+    },
+    {
+      "ticker": "NTH",
+      "name": "Nth Cycle Holdings, Inc.",
+      "latest": "2026-12-02",
+      "disclosures": [
+        {
+          "id": "SEC:2102713:000119312526485078",
+          "cik": "2102713",
+          "accession_number": "0001193125-26-485078",
+          "primary_document": "d156687d8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-12-02",
+          "filing_date": "2026-12-02",
+          "report_date": "2026-12-01",
+          "acceptance_datetime": "2026-12-02T20:18:42.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526485078/d156687d8k.htm",
+          "item_codes": [
+            "5.07",
+            "7.01"
+          ],
+          "filer": "Nth Cycle Holdings, Inc."
+        }
+      ]
+    },
+    {
+      "ticker": "OPHI",
+      "name": "Optiphi Computing Ltd. Ordinary Shares",
+      "latest": "2026-12-02",
+      "disclosures": [
+        {
+          "id": "SEC:1631487:000121390026125764",
+          "cik": "1631487",
+          "accession_number": "0001213900-26-125764",
+          "primary_document": "ea0314249-6k_optiphi.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-12-02",
+          "filing_date": "2026-12-02",
+          "report_date": "2026-12-02",
+          "acceptance_datetime": "2026-12-02T14:47:30.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1631487/000121390026125764/ea0314249-6k_optiphi.htm",
+          "item_codes": [],
+          "filer": "Optiphi Computing Ltd. Ordinary Shares"
+        },
+        {
+          "id": "SEC:1631487:000121390026124749",
+          "cik": "1631487",
+          "accession_number": "0001213900-26-124749",
+          "primary_document": "ea0313874-6k_optiphi.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-11-30",
+          "filing_date": "2026-11-30",
+          "report_date": "2026-11-30",
+          "acceptance_datetime": "2026-11-30T15:41:27.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1631487/000121390026124749/ea0313874-6k_optiphi.htm",
+          "item_codes": [],
+          "filer": "Optiphi Computing Ltd. Ordinary Shares"
+        },
+        {
+          "id": "SEC:1631487:000121390026124233",
+          "cik": "1631487",
+          "accession_number": "0001213900-26-124233",
+          "primary_document": "ea0313600-6k_collplant.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-11-25",
+          "filing_date": "2026-11-25",
+          "report_date": "2026-11-25",
+          "acceptance_datetime": "2026-11-25T22:11:20.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1631487/000121390026124233/ea0313600-6k_collplant.htm",
+          "item_codes": [],
+          "filer": "Optiphi Computing Ltd. Ordinary Shares"
+        },
+        {
+          "id": "SEC:1631487:000121390026123665",
+          "cik": "1631487",
+          "accession_number": "0001213900-26-123665",
+          "primary_document": "ea0313467-6k_collplant.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-11-24",
+          "filing_date": "2026-11-24",
+          "report_date": "2026-11-24",
+          "acceptance_datetime": "2026-11-24T21:05:26.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1631487/000121390026123665/ea0313467-6k_collplant.htm",
+          "item_codes": [],
+          "filer": "Optiphi Computing Ltd. Ordinary Shares"
+        },
+        {
+          "id": "SEC:1631487:000121390026118453",
+          "cik": "1631487",
+          "accession_number": "0001213900-26-118453",
+          "primary_document": "ea0312025-6k_collplant.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-11-12",
+          "filing_date": "2026-11-12",
+          "report_date": "2026-11-12",
+          "acceptance_datetime": "2026-11-12T13:15:22.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1631487/000121390026118453/ea0312025-6k_collplant.htm",
+          "item_codes": [],
+          "filer": "Optiphi Computing Ltd. Ordinary Shares"
+        }
+      ]
+    },
+    {
+      "ticker": "SUPA",
+      "name": "Superplanet, Inc. Common Stock",
+      "latest": "2026-12-02",
+      "disclosures": [
+        {
+          "id": "SEC:1621672:000143774926038615",
+          "cik": "1621672",
+          "accession_number": "0001437749-26-038615",
+          "primary_document": "slgg20261113d_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-12-02",
+          "filing_date": "2026-12-02",
+          "report_date": "2026-12-01",
+          "acceptance_datetime": "2026-12-02T13:00:17.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1621672/000143774926038615/slgg20261113d_8k.htm",
+          "item_codes": [
+            "1.01",
+            "2.01",
+            "3.02",
+            "3.03",
+            "5.01",
+            "5.02",
+            "5.03",
+            "7.01",
+            "9.01"
+          ],
+          "filer": "Superplanet, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1621672:000143774926038406",
+          "cik": "1621672",
+          "accession_number": "0001437749-26-038406",
+          "primary_document": "slgg20261128_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-30",
+          "filing_date": "2026-11-30",
+          "report_date": "2026-11-30",
+          "acceptance_datetime": "2026-11-30T13:00:11.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1621672/000143774926038406/slgg20261128_8k.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Superplanet, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1621672:000143774926037977",
+          "cik": "1621672",
+          "accession_number": "0001437749-26-037977",
+          "primary_document": "slgg20261123_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-23",
+          "filing_date": "2026-11-23",
+          "report_date": "2026-11-23",
+          "acceptance_datetime": "2026-11-23T13:00:22.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1621672/000143774926037977/slgg20261123_8k.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Superplanet, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1621672:000143774926037032",
+          "cik": "1621672",
+          "accession_number": "0001437749-26-037032",
+          "primary_document": "slgg20261113c_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-16",
+          "filing_date": "2026-11-16",
+          "report_date": "2026-11-13",
+          "acceptance_datetime": "2026-11-16T13:35:14.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1621672/000143774926037032/slgg20261113c_8k.htm",
+          "item_codes": [
+            "1.01",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Superplanet, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1621672:000143774926037016",
+          "cik": "1621672",
+          "accession_number": "0001437749-26-037016",
+          "primary_document": "slgg20261115_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-16",
+          "filing_date": "2026-11-16",
+          "report_date": "2026-11-13",
+          "acceptance_datetime": "2026-11-16T13:00:30.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1621672/000143774926037016/slgg20261115_8k.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Superplanet, Inc. Common Stock"
         }
       ]
     },
@@ -70783,6 +71539,98 @@
       ]
     },
     {
+      "ticker": "FDVS",
+      "name": "Foodverse Holding Limited Class A Ordinary Shares",
+      "latest": "2026-12-01",
+      "disclosures": [
+        {
+          "id": "SEC:2074123:000121390026125486",
+          "cik": "2074123",
+          "accession_number": "0001213900-26-125486",
+          "primary_document": "ea0310877-6k_foodverse.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-12-01",
+          "filing_date": "2026-12-01",
+          "report_date": "2026-12-01",
+          "acceptance_datetime": "2026-12-01T21:17:11.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2074123/000121390026125486/ea0310877-6k_foodverse.htm",
+          "item_codes": [],
+          "filer": "Foodverse Holding Limited Class A Ordinary Shares"
+        },
+        {
+          "id": "SEC:2074123:000121390026123921",
+          "cik": "2074123",
+          "accession_number": "0001213900-26-123921",
+          "primary_document": "ea0313562-6k_food.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-11-25",
+          "filing_date": "2026-11-25",
+          "report_date": "2026-11-25",
+          "acceptance_datetime": "2026-11-25T12:55:23.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2074123/000121390026123921/ea0313562-6k_food.htm",
+          "item_codes": [],
+          "filer": "Foodverse Holding Limited Class A Ordinary Shares"
+        },
+        {
+          "id": "SEC:2074123:000121390026115161",
+          "cik": "2074123",
+          "accession_number": "0001213900-26-115161",
+          "primary_document": "ea0310474-6k_cchholdings.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-11-03",
+          "filing_date": "2026-11-03",
+          "report_date": "2026-11-03",
+          "acceptance_datetime": "2026-11-03T13:21:25.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2074123/000121390026115161/ea0310474-6k_cchholdings.htm",
+          "item_codes": [],
+          "filer": "Foodverse Holding Limited Class A Ordinary Shares"
+        },
+        {
+          "id": "SEC:2074123:000121390026112248",
+          "cik": "2074123",
+          "accession_number": "0001213900-26-112248",
+          "primary_document": "ea0308858-6k_cchholdings.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-10-26",
+          "filing_date": "2026-10-26",
+          "report_date": "2026-10-26",
+          "acceptance_datetime": "2026-10-26T10:27:46.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2074123/000121390026112248/ea0308858-6k_cchholdings.htm",
+          "item_codes": [],
+          "filer": "Foodverse Holding Limited Class A Ordinary Shares"
+        },
+        {
+          "id": "SEC:2074123:000121390026105141",
+          "cik": "2074123",
+          "accession_number": "0001213900-26-105141",
+          "primary_document": "ea0306973-6k_cch.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-09-30",
+          "filing_date": "2026-09-30",
+          "report_date": "2026-09-30",
+          "acceptance_datetime": "2026-09-30T18:22:01.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2074123/000121390026105141/ea0306973-6k_cch.htm",
+          "item_codes": [],
+          "filer": "Foodverse Holding Limited Class A Ordinary Shares"
+        }
+      ]
+    },
+    {
       "ticker": "FNUC",
       "name": "Frontier Nuclear And Minerals Inc.",
       "latest": "2026-11-30",
@@ -83905,6 +84753,385 @@
       ]
     },
     {
+      "ticker": "NLST",
+      "name": "Netlist, Inc. Common Stock",
+      "latest": "2026-11-30",
+      "disclosures": [
+        {
+          "id": "SEC:1282631:000110465926132631",
+          "cik": "1282631",
+          "accession_number": "0001104659-26-132631",
+          "primary_document": "tm2630611d1_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-30",
+          "filing_date": "2026-11-30",
+          "report_date": "2026-11-29",
+          "acceptance_datetime": "2026-11-30T13:30:26.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1282631/000110465926132631/tm2630611d1_8k.htm",
+          "item_codes": [
+            "5.02",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Netlist, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1282631:000110465926128843",
+          "cik": "1282631",
+          "accession_number": "0001104659-26-128843",
+          "primary_document": "tm2629963d1_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-17",
+          "filing_date": "2026-11-17",
+          "report_date": "2026-11-17",
+          "acceptance_datetime": "2026-11-17T13:00:39.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1282631/000110465926128843/tm2629963d1_8k.htm",
+          "item_codes": [
+            "5.02",
+            "9.01"
+          ],
+          "filer": "Netlist, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1282631:000110465926125199",
+          "cik": "1282631",
+          "accession_number": "0001104659-26-125199",
+          "primary_document": "tm2628618d1_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-10",
+          "filing_date": "2026-11-10",
+          "report_date": "2026-11-10",
+          "acceptance_datetime": "2026-11-10T21:15:49.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1282631/000110465926125199/tm2628618d1_8k.htm",
+          "item_codes": [
+            "2.02",
+            "9.01"
+          ],
+          "filer": "Netlist, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1282631:000110465926113897",
+          "cik": "1282631",
+          "accession_number": "0001104659-26-113897",
+          "primary_document": "tm2626949d1_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-10-06",
+          "filing_date": "2026-10-06",
+          "report_date": "2026-10-05",
+          "acceptance_datetime": "2026-10-06T12:05:21.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1282631/000110465926113897/tm2626949d1_8k.htm",
+          "item_codes": [
+            "1.01",
+            "3.02",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Netlist, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1282631:000110465926109358",
+          "cik": "1282631",
+          "accession_number": "0001104659-26-109358",
+          "primary_document": "tm2625779d1_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-09-21",
+          "filing_date": "2026-09-21",
+          "report_date": "2026-09-18",
+          "acceptance_datetime": "2026-09-21T21:00:39.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1282631/000110465926109358/tm2625779d1_8k.htm",
+          "item_codes": [
+            "5.07"
+          ],
+          "filer": "Netlist, Inc. Common Stock"
+        }
+      ]
+    },
+    {
+      "ticker": "POWB",
+      "name": "Powerbank Corporation Common Stock",
+      "latest": "2026-11-30",
+      "disclosures": [
+        {
+          "id": "SEC:2011053:000149315226054656",
+          "cik": "2011053",
+          "accession_number": "0001493152-26-054656",
+          "primary_document": "form6-k.htm",
+          "title": "6-K",
+          "label": "6-K",
+          "date": "2026-11-30",
+          "filing_date": "2026-11-30",
+          "report_date": "2026-11-30",
+          "acceptance_datetime": "2026-11-30T21:17:22.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2011053/000149315226054656/form6-k.htm",
+          "item_codes": [],
+          "filer": "Powerbank Corporation Common Stock"
+        },
+        {
+          "id": "SEC:2011053:000149315226054112",
+          "cik": "2011053",
+          "accession_number": "0001493152-26-054112",
+          "primary_document": "form6-k.htm",
+          "title": "6-K",
+          "label": "6-K",
+          "date": "2026-11-25",
+          "filing_date": "2026-11-25",
+          "report_date": "2026-11-25",
+          "acceptance_datetime": "2026-11-25T12:05:21.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2011053/000149315226054112/form6-k.htm",
+          "item_codes": [],
+          "filer": "Powerbank Corporation Common Stock"
+        },
+        {
+          "id": "SEC:2011053:000149315226053920",
+          "cik": "2011053",
+          "accession_number": "0001493152-26-053920",
+          "primary_document": "form6-k.htm",
+          "title": "6-K",
+          "label": "6-K",
+          "date": "2026-11-24",
+          "filing_date": "2026-11-24",
+          "report_date": "2026-11-24",
+          "acceptance_datetime": "2026-11-24T13:35:01.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2011053/000149315226053920/form6-k.htm",
+          "item_codes": [],
+          "filer": "Powerbank Corporation Common Stock"
+        },
+        {
+          "id": "SEC:2011053:000149315226052687",
+          "cik": "2011053",
+          "accession_number": "0001493152-26-052687",
+          "primary_document": "form6-k.htm",
+          "title": "6-K",
+          "label": "6-K",
+          "date": "2026-11-17",
+          "filing_date": "2026-11-17",
+          "report_date": "2026-11-17",
+          "acceptance_datetime": "2026-11-17T11:11:24.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2011053/000149315226052687/form6-k.htm",
+          "item_codes": [],
+          "filer": "Powerbank Corporation Common Stock"
+        },
+        {
+          "id": "SEC:2011053:000149315226049724",
+          "cik": "2011053",
+          "accession_number": "0001493152-26-049724",
+          "primary_document": "form6-k.htm",
+          "title": "6-K",
+          "label": "6-K",
+          "date": "2026-11-03",
+          "filing_date": "2026-11-03",
+          "report_date": "2026-11-03",
+          "acceptance_datetime": "2026-11-03T14:10:30.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2011053/000149315226049724/form6-k.htm",
+          "item_codes": [],
+          "filer": "Powerbank Corporation Common Stock"
+        }
+      ]
+    },
+    {
+      "ticker": "QSPC",
+      "name": "Quantum Space, Inc.",
+      "latest": "2026-11-30",
+      "disclosures": [
+        {
+          "id": "SEC:2145371:000121390026124660",
+          "cik": "2145371",
+          "accession_number": "0001213900-26-124660",
+          "primary_document": "ea0312588-8k_quantum.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-11-30",
+          "filing_date": "2026-11-30",
+          "report_date": "2026-11-23",
+          "acceptance_datetime": "2026-11-30T12:09:51.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2145371/000121390026124660/ea0312588-8k_quantum.htm",
+          "item_codes": [
+            "1.01",
+            "2.01",
+            "2.02",
+            "3.01",
+            "3.02",
+            "3.03",
+            "4.01",
+            "5.01",
+            "5.02",
+            "5.03",
+            "5.05",
+            "5.06",
+            "9.01"
+          ],
+          "filer": "Quantum Space, Inc."
+        },
+        {
+          "id": "SEC:2145371:000121390026123273",
+          "cik": "2145371",
+          "accession_number": "0001213900-26-123273",
+          "primary_document": "ea0313194-8k_quantum.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-11-23",
+          "filing_date": "2026-11-23",
+          "report_date": "2026-11-20",
+          "acceptance_datetime": "2026-11-23T22:29:14.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2145371/000121390026123273/ea0313194-8k_quantum.htm",
+          "item_codes": [
+            "3.03",
+            "5.03",
+            "7.01",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Quantum Space, Inc."
+        }
+      ]
+    },
+    {
+      "ticker": "RMTX",
+      "name": "Remix Therapeutics, Inc. Common Stock",
+      "latest": "2026-11-30",
+      "disclosures": [
+        {
+          "id": "SEC:1787297:000119312526482130",
+          "cik": "1787297",
+          "accession_number": "0001193125-26-482130",
+          "primary_document": "d191677d8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-30",
+          "filing_date": "2026-11-30",
+          "report_date": "2026-11-24",
+          "acceptance_datetime": "2026-11-30T21:32:46.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526482130/d191677d8k.htm",
+          "item_codes": [
+            "1.01",
+            "2.01",
+            "2.02",
+            "3.03",
+            "4.01",
+            "5.01",
+            "5.02",
+            "5.03",
+            "5.05",
+            "5.06",
+            "7.01",
+            "9.01"
+          ],
+          "filer": "Remix Therapeutics, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1787297:000114036126044947",
+          "cik": "1787297",
+          "accession_number": "0001140361-26-044947",
+          "primary_document": "ef20085976_8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-19",
+          "filing_date": "2026-11-19",
+          "report_date": "2026-11-19",
+          "acceptance_datetime": "2026-11-19T22:31:07.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1787297/000114036126044947/ef20085976_8k.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Remix Therapeutics, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1787297:000114036126044811",
+          "cik": "1787297",
+          "accession_number": "0001140361-26-044811",
+          "primary_document": "ef20085895_8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-19",
+          "filing_date": "2026-11-19",
+          "report_date": "2026-11-19",
+          "acceptance_datetime": "2026-11-19T12:15:58.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1787297/000114036126044811/ef20085895_8k.htm",
+          "item_codes": [
+            "7.01",
+            "9.01"
+          ],
+          "filer": "Remix Therapeutics, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1787297:000114036126044734",
+          "cik": "1787297",
+          "accession_number": "0001140361-26-044734",
+          "primary_document": "ef20085890_8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-18",
+          "filing_date": "2026-11-18",
+          "report_date": "2026-11-12",
+          "acceptance_datetime": "2026-11-18T21:15:33.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1787297/000114036126044734/ef20085890_8k.htm",
+          "item_codes": [
+            "3.01"
+          ],
+          "filer": "Remix Therapeutics, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1787297:000114036126042222",
+          "cik": "1787297",
+          "accession_number": "0001140361-26-042222",
+          "primary_document": "ef20085012_8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-06",
+          "filing_date": "2026-11-06",
+          "report_date": "2026-11-05",
+          "acceptance_datetime": "2026-11-06T11:05:31.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1787297/000114036126042222/ef20085012_8k.htm",
+          "item_codes": [
+            "5.02",
+            "5.07",
+            "9.01"
+          ],
+          "filer": "Remix Therapeutics, Inc. Common Stock"
+        }
+      ]
+    },
+    {
       "ticker": "MMA",
       "name": "Mixed Martial Arts Group Limited",
       "latest": "2026-11-27",
@@ -89099,6 +90326,159 @@
             "8.01"
           ],
           "filer": "Cantor Equity Partners Iv, Inc."
+        }
+      ]
+    },
+    {
+      "ticker": "VVVV",
+      "name": "Vvardis Holding Ag",
+      "latest": "2026-11-27",
+      "disclosures": [
+        {
+          "id": "SEC:1907709:000095010326018410",
+          "cik": "1907709",
+          "accession_number": "0000950103-26-018410",
+          "primary_document": "dp247738_6k.htm",
+          "title": "FORM 6-K",
+          "label": "6-K",
+          "date": "2026-11-27",
+          "filing_date": "2026-11-27",
+          "report_date": "2026-11-27",
+          "acceptance_datetime": "2026-11-27T21:44:34.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1907709/000095010326018410/dp247738_6k.htm",
+          "item_codes": [],
+          "filer": "Vvardis Holding Ag"
+        },
+        {
+          "id": "SEC:1907709:000114036126044242",
+          "cik": "1907709",
+          "accession_number": "0001140361-26-044242",
+          "primary_document": "ef20085696_6k.htm",
+          "title": "6-K",
+          "label": "6-K",
+          "date": "2026-11-16",
+          "filing_date": "2026-11-16",
+          "report_date": "2026-11-16",
+          "acceptance_datetime": "2026-11-16T21:40:08.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1907709/000114036126044242/ef20085696_6k.htm",
+          "item_codes": [],
+          "filer": "Vvardis Holding Ag"
+        }
+      ]
+    },
+    {
+      "ticker": "XGPU",
+      "name": "Reliance Global Group, Inc. Common Stock",
+      "latest": "2026-11-27",
+      "disclosures": [
+        {
+          "id": "SEC:1812727:000149315226054495",
+          "cik": "1812727",
+          "accession_number": "0001493152-26-054495",
+          "primary_document": "form8-k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-27",
+          "filing_date": "2026-11-27",
+          "report_date": "2026-11-03",
+          "acceptance_datetime": "2026-11-27T21:05:36.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1812727/000149315226054495/form8-k.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Reliance Global Group, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1812727:000149315226050810",
+          "cik": "1812727",
+          "accession_number": "0001493152-26-050810",
+          "primary_document": "form8-k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-09",
+          "filing_date": "2026-11-09",
+          "report_date": "2026-11-03",
+          "acceptance_datetime": "2026-11-09T22:27:23.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1812727/000149315226050810/form8-k.htm",
+          "item_codes": [
+            "1.01",
+            "2.01",
+            "7.01",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Reliance Global Group, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1812727:000149315226048229",
+          "cik": "1812727",
+          "accession_number": "0001493152-26-048229",
+          "primary_document": "form8-k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-10-23",
+          "filing_date": "2026-10-23",
+          "report_date": "2026-09-23",
+          "acceptance_datetime": "2026-10-23T20:05:19.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1812727/000149315226048229/form8-k.htm",
+          "item_codes": [
+            "5.02",
+            "7.01",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Reliance Global Group, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1812727:000149315226046708",
+          "cik": "1812727",
+          "accession_number": "0001493152-26-046708",
+          "primary_document": "form8-k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-10-13",
+          "filing_date": "2026-10-13",
+          "report_date": "2026-10-05",
+          "acceptance_datetime": "2026-10-13T10:30:13.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1812727/000149315226046708/form8-k.htm",
+          "item_codes": [
+            "7.01",
+            "9.01"
+          ],
+          "filer": "Reliance Global Group, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1812727:000149315226045782",
+          "cik": "1812727",
+          "accession_number": "0001493152-26-045782",
+          "primary_document": "form8-k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-10-05",
+          "filing_date": "2026-10-05",
+          "report_date": "2026-10-01",
+          "acceptance_datetime": "2026-10-05T21:27:04.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1812727/000149315226045782/form8-k.htm",
+          "item_codes": [
+            "7.01",
+            "9.01"
+          ],
+          "filer": "Reliance Global Group, Inc. Common Stock"
         }
       ]
     },
@@ -99967,6 +101347,375 @@
             "9.01"
           ],
           "filer": "Urban Outfitters, Inc."
+        }
+      ]
+    },
+    {
+      "ticker": "VESI",
+      "name": "Vesicor Therapeutics Holdings, Inc. Class A Common Stock",
+      "latest": "2026-11-25",
+      "disclosures": [
+        {
+          "id": "SEC:2000775:000182912626012883",
+          "cik": "2000775",
+          "accession_number": "0001829126-26-012883",
+          "primary_document": "vesicorsuper_8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-25",
+          "filing_date": "2026-11-25",
+          "report_date": "2026-11-19",
+          "acceptance_datetime": "2026-11-25T21:30:24.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2000775/000182912626012883/vesicorsuper_8k.htm",
+          "item_codes": [
+            "1.01",
+            "2.01",
+            "3.03",
+            "4.01",
+            "5.01",
+            "5.02",
+            "5.03",
+            "5.05",
+            "5.06",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Vesicor Therapeutics Holdings, Inc. Class A Common Stock"
+        },
+        {
+          "id": "SEC:2000775:000182912626011490",
+          "cik": "2000775",
+          "accession_number": "0001829126-26-011490",
+          "primary_document": "blackhawkacq_8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-10-23",
+          "filing_date": "2026-10-23",
+          "report_date": "2026-10-22",
+          "acceptance_datetime": "2026-10-23T20:31:14.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2000775/000182912626011490/blackhawkacq_8k.htm",
+          "item_codes": [
+            "8.01"
+          ],
+          "filer": "Vesicor Therapeutics Holdings, Inc. Class A Common Stock"
+        },
+        {
+          "id": "SEC:2000775:000182912626011077",
+          "cik": "2000775",
+          "accession_number": "0001829126-26-011077",
+          "primary_document": "blackhawkacq_8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-10-13",
+          "filing_date": "2026-10-13",
+          "report_date": "2026-10-13",
+          "acceptance_datetime": "2026-10-13T20:16:09.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2000775/000182912626011077/blackhawkacq_8k.htm",
+          "item_codes": [
+            "5.07"
+          ],
+          "filer": "Vesicor Therapeutics Holdings, Inc. Class A Common Stock"
+        },
+        {
+          "id": "SEC:2000775:000182912626010385",
+          "cik": "2000775",
+          "accession_number": "0001829126-26-010385",
+          "primary_document": "blackhawkacq_8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-09-24",
+          "filing_date": "2026-09-24",
+          "report_date": "2026-09-22",
+          "acceptance_datetime": "2026-09-24T20:15:25.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2000775/000182912626010385/blackhawkacq_8k.htm",
+          "item_codes": [
+            "1.01",
+            "3.02",
+            "9.01"
+          ],
+          "filer": "Vesicor Therapeutics Holdings, Inc. Class A Common Stock"
+        },
+        {
+          "id": "SEC:2000775:000182912626010313",
+          "cik": "2000775",
+          "accession_number": "0001829126-26-010313",
+          "primary_document": "blackhawkacq_8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-09-22",
+          "filing_date": "2026-09-22",
+          "report_date": "2026-09-22",
+          "acceptance_datetime": "2026-09-22T20:30:13.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2000775/000182912626010313/blackhawkacq_8k.htm",
+          "item_codes": [
+            "8.01"
+          ],
+          "filer": "Vesicor Therapeutics Holdings, Inc. Class A Common Stock"
+        }
+      ]
+    },
+    {
+      "ticker": "ANT",
+      "name": "Anthropic, Pbc Class A Common Stock",
+      "latest": "2026-11-25",
+      "disclosures": [
+        {
+          "id": "SEC:2130357:000162828026075973",
+          "cik": "2130357",
+          "accession_number": "0001628280-26-075973",
+          "primary_document": "ant-20261119.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-25",
+          "filing_date": "2026-11-25",
+          "report_date": "2026-11-19",
+          "acceptance_datetime": "2026-11-25T21:10:29.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm",
+          "item_codes": [
+            "1.01",
+            "3.02",
+            "3.03",
+            "5.03",
+            "7.01",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Anthropic, Pbc Class A Common Stock"
+        }
+      ]
+    },
+    {
+      "ticker": "AVZO",
+      "name": "Avenzo Therapeutics, Inc. Common Stock",
+      "latest": "2026-11-25",
+      "disclosures": [
+        {
+          "id": "SEC:1739410:000119312526478423",
+          "cik": "1739410",
+          "accession_number": "0001193125-26-478423",
+          "primary_document": "d128039d8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-25",
+          "filing_date": "2026-11-25",
+          "report_date": "2026-11-19",
+          "acceptance_datetime": "2026-11-25T21:02:16.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1739410/000119312526478423/d128039d8k.htm",
+          "item_codes": [
+            "1.01",
+            "2.01",
+            "3.03",
+            "4.01",
+            "5.01",
+            "5.02",
+            "5.03",
+            "5.05",
+            "5.06",
+            "7.01",
+            "9.01"
+          ],
+          "filer": "Avenzo Therapeutics, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1739410:000119312526473372",
+          "cik": "1739410",
+          "accession_number": "0001193125-26-473372",
+          "primary_document": "d503862d8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-24",
+          "filing_date": "2026-11-24",
+          "report_date": "2026-11-24",
+          "acceptance_datetime": "2026-11-24T13:46:32.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1739410/000119312526473372/d503862d8k.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Avenzo Therapeutics, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1739410:000119312526458624",
+          "cik": "1739410",
+          "accession_number": "0001193125-26-458624",
+          "primary_document": "d176721d8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-12",
+          "filing_date": "2026-11-12",
+          "report_date": "2026-11-12",
+          "acceptance_datetime": "2026-11-12T21:41:11.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1739410/000119312526458624/d176721d8k.htm",
+          "item_codes": [
+            "8.01"
+          ],
+          "filer": "Avenzo Therapeutics, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1739410:000119312526455762",
+          "cik": "1739410",
+          "accession_number": "0001193125-26-455762",
+          "primary_document": "d162317d8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-10",
+          "filing_date": "2026-11-10",
+          "report_date": "2026-11-08",
+          "acceptance_datetime": "2026-11-10T22:20:38.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1739410/000119312526455762/d162317d8k.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Avenzo Therapeutics, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1739410:000119312526452115",
+          "cik": "1739410",
+          "accession_number": "0001193125-26-452115",
+          "primary_document": "d195147d8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-06",
+          "filing_date": "2026-11-06",
+          "report_date": "2026-11-06",
+          "acceptance_datetime": "2026-11-06T22:26:49.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1739410/000119312526452115/d195147d8k.htm",
+          "item_codes": [
+            "8.01"
+          ],
+          "filer": "Avenzo Therapeutics, Inc. Common Stock"
+        }
+      ]
+    },
+    {
+      "ticker": "ELRY",
+      "name": "Elroy Air, Inc. Common Stock",
+      "latest": "2026-11-25",
+      "disclosures": [
+        {
+          "id": "SEC:2088805:000121390026124196",
+          "cik": "2088805",
+          "accession_number": "0001213900-26-124196",
+          "primary_document": "ea0313601-8k425_inflection7.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-11-25",
+          "filing_date": "2026-11-25",
+          "report_date": "2026-11-25",
+          "acceptance_datetime": "2026-11-25T21:30:58.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026124196/ea0313601-8k425_inflection7.htm",
+          "item_codes": [
+            "5.07",
+            "7.01",
+            "9.01"
+          ],
+          "filer": "Elroy Air, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:2088805:000121390026122915",
+          "cik": "2088805",
+          "accession_number": "0001213900-26-122915",
+          "primary_document": "ea0313198-8k425_inflection7.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-11-23",
+          "filing_date": "2026-11-23",
+          "report_date": "2026-11-22",
+          "acceptance_datetime": "2026-11-23T13:02:28.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026122915/ea0313198-8k425_inflection7.htm",
+          "item_codes": [
+            "1.01",
+            "9.01"
+          ],
+          "filer": "Elroy Air, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:2088805:000121390026120995",
+          "cik": "2088805",
+          "accession_number": "0001213900-26-120995",
+          "primary_document": "ea0312543-8k425_inflection7.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-11-17",
+          "filing_date": "2026-11-17",
+          "report_date": "2026-11-12",
+          "acceptance_datetime": "2026-11-17T02:00:05.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026120995/ea0312543-8k425_inflection7.htm",
+          "item_codes": [
+            "7.01",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Elroy Air, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:2088805:000121390026118444",
+          "cik": "2088805",
+          "accession_number": "0001213900-26-118444",
+          "primary_document": "ea0311912-8k425_inflection7.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-11-12",
+          "filing_date": "2026-11-12",
+          "report_date": "2026-11-11",
+          "acceptance_datetime": "2026-11-12T13:09:48.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026118444/ea0311912-8k425_inflection7.htm",
+          "item_codes": [
+            "1.01",
+            "9.01"
+          ],
+          "filer": "Elroy Air, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:2088805:000121390026113102",
+          "cik": "2088805",
+          "accession_number": "0001213900-26-113102",
+          "primary_document": "ea0309913-8k425_inflection7.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-10-28",
+          "filing_date": "2026-10-28",
+          "report_date": "2026-10-27",
+          "acceptance_datetime": "2026-10-28T12:01:00.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026113102/ea0309913-8k425_inflection7.htm",
+          "item_codes": [
+            "1.01",
+            "9.01"
+          ],
+          "filer": "Elroy Air, Inc. Common Stock"
         }
       ]
     },
@@ -122989,6 +124738,94 @@
       ]
     },
     {
+      "ticker": "OBMT",
+      "name": "Opportunity Bancorp, Inc. Common Stock",
+      "latest": "2026-11-23",
+      "disclosures": [
+        {
+          "id": "SEC:1478454:000117184326007641",
+          "cik": "1478454",
+          "accession_number": "0001171843-26-007641",
+          "primary_document": "f8k_112326.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-23",
+          "filing_date": "2026-11-23",
+          "report_date": "2026-11-19",
+          "acceptance_datetime": "2026-11-23T16:36:12.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1478454/000117184326007641/f8k_112326.htm",
+          "item_codes": [
+            "5.03",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Opportunity Bancorp, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1478454:000117184326007148",
+          "cik": "1478454",
+          "accession_number": "0001171843-26-007148",
+          "primary_document": "f8k_110426.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-05",
+          "filing_date": "2026-11-05",
+          "report_date": "2026-11-05",
+          "acceptance_datetime": "2026-11-05T13:00:44.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1478454/000117184326007148/f8k_110426.htm",
+          "item_codes": [
+            "7.01",
+            "9.01"
+          ],
+          "filer": "Opportunity Bancorp, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1478454:000117184326006855",
+          "cik": "1478454",
+          "accession_number": "0001171843-26-006855",
+          "primary_document": "f8k_102626.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-10-27",
+          "filing_date": "2026-10-27",
+          "report_date": "2026-10-27",
+          "acceptance_datetime": "2026-10-27T20:00:15.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1478454/000117184326006855/f8k_102626.htm",
+          "item_codes": [
+            "2.02",
+            "9.01"
+          ],
+          "filer": "Opportunity Bancorp, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1478454:000143774926031748",
+          "cik": "1478454",
+          "accession_number": "0001437749-26-031748",
+          "primary_document": "ebmt20261001_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-10-01",
+          "filing_date": "2026-10-01",
+          "report_date": "2026-09-28",
+          "acceptance_datetime": "2026-10-01T20:51:53.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1478454/000143774926031748/ebmt20261001_8k.htm",
+          "item_codes": [
+            "5.02",
+            "9.01"
+          ],
+          "filer": "Opportunity Bancorp, Inc. Common Stock"
+        }
+      ]
+    },
+    {
       "ticker": "BORR",
       "name": "Borr Drilling Limited",
       "latest": "2026-11-20",
@@ -132799,6 +134636,198 @@
             "9.01"
           ],
           "filer": "Advanced Biomed Inc."
+        }
+      ]
+    },
+    {
+      "ticker": "MTRI",
+      "name": "Mentari Therapeutics, Inc. Common Stock",
+      "latest": "2026-11-20",
+      "disclosures": [
+        {
+          "id": "SEC:1728328:000119312526468852",
+          "cik": "1728328",
+          "accession_number": "0001193125-26-468852",
+          "primary_document": "d163854d8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-20",
+          "filing_date": "2026-11-20",
+          "report_date": "2026-11-17",
+          "acceptance_datetime": "2026-11-19T22:37:21.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1728328/000119312526468852/d163854d8k.htm",
+          "item_codes": [
+            "4.01",
+            "9.01"
+          ],
+          "filer": "Mentari Therapeutics, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1728328:000119312526462017",
+          "cik": "1728328",
+          "accession_number": "0001193125-26-462017",
+          "primary_document": "d169852d8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-16",
+          "filing_date": "2026-11-16",
+          "report_date": "2026-11-16",
+          "acceptance_datetime": "2026-11-16T12:03:01.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1728328/000119312526462017/d169852d8k.htm",
+          "item_codes": [
+            "2.01",
+            "2.02",
+            "9.01"
+          ],
+          "filer": "Mentari Therapeutics, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1728328:000119312526455640",
+          "cik": "1728328",
+          "accession_number": "0001193125-26-455640",
+          "primary_document": "d539218d8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-10",
+          "filing_date": "2026-11-10",
+          "report_date": "2026-11-06",
+          "acceptance_datetime": "2026-11-10T21:45:24.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1728328/000119312526455640/d539218d8k.htm",
+          "item_codes": [
+            "1.01",
+            "2.01",
+            "2.02",
+            "3.02",
+            "3.03",
+            "5.01",
+            "5.02",
+            "5.03",
+            "5.05",
+            "5.06",
+            "9.01"
+          ],
+          "filer": "Mentari Therapeutics, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1728328:000119312526452706",
+          "cik": "1728328",
+          "accession_number": "0001193125-26-452706",
+          "primary_document": "d183007d8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-09",
+          "filing_date": "2026-11-09",
+          "report_date": "2026-11-09",
+          "acceptance_datetime": "2026-11-09T13:04:59.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1728328/000119312526452706/d183007d8k.htm",
+          "item_codes": [
+            "7.01",
+            "9.01"
+          ],
+          "filer": "Mentari Therapeutics, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1728328:000106299326005760",
+          "cik": "1728328",
+          "accession_number": "0001062993-26-005760",
+          "primary_document": "form8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-05",
+          "filing_date": "2026-11-05",
+          "report_date": "2026-11-04",
+          "acceptance_datetime": "2026-11-05T13:08:05.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1728328/000106299326005760/form8k.htm",
+          "item_codes": [
+            "7.01",
+            "9.01"
+          ],
+          "filer": "Mentari Therapeutics, Inc. Common Stock"
+        }
+      ]
+    },
+    {
+      "ticker": "MDRN",
+      "name": "Modern Mining Technology Corp.",
+      "latest": "2026-11-20",
+      "disclosures": [
+        {
+          "id": "SEC:1898722:000121390026122731",
+          "cik": "1898722",
+          "accession_number": "0001213900-26-122731",
+          "primary_document": "ea0313149-6k_modern.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-11-20",
+          "filing_date": "2026-11-20",
+          "report_date": "2026-11-20",
+          "acceptance_datetime": "2026-11-20T21:31:46.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1898722/000121390026122731/ea0313149-6k_modern.htm",
+          "item_codes": [],
+          "filer": "Modern Mining Technology Corp."
+        },
+        {
+          "id": "SEC:1898722:000121390026121834",
+          "cik": "1898722",
+          "accession_number": "0001213900-26-121834",
+          "primary_document": "ea0312809-6k_modern.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-11-18",
+          "filing_date": "2026-11-18",
+          "report_date": "2026-11-18",
+          "acceptance_datetime": "2026-11-18T21:30:01.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1898722/000121390026121834/ea0312809-6k_modern.htm",
+          "item_codes": [],
+          "filer": "Modern Mining Technology Corp."
+        },
+        {
+          "id": "SEC:1898722:000121390026121066",
+          "cik": "1898722",
+          "accession_number": "0001213900-26-121066",
+          "primary_document": "ea0312559-6k_modern.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-11-17",
+          "filing_date": "2026-11-17",
+          "report_date": "2026-11-17",
+          "acceptance_datetime": "2026-11-17T11:19:06.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1898722/000121390026121066/ea0312559-6k_modern.htm",
+          "item_codes": [],
+          "filer": "Modern Mining Technology Corp."
+        },
+        {
+          "id": "SEC:1898722:000121390026117573",
+          "cik": "1898722",
+          "accession_number": "0001213900-26-117573",
+          "primary_document": "ea0311528-6k_modern.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-11-09",
+          "filing_date": "2026-11-09",
+          "report_date": "2026-11-09",
+          "acceptance_datetime": "2026-11-09T21:46:10.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1898722/000121390026117573/ea0311528-6k_modern.htm",
+          "item_codes": [],
+          "filer": "Modern Mining Technology Corp."
         }
       ]
     },
@@ -143375,6 +145404,64 @@
       ]
     },
     {
+      "ticker": "TXR",
+      "name": "Torex Resources Inc.",
+      "latest": "2026-11-19",
+      "disclosures": [
+        {
+          "id": "SEC:1561540:000106299326006188",
+          "cik": "1561540",
+          "accession_number": "0001062993-26-006188",
+          "primary_document": "form6k.htm",
+          "title": "FORM 6-K",
+          "label": "6-K",
+          "date": "2026-11-19",
+          "filing_date": "2026-11-19",
+          "report_date": "2026-11-19",
+          "acceptance_datetime": "2026-11-19T11:01:37.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1561540/000106299326006188/form6k.htm",
+          "item_codes": [],
+          "filer": "Torex Resources Inc."
+        },
+        {
+          "id": "SEC:1561540:000106299326006170",
+          "cik": "1561540",
+          "accession_number": "0001062993-26-006170",
+          "primary_document": "form6k.htm",
+          "title": "FORM 6-K",
+          "label": "6-K",
+          "date": "2026-11-18",
+          "filing_date": "2026-11-18",
+          "report_date": "2026-11-17",
+          "acceptance_datetime": "2026-11-18T11:01:00.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1561540/000106299326006170/form6k.htm",
+          "item_codes": [],
+          "filer": "Torex Resources Inc."
+        },
+        {
+          "id": "SEC:1561540:000106299326005869",
+          "cik": "1561540",
+          "accession_number": "0001062993-26-005869",
+          "primary_document": "form6k.htm",
+          "title": "FORM 6-K",
+          "label": "6-K",
+          "date": "2026-11-10",
+          "filing_date": "2026-11-10",
+          "report_date": "2026-11-10",
+          "acceptance_datetime": "2026-11-10T16:13:11.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1561540/000106299326005869/form6k.htm",
+          "item_codes": [],
+          "filer": "Torex Resources Inc."
+        }
+      ]
+    },
+    {
       "ticker": "ACNB",
       "name": "Acnb Corporation",
       "latest": "2026-11-18",
@@ -152716,6 +154803,118 @@
             "7.01"
           ],
           "filer": "Universal Technical Institute, Inc."
+        }
+      ]
+    },
+    {
+      "ticker": "ZOAR",
+      "name": "Zoar Limited",
+      "latest": "2026-11-18",
+      "disclosures": [
+        {
+          "id": "SEC:2078148:000149315226053003",
+          "cik": "2078148",
+          "accession_number": "0001493152-26-053003",
+          "primary_document": "form6-k.htm",
+          "title": "6-K",
+          "label": "6-K",
+          "date": "2026-11-18",
+          "filing_date": "2026-11-18",
+          "report_date": "2026-11-18",
+          "acceptance_datetime": "2026-11-18T13:30:02.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2078148/000149315226053003/form6-k.htm",
+          "item_codes": [],
+          "filer": "Zoar Limited"
+        }
+      ]
+    },
+    {
+      "ticker": "GUER",
+      "name": "Guerrilla Rf, Inc. Common Stock",
+      "latest": "2026-11-18",
+      "disclosures": [
+        {
+          "id": "SEC:1832487:000143774926037477",
+          "cik": "1832487",
+          "accession_number": "0001437749-26-037477",
+          "primary_document": "guer20261117_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-18",
+          "filing_date": "2026-11-18",
+          "report_date": "2026-11-17",
+          "acceptance_datetime": "2026-11-18T13:30:39.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1832487/000143774926037477/guer20261117_8k.htm",
+          "item_codes": [
+            "3.02",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Guerrilla Rf, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1832487:000143774926036009",
+          "cik": "1832487",
+          "accession_number": "0001437749-26-036009",
+          "primary_document": "guer20261103_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-10",
+          "filing_date": "2026-11-10",
+          "report_date": "2026-11-10",
+          "acceptance_datetime": "2026-11-10T14:12:58.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1832487/000143774926036009/guer20261103_8k.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Guerrilla Rf, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1832487:000143774926034532",
+          "cik": "1832487",
+          "accession_number": "0001437749-26-034532",
+          "primary_document": "guer20261102_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-03",
+          "filing_date": "2026-11-03",
+          "report_date": "2026-11-03",
+          "acceptance_datetime": "2026-11-03T13:31:59.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1832487/000143774926034532/guer20261102_8k.htm",
+          "item_codes": [
+            "5.02",
+            "9.01"
+          ],
+          "filer": "Guerrilla Rf, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1832487:000143774926034281",
+          "cik": "1832487",
+          "accession_number": "0001437749-26-034281",
+          "primary_document": "guer20261030_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-02",
+          "filing_date": "2026-11-02",
+          "report_date": "2026-11-02",
+          "acceptance_datetime": "2026-11-02T13:00:20.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1832487/000143774926034281/guer20261030_8k.htm",
+          "item_codes": [
+            "2.02",
+            "9.01"
+          ],
+          "filer": "Guerrilla Rf, Inc. Common Stock"
         }
       ]
     },
@@ -178693,6 +180892,121 @@
       ]
     },
     {
+      "ticker": "WWB",
+      "name": "Windward Bio Group Ag Common Shares",
+      "latest": "2026-11-16",
+      "disclosures": [
+        {
+          "id": "SEC:2145089:000119312526463922",
+          "cik": "2145089",
+          "accession_number": "0001193125-26-463922",
+          "primary_document": "d166930d6k.htm",
+          "title": "6-K",
+          "label": "6-K",
+          "date": "2026-11-16",
+          "filing_date": "2026-11-16",
+          "report_date": "2026-11-16",
+          "acceptance_datetime": "2026-11-16T22:22:23.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2145089/000119312526463922/d166930d6k.htm",
+          "item_codes": [],
+          "filer": "Windward Bio Group Ag Common Shares"
+        }
+      ]
+    },
+    {
+      "ticker": "HZN",
+      "name": "Bright Horizon Energy Corporation",
+      "latest": "2026-11-16",
+      "disclosures": [
+        {
+          "id": "SEC:1130464:000110465926127601",
+          "cik": "1130464",
+          "accession_number": "0001104659-26-127601",
+          "primary_document": "tm2629827d1_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-16",
+          "filing_date": "2026-11-16",
+          "report_date": "2026-11-13",
+          "acceptance_datetime": "2026-11-16T11:45:40.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1130464/000110465926127601/tm2629827d1_8k.htm",
+          "item_codes": [
+            "2.01",
+            "3.03",
+            "5.02",
+            "5.03",
+            "7.01",
+            "9.01"
+          ],
+          "filer": "Bright Horizon Energy Corporation"
+        },
+        {
+          "id": "SEC:1130464:000119312526447656",
+          "cik": "1130464",
+          "accession_number": "0001193125-26-447656",
+          "primary_document": "bkh-20261104.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-04",
+          "filing_date": "2026-11-04",
+          "report_date": "2026-11-04",
+          "acceptance_datetime": "2026-11-04T22:21:35.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1130464/000119312526447656/bkh-20261104.htm",
+          "item_codes": [
+            "2.02",
+            "9.01"
+          ],
+          "filer": "Bright Horizon Energy Corporation"
+        },
+        {
+          "id": "SEC:1130464:000119312526429192",
+          "cik": "1130464",
+          "accession_number": "0001193125-26-429192",
+          "primary_document": "bkh-20261022.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-10-23",
+          "filing_date": "2026-10-23",
+          "report_date": "2026-10-22",
+          "acceptance_datetime": "2026-10-22T23:09:58.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1130464/000119312526429192/bkh-20261022.htm",
+          "item_codes": [
+            "7.01",
+            "9.01"
+          ],
+          "filer": "Bright Horizon Energy Corporation"
+        },
+        {
+          "id": "SEC:1130464:000119312526415597",
+          "cik": "1130464",
+          "accession_number": "0001193125-26-415597",
+          "primary_document": "bkh-20261006.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-10-06",
+          "filing_date": "2026-10-06",
+          "report_date": "2026-10-06",
+          "acceptance_datetime": "2026-10-06T20:19:13.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1130464/000119312526415597/bkh-20261006.htm",
+          "item_codes": [
+            "7.01",
+            "9.01"
+          ],
+          "filer": "Bright Horizon Energy Corporation"
+        }
+      ]
+    },
+    {
       "ticker": "QNTM",
       "name": "Quantum Biopharma Ltd.",
       "latest": "2026-11-13",
@@ -188975,6 +191289,178 @@
             "9.01"
           ],
           "filer": "Realloys Inc."
+        }
+      ]
+    },
+    {
+      "ticker": "TXCP",
+      "name": "Texas Capital Bancshares, Inc. Common Stock, Par Value $0.01 Per Share",
+      "latest": "2026-11-13",
+      "disclosures": [
+        {
+          "id": "SEC:1077428:000107742826000082",
+          "cik": "1077428",
+          "accession_number": "0001077428-26-000082",
+          "primary_document": "tcbi-20261113.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-13",
+          "filing_date": "2026-11-13",
+          "report_date": "2026-11-13",
+          "acceptance_datetime": "2026-11-13T21:06:24.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1077428/000107742826000082/tcbi-20261113.htm",
+          "item_codes": [
+            "7.01",
+            "9.01"
+          ],
+          "filer": "Texas Capital Bancshares, Inc. Common Stock, Par Value $0.01 Per Share"
+        },
+        {
+          "id": "SEC:1077428:000107742826000078",
+          "cik": "1077428",
+          "accession_number": "0001077428-26-000078",
+          "primary_document": "tcbi-20261021.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-10-21",
+          "filing_date": "2026-10-21",
+          "report_date": "2026-10-21",
+          "acceptance_datetime": "2026-10-21T20:11:57.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1077428/000107742826000078/tcbi-20261021.htm",
+          "item_codes": [
+            "2.02",
+            "9.01"
+          ],
+          "filer": "Texas Capital Bancshares, Inc. Common Stock, Par Value $0.01 Per Share"
+        },
+        {
+          "id": "SEC:1077428:000107742826000063",
+          "cik": "1077428",
+          "accession_number": "0001077428-26-000063",
+          "primary_document": "tcbi-20260916.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-09-16",
+          "filing_date": "2026-09-16",
+          "report_date": "2026-09-16",
+          "acceptance_datetime": "2026-09-16T20:01:21.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1077428/000107742826000063/tcbi-20260916.htm",
+          "item_codes": [
+            "5.02"
+          ],
+          "filer": "Texas Capital Bancshares, Inc. Common Stock, Par Value $0.01 Per Share"
+        },
+        {
+          "id": "SEC:1077428:000107742826000061",
+          "cik": "1077428",
+          "accession_number": "0001077428-26-000061",
+          "primary_document": "tcbi-20260914.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-09-14",
+          "filing_date": "2026-09-14",
+          "report_date": "2026-09-14",
+          "acceptance_datetime": "2026-09-14T11:40:55.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1077428/000107742826000061/tcbi-20260914.htm",
+          "item_codes": [
+            "3.01",
+            "7.01",
+            "9.01"
+          ],
+          "filer": "Texas Capital Bancshares, Inc. Common Stock, Par Value $0.01 Per Share"
+        }
+      ]
+    },
+    {
+      "ticker": "AGXI",
+      "name": "Ace Green Holdings, Inc. Common Stock",
+      "latest": "2026-11-13",
+      "disclosures": [
+        {
+          "id": "SEC:1882198:000121390026119674",
+          "cik": "1882198",
+          "accession_number": "0001213900-26-119674",
+          "primary_document": "ea0311864-8k_athena2.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-11-13",
+          "filing_date": "2026-11-13",
+          "report_date": "2026-11-12",
+          "acceptance_datetime": "2026-11-13T21:05:15.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1882198/000121390026119674/ea0311864-8k_athena2.htm",
+          "item_codes": [
+            "8.01"
+          ],
+          "filer": "Ace Green Holdings, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1882198:000121390026109863",
+          "cik": "1882198",
+          "accession_number": "0001213900-26-109863",
+          "primary_document": "ea0308568-8k_athena2.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-10-15",
+          "filing_date": "2026-10-15",
+          "report_date": "2026-10-14",
+          "acceptance_datetime": "2026-10-15T20:30:26.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1882198/000121390026109863/ea0308568-8k_athena2.htm",
+          "item_codes": [
+            "8.01"
+          ],
+          "filer": "Ace Green Holdings, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1882198:000121390026104648",
+          "cik": "1882198",
+          "accession_number": "0001213900-26-104648",
+          "primary_document": "ea0306930-8k_athena2.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-09-29",
+          "filing_date": "2026-09-29",
+          "report_date": "2026-09-24",
+          "acceptance_datetime": "2026-09-29T20:05:24.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1882198/000121390026104648/ea0306930-8k_athena2.htm",
+          "item_codes": [
+            "1.01",
+            "9.01"
+          ],
+          "filer": "Ace Green Holdings, Inc. Common Stock"
+        },
+        {
+          "id": "SEC:1882198:000121390026099259",
+          "cik": "1882198",
+          "accession_number": "0001213900-26-099259",
+          "primary_document": "ea0305259-8k_athena2.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-09-11",
+          "filing_date": "2026-09-11",
+          "report_date": "2026-09-10",
+          "acceptance_datetime": "2026-09-11T20:05:24.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1882198/000121390026099259/ea0305259-8k_athena2.htm",
+          "item_codes": [
+            "5.07",
+            "8.01"
+          ],
+          "filer": "Ace Green Holdings, Inc. Common Stock"
         }
       ]
     },
@@ -206528,6 +209014,275 @@
       ]
     },
     {
+      "ticker": "PORT",
+      "name": "Southport Acquisition Corp. Ii",
+      "latest": "2026-11-12",
+      "disclosures": [
+        {
+          "id": "SEC:2148436:000118518526005307",
+          "cik": "2148436",
+          "accession_number": "0001185185-26-005307",
+          "primary_document": "southacq28k111126.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-12",
+          "filing_date": "2026-11-12",
+          "report_date": "2026-11-11",
+          "acceptance_datetime": "2026-11-12T12:00:55.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2148436/000118518526005307/southacq28k111126.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Southport Acquisition Corp. Ii"
+        },
+        {
+          "id": "SEC:2148436:000118518526004973",
+          "cik": "2148436",
+          "accession_number": "0001185185-26-004973",
+          "primary_document": "southacq28k102326.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-10-23",
+          "filing_date": "2026-10-23",
+          "report_date": "2026-10-19",
+          "acceptance_datetime": "2026-10-23T20:30:27.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2148436/000118518526004973/southacq28k102326.htm",
+          "item_codes": [
+            "8.01"
+          ],
+          "filer": "Southport Acquisition Corp. Ii"
+        },
+        {
+          "id": "SEC:2148436:000118518526004666",
+          "cik": "2148436",
+          "accession_number": "0001185185-26-004666",
+          "primary_document": "southacq28k100526.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-10-08",
+          "filing_date": "2026-10-08",
+          "report_date": "2026-09-30",
+          "acceptance_datetime": "2026-10-08T21:15:26.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2148436/000118518526004666/southacq28k100526.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Southport Acquisition Corp. Ii"
+        },
+        {
+          "id": "SEC:2148436:000118518526004580",
+          "cik": "2148436",
+          "accession_number": "0001185185-26-004580",
+          "primary_document": "southacq28k100226.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-10-05",
+          "filing_date": "2026-10-05",
+          "report_date": "2026-09-30",
+          "acceptance_datetime": "2026-10-05T20:30:08.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2148436/000118518526004580/southacq28k100226.htm",
+          "item_codes": [
+            "1.01",
+            "3.02",
+            "5.02",
+            "5.03",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Southport Acquisition Corp. Ii"
+        }
+      ]
+    },
+    {
+      "ticker": "BRRK",
+      "name": "Bluerock Acquisition Corp. Ii Class A Ordinary Shares",
+      "latest": "2026-11-12",
+      "disclosures": [
+        {
+          "id": "SEC:2098410:000121390026118270",
+          "cik": "2098410",
+          "accession_number": "0001213900-26-118270",
+          "primary_document": "ea0311770-8k_bluerock2.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-11-12",
+          "filing_date": "2026-11-12",
+          "report_date": "2026-11-10",
+          "acceptance_datetime": "2026-11-12T11:05:24.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2098410/000121390026118270/ea0311770-8k_bluerock2.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Bluerock Acquisition Corp. Ii Class A Ordinary Shares"
+        },
+        {
+          "id": "SEC:2098410:000110465926113308",
+          "cik": "2098410",
+          "accession_number": "0001104659-26-113308",
+          "primary_document": "tm2626696d1_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-10-02",
+          "filing_date": "2026-10-02",
+          "report_date": "2026-09-28",
+          "acceptance_datetime": "2026-10-02T20:20:27.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2098410/000110465926113308/tm2626696d1_8k.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Bluerock Acquisition Corp. Ii Class A Ordinary Shares"
+        },
+        {
+          "id": "SEC:2098410:000110465926111932",
+          "cik": "2098410",
+          "accession_number": "0001104659-26-111932",
+          "primary_document": "tm2532616d19_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-09-29",
+          "filing_date": "2026-09-29",
+          "report_date": "2026-09-24",
+          "acceptance_datetime": "2026-09-29T20:11:53.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2098410/000110465926111932/tm2532616d19_8k.htm",
+          "item_codes": [
+            "1.01",
+            "3.02",
+            "5.02",
+            "5.03",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Bluerock Acquisition Corp. Ii Class A Ordinary Shares"
+        }
+      ]
+    },
+    {
+      "ticker": "CRMN",
+      "name": "Skyline Builders Group Holding Limited Class A Ordinary Shares",
+      "latest": "2026-11-12",
+      "disclosures": [
+        {
+          "id": "SEC:2031009:000121390026118516",
+          "cik": "2031009",
+          "accession_number": "0001213900-26-118516",
+          "primary_document": "ea0312035-6k_skyline.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-11-12",
+          "filing_date": "2026-11-12",
+          "report_date": "2026-11-12",
+          "acceptance_datetime": "2026-11-12T14:15:01.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2031009/000121390026118516/ea0312035-6k_skyline.htm",
+          "item_codes": [],
+          "filer": "Skyline Builders Group Holding Limited Class A Ordinary Shares"
+        },
+        {
+          "id": "SEC:2031009:000121390026118491",
+          "cik": "2031009",
+          "accession_number": "0001213900-26-118491",
+          "primary_document": "ea0311820-6k_skyline.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-11-12",
+          "filing_date": "2026-11-12",
+          "report_date": "2026-11-12",
+          "acceptance_datetime": "2026-11-12T13:45:19.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2031009/000121390026118491/ea0311820-6k_skyline.htm",
+          "item_codes": [],
+          "filer": "Skyline Builders Group Holding Limited Class A Ordinary Shares"
+        },
+        {
+          "id": "SEC:2031009:000121390026114713",
+          "cik": "2031009",
+          "accession_number": "0001213900-26-114713",
+          "primary_document": "ea0310448-6k_skyline.htm",
+          "title": "REPORT OF FOREIGN PRIVATE ISSUER",
+          "label": "6-K",
+          "date": "2026-11-02",
+          "filing_date": "2026-11-02",
+          "report_date": "2026-11-02",
+          "acceptance_datetime": "2026-11-02T14:15:01.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2031009/000121390026114713/ea0310448-6k_skyline.htm",
+          "item_codes": [],
+          "filer": "Skyline Builders Group Holding Limited Class A Ordinary Shares"
+        }
+      ]
+    },
+    {
+      "ticker": "FDGX",
+      "name": "First Digital Acquisition Corp Ltd. Class A Ordinary Shares",
+      "latest": "2026-11-12",
+      "disclosures": [
+        {
+          "id": "SEC:2068454:000182912626012293",
+          "cik": "2068454",
+          "accession_number": "0001829126-26-012293",
+          "primary_document": "firstdigitalacq_8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-12",
+          "filing_date": "2026-11-12",
+          "report_date": "2026-11-10",
+          "acceptance_datetime": "2026-11-12T15:29:04.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2068454/000182912626012293/firstdigitalacq_8k.htm",
+          "item_codes": [
+            "5.03",
+            "5.07",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "First Digital Acquisition Corp Ltd. Class A Ordinary Shares"
+        },
+        {
+          "id": "SEC:2068454:000182912626010827",
+          "cik": "2068454",
+          "accession_number": "0001829126-26-010827",
+          "primary_document": "cslmacq3_8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-10-07",
+          "filing_date": "2026-10-07",
+          "report_date": "2026-10-06",
+          "acceptance_datetime": "2026-10-07T01:38:16.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2068454/000182912626010827/cslmacq3_8k.htm",
+          "item_codes": [
+            "1.01",
+            "7.01",
+            "9.01"
+          ],
+          "filer": "First Digital Acquisition Corp Ltd. Class A Ordinary Shares"
+        }
+      ]
+    },
+    {
       "ticker": "CGEM",
       "name": "Cullinan Therapeutics, Inc.",
       "latest": "2026-11-10",
@@ -217543,6 +220298,123 @@
       ]
     },
     {
+      "ticker": "QUIT",
+      "name": "Achieve Life Sciences, Inc.",
+      "latest": "2026-11-10",
+      "disclosures": [
+        {
+          "id": "SEC:949858:000119312526455404",
+          "cik": "949858",
+          "accession_number": "0001193125-26-455404",
+          "primary_document": "achv-20261110.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-10",
+          "filing_date": "2026-11-10",
+          "report_date": "2026-11-10",
+          "acceptance_datetime": "2026-11-10T21:04:12.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/949858/000119312526455404/achv-20261110.htm",
+          "item_codes": [
+            "2.02",
+            "9.01"
+          ],
+          "filer": "Achieve Life Sciences, Inc."
+        },
+        {
+          "id": "SEC:949858:000119312526410781",
+          "cik": "949858",
+          "accession_number": "0001193125-26-410781",
+          "primary_document": "achv-20261001.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-10-01",
+          "filing_date": "2026-10-01",
+          "report_date": "2026-10-01",
+          "acceptance_datetime": "2026-10-01T20:49:37.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/949858/000119312526410781/achv-20261001.htm",
+          "item_codes": [
+            "5.02"
+          ],
+          "filer": "Achieve Life Sciences, Inc."
+        }
+      ]
+    },
+    {
+      "ticker": "LOVI",
+      "name": "Live Oak Acquisition Corp. Vi Class A Ordinary Shares",
+      "latest": "2026-11-10",
+      "disclosures": [
+        {
+          "id": "SEC:2115191:000121390026118124",
+          "cik": "2115191",
+          "accession_number": "0001213900-26-118124",
+          "primary_document": "ea0311750-8k_live6.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-11-10",
+          "filing_date": "2026-11-10",
+          "report_date": "2026-11-10",
+          "acceptance_datetime": "2026-11-10T22:20:13.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2115191/000121390026118124/ea0311750-8k_live6.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Live Oak Acquisition Corp. Vi Class A Ordinary Shares"
+        },
+        {
+          "id": "SEC:2115191:000121390026105260",
+          "cik": "2115191",
+          "accession_number": "0001213900-26-105260",
+          "primary_document": "ea0306958-8k_live6.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-09-30",
+          "filing_date": "2026-09-30",
+          "report_date": "2026-09-30",
+          "acceptance_datetime": "2026-09-30T20:25:27.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2115191/000121390026105260/ea0306958-8k_live6.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Live Oak Acquisition Corp. Vi Class A Ordinary Shares"
+        },
+        {
+          "id": "SEC:2115191:000121390026103070",
+          "cik": "2115191",
+          "accession_number": "0001213900-26-103070",
+          "primary_document": "ea0306178-8k_live.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-09-24",
+          "filing_date": "2026-09-24",
+          "report_date": "2026-09-22",
+          "acceptance_datetime": "2026-09-24T20:30:21.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2115191/000121390026103070/ea0306178-8k_live.htm",
+          "item_codes": [
+            "1.01",
+            "3.02",
+            "5.02",
+            "5.03",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Live Oak Acquisition Corp. Vi Class A Ordinary Shares"
+        }
+      ]
+    },
+    {
       "ticker": "IIPR",
       "name": "Innovative Industrial Properties, Inc.",
       "latest": "2026-11-09",
@@ -227987,6 +230859,147 @@
             "9.01"
           ],
           "filer": "Senseonics Holdings, Inc."
+        }
+      ]
+    },
+    {
+      "ticker": "SCQC",
+      "name": "Spaccircle Acquisition Corp. Class A Ordinary Shares",
+      "latest": "2026-11-09",
+      "disclosures": [
+        {
+          "id": "SEC:2131303:000118518526005247",
+          "cik": "2131303",
+          "accession_number": "0001185185-26-005247",
+          "primary_document": "spac8k110626.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-09",
+          "filing_date": "2026-11-09",
+          "report_date": "2026-11-06",
+          "acceptance_datetime": "2026-11-07T00:25:14.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2131303/000118518526005247/spac8k110626.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Spaccircle Acquisition Corp. Class A Ordinary Shares"
+        },
+        {
+          "id": "SEC:2131303:000118518526005145",
+          "cik": "2131303",
+          "accession_number": "0001185185-26-005145",
+          "primary_document": "spac8k110226.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-03",
+          "filing_date": "2026-11-03",
+          "report_date": "2026-10-28",
+          "acceptance_datetime": "2026-11-03T22:00:20.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2131303/000118518526005145/spac8k110226.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Spaccircle Acquisition Corp. Class A Ordinary Shares"
+        },
+        {
+          "id": "SEC:2131303:000118518526005042",
+          "cik": "2131303",
+          "accession_number": "0001185185-26-005042",
+          "primary_document": "spac8k102726.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-10-28",
+          "filing_date": "2026-10-28",
+          "report_date": "2026-10-26",
+          "acceptance_datetime": "2026-10-28T20:31:07.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2131303/000118518526005042/spac8k102726.htm",
+          "item_codes": [
+            "1.01",
+            "3.02",
+            "5.02",
+            "5.03",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Spaccircle Acquisition Corp. Class A Ordinary Shares"
+        }
+      ]
+    },
+    {
+      "ticker": "HYAC",
+      "name": "Haymaker Acquisition Corp V",
+      "latest": "2026-11-09",
+      "disclosures": [
+        {
+          "id": "SEC:2111838:000119312526453840",
+          "cik": "2111838",
+          "accession_number": "0001193125-26-453840",
+          "primary_document": "d168770d8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-11-09",
+          "filing_date": "2026-11-09",
+          "report_date": "2026-11-09",
+          "acceptance_datetime": "2026-11-09T22:12:56.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2111838/000119312526453840/d168770d8k.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Haymaker Acquisition Corp V"
+        },
+        {
+          "id": "SEC:2111838:000119312526401094",
+          "cik": "2111838",
+          "accession_number": "0001193125-26-401094",
+          "primary_document": "d160203d8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-09-24",
+          "filing_date": "2026-09-24",
+          "report_date": "2026-09-18",
+          "acceptance_datetime": "2026-09-24T20:30:41.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2111838/000119312526401094/d160203d8k.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Haymaker Acquisition Corp V"
+        },
+        {
+          "id": "SEC:2111838:000119312526398119",
+          "cik": "2111838",
+          "accession_number": "0001193125-26-398119",
+          "primary_document": "d176853d8k.htm",
+          "title": "8-K",
+          "label": "8-K",
+          "date": "2026-09-22",
+          "filing_date": "2026-09-22",
+          "report_date": "2026-09-16",
+          "acceptance_datetime": "2026-09-22T21:07:23.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2111838/000119312526398119/d176853d8k.htm",
+          "item_codes": [
+            "1.01",
+            "3.02",
+            "5.03",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Haymaker Acquisition Corp V"
         }
       ]
     },
@@ -254476,6 +257489,183 @@
             "9.01"
           ],
           "filer": "Castle Biosciences, Inc."
+        }
+      ]
+    },
+    {
+      "ticker": "FMBM",
+      "name": "F & M Bank Corp.",
+      "latest": "2026-11-05",
+      "disclosures": [
+        {
+          "id": "SEC:740806:000165495426009553",
+          "cik": "740806",
+          "accession_number": "0001654954-26-009553",
+          "primary_document": "fmbm_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-11-05",
+          "filing_date": "2026-11-05",
+          "report_date": "2026-11-04",
+          "acceptance_datetime": "2026-11-05T15:36:45.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/740806/000165495426009553/fmbm_8k.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "F & M Bank Corp."
+        },
+        {
+          "id": "SEC:740806:000165495426009217",
+          "cik": "740806",
+          "accession_number": "0001654954-26-009217",
+          "primary_document": "fmbm_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-10-29",
+          "filing_date": "2026-10-29",
+          "report_date": "2026-10-28",
+          "acceptance_datetime": "2026-10-29T14:43:32.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/740806/000165495426009217/fmbm_8k.htm",
+          "item_codes": [
+            "2.02",
+            "9.01"
+          ],
+          "filer": "F & M Bank Corp."
+        },
+        {
+          "id": "SEC:740806:000165495426008611",
+          "cik": "740806",
+          "accession_number": "0001654954-26-008611",
+          "primary_document": "fmbm_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-09-28",
+          "filing_date": "2026-09-28",
+          "report_date": "2026-09-24",
+          "acceptance_datetime": "2026-09-28T20:00:31.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/740806/000165495426008611/fmbm_8k.htm",
+          "item_codes": [
+            "5.02",
+            "9.01"
+          ],
+          "filer": "F & M Bank Corp."
+        },
+        {
+          "id": "SEC:740806:000165495426008221",
+          "cik": "740806",
+          "accession_number": "0001654954-26-008221",
+          "primary_document": "fmbm_8k.htm",
+          "title": "FORM 8-K",
+          "label": "8-K",
+          "date": "2026-09-09",
+          "filing_date": "2026-09-09",
+          "report_date": "2026-09-09",
+          "acceptance_datetime": "2026-09-09T20:00:47.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/740806/000165495426008221/fmbm_8k.htm",
+          "item_codes": [
+            "7.01",
+            "9.01"
+          ],
+          "filer": "F & M Bank Corp."
+        }
+      ]
+    },
+    {
+      "ticker": "LEDR",
+      "name": "Leader's Advantage Acquisition Corp. Class A Ordinary Shares",
+      "latest": "2026-11-05",
+      "disclosures": [
+        {
+          "id": "SEC:2109823:000121390026116465",
+          "cik": "2109823",
+          "accession_number": "0001213900-26-116465",
+          "primary_document": "ea0311150-8k_leaders.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-11-05",
+          "filing_date": "2026-11-05",
+          "report_date": "2026-11-05",
+          "acceptance_datetime": "2026-11-05T22:30:07.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2109823/000121390026116465/ea0311150-8k_leaders.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Leader's Advantage Acquisition Corp. Class A Ordinary Shares"
+        },
+        {
+          "id": "SEC:2109823:000121390026114351",
+          "cik": "2109823",
+          "accession_number": "0001213900-26-114351",
+          "primary_document": "ea0310125-8k_leaders.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-10-30",
+          "filing_date": "2026-10-30",
+          "report_date": "2026-10-27",
+          "acceptance_datetime": "2026-10-30T19:27:46.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2109823/000121390026114351/ea0310125-8k_leaders.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Leader's Advantage Acquisition Corp. Class A Ordinary Shares"
+        },
+        {
+          "id": "SEC:2109823:000121390026107649",
+          "cik": "2109823",
+          "accession_number": "0001213900-26-107649",
+          "primary_document": "ea0307310-8k_leaders.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-10-08",
+          "filing_date": "2026-10-08",
+          "report_date": "2026-10-07",
+          "acceptance_datetime": "2026-10-07T22:17:43.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2109823/000121390026107649/ea0307310-8k_leaders.htm",
+          "item_codes": [
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Leader's Advantage Acquisition Corp. Class A Ordinary Shares"
+        },
+        {
+          "id": "SEC:2109823:000121390026102625",
+          "cik": "2109823",
+          "accession_number": "0001213900-26-102625",
+          "primary_document": "ea0306304-8k_leaders.htm",
+          "title": "CURRENT REPORT",
+          "label": "8-K",
+          "date": "2026-09-23",
+          "filing_date": "2026-09-23",
+          "report_date": "2026-09-17",
+          "acceptance_datetime": "2026-09-23T20:13:58.000Z",
+          "is_correction": false,
+          "source": "SEC",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2109823/000121390026102625/ea0306304-8k_leaders.htm",
+          "item_codes": [
+            "1.01",
+            "3.02",
+            "5.03",
+            "8.01",
+            "9.01"
+          ],
+          "filer": "Leader's Advantage Acquisition Corp. Class A Ordinary Shares"
         }
       ]
     },
