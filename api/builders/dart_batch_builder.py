@@ -404,59 +404,78 @@ def _append_quarterly_snapshots(snapshot: Dict[str, Any]) -> int:
 # backfill(dart_quarterly_backfill) = 과거 완료연도 일회성 소유. 전방 refresh = 당해년도~
 # 최신 reportable 분기만 주간 재fetch → 새 분기 공시 자동 편입 + 정정 반영(dedup).
 # 과거 확정 분기는 재fetch 안 함(backfill 영구 소유) → 주간 비용 = N 기간뿐.
-# 공시 마감 lag: 분기/반기 45일, 연간 90일 (자본시장법) + 미제출 회피 버퍼 15일.
-_FILING_LAG_DAYS = {"11013": 45, "11012": 45, "11014": 45, "11011": 90}
-_FILING_BUFFER_DAYS = 15
-# reprt: 연간(12-31) → 3Q(09-30) → 반기(06-30) → 1Q(03-31), 연내 최신순.
-_REPRT_ORDER = [("12-31", "11011"), ("09-30", "11014"), ("06-30", "11012"), ("03-31", "11013")]
+# 공시 마감 lag 및 buffer 계산은 api.utils.dart_period 에서 공유한다.
+def _forward_corner_tickers() -> set[str]:
+    """소형주 공개 대상과 수집 대상의 차집합을 최신 1개 기간에만 보강."""
+    path = os.path.join(os.path.dirname(OUTPUT_PATH), "smallcap_corner.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return {tk for row in json.load(f).get("stocks", [])
+                    if len(tk := str(row.get("ticker") or "")) == 6 and tk.isascii()
+                    and tk.isdigit()}
+    except (OSError, ValueError):
+        return set()
+
+
+def _forward_request_groups(tickers, corner_tickers, n, today):
+    from collections import defaultdict
+    from api.utils.dart_period import reportable_quarters
+
+    universe = set(tickers)
+    groups = defaultdict(dict)
+    for ticker in sorted(universe | corner_tickers):
+        fiscal_month = _fiscal_month(ticker)
+        for end, code in reportable_quarters(today, fiscal_month, n if ticker in universe else min(1, n)):
+            groups[(str(end.year), code)][ticker] = None if fiscal_month == "12" else end
+    return groups
 
 
 def _trailing_reportable_periods(n: int = 2, today: date = None) -> List[Dict[str, str]]:
-    """오늘 기준 마감 지난 최신 reportable (year, reprt_code) 기간 N개 (최신순)."""
-    today = today or _now_kst().date()
-    out: List[Dict[str, str]] = []
-    for y in range(today.year, today.year - 4, -1):
-        for mmdd, code in _REPRT_ORDER:
-            end = date(y, int(mmdd[:2]), int(mmdd[3:]))
-            lag = _FILING_LAG_DAYS.get(code, 45) + _FILING_BUFFER_DAYS
-            if end + timedelta(days=lag) <= today:
-                out.append({"year": str(y), "reprt_code": code})
-                if len(out) >= n:
-                    return out
-    return out
+    from api.utils.dart_period import reportable_quarters
+
+    return [{"year": str(end.year), "reprt_code": code}
+            for end, code in reportable_quarters(today or _now_kst().date(), n=n)]
 
 
 def refresh_forward_quarters(n: int = None) -> int:
-    """당해년도~ 최신 reportable 분기 N개 재fetch → dart_quarterly_snapshots.jsonl append.
-    DART 정식분(source DART* + total_assets>0)만 — yfinance fallback 은 분기추이 부적합.
-    """
+    """결산월별 최신 DART 분기; 비12월은 수신 원문 기간을 대조한 뒤 기록."""
     from api.collectors.dart_fundamentals import fetch_dart_fundamentals_batch
+    from api.utils.dart_period import valid_period_end
+
     if n is None:
         n = int(os.environ.get("DART_FORWARD_QUARTERS_N", "2"))
-    periods = _trailing_reportable_periods(n)
-    if not periods:
-        sys.stderr.write("[dart_forward] logged=True · reportable 기간 0 — skip\n")
-        return 0
-    tickers = _build_kr_universe_tickers()
+    as_of = _now_kst()
+    groups = _forward_request_groups(
+        _build_kr_universe_tickers(), _forward_corner_tickers(), n, as_of.date())
     total = 0
-    for prd in periods:
+    for (year, code), expected in groups.items():
         funds = fetch_dart_fundamentals_batch(
-            tickers, max_workers=6, bsns_year=prd["year"], reprt_code=prd["reprt_code"]
-        ) or {}
-        dart_funds = {
-            tk: f for tk, f in funds.items()
-            if str(f.get("source", "")).startswith("DART") and (f.get("total_assets") or 0) > 0
-        }
+            list(expected), max_workers=6, bsns_year=year, reprt_code=code) or {}
+        dart_funds = {}
+        period_rejected = 0
+        for tk, f in funds.items():
+            if tk not in expected or not str(f.get("source", "")).startswith("DART") or not (f.get("total_assets") or 0) > 0:
+                continue
+            end = expected[tk]
+            observed = f.get("period_end")
+            if end and (f.get("period_basis") != "source_reported"
+                        or f.get("reprt_code") != code
+                        or str(observed)[:7] != end.isoformat()[:7]
+                        or not valid_period_end(observed, as_of=as_of.isoformat())):
+                period_rejected += 1
+                continue
+            dart_funds[tk] = f
         appended = _append_quarterly_snapshots({
             "collected_at": _now_kst().strftime("%Y-%m-%dT%H:%M:%S+09:00"),
             "fundamentals": dart_funds,
         }) if dart_funds else 0
         total += appended
         sys.stderr.write(
-            f"[dart_forward] period year={prd['year']} reprt={prd['reprt_code']} "
-            f"dart={len(dart_funds)}/{len(tickers)} appended={appended}\n"
+            f"[dart_forward] period year={year} reprt={code} "
+            f"dart={len(dart_funds)}/{len(expected)} appended={appended} "
+            f"period_rejected={period_rejected}\n"
         )
-    sys.stderr.write(f"[dart_forward] logged=True · {len(periods)}기간 · appended_total={total}\n")
+    sys.stderr.write(f"[dart_forward] logged=True · {len(groups)}기간 · appended_total={total}\n")
     return total
 
 

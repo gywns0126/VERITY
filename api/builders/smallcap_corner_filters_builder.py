@@ -21,6 +21,9 @@ FORENSICS_PATH = os.path.join(_ROOT, "data", "disclosure_forensics.json")
 OUTPUT_PATH = os.path.join(_ROOT, "data", "smallcap_corner_filters.json")
 CHART_DIR = os.path.join(_ROOT, "data", "kr_chart_daily")
 
+from api.builders.dart_batch_builder import _fiscal_month
+from api.utils.dart_period import reportable_quarters, valid_period_end
+
 KST = timezone(timedelta(hours=9))
 
 
@@ -97,8 +100,20 @@ FILTERS = [
 ]
 
 
-def _match(key: str, st: Dict[str, Any], counts: Dict[str, int], has_depth: bool) -> Optional[Dict[str, Any]]:
+def _current_financials(st: Dict[str, Any], as_of: datetime) -> Dict[str, Any]:
     fin = st.get("financials") or {}
+    end = fin.get("quarter_end")
+    if not valid_period_end(end, as_of=as_of.isoformat()):
+        return {}
+    # A single late collection cycle is allowed; multi-period gaps do not
+    # support a public financial classification. Keep the actual period in facts.
+    expected = reportable_quarters(as_of.date(), _fiscal_month(str(st.get("ticker") or "")), n=2)
+    if expected and end[:7] < expected[-1][0].isoformat()[:7]:
+        return {}
+    return fin
+
+
+def _match(key: str, st: Dict[str, Any], counts: Dict[str, int], has_depth: bool, *, fin: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     capital_raise = _count(counts, "유상증자")
     convertibles = _count(counts, "전환사채(CB)", "신주인수권부사채(BW)", "교환사채(EB)")
     structural = _count(counts, "감자", "합병", "분할", "회생·상장폐지")
@@ -109,17 +124,18 @@ def _match(key: str, st: Dict[str, Any], counts: Dict[str, int], has_depth: bool
         # 재무 양호 + 위험 공시 없음(forensic 깊이 미보유 = 위험 이벤트 0)
         if _healthy(fin) and not has_depth:
             return {"부채비율": fin.get("debt_ratio"), "순이익": ni, "roa": fin.get("roa"),
-                    "시총_억": st.get("mktcap_eok")}
+                    "시총_억": st.get("mktcap_eok"), "분기말": fin["quarter_end"]}
     elif key == "smallcap_dilution":
         if capital_raise >= 2 or convertibles >= 2:
             return {"유상증자": capital_raise, "CB_BW": convertibles, "시총_억": st.get("mktcap_eok")}
     elif key == "smallcap_distress":
         if (ni is not None and ni < 0) or distress >= 1:
-            return {"순이익": ni, "회생·상폐·감자": distress, "시총_억": st.get("mktcap_eok")}
+            return {"순이익": ni, "회생·상폐·감자": distress, "시총_억": st.get("mktcap_eok"),
+                    **({"분기말": fin["quarter_end"]} if ni is not None else {})}
     elif key == "clean_fin_risky_disc":
         if _healthy(fin) and (capital_raise >= 2 or structural >= 1):
             return {"부채비율": fin.get("debt_ratio"), "순이익": ni,
-                    "유상증자": capital_raise, "구조공시": structural}
+                    "유상증자": capital_raise, "구조공시": structural, "분기말": fin["quarter_end"]}
     return None
 
 
@@ -135,6 +151,8 @@ def main() -> int:
 
     tv20 = _avg20_trading_value({str(st.get("ticker")) for st in corner})
 
+    as_of = _now_kst()
+    current_fin = {str(st.get("ticker")): _current_financials(st, as_of) for st in corner}
     groups = []
     for spec in FILTERS:
         members = []
@@ -142,7 +160,7 @@ def main() -> int:
             tk = str(st.get("ticker"))
             fr = forensic_by_ticker.get(tk) or {}
             counts = fr.get("counts") or {}
-            facts = _match(spec["key"], st, counts, bool(st.get("has_forensic_depth")))
+            facts = _match(spec["key"], st, counts, bool(st.get("has_forensic_depth")), fin=current_fin[tk])
             if facts is None:
                 continue
             m = {"ticker": tk, "name": st.get("name") or "",
@@ -155,7 +173,8 @@ def main() -> int:
 
     out = {
         "_meta": {
-            "generated_at": _now_kst().isoformat(),
+            "generated_at": as_of.isoformat(),
+            "financials_period_missing_or_stale_n": sum(not fin for fin in current_fin.values()),
             "track": "kr_smallcap_corner",
             "universe_n": len(corner),
             "disclaimer": "사실·패턴 필터 — 투자 추천/점수/순위 아님. 기준 투명 동봉. KR 소형주 코너 한정.",

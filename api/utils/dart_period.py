@@ -2,7 +2,29 @@
 from __future__ import annotations
 
 import re
-from datetime import date
+from calendar import monthrange
+from datetime import date, timedelta
+
+
+def reportable_quarters(today: date, fiscal_month: str = "12", n: int = 2) -> list[tuple[date, str]]:
+    """Latest fiscal periods after normal filing lag plus the collection buffer."""
+    try:
+        month = int(fiscal_month)
+    except (TypeError, ValueError):
+        month = 12
+    if not 1 <= month <= 12:
+        month = 12
+    ordinals = {month: "11011"}
+    for shift, code in ((3, "11013"), (6, "11012"), (9, "11014")):
+        ordinals[(month + shift - 1) % 12 + 1] = code
+    result = []
+    for year in range(today.year, today.year - 4, -1):
+        for month, code in sorted(ordinals.items(), reverse=True):
+            end = date(year, month, monthrange(year, month)[1])
+            lag = 105 if code == "11011" else 60
+            if end + timedelta(days=lag) <= today:
+                result.append((end, code))
+    return result[:max(0, n)]
 
 
 def valid_period_end(value, *, as_of: str) -> bool:

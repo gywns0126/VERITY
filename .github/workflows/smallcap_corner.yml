@@ -61,15 +61,16 @@ jobs:
           for i in 1 2 3 4 5; do
             git rebase --abort 2>/dev/null || true
             if git pull --rebase --autostash -X ours origin "$BRANCH" && git push origin "$BRANCH"; then
-              break
+              exit 0
             fi
             echo "push attempt $i failed, retrying in $((i * 5))s..."
             sleep $((i * 5))
           done
+          echo "::error::Smallcap Corner commit could not be pushed"
+          exit 1
 
       - name: Publish to VERITY-data + Vercel Blob
         # smallcap_corner_filters.json (publish-data allowlist 등재 = Phase4) → Framer 카드 fetch URL.
-        if: always()
         uses: ./.github/actions/publish-data
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
