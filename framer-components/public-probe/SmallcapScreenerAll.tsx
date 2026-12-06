@@ -161,7 +161,7 @@ const MARKETS: Record<"kr" | "us", MarketCfg> = {
             if (f["부채비율"] != null)
                 m.push("부채 " + f["부채비율"].toFixed(0) + "%")
             if (f["roa"] != null) m.push("ROA " + f["roa"].toFixed(1) + "%")
-            if (f["순이익"] != null) m.push("순익 " + eok(f["순이익"]))
+            if (f["순이익"] != null) m.push("순익 " + eok(f["순이익"]) + (f["분기말"] ? " (" + f["분기말"] + " 기준)" : ""))
             return m
         },
         signals: (f) => {
