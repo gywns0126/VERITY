@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T02:29:13Z",
+  "generatedAt": "2026-12-07T02:39:38Z",
   "scope": {
     "mode": "published-automatic-evidence-catalog",
     "runtimeFreshness": "not-automatically-reverified",
@@ -8,13 +8,13 @@
   },
   "artifactTimestamps": {
     "universeGeneratedAt": "2026-12-05T16:49:16.861728+09:00",
-    "chainSnippetsUpdatedAt": "2026-12-05T00:59:43.423849+09:00",
+    "chainSnippetsUpdatedAt": "2026-12-07T11:36:56.782534+09:00",
     "groupStructureUpdatedAt": "2026-12-05T00:57:53.709179+09:00"
   },
   "sourceDateCoverage": {
-    "dartDocumentsWithReceiptDate": 2486,
+    "dartDocumentsWithReceiptDate": 2487,
     "earliestDartReceiptDate": "2025-09-12",
-    "latestDartReceiptDate": "2026-11-12",
+    "latestDartReceiptDate": "2026-12-07",
     "groupStructurePerDocumentSourceDate": null
   },
   "inputs": {
@@ -23,8 +23,8 @@
       "sha256": "df4ea31b910a64ab1a922b247c280168e1887874e1b92636fd27dc08ffe1f929"
     },
     "chainSnippets": {
-      "bytes": 7672481,
-      "sha256": "8214268e10caef17788f2ffd1d6170ad274924ff0f313d089b36c81ccc8e5a51"
+      "bytes": 7677616,
+      "sha256": "8c71677b8c5a4a56f9c3c6420c566d3653949fa6e4bffc95e476b0def06760a0"
     },
     "groupStructure": {
       "bytes": 803256,
@@ -42,11 +42,11 @@
   "denominators": {
     "issuersInput": 15633,
     "issuersIndexed": 15633,
-    "documentsInput": 2491,
-    "documentsAccepted": 2486,
-    "excerptsInput": 12124,
-    "excerptsAccepted": 1738,
-    "excerptsRejected": 10386,
+    "documentsInput": 2492,
+    "documentsAccepted": 2487,
+    "excerptsInput": 12132,
+    "excerptsAccepted": 1740,
+    "excerptsRejected": 10392,
     "relationsInput": 1370,
     "relationsAccepted": 31,
     "relationsRejected": 1339
@@ -55,7 +55,7 @@
     "ambiguous_alias_only": 14,
     "derived_parent_not_explicit_role": 15,
     "missing_exact_symbol": 1323,
-    "no_unique_other_company_mention": 10359,
+    "no_unique_other_company_mention": 10365,
     "self_descriptive_ownership_role": 1,
     "unknown_document_issuer": 13
   },
@@ -86270,13 +86270,16 @@
       },
       "sourceCandidates": [
         "source:dart:20260323001636",
-        "source:dart:20260610000400"
+        "source:dart:20260610000400",
+        "source:dart:20261204000660"
       ],
       "eventCandidates": [
         "event:dart:20260323001636:16649-16852:8fd8dc4a",
         "event:dart:20260323001636:16677-16880:750a1e8c",
         "event:dart:20260610000400:89690-89895:eb92f484",
-        "event:dart:20260610000400:90219-90424:8dd2401f"
+        "event:dart:20260610000400:90219-90424:8dd2401f",
+        "event:dart:20261204000660:159248-159451:cb6cbb46",
+        "event:dart:20261204000660:159276-159479:7304adb3"
       ],
       "relationCandidates": []
     },
@@ -89939,8 +89942,13 @@
         "market": "KR",
         "name": "휴온스글로벌"
       },
-      "sourceCandidates": [],
-      "eventCandidates": [],
+      "sourceCandidates": [
+        "source:dart:20261204000660"
+      ],
+      "eventCandidates": [
+        "event:dart:20261204000660:159248-159451:cb6cbb46",
+        "event:dart:20261204000660:159276-159479:7304adb3"
+      ],
       "relationCandidates": []
     },
     "KR:084180": {
@@ -190177,6 +190185,15 @@
       "documentIssuer": "KR:009830",
       "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000461"
     },
+    "source:dart:20261204000660": {
+      "id": "source:dart:20261204000660",
+      "kind": "dart-filing-excerpt",
+      "receiptNo": "20261204000660",
+      "sourceDate": "2026-12-07",
+      "reportName": "[기재정정]사업보고서 (2025.12)",
+      "documentIssuer": "KR:084110",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000660"
+    },
     "source:group-structure:2026-12-05:KR:145020": {
       "id": "source:group-structure:2026-12-05:KR:145020",
       "kind": "local-structured-relation-candidate",
@@ -220819,6 +220836,40 @@
         "charEnd": 11583,
         "excerpt": "테나 기술 국산화에 성공하는 등 높은 기술 경쟁력을 확보한 국내 최대의 차량용 안테나 제조회사이며 , 현대자동차 , 기아자동차 , 르노삼성자동차 및 르노닛산미쓰비시얼라이언스 등을 주요 고객으로 두고 있습니다 . 당사는 통신 IT 기술을 보유하고 글로벌 완성차 업체와 네트워크를 구축한 ㈜휴맥스를 통하여 사업 영역을 확대하고 글로벌 수준의 경영 환경을 마련하여 세계시장"
       }
+    },
+    "event:dart:20261204000660:159248-159451:cb6cbb46": {
+      "id": "event:dart:20261204000660:159248-159451:cb6cbb46",
+      "type": "co-mention",
+      "explicitRole": false,
+      "sourceId": "source:dart:20261204000660",
+      "sourceDate": "2026-12-07",
+      "documentIssuer": "KR:084110",
+      "mentionedCompanies": [
+        "KR:056190"
+      ],
+      "evidence": {
+        "anchor": "매출처",
+        "charStart": 159248,
+        "charEnd": 159451,
+        "excerpt": "인 영업활동과 피드백을 창출하는 영업- 화상 온라인을 통한 공간적, 시간적 제약을 극복하는 영업교육 지향- SFA(영업력 강화시스템)를 통한 영업활동 지원 해 외(수출) ① 기존 매출처의 지속적인 매출과 증대를 위한 활동② 신규 매출처 발굴과 확대를 위한 지속적인 노력③ 기존 제네릭 제품의 현지 PLC(제품수명주기) 관리④ 신속한 연구개발 활동을 통한 대체품목"
+      }
+    },
+    "event:dart:20261204000660:159276-159479:7304adb3": {
+      "id": "event:dart:20261204000660:159276-159479:7304adb3",
+      "type": "co-mention",
+      "explicitRole": false,
+      "sourceId": "source:dart:20261204000660",
+      "sourceDate": "2026-12-07",
+      "documentIssuer": "KR:084110",
+      "mentionedCompanies": [
+        "KR:056190"
+      ],
+      "evidence": {
+        "anchor": "매출처",
+        "charStart": 159276,
+        "charEnd": 159479,
+        "excerpt": "을 통한 공간적, 시간적 제약을 극복하는 영업교육 지향- SFA(영업력 강화시스템)를 통한 영업활동 지원 해 외(수출) ① 기존 매출처의 지속적인 매출과 증대를 위한 활동② 신규 매출처 발굴과 확대를 위한 지속적인 노력③ 기존 제네릭 제품의 현지 PLC(제품수명주기) 관리④ 신속한 연구개발 활동을 통한 대체품목 확보⑤ 현지화 전략- 지역별 마케팅 차별화를 통한"
+      }
     }
   },
   "relations": {
@@ -224564,6 +224615,14 @@
       "stableId": "correction:20261112000461",
       "sourceId": "source:dart:20261112000461",
       "issuer": "KR:009830",
+      "disposition": "kept-distinct",
+      "reason": "explicit-correction-title-distinct-receipt",
+      "lineage": "not-provided-by-source"
+    },
+    {
+      "stableId": "correction:20261204000660",
+      "sourceId": "source:dart:20261204000660",
+      "issuer": "KR:084110",
       "disposition": "kept-distinct",
       "reason": "explicit-correction-title-distinct-receipt",
       "lineage": "not-provided-by-source"
