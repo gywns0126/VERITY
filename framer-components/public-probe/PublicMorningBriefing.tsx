@@ -429,9 +429,6 @@ function HomeCompanyLogo({ ticker, name, showFlag = true }: { ticker?: string; n
     )
 }
 
-function finiteValue(value: unknown): number | null {
-    return typeof value === "number" && Number.isFinite(value) ? value : null
-}
 function receiptUrl(value: unknown): string | null {
     try {
         const url = new URL(String(value || ""))
@@ -833,18 +830,9 @@ function PublicHomeOverview({ brief = null, importantFeed, failed = false, stock
     const stockHref = (ticker?: string) =>
         `${(stockPath || "/stock").replace(/\/+$/, "")}?q=${encodeURIComponent(ticker || "")}`
     const indexRows = [
-        {
-            name: "코스피",
-            change: finiteValue(data.market?.recap?.kospi),
-            level: finiteValue(data.market?.recap?.kospi_close),
-        },
-        {
-            name: "코스닥",
-            change: finiteValue(data.market?.recap?.kosdaq),
-            level: finiteValue(data.market?.recap?.kosdaq_close),
-        },
+        { name: "코스피", href: "https://stock.naver.com/domestic/index/KOSPI/price" },
+        { name: "코스닥", href: "https://stock.naver.com/domestic/index/KOSDAQ/price" },
     ]
-    const scale = Math.max(1, ...indexRows.map((i) => Math.abs(i.change ?? 0)))
     const flowRows = data.flows.slice(0, 3)
     const maxAmount = Math.max(
         1,
@@ -867,73 +855,15 @@ function PublicHomeOverview({ brief = null, importantFeed, failed = false, stock
                     <h3>
                         <a href="/market">시장은 어느 쪽으로 움직였을까? →</a>
                     </h3>
-                    {data.market ? (
-                        <>
-                            {indexRows.map((row) => (
-                                <div className="an-home-index" key={row.name}>
-                                    <div className="an-home-row">
-                                        <span>
-                                            {row.name}
-                                            <span className="an-home-price">
-                                                {row.level === null
-                                                    ? "지수값 미제공"
-                                                    : row.level.toLocaleString(
-                                                          "ko-KR",
-                                                          {
-                                                              maximumFractionDigits: 2,
-                                                          }
-                                                      ) + " pt"}
-                                            </span>
-                                        </span>
-                                        <strong
-                                            style={{
-                                                color:
-                                                    row.change === null ||
-                                                    row.change === 0
-                                                        ? "var(--ho-sub)"
-                                                        : row.change > 0
-                                                          ? "#f04452"
-                                                          : "#3182f6",
-                                            }}
-                                        >
-                                            {row.change === null
-                                                ? "등락 미제공"
-                                                : `${row.change > 0 ? "+" : ""}${row.change.toFixed(2)}%`}
-                                        </strong>
-                                    </div>
-                                    <div
-                                        className="an-home-zero"
-                                        aria-hidden="true"
-                                    >
-                                        <i
-                                            style={{
-                                                left:
-                                                    row.change !== null &&
-                                                    row.change < 0
-                                                        ? `${50 - (Math.abs(row.change) / scale) * 50}%`
-                                                        : "50%",
-                                                width: `${(Math.abs(row.change ?? 0) / scale) * 50}%`,
-                                                background:
-                                                    (row.change ?? 0) > 0
-                                                        ? "#f04452"
-                                                        : "#3182f6",
-                                            }}
-                                        />
-                                    </div>
-                                </div>
-                            ))}
-                            {typeof data.market.recap?.headline === "string" ? (
-                                <p>{data.market.recap.headline}</p>
-                            ) : null}
-                        </>
-                    ) : (
-                        <div className="an-home-empty">{empty}</div>
-                    )}
+                    {indexRows.map((row) => (
+                        <div className="an-home-index an-home-row" key={row.name}>
+                            <span>{row.name}</span>
+                            <a className="an-home-source" href={row.href} target="_blank" rel="noopener noreferrer">
+                                네이버 증권에서 시세 보기
+                            </a>
+                        </div>
+                    ))}
                     <footer className="an-home-foot">
-                        {data.marketDate} 종가 · 실시간 시세 아님
-                        <br />
-                        금융위원회 공공데이터 · 막대 중앙은 0%
-                        <br />
                         <a href="/market">시장 자료와 출처 확인 →</a>
                     </footer>
                 </article>
