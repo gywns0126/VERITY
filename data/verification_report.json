@@ -3,11 +3,11 @@
     "hit_rate_7d": null,
     "hit_rate_14d": null,
     "hit_rate_30d": null,
-    "sample_7d": 4,
-    "sample_14d": 2,
+    "sample_7d": 9,
+    "sample_14d": 3,
     "sample_30d": 0,
-    "hits_7d": 3,
-    "hits_14d": 1,
+    "hits_7d": 7,
+    "hits_14d": 2,
     "hits_30d": 0,
     "hit_rate_7d_ci95": null,
     "hit_rate_14d_ci95": null,
@@ -24,7 +24,7 @@
   },
   "_corrections_meta": {
     "version": "2.0-missing-price-unresolved",
-    "applied_at": "2026-12-08 06:05:43.427284+09:00",
+    "applied_at": "2026-12-08 16:37:25.915405+09:00",
     "tx_cost_pct_round_trip": 0.03,
     "delisted_return_pct": null,
     "missing_price_policy": "unresolved; no synthetic return; incomplete cohort headline metrics null",
@@ -34,7 +34,7 @@
       "applied": true,
       "method": "rec_price = T+1 영업일 snapshot 의 ticker 가격 (사용자 매수 가능 가격 근사)",
       "skip_policy": "진입 가격 결측은 unresolved에 보존하고 전체 성과 판정을 보류",
-      "fixed_at": "2026-12-08 06:05:43.427288+09:00"
+      "fixed_at": "2026-12-08 16:37:25.915409+09:00"
     },
     "limitations": [
       "T+1 시가 = 다음날 분석 cron snapshot price (실제 시가 ≠ snapshot 시점 price 가능 — micro-bias 잔존)",
@@ -47,39 +47,14 @@
     "7d": {
       "evaluation_status": "partial",
       "cohort_size": 13,
-      "evaluated_count": 4,
-      "unresolved_count": 9,
-      "coverage_pct": 30.8,
+      "evaluated_count": 9,
+      "unresolved_count": 4,
+      "coverage_pct": 69.2,
       "unresolved": [
         {
           "ticker": "001540",
           "name": "안국약품",
           "reason": "missing_entry_price"
-        },
-        {
-          "ticker": "251970",
-          "name": "펌텍코리아",
-          "reason": "missing_evaluation_price"
-        },
-        {
-          "ticker": "009450",
-          "name": "경동나비엔",
-          "reason": "missing_evaluation_price"
-        },
-        {
-          "ticker": "003160",
-          "name": "디아이",
-          "reason": "missing_evaluation_price"
-        },
-        {
-          "ticker": "005810",
-          "name": "풍산홀딩스",
-          "reason": "missing_evaluation_price"
-        },
-        {
-          "ticker": "263860",
-          "name": "지니언스",
-          "reason": "missing_evaluation_price"
         },
         {
           "ticker": "NFLX",
@@ -99,7 +74,7 @@
       ],
       "evaluation_date": "2026-12-08",
       "snapshot_date": "2026-12-01",
-      "price_gap_count": 12,
+      "price_gap_count": 7,
       "price_gaps": [
         {
           "ticker": "001540",
@@ -121,87 +96,7 @@
           "ticker": "001540",
           "role": "evaluation",
           "snapshot_date": "2026-12-08",
-          "snapshot_updated_at": "2026-12-08T05:29:56+09:00",
-          "market": "KOSDAQ",
-          "currency": "KRW",
-          "price_basis": null,
-          "recovery_status": "unresolved",
-          "recovery_requires": [
-            "matching_identity",
-            "matching_quote_date_and_time",
-            "matching_currency",
-            "matching_adjustment_definition"
-          ]
-        },
-        {
-          "ticker": "251970",
-          "role": "evaluation",
-          "snapshot_date": "2026-12-08",
-          "snapshot_updated_at": "2026-12-08T05:29:56+09:00",
-          "market": "KOSDAQ",
-          "currency": "KRW",
-          "price_basis": null,
-          "recovery_status": "unresolved",
-          "recovery_requires": [
-            "matching_identity",
-            "matching_quote_date_and_time",
-            "matching_currency",
-            "matching_adjustment_definition"
-          ]
-        },
-        {
-          "ticker": "009450",
-          "role": "evaluation",
-          "snapshot_date": "2026-12-08",
-          "snapshot_updated_at": "2026-12-08T05:29:56+09:00",
-          "market": "KOSPI",
-          "currency": "KRW",
-          "price_basis": null,
-          "recovery_status": "unresolved",
-          "recovery_requires": [
-            "matching_identity",
-            "matching_quote_date_and_time",
-            "matching_currency",
-            "matching_adjustment_definition"
-          ]
-        },
-        {
-          "ticker": "003160",
-          "role": "evaluation",
-          "snapshot_date": "2026-12-08",
-          "snapshot_updated_at": "2026-12-08T05:29:56+09:00",
-          "market": "KOSPI",
-          "currency": "KRW",
-          "price_basis": null,
-          "recovery_status": "unresolved",
-          "recovery_requires": [
-            "matching_identity",
-            "matching_quote_date_and_time",
-            "matching_currency",
-            "matching_adjustment_definition"
-          ]
-        },
-        {
-          "ticker": "005810",
-          "role": "evaluation",
-          "snapshot_date": "2026-12-08",
-          "snapshot_updated_at": "2026-12-08T05:29:56+09:00",
-          "market": "KOSPI",
-          "currency": "KRW",
-          "price_basis": null,
-          "recovery_status": "unresolved",
-          "recovery_requires": [
-            "matching_identity",
-            "matching_quote_date_and_time",
-            "matching_currency",
-            "matching_adjustment_definition"
-          ]
-        },
-        {
-          "ticker": "263860",
-          "role": "evaluation",
-          "snapshot_date": "2026-12-08",
-          "snapshot_updated_at": "2026-12-08T05:29:56+09:00",
+          "snapshot_updated_at": "2026-12-08T16:07:36+09:00",
           "market": "KOSDAQ",
           "currency": "KRW",
           "price_basis": null,
@@ -249,7 +144,7 @@
           "ticker": "FOXA",
           "role": "evaluation",
           "snapshot_date": "2026-12-08",
-          "snapshot_updated_at": "2026-12-08T05:29:56+09:00",
+          "snapshot_updated_at": "2026-12-08T16:07:36+09:00",
           "market": "NASDAQ",
           "currency": "USD",
           "price_basis": null,
@@ -281,7 +176,7 @@
           "ticker": "HAL",
           "role": "evaluation",
           "snapshot_date": "2026-12-08",
-          "snapshot_updated_at": "2026-12-08T05:29:56+09:00",
+          "snapshot_updated_at": "2026-12-08T16:07:36+09:00",
           "market": "NYSE",
           "currency": "USD",
           "price_basis": null,
@@ -299,9 +194,9 @@
     "14d": {
       "evaluation_status": "partial",
       "cohort_size": 11,
-      "evaluated_count": 2,
-      "unresolved_count": 9,
-      "coverage_pct": 18.2,
+      "evaluated_count": 3,
+      "unresolved_count": 8,
+      "coverage_pct": 27.3,
       "unresolved": [
         {
           "ticker": "BDX",
@@ -317,11 +212,6 @@
           "ticker": "CTSH",
           "name": "CTSH",
           "reason": "missing_entry_price"
-        },
-        {
-          "ticker": "089970",
-          "name": "브이엠",
-          "reason": "missing_evaluation_price"
         },
         {
           "ticker": "268280",
@@ -351,7 +241,7 @@
       ],
       "evaluation_date": "2026-12-08",
       "snapshot_date": "2026-11-24",
-      "price_gap_count": 14,
+      "price_gap_count": 13,
       "price_gaps": [
         {
           "ticker": "BDX",
@@ -373,7 +263,7 @@
           "ticker": "BDX",
           "role": "evaluation",
           "snapshot_date": "2026-12-08",
-          "snapshot_updated_at": "2026-12-08T05:29:56+09:00",
+          "snapshot_updated_at": "2026-12-08T16:07:36+09:00",
           "market": "NYSE",
           "currency": "USD",
           "price_basis": null,
@@ -405,7 +295,7 @@
           "ticker": "COP",
           "role": "evaluation",
           "snapshot_date": "2026-12-08",
-          "snapshot_updated_at": "2026-12-08T05:29:56+09:00",
+          "snapshot_updated_at": "2026-12-08T16:07:36+09:00",
           "market": "NYSE",
           "currency": "USD",
           "price_basis": null,
@@ -437,25 +327,9 @@
           "ticker": "CTSH",
           "role": "evaluation",
           "snapshot_date": "2026-12-08",
-          "snapshot_updated_at": "2026-12-08T05:29:56+09:00",
+          "snapshot_updated_at": "2026-12-08T16:07:36+09:00",
           "market": "NASDAQ",
           "currency": "USD",
-          "price_basis": null,
-          "recovery_status": "unresolved",
-          "recovery_requires": [
-            "matching_identity",
-            "matching_quote_date_and_time",
-            "matching_currency",
-            "matching_adjustment_definition"
-          ]
-        },
-        {
-          "ticker": "089970",
-          "role": "evaluation",
-          "snapshot_date": "2026-12-08",
-          "snapshot_updated_at": "2026-12-08T05:29:56+09:00",
-          "market": "KOSDAQ",
-          "currency": "KRW",
           "price_basis": null,
           "recovery_status": "unresolved",
           "recovery_requires": [
@@ -469,7 +343,7 @@
           "ticker": "268280",
           "role": "evaluation",
           "snapshot_date": "2026-12-08",
-          "snapshot_updated_at": "2026-12-08T05:29:56+09:00",
+          "snapshot_updated_at": "2026-12-08T16:07:36+09:00",
           "market": "KOSPI",
           "currency": "KRW",
           "price_basis": null,
@@ -485,7 +359,7 @@
           "ticker": "213420",
           "role": "evaluation",
           "snapshot_date": "2026-12-08",
-          "snapshot_updated_at": "2026-12-08T05:29:56+09:00",
+          "snapshot_updated_at": "2026-12-08T16:07:36+09:00",
           "market": "KOSDAQ",
           "currency": "KRW",
           "price_basis": null,
@@ -501,7 +375,7 @@
           "ticker": "236200",
           "role": "evaluation",
           "snapshot_date": "2026-12-08",
-          "snapshot_updated_at": "2026-12-08T05:29:56+09:00",
+          "snapshot_updated_at": "2026-12-08T16:07:36+09:00",
           "market": "KOSDAQ",
           "currency": "KRW",
           "price_basis": null,
@@ -533,7 +407,7 @@
           "ticker": "MMS",
           "role": "evaluation",
           "snapshot_date": "2026-12-08",
-          "snapshot_updated_at": "2026-12-08T05:29:56+09:00",
+          "snapshot_updated_at": "2026-12-08T16:07:36+09:00",
           "market": "NYSE",
           "currency": "USD",
           "price_basis": null,
@@ -565,7 +439,7 @@
           "ticker": "CHRD",
           "role": "evaluation",
           "snapshot_date": "2026-12-08",
-          "snapshot_updated_at": "2026-12-08T05:29:56+09:00",
+          "snapshot_updated_at": "2026-12-08T16:07:36+09:00",
           "market": "NASDAQ",
           "currency": "USD",
           "price_basis": null,
@@ -596,12 +470,10 @@
   },
   "factor_health": {
     "healthy": [],
-    "weakening": [
-      "fundamental"
-    ],
+    "weakening": [],
     "decaying": [
-      "consensus",
-      "mean_reversion"
+      "mean_reversion",
+      "consensus"
     ],
     "total_factors": 15
   },
@@ -613,13 +485,13 @@
       "ic_recent": 0.0
     },
     {
-      "factor": "timing",
+      "factor": "prediction",
       "multiplier": 0.0,
       "status": "DEAD",
       "ic_recent": 0.0
     },
     {
-      "factor": "prediction",
+      "factor": "timing",
       "multiplier": 0.0,
       "status": "DEAD",
       "ic_recent": 0.0
@@ -632,5 +504,5 @@
     }
   ],
   "feedback_loop_status": "frozen",
-  "generated_at": "2026-12-08 06:05:43.478840+09:00"
+  "generated_at": "2026-12-08 16:37:25.974334+09:00"
 }
