@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T02:39:38Z",
+  "generatedAt": "2026-12-08T07:15:44Z",
   "scope": {
     "mode": "published-automatic-evidence-catalog",
     "runtimeFreshness": "not-automatically-reverified",
     "note": "Generated from declared received source snapshots; source timestamps are reported separately and are not automatically reverified."
   },
   "artifactTimestamps": {
-    "universeGeneratedAt": "2026-12-05T16:49:16.861728+09:00",
-    "chainSnippetsUpdatedAt": "2026-12-07T11:36:56.782534+09:00",
-    "groupStructureUpdatedAt": "2026-12-05T00:57:53.709179+09:00"
+    "universeGeneratedAt": "2026-12-08T06:07:42.935409+09:00",
+    "chainSnippetsUpdatedAt": "2026-12-08T05:59:38.460058+09:00",
+    "groupStructureUpdatedAt": "2026-12-08T05:56:35.561812+09:00"
   },
   "sourceDateCoverage": {
     "dartDocumentsWithReceiptDate": 2487,
@@ -19,20 +19,20 @@
   },
   "inputs": {
     "universe": {
-      "bytes": 2292825,
-      "sha256": "df4ea31b910a64ab1a922b247c280168e1887874e1b92636fd27dc08ffe1f929"
+      "bytes": 2295245,
+      "sha256": "eff5c90482016241edfab31221c9ce9d7290ce9c142f1bf75f3b5c1f7d643148"
     },
     "chainSnippets": {
       "bytes": 7677616,
-      "sha256": "8c71677b8c5a4a56f9c3c6420c566d3653949fa6e4bffc95e476b0def06760a0"
+      "sha256": "4913d4586f40ce3d7f30b2fbad675ae2f050bda65c2d84b5501f85b432254d02"
     },
     "groupStructure": {
-      "bytes": 803256,
-      "sha256": "03cf7db18c5a8b84bed4c690e6a33c526daac92aeee1da9b0adb7d4612496021"
+      "bytes": 348282,
+      "sha256": "ff547205ba8bf5fb1bad98d5b325130bc9d9867f05f8978c4a2352166bc1295d"
     }
   },
   "identityCatalog": {
-    "identities": 15633,
+    "identities": 15652,
     "textMatchMarkets": [
       "KR",
       "KONEX",
@@ -40,21 +40,21 @@
     ]
   },
   "denominators": {
-    "issuersInput": 15633,
-    "issuersIndexed": 15633,
+    "issuersInput": 15652,
+    "issuersIndexed": 15652,
     "documentsInput": 2492,
     "documentsAccepted": 2487,
     "excerptsInput": 12132,
     "excerptsAccepted": 1740,
     "excerptsRejected": 10392,
-    "relationsInput": 1370,
-    "relationsAccepted": 31,
-    "relationsRejected": 1339
+    "relationsInput": 600,
+    "relationsAccepted": 13,
+    "relationsRejected": 587
   },
   "rejectionReasons": {
     "ambiguous_alias_only": 14,
-    "derived_parent_not_explicit_role": 15,
-    "missing_exact_symbol": 1323,
+    "derived_parent_not_explicit_role": 12,
+    "missing_exact_symbol": 574,
     "no_unique_other_company_mention": 10365,
     "self_descriptive_ownership_role": 1,
     "unknown_document_issuer": 13
@@ -70247,21 +70247,9 @@
         "market": "KR",
         "name": "기아"
       },
-      "sourceCandidates": [
-        "source:group-structure:2026-12-05:KR:000270"
-      ],
+      "sourceCandidates": [],
       "eventCandidates": [],
-      "relationCandidates": [
-        "relation:group-structure:1039292a",
-        "relation:group-structure:570e3dd7",
-        "relation:group-structure:68cc43e0",
-        "relation:group-structure:86ff75f0",
-        "relation:group-structure:a306f4c8",
-        "relation:group-structure:aca7bdeb",
-        "relation:group-structure:e03f4cc8",
-        "relation:group-structure:ef9e0a38",
-        "relation:group-structure:fe9bc35e"
-      ]
+      "relationCandidates": []
     },
     "KR:000300": {
       "issuer": {
@@ -70548,7 +70536,8 @@
         "source:dart:20260616000254",
         "source:dart:20260623000173",
         "source:dart:20260716000549",
-        "source:dart:20260908000397"
+        "source:dart:20260908000397",
+        "source:group-structure:2026-12-08:KR:000660"
       ],
       "eventCandidates": [
         "event:dart:20260312000432:124613-124819:251b940e",
@@ -70649,7 +70638,9 @@
         "event:dart:20260908000397:61870-62075:88b74871",
         "event:dart:20260908000397:62143-62348:669516a2"
       ],
-      "relationCandidates": []
+      "relationCandidates": [
+        "relation:group-structure:7353c0ab"
+      ]
     },
     "KR:000670": {
       "issuer": {
@@ -70708,8 +70699,7 @@
         "source:dart:20260319001343",
         "source:dart:20260320000951",
         "source:dart:20260323000279",
-        "source:dart:20260323000869",
-        "source:group-structure:2026-12-05:KR:000270"
+        "source:dart:20260323000869"
       ],
       "eventCandidates": [
         "event:dart:20260309001896:37035-37241:d3a50cdd",
@@ -70769,9 +70759,7 @@
         "event:dart:20260323000869:152726-152932:8206e692",
         "event:dart:20260323000869:152729-152932:55be4ec0"
       ],
-      "relationCandidates": [
-        "relation:group-structure:570e3dd7"
-      ]
+      "relationCandidates": []
     },
     "KR:000725": {
       "issuer": {
@@ -71337,13 +71325,9 @@
         "market": "KR",
         "name": "현대차증권"
       },
-      "sourceCandidates": [
-        "source:group-structure:2026-12-05:KR:000270"
-      ],
+      "sourceCandidates": [],
       "eventCandidates": [],
-      "relationCandidates": [
-        "relation:group-structure:ef9e0a38"
-      ]
+      "relationCandidates": []
     },
     "KR:001510": {
       "issuer": {
@@ -72763,7 +72747,8 @@
         "name": "LG"
       },
       "sourceCandidates": [
-        "source:dart:20260318001025"
+        "source:dart:20260318001025",
+        "source:group-structure:2026-12-08:KR:051910"
       ],
       "eventCandidates": [
         "event:dart:20260318001025:230269-230475:a53d6dd9",
@@ -72771,7 +72756,9 @@
         "event:dart:20260318001025:230289-230492:070e2a53",
         "event:dart:20260318001025:230390-230593:22583f48"
       ],
-      "relationCandidates": []
+      "relationCandidates": [
+        "relation:group-structure:0a0716ee"
+      ]
     },
     "KR:003555": {
       "issuer": {
@@ -72843,8 +72830,7 @@
         "source:dart:20260318001668",
         "source:dart:20260323001188",
         "source:dart:20260323001278",
-        "source:dart:20260731000261",
-        "source:group-structure:2026-12-05:KR:034730"
+        "source:dart:20260731000261"
       ],
       "eventCandidates": [
         "event:dart:20260318001668:15996-16202:e7a8fbbe",
@@ -72855,9 +72841,7 @@
         "event:dart:20260323001278:133381-133584:1be7a80d",
         "event:dart:20260731000261:2071-2276:d7210ab5"
       ],
-      "relationCandidates": [
-        "relation:group-structure:de168372"
-      ]
+      "relationCandidates": []
     },
     "KR:003650": {
       "issuer": {
@@ -73069,8 +73053,7 @@
         "source:dart:20260323001123",
         "source:dart:20260323001550",
         "source:dart:20260323001724",
-        "source:dart:20260326000328",
-        "source:group-structure:2026-12-05:KR:000270"
+        "source:dart:20260326000328"
       ],
       "eventCandidates": [
         "event:dart:20260306000369:69594-69800:e2ed5e08",
@@ -73103,9 +73086,7 @@
         "event:dart:20260326000328:5269-5473:2c50a319",
         "event:dart:20260326000328:64172-64377:3fa9eda7"
       ],
-      "relationCandidates": [
-        "relation:group-structure:e03f4cc8"
-      ]
+      "relationCandidates": []
     },
     "KR:004060": {
       "issuer": {
@@ -73876,8 +73857,7 @@
         "source:dart:20260320001109",
         "source:dart:20260323000927",
         "source:dart:20260409000308",
-        "source:dart:20260813001221",
-        "source:group-structure:2026-12-05:KR:000270"
+        "source:dart:20260813001221"
       ],
       "eventCandidates": [
         "event:dart:20260311003680:85572-85776:239a2693",
@@ -73895,9 +73875,7 @@
         "event:dart:20260813001221:31189-31394:b9809221",
         "event:dart:20260813001221:42489-42694:ad7e82e5"
       ],
-      "relationCandidates": [
-        "relation:group-structure:86ff75f0"
-      ]
+      "relationCandidates": []
     },
     "KR:005385": {
       "issuer": {
@@ -74366,7 +74344,8 @@
         "source:dart:20260707000432",
         "source:dart:20260716000549",
         "source:dart:20260814002696",
-        "source:group-structure:2026-12-05:KR:005930"
+        "source:group-structure:2026-12-08:KR:005930",
+        "source:group-structure:2026-12-08:KR:207940"
       ],
       "eventCandidates": [
         "event:dart:20260310002871:76515-76721:f55cafd5",
@@ -74698,7 +74677,9 @@
         "event:dart:20260814002696:3512-3718:e0e544b9",
         "event:dart:20260814002696:3515-3718:28768581"
       ],
-      "relationCandidates": []
+      "relationCandidates": [
+        "relation:group-structure:6182bf40"
+      ]
     },
     "KR:005935": {
       "issuer": {
@@ -75298,13 +75279,9 @@
         "market": "KR",
         "name": "미래에셋증권"
       },
-      "sourceCandidates": [
-        "source:group-structure:2026-12-05:KR:035420"
-      ],
+      "sourceCandidates": [],
       "eventCandidates": [],
-      "relationCandidates": [
-        "relation:group-structure:3e9f3fb7"
-      ]
+      "relationCandidates": []
     },
     "KR:006805": {
       "issuer": {
@@ -76652,7 +76629,8 @@
       "sourceCandidates": [
         "source:dart:20260319000934",
         "source:dart:20260323001550",
-        "source:dart:20260813001726"
+        "source:dart:20260813001726",
+        "source:group-structure:2026-12-08:KR:051910"
       ],
       "eventCandidates": [
         "event:dart:20260319000934:145341-145546:6b8f5ea1",
@@ -76664,7 +76642,9 @@
         "event:dart:20260323001550:113285-113490:5aedd92e",
         "event:dart:20260323001550:113287-113490:9374fdb5"
       ],
-      "relationCandidates": []
+      "relationCandidates": [
+        "relation:group-structure:e307e04d"
+      ]
     },
     "KR:010140": {
       "issuer": {
@@ -77110,8 +77090,7 @@
         "source:dart:20260320001109",
         "source:dart:20260324000049",
         "source:dart:20260326000328",
-        "source:dart:20260731000461",
-        "source:group-structure:2026-12-05:KR:000270"
+        "source:dart:20260731000461"
       ],
       "eventCandidates": [
         "event:dart:20260311003680:85572-85776:239a2693",
@@ -77131,9 +77110,7 @@
         "event:dart:20260731000461:145853-146058:96719fd6",
         "event:dart:20260731000461:146642-146847:8034541f"
       ],
-      "relationCandidates": [
-        "relation:group-structure:1039292a"
-      ]
+      "relationCandidates": []
     },
     "KR:011230": {
       "issuer": {
@@ -77524,8 +77501,7 @@
         "source:dart:20260626000139",
         "source:dart:20260702000296",
         "source:dart:20260813001221",
-        "source:dart:20260814002696",
-        "source:group-structure:2026-12-05:KR:000270"
+        "source:dart:20260814002696"
       ],
       "eventCandidates": [
         "event:dart:20250922000199:129970-130173:4f3d54fd",
@@ -77650,9 +77626,7 @@
         "event:dart:20260814002696:3512-3718:e0e544b9",
         "event:dart:20260814002696:3515-3718:28768581"
       ],
-      "relationCandidates": [
-        "relation:group-structure:fe9bc35e"
-      ]
+      "relationCandidates": []
     },
     "KR:012340": {
       "issuer": {
@@ -79178,7 +79152,7 @@
         "source:dart:20260331002685",
         "source:dart:20260409000308",
         "source:dart:20260617000470",
-        "source:group-structure:2026-12-05:KR:018880"
+        "source:group-structure:2026-12-08:KR:018880"
       ],
       "eventCandidates": [
         "event:dart:20260316001609:383739-383942:e5713e47",
@@ -79641,7 +79615,8 @@
         "name": "세원정공"
       },
       "sourceCandidates": [
-        "source:dart:20250922000199"
+        "source:dart:20250922000199",
+        "source:group-structure:2026-12-08:KR:051910"
       ],
       "eventCandidates": [
         "event:dart:20250922000199:129970-130173:4f3d54fd",
@@ -79651,7 +79626,9 @@
         "event:dart:20250922000199:86520-86725:8992acb3",
         "event:dart:20250922000199:86552-86755:36391af8"
       ],
-      "relationCandidates": []
+      "relationCandidates": [
+        "relation:group-structure:a6d8f029"
+      ]
     },
     "KR:021880": {
       "issuer": {
@@ -80755,7 +80732,7 @@
         "source:dart:20260320000910",
         "source:dart:20260407003303",
         "source:dart:20260602000219",
-        "source:group-structure:2026-12-05:KR:028260"
+        "source:group-structure:2026-12-08:KR:207940"
       ],
       "eventCandidates": [
         "event:dart:20260313000818:18709-18915:8746b7ba",
@@ -80797,7 +80774,8 @@
         "event:dart:20260602000219:14655-14858:098ac083"
       ],
       "relationCandidates": [
-        "relation:group-structure:1ab80f9d"
+        "relation:group-structure:1ab80f9d",
+        "relation:group-structure:6acfc0ec"
       ]
     },
     "KR:028300": {
@@ -80949,8 +80927,7 @@
         "source:dart:20260323001433",
         "source:dart:20260325001192",
         "source:dart:20260605000121",
-        "source:dart:20260702000541",
-        "source:group-structure:2026-12-05:KR:030200"
+        "source:dart:20260702000541"
       ],
       "eventCandidates": [
         "event:dart:20260316000969:281313-281517:e9af6442",
@@ -81219,13 +81196,10 @@
         "name": "신세계인터내셔날"
       },
       "sourceCandidates": [
-        "source:dart:20260316001380",
-        "source:group-structure:2026-12-05:KR:035420"
+        "source:dart:20260316001380"
       ],
       "eventCandidates": [],
-      "relationCandidates": [
-        "relation:group-structure:ed565761"
-      ]
+      "relationCandidates": []
     },
     "KR:031440": {
       "issuer": {
@@ -81890,8 +81864,7 @@
       },
       "sourceCandidates": [
         "source:dart:20260318001422",
-        "source:dart:20260702000296",
-        "source:group-structure:2026-12-05:KR:033780"
+        "source:dart:20260702000296"
       ],
       "eventCandidates": [
         "event:dart:20260702000296:23954-24160:ac0ba6a2",
@@ -82133,17 +82106,13 @@
         "name": "SK"
       },
       "sourceCandidates": [
-        "source:dart:20260319000706",
-        "source:group-structure:2026-12-05:KR:034730"
+        "source:dart:20260319000706"
       ],
       "eventCandidates": [
         "event:dart:20260319000706:143878-144084:6cbecad2",
         "event:dart:20260319000706:143881-144084:917cfddf"
       ],
-      "relationCandidates": [
-        "relation:group-structure:8f1b815c",
-        "relation:group-structure:de168372"
-      ]
+      "relationCandidates": []
     },
     "KR:034810": {
       "issuer": {
@@ -82286,8 +82255,7 @@
         "source:dart:20260319000611",
         "source:dart:20260319001409",
         "source:dart:20260323001673",
-        "source:dart:20260407001978",
-        "source:group-structure:2026-12-05:KR:035420"
+        "source:dart:20260407001978"
       ],
       "eventCandidates": [
         "event:dart:20260313001171:143559-143762:66d0a42d",
@@ -82309,21 +82277,7 @@
         "event:dart:20260407001978:26967-27170:c68a21bc",
         "event:dart:20260407001978:26975-27178:13e27d1f"
       ],
-      "relationCandidates": [
-        "relation:group-structure:152a8d3c",
-        "relation:group-structure:25a949ea",
-        "relation:group-structure:3e9f3fb7",
-        "relation:group-structure:4fee277e",
-        "relation:group-structure:68059644",
-        "relation:group-structure:80cdf7d1",
-        "relation:group-structure:8ccf9fef",
-        "relation:group-structure:939dd1bb",
-        "relation:group-structure:94224484",
-        "relation:group-structure:ab636c0c",
-        "relation:group-structure:b31a0c8c",
-        "relation:group-structure:e648c873",
-        "relation:group-structure:ed565761"
-      ]
+      "relationCandidates": []
     },
     "KR:035460": {
       "issuer": {
@@ -82402,9 +82356,7 @@
         "source:dart:20260318000860",
         "source:dart:20260319001409",
         "source:dart:20260320000986",
-        "source:dart:20260407001978",
-        "source:group-structure:2026-12-05:KR:035720",
-        "source:group-structure:2026-12-05:KR:041510"
+        "source:dart:20260407001978"
       ],
       "eventCandidates": [
         "event:dart:20260312001366:247911-248117:b96b1406",
@@ -82422,9 +82374,7 @@
         "event:dart:20260407001978:26967-27170:c68a21bc",
         "event:dart:20260407001978:26975-27178:13e27d1f"
       ],
-      "relationCandidates": [
-        "relation:group-structure:1c869879"
-      ]
+      "relationCandidates": []
     },
     "KR:035760": {
       "issuer": {
@@ -82478,8 +82428,7 @@
         "name": "JYP Ent."
       },
       "sourceCandidates": [
-        "source:dart:20260318001519",
-        "source:group-structure:2026-12-05:KR:035900"
+        "source:dart:20260318001519"
       ],
       "eventCandidates": [
         "event:dart:20260318001519:15547-15753:1ff27712",
@@ -83327,14 +83276,10 @@
         "name": "이오테크닉스"
       },
       "sourceCandidates": [
-        "source:dart:20260323001573",
-        "source:group-structure:2026-12-05:KR:039030"
+        "source:dart:20260323001573"
       ],
       "eventCandidates": [],
-      "relationCandidates": [
-        "relation:group-structure:4493650e",
-        "relation:group-structure:b223b06d"
-      ]
+      "relationCandidates": []
     },
     "KR:039130": {
       "issuer": {
@@ -83706,13 +83651,10 @@
         "name": "에스엠"
       },
       "sourceCandidates": [
-        "source:dart:20260317000781",
-        "source:group-structure:2026-12-05:KR:041510"
+        "source:dart:20260317000781"
       ],
       "eventCandidates": [],
-      "relationCandidates": [
-        "relation:group-structure:1c869879"
-      ]
+      "relationCandidates": []
     },
     "KR:041520": {
       "issuer": {
@@ -83759,13 +83701,10 @@
         "name": "인바디"
       },
       "sourceCandidates": [
-        "source:dart:20260318001304",
-        "source:group-structure:2026-12-05:KR:035420"
+        "source:dart:20260318001304"
       ],
       "eventCandidates": [],
-      "relationCandidates": [
-        "relation:group-structure:68059644"
-      ]
+      "relationCandidates": []
     },
     "KR:041910": {
       "issuer": {
@@ -83829,13 +83768,10 @@
         "name": "카페24"
       },
       "sourceCandidates": [
-        "source:dart:20260317000899",
-        "source:group-structure:2026-12-05:KR:035420"
+        "source:dart:20260317000899"
       ],
       "eventCandidates": [],
-      "relationCandidates": [
-        "relation:group-structure:b31a0c8c"
-      ]
+      "relationCandidates": []
     },
     "KR:042040": {
       "issuer": {
@@ -85398,7 +85334,8 @@
         "source:dart:20260602000269",
         "source:dart:20260602000342",
         "source:dart:20260630001001",
-        "source:dart:20260701000624"
+        "source:dart:20260701000624",
+        "source:group-structure:2026-12-08:KR:051910"
       ],
       "eventCandidates": [
         "event:dart:20260313001195:142015-142220:b473fa51",
@@ -85437,7 +85374,12 @@
         "event:dart:20260630001001:24083-24287:ac1a308f",
         "event:dart:20260701000624:39464-39668:9b94ea4b"
       ],
-      "relationCandidates": []
+      "relationCandidates": [
+        "relation:group-structure:0a0716ee",
+        "relation:group-structure:43dec463",
+        "relation:group-structure:a6d8f029",
+        "relation:group-structure:e307e04d"
+      ]
     },
     "KR:051915": {
       "issuer": {
@@ -86430,7 +86372,8 @@
         "name": "리노공업"
       },
       "sourceCandidates": [
-        "source:dart:20260318000182"
+        "source:dart:20260318000182",
+        "source:group-structure:2026-12-08:KR:058470"
       ],
       "eventCandidates": [],
       "relationCandidates": []
@@ -87586,7 +87529,7 @@
         "source:dart:20260707000432",
         "source:dart:20260716000549",
         "source:dart:20260814002696",
-        "source:group-structure:2026-12-05:KR:066570"
+        "source:group-structure:2026-12-08:KR:066570"
       ],
       "eventCandidates": [
         "event:dart:20260309001568:111668-111873:e5732096",
@@ -87712,7 +87655,7 @@
         "event:dart:20260814002696:3515-3718:28768581"
       ],
       "relationCandidates": [
-        "relation:group-structure:35f7feaa"
+        "relation:group-structure:84db0a5b"
       ]
     },
     "KR:066575": {
@@ -88123,7 +88066,8 @@
         "source:dart:20260313001124",
         "source:dart:20260316001332",
         "source:dart:20260323001278",
-        "source:dart:20260616000254"
+        "source:dart:20260616000254",
+        "source:group-structure:2026-12-08:KR:068270"
       ],
       "eventCandidates": [
         "event:dart:20260313001124:50015-50220:05aab474",
@@ -88136,7 +88080,10 @@
         "event:dart:20260323001278:163090-163295:54ca32fe",
         "event:dart:20260616000254:45812-46017:cac21f34"
       ],
-      "relationCandidates": []
+      "relationCandidates": [
+        "relation:group-structure:15d62569",
+        "relation:group-structure:5c38008c"
+      ]
     },
     "KR:068290": {
       "issuer": {
@@ -88171,7 +88118,8 @@
         "name": "셀트리온제약"
       },
       "sourceCandidates": [
-        "source:dart:20260316001332"
+        "source:dart:20260316001332",
+        "source:group-structure:2026-12-08:KR:068270"
       ],
       "eventCandidates": [
         "event:dart:20260316001332:189585-189790:67296a7a",
@@ -88179,7 +88127,9 @@
         "event:dart:20260316001332:60455-60660:1694ccdc",
         "event:dart:20260316001332:60497-60702:99bdb615"
       ],
-      "relationCandidates": []
+      "relationCandidates": [
+        "relation:group-structure:5c38008c"
+      ]
     },
     "KR:068790": {
       "issuer": {
@@ -90195,10 +90145,13 @@
         "name": "바이오톡스텍"
       },
       "sourceCandidates": [
-        "source:dart:20260319000711"
+        "source:dart:20260319000711",
+        "source:group-structure:2026-12-08:KR:068270"
       ],
       "eventCandidates": [],
-      "relationCandidates": []
+      "relationCandidates": [
+        "relation:group-structure:15d62569"
+      ]
     },
     "KR:086060": {
       "issuer": {
@@ -91448,13 +91401,10 @@
         "name": "동운아나텍"
       },
       "sourceCandidates": [
-        "source:dart:20260319000936",
-        "source:group-structure:2026-12-05:KR:039030"
+        "source:dart:20260319000936"
       ],
       "eventCandidates": [],
-      "relationCandidates": [
-        "relation:group-structure:b223b06d"
-      ]
+      "relationCandidates": []
     },
     "KR:094280": {
       "issuer": {
@@ -94859,8 +94809,7 @@
         "source:dart:20260323000048",
         "source:dart:20260323001551",
         "source:dart:20260327000936",
-        "source:dart:20260327001423",
-        "source:group-structure:2026-12-05:KR:035420"
+        "source:dart:20260327001423"
       ],
       "eventCandidates": [
         "event:dart:20260312000907:139179-139383:4cf06bf7",
@@ -94901,9 +94850,7 @@
         "event:dart:20260327001423:54377-54583:e8111191",
         "event:dart:20260327001423:54380-54583:7f423ec0"
       ],
-      "relationCandidates": [
-        "relation:group-structure:80cdf7d1"
-      ]
+      "relationCandidates": []
     },
     "KR:139670": {
       "issuer": {
@@ -95155,7 +95102,7 @@
       },
       "sourceCandidates": [
         "source:dart:20260320000349",
-        "source:group-structure:2026-12-05:KR:145020"
+        "source:group-structure:2026-12-08:KR:145020"
       ],
       "eventCandidates": [],
       "relationCandidates": []
@@ -96183,16 +96130,13 @@
         "name": "한진칼"
       },
       "sourceCandidates": [
-        "source:dart:20260318001143",
-        "source:group-structure:2026-12-05:KR:035420"
+        "source:dart:20260318001143"
       ],
       "eventCandidates": [
         "event:dart:20260318001143:104453-104658:d4a43148",
         "event:dart:20260318001143:199817-200022:0417993e"
       ],
-      "relationCandidates": [
-        "relation:group-structure:4fee277e"
-      ]
+      "relationCandidates": []
     },
     "KR:181710": {
       "issuer": {
@@ -96789,7 +96733,8 @@
         "name": "알테오젠"
       },
       "sourceCandidates": [
-        "source:dart:20260323001596"
+        "source:dart:20260323001596",
+        "source:group-structure:2026-12-08:KR:196170"
       ],
       "eventCandidates": [],
       "relationCandidates": []
@@ -97391,7 +97336,8 @@
         "source:dart:20260323001278",
         "source:dart:20260417000596",
         "source:dart:20260515001658",
-        "source:dart:20260616000254"
+        "source:dart:20260616000254",
+        "source:group-structure:2026-12-08:KR:207940"
       ],
       "eventCandidates": [
         "event:dart:20260311003927:99991-100195:a8db40e5",
@@ -97403,7 +97349,10 @@
         "event:dart:20260417000596:178785-178988:b302b491",
         "event:dart:20260616000254:45812-46017:cac21f34"
       ],
-      "relationCandidates": []
+      "relationCandidates": [
+        "relation:group-structure:6182bf40",
+        "relation:group-structure:6acfc0ec"
+      ]
     },
     "KR:208140": {
       "issuer": {
@@ -99532,17 +99481,14 @@
       "sourceCandidates": [
         "source:dart:20260318001469",
         "source:dart:20260318001699",
-        "source:dart:20260319000260",
-        "source:group-structure:2026-12-05:KR:035420"
+        "source:dart:20260319000260"
       ],
       "eventCandidates": [
         "event:dart:20260318001469:272209-272412:88c00147",
         "event:dart:20260319000260:22775-22981:29f4efd8",
         "event:dart:20260319000260:22778-22981:e3f56916"
       ],
-      "relationCandidates": [
-        "relation:group-structure:e648c873"
-      ]
+      "relationCandidates": []
     },
     "KR:253590": {
       "issuer": {
@@ -99695,7 +99641,7 @@
       },
       "sourceCandidates": [
         "source:dart:20260320001024",
-        "source:group-structure:2026-12-05:KR:257720"
+        "source:group-structure:2026-12-08:KR:257720"
       ],
       "eventCandidates": [],
       "relationCandidates": []
@@ -100997,16 +100943,13 @@
         "name": "자이언트스텝"
       },
       "sourceCandidates": [
-        "source:dart:20260323001226",
-        "source:group-structure:2026-12-05:KR:035420"
+        "source:dart:20260323001226"
       ],
       "eventCandidates": [
         "event:dart:20260323001226:172677-172883:a74ad815",
         "event:dart:20260323001226:172680-172883:206d9718"
       ],
-      "relationCandidates": [
-        "relation:group-structure:939dd1bb"
-      ]
+      "relationCandidates": []
     },
     "KR:289930": {
       "issuer": {
@@ -101951,16 +101894,13 @@
       },
       "sourceCandidates": [
         "source:dart:20260318000686",
-        "source:dart:20260318001324",
-        "source:group-structure:2026-12-05:KR:000270"
+        "source:dart:20260318001324"
       ],
       "eventCandidates": [
         "event:dart:20260318000686:88490-88696:d204a409",
         "event:dart:20260318000686:88493-88696:a22a5137"
       ],
-      "relationCandidates": [
-        "relation:group-structure:a306f4c8"
-      ]
+      "relationCandidates": []
     },
     "KR:308080": {
       "issuer": {
@@ -102459,13 +102399,10 @@
         "name": "한울반도체"
       },
       "sourceCandidates": [
-        "source:dart:20260320001333",
-        "source:group-structure:2026-12-05:KR:039030"
+        "source:dart:20260320001333"
       ],
       "eventCandidates": [],
-      "relationCandidates": [
-        "relation:group-structure:4493650e"
-      ]
+      "relationCandidates": []
     },
     "KR:321260": {
       "issuer": {
@@ -103565,13 +103502,10 @@
         "name": "오토앤"
       },
       "sourceCandidates": [
-        "source:dart:20260320001402",
-        "source:group-structure:2026-12-05:KR:000270"
+        "source:dart:20260320001402"
       ],
       "eventCandidates": [],
-      "relationCandidates": [
-        "relation:group-structure:68cc43e0"
-      ]
+      "relationCandidates": []
     },
     "KR:353810": {
       "issuer": {
@@ -103628,13 +103562,10 @@
         "name": "크라우드웍스"
       },
       "sourceCandidates": [
-        "source:dart:20260323001402",
-        "source:group-structure:2026-12-05:KR:035420"
+        "source:dart:20260323001402"
       ],
       "eventCandidates": [],
-      "relationCandidates": [
-        "relation:group-structure:94224484"
-      ]
+      "relationCandidates": []
     },
     "KR:355690": {
       "issuer": {
@@ -103801,16 +103732,13 @@
         "name": "지아이이노베이션"
       },
       "sourceCandidates": [
-        "source:dart:20260318001639",
-        "source:group-structure:2026-12-05:KR:034730"
+        "source:dart:20260318001639"
       ],
       "eventCandidates": [
         "event:dart:20260318001639:105750-105956:874e8dcd",
         "event:dart:20260318001639:105753-105956:04e77b71"
       ],
-      "relationCandidates": [
-        "relation:group-structure:8f1b815c"
-      ]
+      "relationCandidates": []
     },
     "KR:359090": {
       "issuer": {
@@ -104303,7 +104231,8 @@
         "source:dart:20260608000428",
         "source:dart:20260615000310",
         "source:dart:20260630001001",
-        "source:dart:20260731000782"
+        "source:dart:20260731000782",
+        "source:group-structure:2026-12-08:KR:051910"
       ],
       "eventCandidates": [
         "event:dart:20260313000899:7433-7637:261a144d",
@@ -104362,7 +104291,9 @@
         "event:dart:20260731000782:13738-13941:75f6cb44",
         "event:dart:20260731000782:1604-1809:28ba3590"
       ],
-      "relationCandidates": []
+      "relationCandidates": [
+        "relation:group-structure:43dec463"
+      ]
     },
     "KR:375500": {
       "issuer": {
@@ -104853,11 +104784,11 @@
         "name": "레메디"
       },
       "sourceCandidates": [
-        "source:group-structure:2026-12-05:KR:066570"
+        "source:group-structure:2026-12-08:KR:066570"
       ],
       "eventCandidates": [],
       "relationCandidates": [
-        "relation:group-structure:35f7feaa"
+        "relation:group-structure:84db0a5b"
       ]
     },
     "KR:388050": {
@@ -105270,12 +105201,15 @@
         "name": "SK스퀘어"
       },
       "sourceCandidates": [
-        "source:dart:20260317000830"
+        "source:dart:20260317000830",
+        "source:group-structure:2026-12-08:KR:000660"
       ],
       "eventCandidates": [
         "event:dart:20260317000830:106433-106638:9dade30f"
       ],
-      "relationCandidates": []
+      "relationCandidates": [
+        "relation:group-structure:7353c0ab"
+      ]
     },
     "KR:402490": {
       "issuer": {
@@ -105335,7 +105269,8 @@
         "name": "HPSP"
       },
       "sourceCandidates": [
-        "source:dart:20260319000776"
+        "source:dart:20260319000776",
+        "source:group-structure:2026-12-08:KR:403870"
       ],
       "eventCandidates": [],
       "relationCandidates": []
@@ -107240,13 +107175,10 @@
         "name": "클로봇"
       },
       "sourceCandidates": [
-        "source:dart:20260320000430",
-        "source:group-structure:2026-12-05:KR:035420"
+        "source:dart:20260320000430"
       ],
       "eventCandidates": [],
-      "relationCandidates": [
-        "relation:group-structure:ab636c0c"
-      ]
+      "relationCandidates": []
     },
     "KR:466410": {
       "issuer": {
@@ -107707,13 +107639,9 @@
         "market": "KR",
         "name": "마키나락스"
       },
-      "sourceCandidates": [
-        "source:group-structure:2026-12-05:KR:035420"
-      ],
+      "sourceCandidates": [],
       "eventCandidates": [],
-      "relationCandidates": [
-        "relation:group-structure:152a8d3c"
-      ]
+      "relationCandidates": []
     },
     "KR:478110": {
       "issuer": {
@@ -107906,13 +107834,9 @@
         "market": "KR",
         "name": "딜리셔스"
       },
-      "sourceCandidates": [
-        "source:group-structure:2026-12-05:KR:035420"
-      ],
+      "sourceCandidates": [],
       "eventCandidates": [],
-      "relationCandidates": [
-        "relation:group-structure:25a949ea"
-      ]
+      "relationCandidates": []
     },
     "KR:483650": {
       "issuer": {
@@ -108029,16 +107953,13 @@
         "name": "노타"
       },
       "sourceCandidates": [
-        "source:dart:20260323000987",
-        "source:group-structure:2026-12-05:KR:035420"
+        "source:dart:20260323000987"
       ],
       "eventCandidates": [
         "event:dart:20260323000987:10861-11064:5e4cfb20",
         "event:dart:20260323000987:15795-16000:cc1f54d1"
       ],
-      "relationCandidates": [
-        "relation:group-structure:8ccf9fef"
-      ]
+      "relationCandidates": []
     },
     "KR:487360": {
       "issuer": {
@@ -108093,13 +108014,10 @@
         "name": "폴레드"
       },
       "sourceCandidates": [
-        "source:dart:20260330001188",
-        "source:group-structure:2026-12-05:KR:000270"
+        "source:dart:20260330001188"
       ],
       "eventCandidates": [],
-      "relationCandidates": [
-        "relation:group-structure:aca7bdeb"
-      ]
+      "relationCandidates": []
     },
     "KR:487720": {
       "issuer": {
@@ -109241,16 +109159,6 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
-    "US:ACHV": {
-      "issuer": {
-        "ticker": "ACHV",
-        "market": "US",
-        "name": "Achieve Life Sciences, Inc."
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
     "US:ACI": {
       "issuer": {
         "ticker": "ACI",
@@ -110351,6 +110259,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:AGXI": {
+      "issuer": {
+        "ticker": "AGXI",
+        "market": "US",
+        "name": "Athena Technology Acquisition Corp. Ii"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:AGYS": {
       "issuer": {
         "ticker": "AGYS",
@@ -110906,16 +110824,6 @@
         "ticker": "ALCO",
         "market": "US",
         "name": "Alico, Inc."
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
-    "US:ALDF": {
-      "issuer": {
-        "ticker": "ALDF",
-        "market": "US",
-        "name": "Aldel Financial Ii Inc."
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -112041,6 +111949,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:ANT": {
+      "issuer": {
+        "ticker": "ANT",
+        "market": "US",
+        "name": "Anthropic, PBC Class A"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:ANTA": {
       "issuer": {
         "ticker": "ANTA",
@@ -112685,7 +112603,7 @@
       "issuer": {
         "ticker": "ARI",
         "market": "US",
-        "name": "Apollo Commercial Real Estate Finance, Inc."
+        "name": "Ari"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -114031,6 +113949,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:AVZO": {
+      "issuer": {
+        "ticker": "AVZO",
+        "market": "US",
+        "name": "Rallybio Corporation"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:AWI": {
       "issuer": {
         "ticker": "AWI",
@@ -115336,6 +115264,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:BFLR": {
+      "issuer": {
+        "ticker": "BFLR",
+        "market": "US",
+        "name": "Fingermotion, Inc."
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:BFLY": {
       "issuer": {
         "ticker": "BFLY",
@@ -115796,16 +115734,6 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
-    "US:BIPC": {
-      "issuer": {
-        "ticker": "BIPC",
-        "market": "US",
-        "name": "Brookfield Infrastructure Corporation"
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
     "US:BIRD": {
       "issuer": {
         "ticker": "BIRD",
@@ -115910,7 +115838,7 @@
       "issuer": {
         "ticker": "BKH",
         "market": "US",
-        "name": "Black Hills Corporation"
+        "name": "BKH"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -116330,7 +116258,7 @@
       "issuer": {
         "ticker": "BMMX",
         "market": "US",
-        "name": "Black Mammoth Metals Corporation"
+        "name": "Bmmx"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -117036,6 +116964,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:BRRK": {
+      "issuer": {
+        "ticker": "BRRK",
+        "market": "US",
+        "name": "Bluerock Acquisition Corp. II Class A"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:BRSL": {
       "issuer": {
         "ticker": "BRSL",
@@ -117230,7 +117168,7 @@
       "issuer": {
         "ticker": "BSRT",
         "market": "US",
-        "name": "BSR Real Estate Investment Trust"
+        "name": "Bsrt"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -117656,16 +117594,6 @@
         "ticker": "BWLP",
         "market": "US",
         "name": "Bw Lpg Ltd"
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
-    "US:BWMN": {
-      "issuer": {
-        "ticker": "BWMN",
-        "market": "US",
-        "name": "Bowman Consulting Group Ltd."
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -120115,16 +120043,6 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
-    "US:CLGN": {
-      "issuer": {
-        "ticker": "CLGN",
-        "market": "US",
-        "name": "Collplant Biotechnologies Ltd"
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
     "US:CLH": {
       "issuer": {
         "ticker": "CLH",
@@ -120330,6 +120248,16 @@
         "ticker": "CLX",
         "market": "US",
         "name": "The Clorox Company"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
+    "US:CLYD": {
+      "issuer": {
+        "ticker": "CLYD",
+        "market": "US",
+        "name": "Clywedog Therapeutics Holdings, Inc."
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -121795,6 +121723,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:CRMN": {
+      "issuer": {
+        "ticker": "CRMN",
+        "market": "US",
+        "name": "Skyline Builders Group Holding Limited"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:CRMT": {
       "issuer": {
         "ticker": "CRMT",
@@ -123010,6 +122948,16 @@
         "ticker": "CZWI",
         "market": "US",
         "name": "Citizens Community Bancorp, Inc."
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
+    "US:CZZL": {
+      "issuer": {
+        "ticker": "CZZL",
+        "market": "US",
+        "name": "Cizzle Brands Corporation"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -125601,6 +125549,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:ELRY": {
+      "issuer": {
+        "ticker": "ELRY",
+        "market": "US",
+        "name": "Elroy Air, Inc."
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:ELS": {
       "issuer": {
         "ticker": "ELS",
@@ -125725,7 +125683,7 @@
       "issuer": {
         "ticker": "EMBJ",
         "market": "US",
-        "name": "Embraer S.A. American Depositary Shares (Each representing Four Common Shares)"
+        "name": "Embraer S.A. American Depositary Shares (Each representing One Common Share)"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -126811,6 +126769,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:EVRL": {
+      "issuer": {
+        "ticker": "EVRL",
+        "market": "US",
+        "name": "Melar Acquisition Corp. I/cayman"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:EVTC": {
       "issuer": {
         "ticker": "EVTC",
@@ -127056,16 +127024,6 @@
         "ticker": "EZPW",
         "market": "US",
         "name": "Ezcorp, Inc."
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
-    "US:EZRA": {
-      "issuer": {
-        "ticker": "EZRA",
-        "market": "US",
-        "name": "Reliance Global Group, Inc."
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -127488,6 +127446,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:FDGX": {
+      "issuer": {
+        "ticker": "FDGX",
+        "market": "US",
+        "name": "Cslm Digital Asset Acquisition Corp Iii, Ltd"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:FDMM": {
       "issuer": {
         "ticker": "FDMM",
@@ -127543,6 +127511,16 @@
         "ticker": "FDUS",
         "market": "US",
         "name": "Fidus Investment Corp"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
+    "US:FDVS": {
+      "issuer": {
+        "ticker": "FDVS",
+        "market": "US",
+        "name": "Cch Holdings Ltd"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -128359,6 +128337,16 @@
         "ticker": "FMBH",
         "market": "US",
         "name": "First Mid Bancshares, Inc."
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
+    "US:FMBM": {
+      "issuer": {
+        "ticker": "FMBM",
+        "market": "US",
+        "name": "F&m Bank Corp."
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -131754,6 +131742,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:GUER": {
+      "issuer": {
+        "ticker": "GUER",
+        "market": "US",
+        "name": "Guerrilla Rf, Inc."
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:GUNN": {
       "issuer": {
         "ticker": "GUNN",
@@ -133734,6 +133732,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:HYAC": {
+      "issuer": {
+        "ticker": "HYAC",
+        "market": "US",
+        "name": "Haymaker Acquisition Corp V"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:HYFM": {
       "issuer": {
         "ticker": "HYFM",
@@ -133799,6 +133807,16 @@
         "ticker": "HYPR",
         "market": "US",
         "name": "Hyperfine, Inc."
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
+    "US:HZN": {
+      "issuer": {
+        "ticker": "HZN",
+        "market": "US",
+        "name": "Bright Horizon Energy Corporation"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -133959,16 +133977,6 @@
         "ticker": "IBN",
         "market": "US",
         "name": "ICICI Bank Limited"
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
-    "US:IBO": {
-      "issuer": {
-        "ticker": "IBO",
-        "market": "US",
-        "name": "Impact Biomedical, Inc."
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -134838,7 +134846,7 @@
       "issuer": {
         "ticker": "INDV",
         "market": "US",
-        "name": "Indivior Pharmaceuticals, Inc."
+        "name": "Indv"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -134969,16 +134977,6 @@
         "ticker": "INLX",
         "market": "US",
         "name": "Intellinetics, Inc."
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
-    "US:INM": {
-      "issuer": {
-        "ticker": "INM",
-        "market": "US",
-        "name": "Inmed Pharmaceuticals Inc."
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -135379,16 +135377,6 @@
         "ticker": "IPDN",
         "market": "US",
         "name": "Professional Diversity Network, Inc."
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
-    "US:IPFX": {
-      "issuer": {
-        "ticker": "IPFX",
-        "market": "US",
-        "name": "Inflection Point Acquisition Corp. Vi"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -135798,7 +135786,7 @@
       "issuer": {
         "ticker": "ITGR",
         "market": "US",
-        "name": "Integer Holdings Corporation"
+        "name": "Itgr"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -136782,16 +136770,6 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
-    "US:KAZR": {
-      "issuer": {
-        "ticker": "KAZR",
-        "market": "US",
-        "name": "Skyline Builders Group Holding Limited"
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
     "US:KB": {
       "issuer": {
         "ticker": "KB",
@@ -137362,16 +137340,6 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
-    "US:KNRX": {
-      "issuer": {
-        "ticker": "KNRX",
-        "market": "US",
-        "name": "Knorex Ltd."
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
     "US:KNSA": {
       "issuer": {
         "ticker": "KNSA",
@@ -137492,16 +137460,6 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
-    "US:KOYN": {
-      "issuer": {
-        "ticker": "KOYN",
-        "market": "US",
-        "name": "Cslm Digital Asset Acquisition Corp Iii, Ltd"
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
     "US:KPET": {
       "issuer": {
         "ticker": "KPET",
@@ -137527,16 +137485,6 @@
         "ticker": "KPRX",
         "market": "US",
         "name": "Kiora Pharmaceuticals, Inc."
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
-    "US:KPTI": {
-      "issuer": {
-        "ticker": "KPTI",
-        "market": "US",
-        "name": "Karyopharm Therapeutics Inc."
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -138402,6 +138350,16 @@
         "ticker": "LECO",
         "market": "US",
         "name": "Lincoln Electric Holdings Inc"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
+    "US:LEDR": {
+      "issuer": {
+        "ticker": "LEDR",
+        "market": "US",
+        "name": "Leader's Advantage Acquisition Corp. Class A"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -139357,6 +139315,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:LOVI": {
+      "issuer": {
+        "ticker": "LOVI",
+        "market": "US",
+        "name": "Live Oak Acquisition Corp. VI Class A"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:LOW": {
       "issuer": {
         "ticker": "LOW",
@@ -139907,21 +139875,11 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
-    "US:LXFR": {
-      "issuer": {
-        "ticker": "LXFR",
-        "market": "US",
-        "name": "Luxfer Holdings Plc"
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
     "US:LXP": {
       "issuer": {
         "ticker": "LXP",
         "market": "US",
-        "name": "Lxp Industrial Trust"
+        "name": "Lxp"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -140857,6 +140815,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:MDRN": {
+      "issuer": {
+        "ticker": "MDRN",
+        "market": "US",
+        "name": "Modern Mining Technology Corp."
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:MDRR": {
       "issuer": {
         "ticker": "MDRR",
@@ -141002,16 +140970,6 @@
         "ticker": "MEOH",
         "market": "US",
         "name": "Methanex Corporation"
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
-    "US:MERC": {
-      "issuer": {
-        "ticker": "MERC",
-        "market": "US",
-        "name": "Mercer International Inc."
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -142301,7 +142259,7 @@
       "issuer": {
         "ticker": "MRCO",
         "market": "US",
-        "name": "Mercator Acquisition Corp."
+        "name": "Mercator Acquisition Corp. Class A"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -142872,6 +142830,16 @@
         "ticker": "MTR",
         "market": "US",
         "name": "Mtr"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
+    "US:MTRI": {
+      "issuer": {
+        "ticker": "MTRI",
+        "market": "US",
+        "name": "Inmed Pharmaceuticals Inc."
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -144371,6 +144339,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:NLST": {
+      "issuer": {
+        "ticker": "NLST",
+        "market": "US",
+        "name": "Netlist Inc"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:NLY": {
       "issuer": {
         "ticker": "NLY",
@@ -145121,6 +145099,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:NTH": {
+      "issuer": {
+        "ticker": "NTH",
+        "market": "US",
+        "name": "Nth Cycle Holdings, Inc."
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:NTHI": {
       "issuer": {
         "ticker": "NTHI",
@@ -145559,7 +145547,7 @@
       "issuer": {
         "ticker": "NWE",
         "market": "US",
-        "name": "NorthWestern Energy Group, Inc."
+        "name": "NWE"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -145950,6 +145938,16 @@
         "ticker": "OBK",
         "market": "US",
         "name": "Origin Bancorp, Inc."
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
+    "US:OBMT": {
+      "issuer": {
+        "ticker": "OBMT",
+        "market": "US",
+        "name": "Eagle Bancorp Montana, Inc."
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -146905,6 +146903,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:OPHI": {
+      "issuer": {
+        "ticker": "OPHI",
+        "market": "US",
+        "name": "Collplant Biotechnologies Ltd"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:OPI": {
       "issuer": {
         "ticker": "OPI",
@@ -147625,7 +147633,7 @@
       "issuer": {
         "ticker": "OZK",
         "market": "US",
-        "name": "Bank OZK"
+        "name": "Ozk"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -148255,7 +148263,7 @@
       "issuer": {
         "ticker": "PCRX",
         "market": "US",
-        "name": "Pacira Biosciences, Inc."
+        "name": "Pcrx"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -149131,16 +149139,6 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
-    "US:PLCE": {
-      "issuer": {
-        "ticker": "PLCE",
-        "market": "US",
-        "name": "The Children’s Place, Inc."
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
     "US:PLCI": {
       "issuer": {
         "ticker": "PLCI",
@@ -149701,11 +149699,31 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:PORT": {
+      "issuer": {
+        "ticker": "PORT",
+        "market": "US",
+        "name": "Southport Acquisition Corp. II"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:POST": {
       "issuer": {
         "ticker": "POST",
         "market": "US",
         "name": "Post Holdings, Inc."
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
+    "US:POWB": {
+      "issuer": {
+        "ticker": "POWB",
+        "market": "US",
+        "name": "Powerbank Corp"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -150481,16 +150499,6 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
-    "US:PTLE": {
-      "issuer": {
-        "ticker": "PTLE",
-        "market": "US",
-        "name": "Ptl Limited"
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
     "US:PTLO": {
       "issuer": {
         "ticker": "PTLO",
@@ -151031,6 +151039,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:QSPC": {
+      "issuer": {
+        "ticker": "QSPC",
+        "market": "US",
+        "name": "Quantum Space, Inc."
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:QSR": {
       "issuer": {
         "ticker": "QSR",
@@ -151126,6 +151144,16 @@
         "ticker": "QUIK",
         "market": "US",
         "name": "Quicklogic Corp"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
+    "US:QUIT": {
+      "issuer": {
+        "ticker": "QUIT",
+        "market": "US",
+        "name": "Achieve Life Sciences, Inc."
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -151231,6 +151259,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:RACV": {
+      "issuer": {
+        "ticker": "RACV",
+        "market": "US",
+        "name": "Research Alliance Corporation V"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:RADX": {
       "issuer": {
         "ticker": "RADX",
@@ -151275,7 +151313,7 @@
       "issuer": {
         "ticker": "RAMP",
         "market": "US",
-        "name": "Liveramp Holdings, Inc."
+        "name": "Ramp"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -152471,16 +152509,6 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
-    "US:RLYB": {
-      "issuer": {
-        "ticker": "RLYB",
-        "market": "US",
-        "name": "Rallybio Corporation"
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
     "US:RM": {
       "issuer": {
         "ticker": "RM",
@@ -152596,6 +152624,16 @@
         "ticker": "RMTI",
         "market": "US",
         "name": "Rockwell Medical, Inc."
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
+    "US:RMTX": {
+      "issuer": {
+        "ticker": "RMTX",
+        "market": "US",
+        "name": "Passage Bio, Inc."
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -152786,16 +152824,6 @@
         "ticker": "ROK",
         "market": "US",
         "name": "Rockwell Automation, Inc"
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
-    "US:ROKU": {
-      "issuer": {
-        "ticker": "ROKU",
-        "market": "US",
-        "name": "Roku, Inc. Class A"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -154129,6 +154157,16 @@
         "ticker": "SCPQ",
         "market": "US",
         "name": "Social Commerce Partners Corporation"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
+    "US:SCQC": {
+      "issuer": {
+        "ticker": "SCQC",
+        "market": "US",
+        "name": "SPACCircle Acquisition Corp. Class A"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -156942,16 +156980,6 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
-    "US:SSTI": {
-      "issuer": {
-        "ticker": "SSTI",
-        "market": "US",
-        "name": "Soundthinking, Inc."
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
     "US:SSTK": {
       "issuer": {
         "ticker": "SSTK",
@@ -157526,6 +157554,16 @@
         "ticker": "SUNS",
         "market": "US",
         "name": "Sunrise Realty Trust, Inc."
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
+    "US:SUPA": {
+      "issuer": {
+        "ticker": "SUPA",
+        "market": "US",
+        "name": "Super League Enterprise, Inc."
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -158245,7 +158283,7 @@
       "issuer": {
         "ticker": "TCBI",
         "market": "US",
-        "name": "Texas Capital Bancshares Inc/tx"
+        "name": "Tcbi"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -160702,6 +160740,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:TXCP": {
+      "issuer": {
+        "ticker": "TXCP",
+        "market": "US",
+        "name": "Texas Capital Bancshares Inc/tx"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:TXG": {
       "issuer": {
         "ticker": "TXG",
@@ -160737,6 +160785,16 @@
         "ticker": "TXNM",
         "market": "US",
         "name": "Txnm Energy, Inc."
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
+    "US:TXR": {
+      "issuer": {
+        "ticker": "TXR",
+        "market": "US",
+        "name": "Torex Resources Inc."
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -161722,16 +161780,6 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
-    "US:UTZ": {
-      "issuer": {
-        "ticker": "UTZ",
-        "market": "US",
-        "name": "Utz Brands, Inc."
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
     "US:UUUU": {
       "issuer": {
         "ticker": "UUUU",
@@ -161917,16 +161965,6 @@
         "ticker": "VBIO",
         "market": "US",
         "name": "Valion Bio, Inc."
-      },
-      "sourceCandidates": [],
-      "eventCandidates": [],
-      "relationCandidates": []
-    },
-    "US:VBNK": {
-      "issuer": {
-        "ticker": "VBNK",
-        "market": "US",
-        "name": "Versabank"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -162127,6 +162165,16 @@
         "ticker": "VERX",
         "market": "US",
         "name": "Vertex, Inc."
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
+    "US:VESI": {
+      "issuer": {
+        "ticker": "VESI",
+        "market": "US",
+        "name": "Black Hawk Acquisition Corporation"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -162870,6 +162918,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:VRSA": {
+      "issuer": {
+        "ticker": "VRSA",
+        "market": "US",
+        "name": "Versa Bancorp"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:VRSK": {
       "issuer": {
         "ticker": "VRSK",
@@ -163155,6 +163213,16 @@
         "ticker": "VVV",
         "market": "US",
         "name": "Valvoline Inc."
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
+    "US:VVVV": {
+      "issuer": {
+        "ticker": "VVVV",
+        "market": "US",
+        "name": "vVARDIS Holding AG"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -164589,6 +164657,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:WWB": {
+      "issuer": {
+        "ticker": "WWB",
+        "market": "US",
+        "name": "Windward Bio Group AG"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:WWD": {
       "issuer": {
         "ticker": "WWD",
@@ -164834,6 +164912,16 @@
         "ticker": "XGN",
         "market": "US",
         "name": "Exagen Inc."
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
+    "US:XGPU": {
+      "issuer": {
+        "ticker": "XGPU",
+        "market": "US",
+        "name": "Reliance Global Group, Inc."
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -165899,6 +165987,16 @@
       "eventCandidates": [],
       "relationCandidates": []
     },
+    "US:ZOAR": {
+      "issuer": {
+        "ticker": "ZOAR",
+        "market": "US",
+        "name": "Zoar Limited"
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
     "US:ZONE": {
       "issuer": {
         "ticker": "ZONE",
@@ -166044,6 +166142,16 @@
         "ticker": "ZYME",
         "market": "US",
         "name": "Zymeworks Inc."
+      },
+      "sourceCandidates": [],
+      "eventCandidates": [],
+      "relationCandidates": []
+    },
+    "US:ZYN": {
+      "issuer": {
+        "ticker": "ZYN",
+        "market": "US",
+        "name": "Ptl Limited"
       },
       "sourceCandidates": [],
       "eventCandidates": [],
@@ -190194,138 +190302,111 @@
       "documentIssuer": "KR:084110",
       "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000660"
     },
-    "source:group-structure:2026-12-05:KR:145020": {
-      "id": "source:group-structure:2026-12-05:KR:145020",
+    "source:group-structure:2026-12-08:KR:145020": {
+      "id": "source:group-structure:2026-12-08:KR:145020",
       "kind": "local-structured-relation-candidate",
       "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:37.327853+09:00",
+      "artifactObservedAt": "2026-12-08T05:56:08.984332+09:00",
       "documentIssuer": "KR:145020",
       "receiptNo": null,
       "note": "Existing structured rows; no per-document DART receipt in source artifact."
     },
-    "source:group-structure:2026-12-05:KR:257720": {
-      "id": "source:group-structure:2026-12-05:KR:257720",
+    "source:group-structure:2026-12-08:KR:196170": {
+      "id": "source:group-structure:2026-12-08:KR:196170",
       "kind": "local-structured-relation-candidate",
       "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:39.636625+09:00",
+      "artifactObservedAt": "2026-12-08T05:56:11.509695+09:00",
+      "documentIssuer": "KR:196170",
+      "receiptNo": null,
+      "note": "Existing structured rows; no per-document DART receipt in source artifact."
+    },
+    "source:group-structure:2026-12-08:KR:207940": {
+      "id": "source:group-structure:2026-12-08:KR:207940",
+      "kind": "local-structured-relation-candidate",
+      "sourceDate": null,
+      "artifactObservedAt": "2026-12-08T05:56:13.263127+09:00",
+      "documentIssuer": "KR:207940",
+      "receiptNo": null,
+      "note": "Existing structured rows; no per-document DART receipt in source artifact."
+    },
+    "source:group-structure:2026-12-08:KR:257720": {
+      "id": "source:group-structure:2026-12-08:KR:257720",
+      "kind": "local-structured-relation-candidate",
+      "sourceDate": null,
+      "artifactObservedAt": "2026-12-08T05:56:15.620263+09:00",
       "documentIssuer": "KR:257720",
       "receiptNo": null,
       "note": "Existing structured rows; no per-document DART receipt in source artifact."
     },
-    "source:group-structure:2026-12-05:KR:028260": {
-      "id": "source:group-structure:2026-12-05:KR:028260",
+    "source:group-structure:2026-12-08:KR:403870": {
+      "id": "source:group-structure:2026-12-08:KR:403870",
       "kind": "local-structured-relation-candidate",
       "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:18.560300+09:00",
-      "documentIssuer": "KR:028260",
+      "artifactObservedAt": "2026-12-08T05:56:18.891902+09:00",
+      "documentIssuer": "KR:403870",
       "receiptNo": null,
       "note": "Existing structured rows; no per-document DART receipt in source artifact."
     },
-    "source:group-structure:2026-12-05:KR:030200": {
-      "id": "source:group-structure:2026-12-05:KR:030200",
+    "source:group-structure:2026-12-08:KR:051910": {
+      "id": "source:group-structure:2026-12-08:KR:051910",
       "kind": "local-structured-relation-candidate",
       "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:26.383995+09:00",
-      "documentIssuer": "KR:030200",
+      "artifactObservedAt": "2026-12-08T05:55:42.344774+09:00",
+      "documentIssuer": "KR:051910",
       "receiptNo": null,
       "note": "Existing structured rows; no per-document DART receipt in source artifact."
     },
-    "source:group-structure:2026-12-05:KR:033780": {
-      "id": "source:group-structure:2026-12-05:KR:033780",
+    "source:group-structure:2026-12-08:KR:058470": {
+      "id": "source:group-structure:2026-12-08:KR:058470",
       "kind": "local-structured-relation-candidate",
       "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:30.737174+09:00",
-      "documentIssuer": "KR:033780",
+      "artifactObservedAt": "2026-12-08T05:55:50.850224+09:00",
+      "documentIssuer": "KR:058470",
       "receiptNo": null,
       "note": "Existing structured rows; no per-document DART receipt in source artifact."
     },
-    "source:group-structure:2026-12-05:KR:034730": {
-      "id": "source:group-structure:2026-12-05:KR:034730",
+    "source:group-structure:2026-12-08:KR:066570": {
+      "id": "source:group-structure:2026-12-08:KR:066570",
       "kind": "local-structured-relation-candidate",
       "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:35.570904+09:00",
-      "documentIssuer": "KR:034730",
+      "artifactObservedAt": "2026-12-08T05:55:52.450135+09:00",
+      "documentIssuer": "KR:066570",
       "receiptNo": null,
       "note": "Existing structured rows; no per-document DART receipt in source artifact."
     },
-    "source:group-structure:2026-12-05:KR:035420": {
-      "id": "source:group-structure:2026-12-05:KR:035420",
+    "source:group-structure:2026-12-08:KR:068270": {
+      "id": "source:group-structure:2026-12-08:KR:068270",
       "kind": "local-structured-relation-candidate",
       "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:43.540005+09:00",
-      "documentIssuer": "KR:035420",
+      "artifactObservedAt": "2026-12-08T05:56:01.343564+09:00",
+      "documentIssuer": "KR:068270",
       "receiptNo": null,
       "note": "Existing structured rows; no per-document DART receipt in source artifact."
     },
-    "source:group-structure:2026-12-05:KR:035720": {
-      "id": "source:group-structure:2026-12-05:KR:035720",
+    "source:group-structure:2026-12-08:KR:000660": {
+      "id": "source:group-structure:2026-12-08:KR:000660",
       "kind": "local-structured-relation-candidate",
       "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:05.952843+09:00",
-      "documentIssuer": "KR:035720",
+      "artifactObservedAt": "2026-12-08T05:56:20.456721+09:00",
+      "documentIssuer": "KR:000660",
       "receiptNo": null,
       "note": "Existing structured rows; no per-document DART receipt in source artifact."
     },
-    "source:group-structure:2026-12-05:KR:035900": {
-      "id": "source:group-structure:2026-12-05:KR:035900",
+    "source:group-structure:2026-12-08:KR:018880": {
+      "id": "source:group-structure:2026-12-08:KR:018880",
       "kind": "local-structured-relation-candidate",
       "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:11.538100+09:00",
-      "documentIssuer": "KR:035900",
-      "receiptNo": null,
-      "note": "Existing structured rows; no per-document DART receipt in source artifact."
-    },
-    "source:group-structure:2026-12-05:KR:039030": {
-      "id": "source:group-structure:2026-12-05:KR:039030",
-      "kind": "local-structured-relation-candidate",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:14.020855+09:00",
-      "documentIssuer": "KR:039030",
-      "receiptNo": null,
-      "note": "Existing structured rows; no per-document DART receipt in source artifact."
-    },
-    "source:group-structure:2026-12-05:KR:041510": {
-      "id": "source:group-structure:2026-12-05:KR:041510",
-      "kind": "local-structured-relation-candidate",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:18.474303+09:00",
-      "documentIssuer": "KR:041510",
-      "receiptNo": null,
-      "note": "Existing structured rows; no per-document DART receipt in source artifact."
-    },
-    "source:group-structure:2026-12-05:KR:000270": {
-      "id": "source:group-structure:2026-12-05:KR:000270",
-      "kind": "local-structured-relation-candidate",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:22.247334+09:00",
-      "documentIssuer": "KR:000270",
-      "receiptNo": null,
-      "note": "Existing structured rows; no per-document DART receipt in source artifact."
-    },
-    "source:group-structure:2026-12-05:KR:018880": {
-      "id": "source:group-structure:2026-12-05:KR:018880",
-      "kind": "local-structured-relation-candidate",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:33.900622+09:00",
+      "artifactObservedAt": "2026-12-08T05:56:24.329776+09:00",
       "documentIssuer": "KR:018880",
       "receiptNo": null,
       "note": "Existing structured rows; no per-document DART receipt in source artifact."
     },
-    "source:group-structure:2026-12-05:KR:005930": {
-      "id": "source:group-structure:2026-12-05:KR:005930",
+    "source:group-structure:2026-12-08:KR:005930": {
+      "id": "source:group-structure:2026-12-08:KR:005930",
       "kind": "local-structured-relation-candidate",
       "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:42.573286+09:00",
+      "artifactObservedAt": "2026-12-08T05:56:27.812012+09:00",
       "documentIssuer": "KR:005930",
-      "receiptNo": null,
-      "note": "Existing structured rows; no per-document DART receipt in source artifact."
-    },
-    "source:group-structure:2026-12-05:KR:066570": {
-      "id": "source:group-structure:2026-12-05:KR:066570",
-      "kind": "local-structured-relation-candidate",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:49.172712+09:00",
-      "documentIssuer": "KR:066570",
       "receiptNo": null,
       "note": "Existing structured rows; no per-document DART receipt in source artifact."
     },
@@ -220873,369 +220954,135 @@
     }
   },
   "relations": {
-    "relation:group-structure:8f1b815c": {
-      "id": "relation:group-structure:8f1b815c",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:034730",
-      "to": "KR:358570",
-      "sourceId": "source:group-structure:2026-12-05:KR:034730",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:35.570904+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 0.41
-    },
-    "relation:group-structure:de168372": {
-      "id": "relation:group-structure:de168372",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:034730",
-      "to": "KR:003620",
-      "sourceId": "source:group-structure:2026-12-05:KR:034730",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:35.570904+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 0
-    },
-    "relation:group-structure:3e9f3fb7": {
-      "id": "relation:group-structure:3e9f3fb7",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:035420",
-      "to": "KR:006800",
-      "sourceId": "source:group-structure:2026-12-05:KR:035420",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:43.540005+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 8.15
-    },
-    "relation:group-structure:4fee277e": {
-      "id": "relation:group-structure:4fee277e",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:035420",
-      "to": "KR:180640",
-      "sourceId": "source:group-structure:2026-12-05:KR:035420",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:43.540005+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 0.99
-    },
-    "relation:group-structure:e648c873": {
-      "id": "relation:group-structure:e648c873",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:035420",
-      "to": "KR:253450",
-      "sourceId": "source:group-structure:2026-12-05:KR:035420",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:43.540005+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 6.25
-    },
-    "relation:group-structure:b31a0c8c": {
-      "id": "relation:group-structure:b31a0c8c",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:035420",
-      "to": "KR:042000",
-      "sourceId": "source:group-structure:2026-12-05:KR:035420",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:43.540005+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 13.74
-    },
-    "relation:group-structure:80cdf7d1": {
-      "id": "relation:group-structure:80cdf7d1",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:035420",
-      "to": "KR:139480",
-      "sourceId": "source:group-structure:2026-12-05:KR:035420",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:43.540005+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 3.08
-    },
-    "relation:group-structure:68059644": {
-      "id": "relation:group-structure:68059644",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:035420",
-      "to": "KR:041830",
-      "sourceId": "source:group-structure:2026-12-05:KR:035420",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:43.540005+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 8.5
-    },
-    "relation:group-structure:ed565761": {
-      "id": "relation:group-structure:ed565761",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:035420",
-      "to": "KR:031430",
-      "sourceId": "source:group-structure:2026-12-05:KR:035420",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:43.540005+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 6.85
-    },
-    "relation:group-structure:ab636c0c": {
-      "id": "relation:group-structure:ab636c0c",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:035420",
-      "to": "KR:466100",
-      "sourceId": "source:group-structure:2026-12-05:KR:035420",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:43.540005+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 2.02
-    },
-    "relation:group-structure:152a8d3c": {
-      "id": "relation:group-structure:152a8d3c",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:035420",
-      "to": "KR:477850",
-      "sourceId": "source:group-structure:2026-12-05:KR:035420",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:43.540005+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 4.31
-    },
-    "relation:group-structure:8ccf9fef": {
-      "id": "relation:group-structure:8ccf9fef",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:035420",
-      "to": "KR:486990",
-      "sourceId": "source:group-structure:2026-12-05:KR:035420",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:43.540005+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 2.15
-    },
-    "relation:group-structure:25a949ea": {
-      "id": "relation:group-structure:25a949ea",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:035420",
-      "to": "KR:483350",
-      "sourceId": "source:group-structure:2026-12-05:KR:035420",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:43.540005+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 7.29
-    },
-    "relation:group-structure:939dd1bb": {
-      "id": "relation:group-structure:939dd1bb",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:035420",
-      "to": "KR:289220",
-      "sourceId": "source:group-structure:2026-12-05:KR:035420",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:43.540005+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 3.62
-    },
-    "relation:group-structure:94224484": {
-      "id": "relation:group-structure:94224484",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:035420",
-      "to": "KR:355390",
-      "sourceId": "source:group-structure:2026-12-05:KR:035420",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:56:43.540005+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 1.38
-    },
-    "relation:group-structure:b223b06d": {
-      "id": "relation:group-structure:b223b06d",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:039030",
-      "to": "KR:094170",
-      "sourceId": "source:group-structure:2026-12-05:KR:039030",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:14.020855+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 0.83
-    },
-    "relation:group-structure:4493650e": {
-      "id": "relation:group-structure:4493650e",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:039030",
-      "to": "KR:320000",
-      "sourceId": "source:group-structure:2026-12-05:KR:039030",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:14.020855+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 2.86
-    },
-    "relation:group-structure:1c869879": {
-      "id": "relation:group-structure:1c869879",
+    "relation:group-structure:6acfc0ec": {
+      "id": "relation:group-structure:6acfc0ec",
       "type": "reported-major-shareholder-entry",
       "explicitRole": true,
       "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:035720",
-      "to": "KR:041510",
-      "sourceId": "source:group-structure:2026-12-05:KR:041510",
+      "from": "KR:028260",
+      "to": "KR:207940",
+      "sourceId": "source:group-structure:2026-12-08:KR:207940",
       "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:18.474303+09:00",
+      "artifactObservedAt": "2026-12-08T05:56:13.263127+09:00",
       "role": "최대주주",
-      "reportedOwnershipPct": 21.61
+      "reportedOwnershipPct": 43.06
     },
-    "relation:group-structure:86ff75f0": {
-      "id": "relation:group-structure:86ff75f0",
+    "relation:group-structure:6182bf40": {
+      "id": "relation:group-structure:6182bf40",
       "type": "reported-major-shareholder-entry",
       "explicitRole": true,
       "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:005380",
-      "to": "KR:000270",
-      "sourceId": "source:group-structure:2026-12-05:KR:000270",
+      "from": "KR:005930",
+      "to": "KR:207940",
+      "sourceId": "source:group-structure:2026-12-08:KR:207940",
       "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:22.247334+09:00",
-      "role": "최대주주",
-      "reportedOwnershipPct": 35.17
+      "artifactObservedAt": "2026-12-08T05:56:13.263127+09:00",
+      "role": "특수관계인",
+      "reportedOwnershipPct": 31.22
     },
-    "relation:group-structure:fe9bc35e": {
-      "id": "relation:group-structure:fe9bc35e",
+    "relation:group-structure:0a0716ee": {
+      "id": "relation:group-structure:0a0716ee",
+      "type": "reported-major-shareholder-entry",
+      "explicitRole": true,
+      "verification": "candidate-unverified-no-document-receipt",
+      "from": "KR:003550",
+      "to": "KR:051910",
+      "sourceId": "source:group-structure:2026-12-08:KR:051910",
+      "sourceDate": null,
+      "artifactObservedAt": "2026-12-08T05:55:42.344774+09:00",
+      "role": "최대주주 본인",
+      "reportedOwnershipPct": 31.52
+    },
+    "relation:group-structure:43dec463": {
+      "id": "relation:group-structure:43dec463",
       "type": "reported-equity-investment",
       "explicitRole": true,
       "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:000270",
-      "to": "KR:012330",
-      "sourceId": "source:group-structure:2026-12-05:KR:000270",
+      "from": "KR:051910",
+      "to": "KR:373220",
+      "sourceId": "source:group-structure:2026-12-08:KR:051910",
       "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:22.247334+09:00",
+      "artifactObservedAt": "2026-12-08T05:55:42.344774+09:00",
       "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 18.1
+      "reportedOwnershipPct": 79
     },
-    "relation:group-structure:a306f4c8": {
-      "id": "relation:group-structure:a306f4c8",
+    "relation:group-structure:e307e04d": {
+      "id": "relation:group-structure:e307e04d",
       "type": "reported-equity-investment",
       "explicitRole": true,
       "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:000270",
-      "to": "KR:307950",
-      "sourceId": "source:group-structure:2026-12-05:KR:000270",
+      "from": "KR:051910",
+      "to": "KR:010130",
+      "sourceId": "source:group-structure:2026-12-08:KR:051910",
       "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:22.247334+09:00",
+      "artifactObservedAt": "2026-12-08T05:55:42.344774+09:00",
       "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 16.24
+      "reportedOwnershipPct": 2
     },
-    "relation:group-structure:e03f4cc8": {
-      "id": "relation:group-structure:e03f4cc8",
+    "relation:group-structure:a6d8f029": {
+      "id": "relation:group-structure:a6d8f029",
       "type": "reported-equity-investment",
       "explicitRole": true,
       "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:000270",
-      "to": "KR:004020",
-      "sourceId": "source:group-structure:2026-12-05:KR:000270",
+      "from": "KR:051910",
+      "to": "KR:021820",
+      "sourceId": "source:group-structure:2026-12-08:KR:051910",
       "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:22.247334+09:00",
+      "artifactObservedAt": "2026-12-08T05:55:42.344774+09:00",
       "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 17.27
+      "reportedOwnershipPct": 4
     },
-    "relation:group-structure:570e3dd7": {
-      "id": "relation:group-structure:570e3dd7",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:000270",
-      "to": "KR:000720",
-      "sourceId": "source:group-structure:2026-12-05:KR:000270",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:22.247334+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 5.24
-    },
-    "relation:group-structure:1039292a": {
-      "id": "relation:group-structure:1039292a",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:000270",
-      "to": "KR:011210",
-      "sourceId": "source:group-structure:2026-12-05:KR:000270",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:22.247334+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 13.44
-    },
-    "relation:group-structure:ef9e0a38": {
-      "id": "relation:group-structure:ef9e0a38",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:000270",
-      "to": "KR:001500",
-      "sourceId": "source:group-structure:2026-12-05:KR:000270",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:22.247334+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 3.95
-    },
-    "relation:group-structure:68cc43e0": {
-      "id": "relation:group-structure:68cc43e0",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:000270",
-      "to": "KR:353590",
-      "sourceId": "source:group-structure:2026-12-05:KR:000270",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:22.247334+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 5.05
-    },
-    "relation:group-structure:aca7bdeb": {
-      "id": "relation:group-structure:aca7bdeb",
-      "type": "reported-equity-investment",
-      "explicitRole": true,
-      "verification": "candidate-unverified-no-document-receipt",
-      "from": "KR:000270",
-      "to": "KR:487580",
-      "sourceId": "source:group-structure:2026-12-05:KR:000270",
-      "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:22.247334+09:00",
-      "role": "DART 타법인 출자현황 행",
-      "reportedOwnershipPct": 0
-    },
-    "relation:group-structure:35f7feaa": {
-      "id": "relation:group-structure:35f7feaa",
+    "relation:group-structure:84db0a5b": {
+      "id": "relation:group-structure:84db0a5b",
       "type": "reported-equity-investment",
       "explicitRole": true,
       "verification": "candidate-unverified-no-document-receipt",
       "from": "KR:066570",
       "to": "KR:387690",
-      "sourceId": "source:group-structure:2026-12-05:KR:066570",
+      "sourceId": "source:group-structure:2026-12-08:KR:066570",
       "sourceDate": null,
-      "artifactObservedAt": "2026-12-05T00:57:49.172712+09:00",
+      "artifactObservedAt": "2026-12-08T05:55:52.450135+09:00",
       "role": "DART 타법인 출자현황 행",
       "reportedOwnershipPct": 4.6
+    },
+    "relation:group-structure:5c38008c": {
+      "id": "relation:group-structure:5c38008c",
+      "type": "reported-equity-investment",
+      "explicitRole": true,
+      "verification": "candidate-unverified-no-document-receipt",
+      "from": "KR:068270",
+      "to": "KR:068760",
+      "sourceId": "source:group-structure:2026-12-08:KR:068270",
+      "sourceDate": null,
+      "artifactObservedAt": "2026-12-08T05:56:01.343564+09:00",
+      "role": "DART 타법인 출자현황 행",
+      "reportedOwnershipPct": 54.8
+    },
+    "relation:group-structure:15d62569": {
+      "id": "relation:group-structure:15d62569",
+      "type": "reported-equity-investment",
+      "explicitRole": true,
+      "verification": "candidate-unverified-no-document-receipt",
+      "from": "KR:068270",
+      "to": "KR:086040",
+      "sourceId": "source:group-structure:2026-12-08:KR:068270",
+      "sourceDate": null,
+      "artifactObservedAt": "2026-12-08T05:56:01.343564+09:00",
+      "role": "DART 타법인 출자현황 행",
+      "reportedOwnershipPct": 10.22
+    },
+    "relation:group-structure:7353c0ab": {
+      "id": "relation:group-structure:7353c0ab",
+      "type": "reported-major-shareholder-entry",
+      "explicitRole": true,
+      "verification": "candidate-unverified-no-document-receipt",
+      "from": "KR:402340",
+      "to": "KR:000660",
+      "sourceId": "source:group-structure:2026-12-08:KR:000660",
+      "sourceDate": null,
+      "artifactObservedAt": "2026-12-08T05:56:20.456721+09:00",
+      "role": "최대주주",
+      "reportedOwnershipPct": 20.07
     },
     "relation:group-structure:d9e99971": {
       "id": "relation:group-structure:d9e99971",
