@@ -1,21 +1,21 @@
 {
  "_meta": {
-  "generated_at": "2026-12-08T15:13:09.951754+09:00",
+  "generated_at": "2026-12-08T16:13:09.246456+09:00",
   "count": 66,
   "source": "freshness_sla 매니페스트 매시 능동검사 (실측 나이 vs SLA 임계)",
   "note": "상태 = 마지막 갱신 시각 실측 비교 사실만. 주말·장 마감 무생산 구간은 유효 나이에서 제외하며 closed(휴장, 정상)로 표시. 수집 중단은 discontinued. 점수·예측 아님."
  },
  "summary": {
-  "fresh": 60,
+  "fresh": 57,
   "stale": 3,
-  "closed": 0,
+  "closed": 3,
   "discontinued": 3,
   "unmeasured": 1,
   "p0": {
    "total": 8,
-   "fresh": 8,
-   "closed": 0,
-   "active": 8,
+   "fresh": 5,
+   "closed": 3,
+   "active": 5,
    "unmeasured": 0
   },
   "p1": {
@@ -40,7 +40,7 @@
    "criticality": "P0",
    "schedule": "weekday",
    "cadence": "매일 1회",
-   "age_eff_min": 543.1,
+   "age_eff_min": 603.1,
    "max_age_min": 4320,
    "last_ts": "2026-12-08T06:10:04+09:00",
    "status": "fresh"
@@ -51,9 +51,9 @@
    "criticality": "P0",
    "schedule": "always",
    "cadence": "30분 목표",
-   "age_eff_min": 40.0,
+   "age_eff_min": 39.9,
    "max_age_min": 90,
-   "last_ts": "2026-12-08T14:33:07+09:00",
+   "last_ts": "2026-12-08T15:33:18+09:00",
    "status": "fresh",
    "group_counts": {
     "members": 11,
@@ -67,10 +67,10 @@
    "criticality": "P0",
    "schedule": "market_hours",
    "cadence": "30분 증분",
-   "age_eff_min": 9.6,
+   "age_eff_min": 9.8,
    "max_age_min": 120,
-   "last_ts": "2026-12-08T15:03:33+09:00",
-   "status": "fresh"
+   "last_ts": "2026-12-08T16:03:22+09:00",
+   "status": "closed"
   },
   {
    "id": "macro_snapshot",
@@ -78,9 +78,9 @@
    "criticality": "P0",
    "schedule": "always",
    "cadence": "1~2시간 주기",
-   "age_eff_min": 10.4,
+   "age_eff_min": 10.6,
    "max_age_min": 360,
-   "last_ts": "2026-12-08T15:02:48+09:00",
+   "last_ts": "2026-12-08T16:02:32+09:00",
    "status": "fresh"
   },
   {
@@ -93,8 +93,8 @@
    "all_records_revalidated": false,
    "age_eff_min": 10.2,
    "max_age_min": 90,
-   "last_ts": "2026-12-08T15:02:59.255209+09:00",
-   "status": "fresh"
+   "last_ts": "2026-12-08T16:02:54.668175+09:00",
+   "status": "closed"
   },
   {
    "id": "nps_holdings",
@@ -102,7 +102,7 @@
    "criticality": "P0",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 543.0,
+   "age_eff_min": 603.0,
    "max_age_min": 4320,
    "last_ts": "2026-12-08T06:10:10.250566+09:00",
    "status": "fresh"
@@ -113,10 +113,10 @@
    "criticality": "P0",
    "schedule": "market_hours",
    "cadence": "장중 1분",
-   "age_eff_min": 5.1,
+   "age_eff_min": 29.0,
    "max_age_min": 30,
-   "last_ts": "2026-12-08T15:08:06+09:00",
-   "status": "fresh"
+   "last_ts": "2026-12-08T15:44:09+09:00",
+   "status": "closed"
   },
   {
    "id": "stock_report_public",
@@ -124,7 +124,7 @@
    "criticality": "P0",
    "schedule": "weekday",
    "cadence": "매일 1회",
-   "age_eff_min": 543.1,
+   "age_eff_min": 603.1,
    "max_age_min": 4320,
    "last_ts": "2026-12-08T06:10:01.838381+09:00",
    "status": "fresh"
@@ -135,7 +135,7 @@
    "criticality": "P1",
    "schedule": "weekday",
    "cadence": "평일 2회",
-   "age_eff_min": 1619.8,
+   "age_eff_min": 1679.8,
    "max_age_min": 4320,
    "last_ts": "2026-12-07T12:13:21+09:00",
    "status": "fresh"
@@ -146,7 +146,7 @@
    "criticality": "P1",
    "schedule": "always",
    "cadence": "매일 1회",
-   "age_eff_min": 122.8,
+   "age_eff_min": 182.8,
    "max_age_min": 2160,
    "last_ts": "2026-12-08T13:10:22+09:00",
    "status": "fresh"
@@ -157,7 +157,7 @@
    "criticality": "P1",
    "schedule": "weekly",
    "cadence": "주 1회",
-   "age_eff_min": 1990.2,
+   "age_eff_min": 2050.2,
    "max_age_min": 11520,
    "last_ts": "2026-12-07T06:02:55+09:00",
    "status": "fresh"
@@ -168,7 +168,7 @@
    "criticality": "P1",
    "schedule": "weekly",
    "cadence": "주 1회",
-   "age_eff_min": 1970.8,
+   "age_eff_min": 2030.7,
    "max_age_min": 11520,
    "last_ts": "2026-12-07T06:22:24.698197+09:00",
    "status": "fresh"
@@ -179,7 +179,7 @@
    "criticality": "P1",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 542.8,
+   "age_eff_min": 602.8,
    "max_age_min": 4320,
    "last_ts": "2026-12-08T06:10:23.440190+09:00",
    "status": "fresh"
@@ -190,7 +190,7 @@
    "criticality": "P1",
    "schedule": "always",
    "cadence": "매일 1회",
-   "age_eff_min": 1609.7,
+   "age_eff_min": 1669.7,
    "max_age_min": 2160,
    "last_ts": "2026-12-07T12:23:28+09:00",
    "status": "fresh"
@@ -201,7 +201,7 @@
    "criticality": "P1",
    "schedule": "weekday",
    "cadence": "거래일 1회",
-   "age_eff_min": 424.9,
+   "age_eff_min": 484.9,
    "max_age_min": 2880,
    "last_ts": "2026-12-08T08:08:15+09:00",
    "status": "fresh"
@@ -212,7 +212,7 @@
    "criticality": "P1",
    "schedule": "weekday",
    "cadence": "매일 1회",
-   "age_eff_min": 547.5,
+   "age_eff_min": 607.5,
    "max_age_min": 4320,
    "last_ts": "2026-12-08T06:05:41+09:00",
    "status": "fresh"
@@ -223,7 +223,7 @@
    "criticality": "P1",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 537.8,
+   "age_eff_min": 597.8,
    "max_age_min": 4320,
    "last_ts": "2026-12-08T06:15:23.182087+09:00",
    "status": "fresh"
@@ -233,7 +233,7 @@
    "label": "kr_close_latest",
    "criticality": "P1",
    "schedule": "weekday",
-   "age_eff_min": 3793.2,
+   "age_eff_min": 3853.2,
    "max_age_min": 4320,
    "last_ts": "2026-12-04T00:00:00+09:00",
    "status": "fresh"
@@ -244,7 +244,7 @@
    "criticality": "P1",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 542.8,
+   "age_eff_min": 602.8,
    "max_age_min": 4320,
    "last_ts": "2026-12-08T06:10:24.072915+09:00",
    "status": "fresh"
@@ -255,7 +255,7 @@
    "criticality": "P1",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 3793.2,
+   "age_eff_min": 3853.2,
    "max_age_min": 4320,
    "last_ts": "2026-12-04T00:00:00+09:00",
    "status": "fresh"
@@ -266,9 +266,9 @@
    "criticality": "P1",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 9.6,
+   "age_eff_min": 9.8,
    "max_age_min": 4320,
-   "last_ts": "2026-12-08T15:03:34.058190+09:00",
+   "last_ts": "2026-12-08T16:03:23.062599+09:00",
    "status": "fresh"
   },
   {
@@ -284,7 +284,7 @@
    "criticality": "P1",
    "schedule": "always",
    "cadence": "매일 1회",
-   "age_eff_min": 1643.8,
+   "age_eff_min": 1703.8,
    "max_age_min": 2160,
    "last_ts": "2026-12-07T11:49:24+09:00",
    "status": "fresh"
@@ -295,7 +295,7 @@
    "criticality": "P1",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 531.4,
+   "age_eff_min": 591.4,
    "max_age_min": 4320,
    "last_ts": "2026-12-08T06:21:43.922434+09:00",
    "status": "fresh"
@@ -306,7 +306,7 @@
    "criticality": "P1",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 545.5,
+   "age_eff_min": 605.4,
    "max_age_min": 4320,
    "last_ts": "2026-12-08T06:07:42.935409+09:00",
    "status": "fresh"
@@ -325,7 +325,7 @@
    "criticality": "P1",
    "schedule": "monthly",
    "cadence": "월 1회",
-   "age_eff_min": 1178.9,
+   "age_eff_min": 1238.9,
    "max_age_min": 50400,
    "last_ts": "2026-12-07T19:34:16+09:00",
    "status": "fresh",
@@ -341,7 +341,7 @@
    "criticality": "P1",
    "schedule": "always",
    "cadence": "매일 1회",
-   "age_eff_min": 901.4,
+   "age_eff_min": 961.4,
    "max_age_min": 2160,
    "last_ts": "2026-12-08T00:11:46.187454+09:00",
    "status": "fresh"
@@ -352,7 +352,7 @@
    "criticality": "P1",
    "schedule": "monthly",
    "cadence": "월 1회",
-   "age_eff_min": 1178.8,
+   "age_eff_min": 1238.8,
    "max_age_min": 50400,
    "last_ts": "2026-12-07T19:34:21.023458+09:00",
    "status": "fresh"
@@ -363,7 +363,7 @@
    "criticality": "P1",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 505.2,
+   "age_eff_min": 565.2,
    "max_age_min": 4320,
    "last_ts": "2026-12-08T06:47:55.924346+09:00",
    "status": "fresh"
@@ -374,7 +374,7 @@
    "criticality": "P2",
    "schedule": "monthly",
    "cadence": "월 1회",
-   "age_eff_min": 53195.8,
+   "age_eff_min": 53255.8,
    "max_age_min": 50400,
    "last_ts": "2026-11-01T16:37:22.931169+09:00",
    "status": "stale"
@@ -385,9 +385,9 @@
    "criticality": "P2",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 9.5,
+   "age_eff_min": 9.7,
    "max_age_min": 4320,
-   "last_ts": "2026-12-08T15:03:40.233749+09:00",
+   "last_ts": "2026-12-08T16:03:29.774360+09:00",
    "status": "fresh"
   },
   {
@@ -396,7 +396,7 @@
    "criticality": "P2",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 542.8,
+   "age_eff_min": 602.7,
    "max_age_min": 4320,
    "last_ts": "2026-12-08T06:10:24.531314+09:00",
    "status": "fresh"
@@ -407,7 +407,7 @@
    "criticality": "P2",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 543.1,
+   "age_eff_min": 603.1,
    "max_age_min": 4320,
    "last_ts": "2026-12-08T06:10:01.837840+09:00",
    "status": "fresh"
@@ -418,7 +418,7 @@
    "criticality": "P2",
    "schedule": "always",
    "cadence": "월 1회",
-   "age_eff_min": 1178.8,
+   "age_eff_min": 1238.8,
    "max_age_min": 50400,
    "last_ts": "2026-12-07T19:34:19.691494+09:00",
    "status": "fresh"
@@ -429,7 +429,7 @@
    "criticality": "P2",
    "schedule": "weekly",
    "cadence": "주 1회",
-   "age_eff_min": 1970.7,
+   "age_eff_min": 2030.7,
    "max_age_min": 11520,
    "last_ts": "2026-12-07T06:22:29.767202+09:00",
    "status": "fresh"
@@ -449,7 +449,7 @@
     "total": 1497,
     "rotation_checked": 200
    },
-   "age_eff_min": 1659.7,
+   "age_eff_min": 1719.7,
    "max_age_min": 4320,
    "last_ts": "2026-12-07T11:33:25+09:00",
    "status": "fresh"
@@ -459,7 +459,7 @@
    "label": "dividends_kr_ksd",
    "criticality": "P2",
    "schedule": "weekday",
-   "age_eff_min": 15.1,
+   "age_eff_min": 75.1,
    "max_age_min": 4320,
    "last_ts": "2026-12-08T14:58:03.349303+09:00",
    "status": "fresh"
@@ -470,7 +470,7 @@
    "criticality": "P2",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 531.4,
+   "age_eff_min": 591.4,
    "max_age_min": 4320,
    "last_ts": "2026-12-08T06:21:46.836782+09:00",
    "status": "fresh"
@@ -481,7 +481,7 @@
    "criticality": "P2",
    "schedule": "weekly",
    "cadence": "주 1회",
-   "age_eff_min": 21898.8,
+   "age_eff_min": 21958.8,
    "max_age_min": 12960,
    "last_ts": "2026-11-23T10:14:19+09:00",
    "status": "stale"
@@ -492,7 +492,7 @@
    "criticality": "P2",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 3793.2,
+   "age_eff_min": 3853.2,
    "max_age_min": 4320,
    "last_ts": "2026-12-04T00:00:00+09:00",
    "status": "fresh"
@@ -503,7 +503,7 @@
    "criticality": "P2",
    "schedule": "weekly",
    "cadence": "주 1회",
-   "age_eff_min": 31867.1,
+   "age_eff_min": 31927.1,
    "max_age_min": 12960,
    "last_ts": "2026-11-16T12:06:02.066408+09:00",
    "status": "stale"
@@ -513,7 +513,7 @@
    "label": "kr_chart_daily",
    "criticality": "P2",
    "schedule": "weekday",
-   "age_eff_min": 3793.2,
+   "age_eff_min": 3853.2,
    "max_age_min": 4320,
    "last_ts": "2026-12-04T00:00:00+09:00",
    "status": "fresh",
@@ -529,7 +529,7 @@
    "criticality": "P2",
    "schedule": "weekly",
    "cadence": "주 1회",
-   "age_eff_min": 1586.5,
+   "age_eff_min": 1646.5,
    "max_age_min": 12960,
    "last_ts": "2026-12-07T12:46:37+09:00",
    "status": "fresh"
@@ -540,7 +540,7 @@
    "criticality": "P2",
    "schedule": "weekday",
    "cadence": "매일 1회",
-   "age_eff_min": 542.6,
+   "age_eff_min": 602.6,
    "max_age_min": 2880,
    "last_ts": "2026-12-08T06:10:34.710059+09:00",
    "status": "fresh"
@@ -551,7 +551,7 @@
    "criticality": "P2",
    "schedule": "weekly",
    "cadence": "주 1회",
-   "age_eff_min": 1560.3,
+   "age_eff_min": 1620.3,
    "max_age_min": 12960,
    "last_ts": "2026-12-07T13:12:51+09:00",
    "status": "fresh"
@@ -562,13 +562,13 @@
    "criticality": "P2",
    "schedule": "always",
    "cadence": "월 1회",
-   "age_eff_min": 20141.7,
+   "age_eff_min": 20201.7,
    "max_age_min": 50400,
    "last_ts": "2026-11-24T15:31:27+09:00",
    "status": "fresh",
    "content_status": "fresh",
    "content_ts": "2026-10-31T23:59:00+09:00",
-   "content_age_min": 54194.2,
+   "content_age_min": 54254.2,
    "max_content_age_min": 86400
   },
   {
@@ -585,7 +585,7 @@
    "criticality": "P2",
    "schedule": "always",
    "cadence": "매일 1회",
-   "age_eff_min": 1643.3,
+   "age_eff_min": 1703.3,
    "max_age_min": 2160,
    "last_ts": "2026-12-07T11:49:49+09:00",
    "status": "fresh"
@@ -596,7 +596,7 @@
    "criticality": "P2",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 531.3,
+   "age_eff_min": 591.3,
    "max_age_min": 4320,
    "last_ts": "2026-12-08T06:21:51.418845+09:00",
    "status": "fresh"
@@ -607,9 +607,9 @@
    "criticality": "P2",
    "schedule": "always",
    "cadence": "주 1회",
-   "age_eff_min": 10.0,
+   "age_eff_min": 10.3,
    "max_age_min": 12960,
-   "last_ts": "2026-12-08T15:03:12+09:00",
+   "last_ts": "2026-12-08T16:02:51+09:00",
    "status": "fresh"
   },
   {
@@ -618,7 +618,7 @@
    "criticality": "P2",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 531.4,
+   "age_eff_min": 591.4,
    "max_age_min": 4320,
    "last_ts": "2026-12-08T06:21:44.646288+09:00",
    "status": "fresh"
@@ -629,7 +629,7 @@
    "criticality": "P2",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 2353.2,
+   "age_eff_min": 2413.2,
    "max_age_min": 4320,
    "last_ts": "2026-12-05T00:00:00+09:00",
    "status": "fresh"
@@ -640,7 +640,7 @@
    "criticality": "P2",
    "schedule": "always",
    "cadence": "주 1회",
-   "age_eff_min": 2177.5,
+   "age_eff_min": 2237.4,
    "max_age_min": 12960,
    "last_ts": "2026-12-07T02:55:42.900705+09:00",
    "status": "fresh"
@@ -651,7 +651,7 @@
    "criticality": "P2",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 531.4,
+   "age_eff_min": 591.4,
    "max_age_min": 4320,
    "last_ts": "2026-12-08T06:21:45.272233+09:00",
    "status": "fresh"
@@ -662,7 +662,7 @@
    "criticality": "P2",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 691.0,
+   "age_eff_min": 751.0,
    "max_age_min": 5040,
    "last_ts": "2026-12-08T03:42:10.228922+09:00",
    "status": "fresh"
@@ -673,7 +673,7 @@
    "criticality": "P2",
    "schedule": "weekday",
    "cadence": "평일 1회",
-   "age_eff_min": 545.5,
+   "age_eff_min": 605.5,
    "max_age_min": 4320,
    "last_ts": "2026-12-08T06:07:37.301759+09:00",
    "status": "fresh"
@@ -684,7 +684,7 @@
    "criticality": "P2",
    "schedule": "always",
    "cadence": "매일 1회",
-   "age_eff_min": 786.4,
+   "age_eff_min": 846.3,
    "max_age_min": 2160,
    "last_ts": "2026-12-08T02:06:48.687117+09:00",
    "status": "fresh"
@@ -695,7 +695,7 @@
    "criticality": "P2",
    "schedule": "always",
    "cadence": "월 1회",
-   "age_eff_min": 786.3,
+   "age_eff_min": 846.3,
    "max_age_min": 50400,
    "last_ts": "2026-12-08T02:06:49.402747+09:00",
    "status": "fresh"
@@ -706,7 +706,7 @@
    "criticality": "P2",
    "schedule": "always",
    "cadence": "매일 1회",
-   "age_eff_min": 900.1,
+   "age_eff_min": 960.1,
    "max_age_min": 2160,
    "last_ts": "2026-12-08T00:13:02.561125+09:00",
    "status": "fresh"
@@ -717,7 +717,7 @@
    "criticality": "P2",
    "schedule": "weekly",
    "cadence": "주 3회",
-   "age_eff_min": 782.6,
+   "age_eff_min": 842.6,
    "max_age_min": 5760,
    "last_ts": "2026-12-08T02:10:32.264214+09:00",
    "status": "fresh"
@@ -728,7 +728,7 @@
    "criticality": "P2",
    "schedule": "always",
    "cadence": "월 1회",
-   "age_eff_min": 1178.8,
+   "age_eff_min": 1238.8,
    "max_age_min": 50400,
    "last_ts": "2026-12-07T19:34:22.913630+09:00",
    "status": "fresh"
@@ -739,7 +739,7 @@
    "criticality": "P2",
    "schedule": "always",
    "cadence": "매일 1회",
-   "age_eff_min": 901.4,
+   "age_eff_min": 961.4,
    "max_age_min": 2160,
    "last_ts": "2026-12-08T00:11:46.407923+09:00",
    "status": "fresh"
@@ -750,7 +750,7 @@
    "criticality": "P2",
    "schedule": "always",
    "cadence": "월 1회",
-   "age_eff_min": 2541.1,
+   "age_eff_min": 2601.1,
    "max_age_min": 50400,
    "last_ts": "2026-12-06T20:52:02.174709+09:00",
    "status": "fresh"
@@ -761,7 +761,7 @@
    "criticality": "P2",
    "schedule": "monthly",
    "cadence": "월 1회",
-   "age_eff_min": 2552.6,
+   "age_eff_min": 2612.6,
    "max_age_min": 50400,
    "last_ts": "2026-12-06T20:40:31.809532+09:00",
    "status": "fresh"
@@ -772,7 +772,7 @@
    "criticality": "P2",
    "schedule": "monthly",
    "cadence": "월 1회",
-   "age_eff_min": 8905.3,
+   "age_eff_min": 8965.3,
    "max_age_min": 50400,
    "last_ts": "2026-12-02T10:47:50.296073+09:00",
    "status": "fresh"
@@ -789,7 +789,7 @@
  "_producer_evidence": {
   "news_flash": {
    "status": "bound_query_complete",
-   "completed_at": "2026-12-08T15:02:59.255209+09:00",
+   "completed_at": "2026-12-08T16:02:54.668175+09:00",
    "clock_kind": "source_query_attempt",
    "asset_binding": "verified_sha256",
    "source_freshness_verified": false,
