@@ -217,7 +217,7 @@ def _parse_iso(s: str) -> Optional[date]:
 
 def _classify_period(
     start: str, end: str, form: str, fp: str, fy_hint: Optional[int],
-    is_instant: bool,
+    is_instant: bool, *, filed: Optional[str] = None,
 ) -> Optional[Period]:
     """Classify by metric type and duration, excluding cumulative quarters.
 
@@ -225,7 +225,10 @@ def _classify_period(
     """
     s = _parse_iso(start) if start else None
     e = _parse_iso(end)
-    if not e:
+    filed_date = _parse_iso(filed) if filed else None
+    # Some filings tag a future debt maturity as a point-in-time fact.
+    # The filing cannot report a realized balance or flow at a later date.
+    if not e or (filed_date and e > filed_date):
         return None
     fy = fy_hint or e.year
 
@@ -272,7 +275,8 @@ def _financial_namespace(facts: Dict[str, Any]) -> str:
                         end = row.get("end", "")
                         period = _classify_period(row.get("start") or end, end,
                                                  row.get("form", ""), row.get("fp", ""),
-                                                 row.get("fy"), metric in INSTANT_METRICS)
+                                                 row.get("fy"), metric in INSTANT_METRICS,
+                                                 filed=row.get("filed"))
                         if period is not None and row.get("val") is not None:
                             ends.setdefault(end, set()).add(metric)
         latest = max(ends, default="")
@@ -305,7 +309,8 @@ def _detect_currency(facts: Dict[str, Any]) -> str:
                     end = row.get("end", "")
                     period = _classify_period(row.get("start") or end, end,
                                               row.get("form", ""), row.get("fp", ""),
-                                              row.get("fy"), metric in INSTANT_METRICS)
+                                              row.get("fy"), metric in INSTANT_METRICS,
+                                              filed=row.get("filed"))
                     if period is None or row.get("val") is None:
                         continue
                     counts[unit] = counts.get(unit, 0) + 1
@@ -382,7 +387,7 @@ def extract_metric_series(
             form = r.get("form", "")
             fp = r.get("fp", "")
             fy = r.get("fy")
-            period = _classify_period(start, end, form, fp, fy, is_instant)
+            period = _classify_period(start, end, form, fp, fy, is_instant, filed=r.get("filed"))
             if period is None:
                 continue
             # 🚨 dedup key 에서 fiscal_period 제거 — 연말(12-31) instant BS 가 다음해 Q1/Q2/Q3 10-Q 에

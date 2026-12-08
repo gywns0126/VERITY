@@ -305,6 +305,27 @@ def test_current_serializer_output_passes_gate(isolated, series, metric, tag,
         end, 5, missing_start["accn"])
 
 
+def test_future_debt_context_cannot_replace_reported_balance(isolated):
+    from api.intelligence import us_financials as usf
+
+    reported = {"end": "2023-09-30", "filed": "2023-11-14", "fy": 2023,
+                "fp": "Q3", "form": "10-Q", "val": 120,
+                "accn": "0000000002-23-000001"}
+    maturity = {**reported, "end": "2023-12-31", "val": 200,
+                "accn": "0000000002-23-000002"}
+    invalid_replacement = {**reported, "filed": "2023-09-29", "val": 999,
+                           "accn": "0000000002-23-000003"}
+    facts = {"cik": 2, "facts": {"us-gaap": {
+        "LongTermDebt": {"units": {"USD": [reported, maturity, invalid_replacement]}},
+    }}}
+
+    doc = usf.build_ticker_snapshot("Z", 2, facts=facts, sic_pair=(None, None))
+    [debt] = doc["series_quarterly"]["long_term_debt"]
+    assert (debt["end"], debt["val"], debt["accn"]) == (
+        reported["end"], reported["val"], reported["accn"])
+    assert inc._snapshot_errors(doc, "Z") == []
+
+
 @pytest.mark.parametrize("filled,fatal", [(70, False), (10, True)])
 def test_existing_coverage_warn_vs_fatal_exit(tmp_path, monkeypatch, filled, fatal):
     from api.builders import coverage_report_builder as cb
