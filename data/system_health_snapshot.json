@@ -1,73 +1,73 @@
 {
   "system_health": {
-    "status": "error",
-    "checked_at": "2026-12-10T04:33:21+09:00",
+    "status": "ok",
+    "checked_at": "2026-12-10T06:10:23+09:00",
     "version": "v8.2.0",
-    "elapsed_ms": 17229,
+    "elapsed_ms": 14972,
     "api_health": {
       "dart": {
         "status": "ok",
-        "latency_ms": 1009,
+        "latency_ms": 1026,
         "detail": "정상",
         "attempts": 1
       },
       "fred": {
         "status": "ok",
-        "latency_ms": 231,
+        "latency_ms": 309,
         "detail": "정상",
         "attempts": 1
       },
       "telegram": {
         "status": "ok",
-        "latency_ms": 297,
+        "latency_ms": 422,
         "detail": "@verity_stock_bot",
         "attempts": 1
       },
       "kipris": {
         "status": "ok",
-        "latency_ms": 682,
+        "latency_ms": 1017,
         "detail": "정상",
         "attempts": 1
       },
       "public_data": {
         "status": "ok",
-        "latency_ms": 1076,
+        "latency_ms": 979,
         "detail": "정상",
         "attempts": 1
       },
       "reports_signed_url": {
         "status": "ok",
-        "latency_ms": 1880,
+        "latency_ms": 1711,
         "detail": "signed URL + fetch 정상",
         "attempts": 1
       },
       "krx_open_api": {
         "status": "ok",
-        "latency_ms": 13716,
+        "latency_ms": 14191,
         "detail": "ok 18/18, 권한없음 0, 오류 0, 빈데이터 0 (basDd=20261208)",
         "attempts": 1
       },
       "ecos": {
-        "status": "error",
-        "latency_ms": 16528,
-        "detail": "HTTPSConnectionPool(host='ecos.bok.or.kr', port=443): Max retries exceeded with url: /api/StatisticSearch/8BT2P4G4NSU61M",
-        "attempts": 2
+        "status": "ok",
+        "latency_ms": 708,
+        "detail": "정상",
+        "attempts": 1
       },
       "finnhub": {
         "status": "ok",
-        "latency_ms": 127,
+        "latency_ms": 125,
         "detail": "정상",
         "attempts": 1
       },
       "polygon": {
         "status": "ok",
-        "latency_ms": 117,
+        "latency_ms": 175,
         "detail": "정상",
         "attempts": 1
       },
       "sec_edgar": {
         "status": "ok",
-        "latency_ms": 52,
+        "latency_ms": 143,
         "detail": "정상",
         "attempts": 1
       },
@@ -88,54 +88,54 @@
       "status": "running",
       "conclusion": "in_progress",
       "workflow": "Cockpit Aggregate (5분 cron)",
-      "started_at": "2026-12-09T19:30:06Z",
-      "url": "https://github.com/gywns0126/VERITY/actions/runs/48386619589",
+      "started_at": "2026-12-09T21:10:05Z",
+      "url": "https://github.com/gywns0126/VERITY/actions/runs/48405976764",
       "detail": "Cockpit Aggregate (5분 cron): in_progress"
     },
     "data_recency": {
       "status": "ok",
-      "updated_at": "2026-12-10T03:33:07+09:00",
+      "updated_at": "2026-12-10T05:33:15+09:00",
       "files": {
         "portfolio": {
           "status": "fresh",
-          "last_updated": "2026-12-10 04:31",
+          "last_updated": "2026-12-10 06:08",
           "age_hours": 0.02,
           "threshold_hours": 24
         },
         "trade_analysis": {
           "status": "fresh",
-          "last_updated": "2026-12-10 04:31",
+          "last_updated": "2026-12-10 06:08",
           "age_hours": 0.02,
           "threshold_hours": 48
         },
         "raw_data": {
           "status": "fresh",
-          "last_updated": "2026-12-10 04:31",
+          "last_updated": "2026-12-10 06:08",
           "age_hours": 0.02,
           "threshold_hours": 8760
         },
         "history": {
           "status": "event_based",
-          "last_updated": "2026-12-10 04:31",
-          "age_hours": 0.02,
+          "last_updated": "2026-12-10 06:08",
+          "age_hours": 0.03,
           "threshold_hours": null
         },
         "universe_candidates": {
           "status": "fresh",
-          "last_updated": "2026-12-10 04:31",
+          "last_updated": "2026-12-10 06:08",
           "age_hours": 0.02,
           "threshold_hours": 26
         },
         "dart_fundamentals_kr": {
           "status": "fresh",
-          "last_updated": "2026-12-10 04:31",
+          "last_updated": "2026-12-10 06:08",
           "age_hours": 0.03,
           "threshold_hours": 192
         },
         "macro_snapshot": {
           "status": "fresh",
-          "last_updated": "2026-12-10 04:31",
-          "age_hours": 0.02,
+          "last_updated": "2026-12-10 06:08",
+          "age_hours": 0.03,
           "threshold_hours": 1
         }
       }
@@ -143,19 +143,24 @@
     "version_sync": {
       "local_version": "v8.2.0",
       "status": "ok",
-      "remote_sha": "70e4499",
-      "remote_message": "📡 RSS 속보 갱신 04:33",
-      "remote_date": "2026-12-09T19:33:08Z",
-      "local_sha": "d3358c6",
-      "detail": "cron 자동 갱신 — 📡 RSS 속보 갱신 04:33"
+      "remote_sha": "cf7a8d2",
+      "remote_message": "🎯 cockpit 2026-12-10T06:07",
+      "remote_date": "2026-12-09T21:07:18Z",
+      "local_sha": "a75cfa0",
+      "detail": "cron 자동 갱신 — 🎯 cockpit 2026-12-10T06:07"
     },
-    "errors": [
-      "ecos API 오류 — HTTPSConnectionPool(host='ecos.bok.or.kr', port=443): Max retries exceeded with url: /api/StatisticSearch/8BT2P4G4NSU61M"
-    ],
+    "errors": [],
     "warnings": [],
-    "overall_status": "error"
+    "apis": {
+      "kis_openapi": {
+        "status": "ok",
+        "count": 30,
+        "total": 30
+      }
+    },
+    "overall_status": "ok"
   },
-  "updated_at": "2026-12-10T05:33:15+09:00",
+  "updated_at": "2026-12-10T06:10:32+09:00",
   "schema_version": "1.0",
   "source": "main.py save_portfolio (C3 split)"
 }
