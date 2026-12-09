@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-09T17:33:37+09:00",
+ "as_of": "2026-12-10T07:53:26+09:00",
  "version": "measurement_audit_v4",
  "status": "FAIL",
  "failing": [
@@ -78,7 +78,7 @@
    "fallback_covered": [
     {
      "key": "close",
-     "coverage": "74/74",
+     "coverage": "63/63",
      "via": [
       "current_price",
       "price"
@@ -89,7 +89,7 @@
     },
     {
      "key": "operating_income",
-     "coverage": "50/74",
+     "coverage": "54/63",
      "via": [
       "revenue + operating_margin",
       "sec_financials.operating_income"
@@ -100,7 +100,7 @@
     },
     {
      "key": "prev_year",
-     "coverage": "74/74",
+     "coverage": "63/63",
      "via": [
       "fscore_deltas"
      ],
@@ -110,7 +110,7 @@
     },
     {
      "key": "sub_sector",
-     "coverage": "73/74",
+     "coverage": "62/63",
      "via": [
       "industry"
      ],
@@ -120,7 +120,7 @@
     },
     {
      "key": "total_debt",
-     "coverage": "34/74",
+     "coverage": "34/63",
      "via": [
       "sec_financials.total_debt",
       "total_assets + debt_ratio"
@@ -134,7 +134,7 @@
     {
      "key": "sec_risk_flags",
      "source": "portfolio.sec_risk_scan.ok",
-     "events_scanned": 9,
+     "events_scanned": 14,
      "detail": "수집·후보 매칭 정상 수행, 현재 후보와 일치한 위험 이벤트 0건",
      "modules": [
       "red_flags.py"
@@ -152,7 +152,7 @@
   },
   "rule_discrimination": {
    "ok": false,
-   "snapshots": 193,
+   "snapshots": 194,
    "cap_rules_checked": 10,
    "degenerate_rules": [
     {
@@ -180,9 +180,9 @@
     "never_on_pct": 5.0,
     "watch_pct": 85.0
    },
-   "days_without_any_cap": 42,
-   "days_without_any_cap_pct": 21.8,
-   "detail": "상시/미발동 등급 규칙 3종 — oil_geopolitical_shock(1.0%), panic_stage2(1.0%), dr_copper_recession(0.5%). cap 없는 날 42/193일",
+   "days_without_any_cap": 43,
+   "days_without_any_cap_pct": 22.2,
+   "detail": "상시/미발동 등급 규칙 3종 — oil_geopolitical_shock(1.0%), panic_stage2(1.0%), dr_copper_recession(0.5%). cap 없는 날 43/194일",
    "note": "임계 조정은 사전등록 대상(RULE 7). 본 검사는 판정만 한다.",
    "status": "REGRESSION"
   },
@@ -190,7 +190,7 @@
    "ok": false,
    "rules_defined": 24,
    "rules_fired": 15,
-   "stock_days": 11755,
+   "stock_days": 11829,
    "never_fired": [
     {
      "rule": "공매도 시장 상위 10 종목 (KIS)",
@@ -266,8 +266,8 @@
     }
    },
    "gate_pct_coverage": {
-    "with_pct": 36,
-    "scored": 36,
+    "with_pct": 25,
+    "scored": 25,
     "ok": true
    },
    "dead_guards": [],
