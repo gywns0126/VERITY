@@ -48,18 +48,9 @@
     "price_as_of": "2026-10-21T09:06:45+09:00",
     "market_clock_state": "regular_session_clock_holiday_unverified"
    },
-   "entry_missing_reason": "market_closed",
-   "entry_confirmation": {
-    "at": "2026-12-02T13:31:01.349553+09:00",
-    "inputs": {
-     "name": "삼성전자",
-     "brain_score": 58.0,
-     "grade": "WATCH",
-     "critical_risk": false,
-     "price": 195300.0,
-     "avg_volume_1m": 18231008.0
-    }
-   }
+   "entry_missing_reason": "analysis_session_unverified",
+   "entry_missing_last_session": "2026-12-09",
+   "entry_missing_sessions": 1
   },
   {
    "side": "buy",
@@ -104,9 +95,9 @@
     "price_as_of": "2026-10-21T09:06:45+09:00",
     "market_clock_state": "regular_session_clock_holiday_unverified"
    },
-   "entry_missing_reason": "analysis_row_missing",
-   "entry_missing_last_session": "2026-12-08",
-   "entry_missing_sessions": 6
+   "entry_missing_reason": "analysis_session_unverified",
+   "entry_missing_last_session": "2026-12-09",
+   "entry_missing_sessions": 7
   }
  ],
  "target_tickers": [
@@ -235,7 +226,7 @@
    "market_clock_state": "regular_session_clock_holiday_unverified"
   }
  },
- "last_date": "2026-12-08",
+ "last_date": "2026-12-09",
  "last_price_fingerprint": "ea0bd8328e362483ec74c94890f7ae1a4450b42beab28eeeb7d079b2fa4a28d0",
  "market_sessions": 40,
  "sessions_since_rebalance": 10,
@@ -617,27 +608,28 @@
   "last_date": "2026-09-02",
   "trades": 0
  },
- "target_exposure": 0.0535,
+ "target_exposure": 0.0492,
  "price_snapshot": {
   "source": "portfolio.recommendations.current_price",
-  "as_of": "2026-12-09T06:42:37+09:00",
+  "as_of": "2026-12-09T15:05:01+09:00",
   "holiday_calendar": "krx_calendar",
   "fill_evidence_version": "v1-kis-regular-observation-20261130",
-  "market_clock_state": "preopen_clock"
+  "market_clock_state": "regular_session_clock",
+  "active_live_quotes_n": 2,
+  "session_date": "2026-12-09",
+  "session_evidence": "verified_kis_regular_observation"
  },
  "last_denominator": {
-  "kr_candidate_n": 34,
-  "eligible_n": 11,
-  "signal_eligible_n": 16,
-  "selected_n": 10,
+  "kr_candidate_n": 14,
+  "eligible_n": 0,
+  "signal_eligible_n": 0,
+  "selected_n": 0,
   "target_capacity_n": 10,
-  "slot_budget_krw": 53500,
+  "slot_budget_krw": 0,
   "whole_share_only": true,
-  "not_selected_by_rank_n": 1,
+  "not_selected_by_rank_n": 0,
   "rejected": {
-   "liquidity": 10,
-   "grade_below_watch": 8,
-   "one_share_above_slot": 5
+   "analysis_session_unverified": 14
   }
  },
  "selection_slot_krw": 270333,
@@ -645,9 +637,8 @@
   "candidate_pool_rank_not_full_kr_universe",
   "e2_next_run_fill",
   "e3_1m_proxy",
-  "fill_live_quote_20260826",
-  "market_clock_not_executable",
-  "waiting_new_market_snapshot"
+  "entry_data_unavailable",
+  "fill_live_quote_20260826"
  ],
  "benchmark_latest": {
   "date": "20261203",
@@ -656,8 +647,8 @@
   "freshness": "T+1 EOD"
  },
  "_trail_commit": {
-  "offset": 10016,
-  "prefix_sha256": "46d2e39acb1eaa55de5d1a9124965bb26bfe2e18aa7c723145fa668887b3ff52",
-  "jsonl": "{\"type\": \"entry_observation_missing\", \"date\": \"2026-12-08\", \"ticker\": \"017670\", \"reason\": \"analysis_row_missing\", \"missing_sessions\": 6, \"fill_evidence_version\": \"v1-kis-regular-observation-20261130\", \"ts\": \"2026-12-08T16:35:47+09:00\", \"paper_commit_version\": 1}\n"
+  "offset": 10279,
+  "prefix_sha256": "ef8f0798fe944a7d0ca371ca8a6f36037336940b08cd0b9a977254b11cb8c1f1",
+  "jsonl": "{\"type\": \"entry_observation_missing\", \"date\": \"2026-12-09\", \"ticker\": \"005930\", \"reason\": \"analysis_session_unverified\", \"missing_sessions\": 1, \"fill_evidence_version\": \"v1-kis-regular-observation-20261130\", \"ts\": \"2026-12-09T15:20:52+09:00\", \"paper_commit_version\": 1}\n{\"type\": \"entry_observation_missing\", \"date\": \"2026-12-09\", \"ticker\": \"017670\", \"reason\": \"analysis_session_unverified\", \"missing_sessions\": 7, \"fill_evidence_version\": \"v1-kis-regular-observation-20261130\", \"ts\": \"2026-12-09T15:20:52+09:00\", \"paper_commit_version\": 1}\n"
  }
 }

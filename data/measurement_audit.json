@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-09T07:50:52+09:00",
+ "as_of": "2026-12-09T15:50:48+09:00",
  "version": "measurement_audit_v4",
  "status": "FAIL",
  "failing": [
@@ -14,7 +14,7 @@
  "checks": {
   "ledger_integrity": {
    "ok": false,
-   "episodes": 55,
+   "episodes": 56,
    "phantom_sells": 59,
    "phantom_pnl": -1332835.1,
    "window_start": "2026-05-17",
@@ -47,6 +47,12 @@
      ]
     },
     {
+     "key": "kis_credit_balance",
+     "modules": [
+      "red_flags.py"
+     ]
+    },
+    {
      "key": "kis_financial_ratio",
      "modules": [
       "fact.py",
@@ -62,6 +68,12 @@
      ]
     },
     {
+     "key": "kis_short_sale",
+     "modules": [
+      "red_flags.py"
+     ]
+    },
+    {
      "key": "options_flow",
      "modules": [
       "red_flags.py"
@@ -74,16 +86,7 @@
      ]
     }
    ],
-   "thin_keys": [
-    {
-     "key": "kis_credit_balance",
-     "coverage": "1/39"
-    },
-    {
-     "key": "kis_short_sale",
-     "coverage": "1/39"
-    }
-   ],
+   "thin_keys": [],
    "fallback_covered": [
     {
      "key": "close",
@@ -143,19 +146,19 @@
     {
      "key": "sec_risk_flags",
      "source": "portfolio.sec_risk_scan.ok",
-     "events_scanned": 13,
+     "events_scanned": 9,
      "detail": "수집·후보 매칭 정상 수행, 현재 후보와 일치한 위험 이벤트 0건",
      "modules": [
       "red_flags.py"
      ]
     }
    ],
-   "detail": "레코드에 한 번도 없는 키 7종 — 해당 채점 축이 조용히 죽어 있다",
+   "detail": "레코드에 한 번도 없는 키 9종 — 해당 채점 축이 조용히 죽어 있다",
    "status": "REGRESSION"
   },
   "price_scale": {
    "ok": true,
-   "holdings_checked": 8,
+   "holdings_checked": 7,
    "scale_mismatches": [],
    "detail": "스케일 정합"
   },
@@ -256,21 +259,21 @@
   },
   "guard_inputs": {
    "ok": true,
-   "holdings_checked": 8,
+   "holdings_checked": 7,
    "coverage": {
     "sector": {
-     "filled": 8,
-     "total": 8,
+     "filled": 7,
+     "total": 7,
      "guard": "섹터 35% 상한"
     },
     "beta": {
-     "filled": 8,
-     "total": 8,
+     "filled": 7,
+     "total": 7,
      "guard": "포트폴리오 베타 1.5 상한"
     },
     "quant_factors": {
-     "filled": 8,
-     "total": 8,
+     "filled": 7,
+     "total": 7,
      "guard": "팩터 쏠림 차단"
     }
    },
@@ -284,7 +287,7 @@
   },
   "exit_paths": {
    "ok": true,
-   "holdings_checked": 8,
+   "holdings_checked": 7,
    "no_profit_exit": [],
    "ladder_broken": [
     {
