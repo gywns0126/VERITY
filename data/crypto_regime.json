@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-10T13:33:10+09:00",
+  "collected_at": "2026-12-10T14:02:59+09:00",
   "schema_version": "v0",
   "spec": "crypto_regime_synthesis_v0 (사전등록 2026-06-24, PM 승인: 역발상+채점 지금)",
   "composite": {
@@ -16,7 +16,7 @@
       "active": true,
       "drivers": {
         "fng": 5.0,
-        "search_trend_pct": 141.5
+        "search_trend_pct": 139.3
       },
       "rule": "FNG≤25 역발상 on / ≥75 off · 검색 급등 caution"
     },
@@ -28,7 +28,7 @@
       "drivers": {
         "funding_signal": "neutral",
         "put_call_oi": 0.783,
-        "long_short_ratio": 1.63
+        "long_short_ratio": 1.65
       },
       "rule": "펀딩 과열 off · 풋콜≥1.2 역발상 on · 롱숏≥2 쏠림 off"
     },
@@ -38,9 +38,9 @@
       "read": "on",
       "active": true,
       "drivers": {
-        "btc_net_inflow_usd": 418131502.25,
-        "eth_net_inflow_usd": -10403330.86,
-        "combined_net_inflow_usd": 407728171.39
+        "btc_net_inflow_usd": 177114317.85,
+        "eth_net_inflow_usd": 6140703.149999998,
+        "combined_net_inflow_usd": 183255021.0
       },
       "rule": "ETF(BTC+ETH) 일일 순유입 on / 순유출 off"
     },
@@ -50,7 +50,7 @@
       "read": "off",
       "active": true,
       "drivers": {
-        "btc_change_pct_7d": -17.51
+        "btc_change_pct_7d": -17.66
       },
       "rule": "BTC 7d ≥+3% on / ≤−3% off (v0 proxy, 200d SMA=TIDE 브릿지 후)"
     },
@@ -61,7 +61,7 @@
       "active": false,
       "drivers": {
         "ssr": 4.06,
-        "stablecoin_supply_usd": 241890655474.90775
+        "stablecoin_supply_usd": 241889591075.40466
       },
       "rule": "스테이블 공급 추세 = 이력 누적 후 활성 · SSR 정보용"
     },
@@ -80,7 +80,7 @@
       "rule": "DeFiLlama 매출 추세=이력 누적 · 활성주소/NVT=TIDE 브릿지 후"
     }
   ],
-  "btc_price_at_call": 48839.0,
+  "btc_price_at_call": 48787.0,
   "trail": [
     {
       "date": "2026-09-12",
@@ -709,7 +709,7 @@
       "date": "2026-12-10",
       "call": "neutral",
       "net_score": 1,
-      "btc_price": 48839.0,
+      "btc_price": 48787.0,
       "active_dims": 4
     }
   ],
@@ -719,14 +719,14 @@
         "horizon_days": 7,
         "n": 72,
         "hit_rate": 0.7083,
-        "mean_realized_return": -0.01016,
+        "mean_realized_return": -0.010191,
         "label": "예비 결과"
       },
       {
         "horizon_days": 30,
         "n": 56,
         "hit_rate": 0.6607,
-        "mean_realized_return": 0.001768,
+        "mean_realized_return": 0.001729,
         "label": "예비 결과"
       }
     ],
