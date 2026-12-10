@@ -4435,10 +4435,13 @@ def main():
         _analysis_input_evidence = {"records": {}, "duplicates": set(), "candidate_count": len(candidates)}
         print(f"  [analysis_evidence] input capture unavailable: {type(_evidence_error).__name__}")
 
+    from api.intelligence.display_verdict import apply_analysis_verdicts, capture_scored_brains
+    current_brains = {}
     try:
         from api.intelligence.verity_brain import reset_ic_cache
         reset_ic_cache()
         brain_result = verity_brain_analyze(candidates, portfolio)
+        current_brains = capture_scored_brains(candidates, brain_result.get("stocks") or [])
         portfolio["verity_brain"] = {
             "macro_override": brain_result.get("macro_override"),
             "market_brain": brain_result.get("market_brain"),
@@ -4459,7 +4462,8 @@ def main():
         except Exception as _am_err:  # noqa: BLE001
             print(f"  [WARN] atr_migration summary 실패(무시): {_am_err}")
             portfolio["atr_migration"] = {"_error": str(_am_err)[:200]}
-        brain_stocks = {r["ticker"]: r for r in (brain_result.get("stocks") or [])}
+        brain_stocks = {r["ticker"]: r for r in (brain_result.get("stocks") or [])
+                        if isinstance(r, dict) and isinstance(r.get("ticker"), str)}
         for stock in candidates:
             br = brain_stocks.get(stock.get("ticker"), {})
             stock["verity_brain"] = {
@@ -4875,12 +4879,8 @@ def main():
     # ── 배지 단일 소유 게이트 (2026-08-03 PM 승인 — 표시 레이어, 산식 불변) ──
     # 반드시 모든 LLM override(claude_analyst→pro→light) 이후·저장 직전에 실행.
     # rec 배지 = verity_brain.grade 소유 + 강등 전용 게이트, LLM 합의는 analyst_view 보존.
-    try:
-        from api.intelligence.display_verdict import apply_display_verdict
-        _gated = sum(1 for _s in analyzed if apply_display_verdict(_s).get("display_verdict", {}).get("gates"))
-        print(f"  [display_verdict] {len(analyzed)}종목 배지 교정 · 게이트 발동 {_gated}건")
-    except Exception as _dv_e:  # 표시 게이트 실패가 파이프라인을 중단시키면 안 됨
-        print(f"  [display_verdict] 스킵: {type(_dv_e).__name__}: {_dv_e}")
+    verified_buy_signals = apply_analysis_verdicts(analyzed, current_brains)
+    print(f"  [display_verdict] {len(analyzed)}종목 · 현 회차 매수 근거 {len(verified_buy_signals)}건")
 
     # ── 시스템 작용 패널 데이터 (2026-08-03 PM "/macro 1번 패널") ──
     # 매크로·게이트가 지금 시스템에 미치는 실작용 집계 — 표시 전용, 산식 불변.
@@ -5176,7 +5176,8 @@ def main():
     with tracer.step("vams_cycle"):
         # Get quotes after dividend maintenance; its duration must not age an executable print.
         price_map = build_price_map(portfolio, kis_broker=kis)
-        portfolio, alerts = run_vams_cycle(portfolio, analyzed, price_map, profile=active_profile, decision_at=decision_at)
+        portfolio, alerts = run_vams_cycle(portfolio, analyzed, price_map, profile=active_profile,
+                                           decision_at=decision_at, verified_buy_signals=verified_buy_signals)
     tracer.log_vams_decision(alerts)
 
     # ── STEP 7.5: 안정 추천 (배당주 + 국채 파킹) ──
