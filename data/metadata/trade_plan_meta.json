@@ -1,48 +1,48 @@
 {
   "version": "v0",
-  "computed_at": "2026-12-09T23:55:19.587430+00:00",
+  "computed_at": "2026-12-10T08:02:10.994041+00:00",
   "status": "active",
   "sample_size": {
     "total": 137,
-    "open": 27,
-    "closed": 110,
-    "with_h5": 118,
-    "with_h14": 92,
-    "with_h30": 78,
+    "open": 26,
+    "closed": 111,
+    "with_h5": 119,
+    "with_h14": 93,
+    "with_h30": 79,
     "min_for_decompose": 30
   },
   "horizon_summary": {
     "h5": {
       "horizon_days": 5,
-      "n": 118,
-      "hit_rate_pct": 49.15,
+      "n": 119,
+      "hit_rate_pct": 49.58,
       "median_return_pct": 0.0,
-      "mean_return_pct": -0.56,
-      "ic": 0.156
+      "mean_return_pct": -0.54,
+      "ic": 0.153
     },
     "h14": {
       "horizon_days": 14,
-      "n": 92,
-      "hit_rate_pct": 60.87,
-      "median_return_pct": 2.29,
-      "mean_return_pct": -0.14,
-      "ic": 0.071
+      "n": 93,
+      "hit_rate_pct": 60.22,
+      "median_return_pct": 2.17,
+      "mean_return_pct": -0.23,
+      "ic": 0.061
     },
     "h30": {
       "horizon_days": 30,
-      "n": 78,
-      "hit_rate_pct": 50.0,
-      "median_return_pct": 0.04,
-      "mean_return_pct": -4.34,
-      "ic": 0.172
+      "n": 79,
+      "hit_rate_pct": 49.37,
+      "median_return_pct": -0.14,
+      "mean_return_pct": -4.39,
+      "ic": 0.164
     }
   },
   "feature_decomposition": {
     "rsi": {
-      "n": 92,
+      "n": 93,
       "boundaries": [
         37.56,
-        44.29,
+        44.07,
         45.52
       ],
       "quartile_mean_return_pct": [
@@ -53,13 +53,13 @@
         },
         {
           "q": 1,
-          "n": 24,
-          "mean_return_pct": 2.56
+          "n": 23,
+          "mean_return_pct": 2.13
         },
         {
           "q": 2,
-          "n": 22,
-          "mean_return_pct": -6.44
+          "n": 24,
+          "mean_return_pct": -5.75
         },
         {
           "q": 3,
@@ -69,7 +69,7 @@
       ]
     },
     "macd_hist": {
-      "n": 92,
+      "n": 93,
       "boundaries": [
         -294.02,
         -0.79,
@@ -93,43 +93,43 @@
         },
         {
           "q": 3,
-          "n": 22,
-          "mean_return_pct": 5.44
+          "n": 23,
+          "mean_return_pct": 4.83
         }
       ]
     },
     "vol_ratio": {
-      "n": 92,
+      "n": 93,
       "boundaries": [
-        0.72,
+        0.67,
         0.91,
-        1.2
+        1.18
       ],
       "quartile_mean_return_pct": [
         {
           "q": 0,
           "n": 24,
-          "mean_return_pct": -3.95
+          "mean_return_pct": -3.86
         },
         {
           "q": 1,
-          "n": 23,
-          "mean_return_pct": 3.08
+          "n": 24,
+          "mean_return_pct": 2.5
         },
         {
           "q": 2,
-          "n": 23,
-          "mean_return_pct": 0.93
+          "n": 22,
+          "mean_return_pct": 1.34
         },
         {
           "q": 3,
-          "n": 22,
-          "mean_return_pct": -0.47
+          "n": 23,
+          "mean_return_pct": -0.79
         }
       ]
     },
     "foreign_5d_sum": {
-      "n": 92,
+      "n": 93,
       "boundaries": [
         -13370.0,
         0.0,
@@ -143,8 +143,8 @@
         },
         {
           "q": 1,
-          "n": 46,
-          "mean_return_pct": 0.84
+          "n": 47,
+          "mean_return_pct": 0.64
         },
         {
           "q": 2,
@@ -159,7 +159,7 @@
       ]
     },
     "technical_score": {
-      "n": 92,
+      "n": 93,
       "boundaries": [
         42.0,
         47.0,
@@ -178,8 +178,8 @@
         },
         {
           "q": 2,
-          "n": 15,
-          "mean_return_pct": 5.47
+          "n": 16,
+          "mean_return_pct": 4.58
         },
         {
           "q": 3,
@@ -219,7 +219,7 @@
       ]
     },
     "flow_score": {
-      "n": 92,
+      "n": 93,
       "boundaries": [
         50.0,
         50.0,
@@ -243,8 +243,8 @@
         },
         {
           "q": 3,
-          "n": 19,
-          "mean_return_pct": -4.16
+          "n": 20,
+          "mean_return_pct": -4.39
         }
       ]
     }
@@ -290,12 +290,12 @@
       "median_return_pct": -35.57
     },
     "Consumer Defensive": {
-      "n": 3,
+      "n": 4,
       "status": "insufficient_data"
     }
   },
   "verdict_strength": {
-    "n": 92,
+    "n": 93,
     "multi_score_boundaries": [
       52.0,
       55.0,
@@ -314,8 +314,8 @@
       },
       {
         "q": 2,
-        "n": 20,
-        "mean_return_pct": -4.88
+        "n": 21,
+        "mean_return_pct": -5.06
       },
       {
         "q": 3,
@@ -338,9 +338,9 @@
         "median_return_pct": 6.15
       },
       "60d_plus": {
-        "n": 60,
-        "hit_rate_pct": 56.67,
-        "median_return_pct": 1.06
+        "n": 61,
+        "hit_rate_pct": 55.74,
+        "median_return_pct": 1.03
       }
     }
   },
