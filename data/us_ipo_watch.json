@@ -1,28 +1,29 @@
 {
  "_meta": {
-  "generated_at": "2026-12-10T03:17:24+09:00",
+  "generated_at": "2026-12-11T04:53:34+09:00",
   "lookback_days": 45,
-  "sessions_scanned": 28,
+  "sessions_scanned": 27,
   "sessions_missed": [
+   "2026-12-10(HTTPError)",
    "2026-12-09(HTTPError)",
    "2026-12-08(HTTPError)",
    "2026-12-07(HTTPError)",
    "2026-11-11(HTTPError)"
   ],
   "counts": {
-   "filings": 682,
-   "companies": 199,
+   "filings": 662,
+   "companies": 193,
    "by_stage": {
-    "신청": 91,
+    "신청": 88,
     "정정(심사중)": 81,
     "가격확정": 12,
-    "거래소등록": 15
+    "거래소등록": 12
    },
    "spac_likely": 14,
-   "has_ticker_now": 161,
+   "has_ticker_now": 155,
    "priced_secondary_excluded": 12,
    "foreign_issuer": 52,
-   "priced_parse_ok": 1
+   "priced_parse_ok": 0
   },
   "source": "SEC EDGAR daily-index form.YYYYMMDD.idx (무료·인증 0)",
   "basis": "상장 전 파이프라인 관측. 단계 = 신청(S-1/F-1) → 정정 → 가격확정(424B4) → 거래소등록(8-A12B/CERT). 🚨 424B4 는 계보(S-1/F-1)가 있을 때만 가격확정으로 인정한다 — 선반 인출·채권 발행이 같은 폼을 쓴다. 🚨 2차 발행 배제는 **시점 기준**이다 — pre_existing_reporter=true(등록 이전에 이미 10-K/10-Q 를 내던 회사)면 IPO 가 아니다. '지금 티커 보유' 로 거르면 방금 상장한 진짜 IPO 가 전부 탈락한다(2026-08-17 자가 오류). SPAC 표시는 회사명 휴리스틱이지 공시 본문 판정이 아니다. watch list = 후보 신호(가설 N=0), 추천 아님 (RULE 7)."
@@ -165,10 +166,9 @@
     "CERT": 1,
     "S-1MEF": 1,
     "8-A12B": 1,
-    "S-1/A": 3,
-    "S-1": 1
+    "S-1/A": 3
    },
-   "first_filed": "20261026",
+   "first_filed": "20261102",
    "last_filed": "20261119",
    "lineage": true,
    "stage": 4,
@@ -375,59 +375,20 @@
    }
   },
   {
-   "cik": "2124080",
-   "name": "Aspen Neuroscience, Inc.",
-   "forms": {
-    "424B4": 1,
-    "8-A12B": 1,
-    "CERT": 1,
-    "S-1/A": 1
-   },
-   "first_filed": "20261026",
-   "last_filed": "20261030",
-   "lineage": true,
-   "stage": 4,
-   "stage_ko": "거래소등록",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2124080&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "2834",
-    "sic_desc": "Pharmaceutical Preparations",
-    "is_blank_check": false,
-    "ticker": "ASPE",
-    "region": "SAN DIEGO, CA",
-    "state_of_inc": "DE"
-   },
-   "pre_existing_reporter": false,
-   "pricing": {
-    "parse_ok": true,
-    "shares": 9375000,
-    "price_usd": 15.0,
-    "gross_usd": 140625000,
-    "source_url": "https://www.sec.gov/Archives/edgar/data/2124080/000119312526441782/elevation_424b4.htm",
-    "note": "424B4 본문 자체 파싱(🧮) — 인수인 초과배정 미반영. 확정치는 원문 확인."
-   }
-  },
-  {
    "cik": "2044950",
    "name": "Bambusa Therapeutics, Inc.",
    "forms": {
     "424B4": 1,
     "CERT": 1,
     "S-1MEF": 1,
-    "8-A12B": 1,
-    "S-1/A": 1
+    "8-A12B": 1
    },
-   "first_filed": "20261026",
+   "first_filed": "20261027",
    "last_filed": "20261030",
    "lineage": true,
    "stage": 4,
    "stage_ko": "거래소등록",
-   "amend_count": 1,
+   "amend_count": 0,
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
@@ -446,67 +407,6 @@
     "parse_ok": false,
     "reason": "주식수 문구 없음",
     "source_url": "https://www.sec.gov/Archives/edgar/data/2044950/000162828026068563/bambusa-424b4.htm"
-   }
-  },
-  {
-   "cik": "2091680",
-   "name": "Bitari Inc",
-   "forms": {
-    "8-A12B": 1,
-    "S-1/A": 1
-   },
-   "first_filed": "20261026",
-   "last_filed": "20261030",
-   "lineage": true,
-   "stage": 4,
-   "stage_ko": "거래소등록",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2091680&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "6221",
-    "sic_desc": "Commodity Contracts Brokers & Dealers",
-    "is_blank_check": false,
-    "ticker": "BIAI",
-    "region": "WHEELER, TX",
-    "state_of_inc": "TX"
-   }
-  },
-  {
-   "cik": "1070965",
-   "name": "GEORGIA BANKING CO INC",
-   "forms": {
-    "424B4": 1,
-    "CERT": 1,
-    "S-1/A": 1
-   },
-   "first_filed": "20261026",
-   "last_filed": "20261029",
-   "lineage": true,
-   "stage": 4,
-   "stage_ko": "거래소등록",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1070965&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "6022",
-    "sic_desc": "State Commercial Banks",
-    "is_blank_check": false,
-    "ticker": "GBC",
-    "region": "ATLANTA, GA",
-    "state_of_inc": "GA"
-   },
-   "pre_existing_reporter": false,
-   "pricing": {
-    "parse_ok": false,
-    "reason": "공모가 문구 없음",
-    "source_url": "https://www.sec.gov/Archives/edgar/data/1070965/000110465926119890/tm2620318-22_424b4.htm"
    }
   },
   {
@@ -1008,7 +908,7 @@
     "sic": "3841",
     "sic_desc": "Surgical & Medical Instruments & Apparatus",
     "is_blank_check": false,
-    "ticker": "EMI",
+    "ticker": null,
     "region": "EAGAN, MN",
     "state_of_inc": "MN"
    }
@@ -1071,14 +971,14 @@
    "cik": "2146369",
    "name": "Londonla Inc.",
    "forms": {
-    "S-1/A": 2
+    "S-1/A": 1
    },
-   "first_filed": "20261026",
+   "first_filed": "20261202",
    "last_filed": "20261202",
    "lineage": true,
    "stage": 2,
    "stage_ko": "정정(심사중)",
-   "amend_count": 2,
+   "amend_count": 1,
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": false,
@@ -1123,14 +1023,14 @@
    "cik": "2045931",
    "name": "Aimei Health Technology II Co., Ltd.",
    "forms": {
-    "S-1/A": 2
+    "S-1/A": 1
    },
-   "first_filed": "20261026",
+   "first_filed": "20261201",
    "last_filed": "20261201",
    "lineage": true,
    "stage": 2,
    "stage_ko": "정정(심사중)",
-   "amend_count": 2,
+   "amend_count": 1,
    "is_foreign_issuer": false,
    "is_spac_likely": true,
    "has_ticker_now": true,
@@ -1728,10 +1628,9 @@
    "cik": "1973276",
    "name": "LIS Technologies Inc",
    "forms": {
-    "S-1/A": 3,
-    "S-1": 1
+    "S-1/A": 3
    },
-   "first_filed": "20261026",
+   "first_filed": "20261105",
    "last_filed": "20261120",
    "lineage": true,
    "stage": 2,
@@ -1740,7 +1639,16 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1973276&type=S-1&dateb=&owner=include&count=20"
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1973276&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "2810",
+    "sic_desc": "Industrial Inorganic Chemicals",
+    "is_blank_check": false,
+    "ticker": "LIS",
+    "region": "NEW YORK, NY",
+    "state_of_inc": "NV"
+   }
   },
   {
    "cik": "2049323",
@@ -1757,7 +1665,16 @@
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2049323&type=S-1&dateb=&owner=include&count=20"
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2049323&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "7900",
+    "sic_desc": "Services-Amusement & Recreation Services",
+    "is_blank_check": false,
+    "ticker": null,
+    "region": "KOWLOON BAY, K3",
+    "state_of_inc": null
+   }
   },
   {
    "cik": "2128185",
@@ -1774,7 +1691,16 @@
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2128185&type=S-1&dateb=&owner=include&count=20"
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2128185&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "6411",
+    "sic_desc": "Insurance Agents, Brokers & Service",
+    "is_blank_check": false,
+    "ticker": "TFP",
+    "region": "LONDON",
+    "state_of_inc": "D0"
+   }
   },
   {
    "cik": "1670747",
@@ -4027,57 +3953,6 @@
    "is_spac_likely": false,
    "has_ticker_now": false,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1912165&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "2091349",
-   "name": "First Tracks Biotherapeutics, Inc.",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261026",
-   "last_filed": "20261026",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2091349&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "1907223",
-   "name": "Greenland Mines Ltd",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261026",
-   "last_filed": "20261026",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1907223&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "1130598",
-   "name": "Traws Pharma, Inc.",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261026",
-   "last_filed": "20261026",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1130598&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "910739",
