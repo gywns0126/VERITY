@@ -189,7 +189,8 @@ def test_recovered_backup_and_empty_recommendations_preserve_correct_sources(tmp
     rec=tmp_path/"recommendations.json"
     backup=tmp_path/"portfolio.json.bak"
     for name,value in {"VERITY_MODE":"prod","DATA_DIR":str(tmp_path),
-                       "PORTFOLIO_PATH":str(pf),"RECOMMENDATIONS_PATH":str(rec)}.items():
+                       "PORTFOLIO_PATH":str(pf),"RECOMMENDATIONS_PATH":str(rec),
+                       "HISTORY_PATH":str(tmp_path/"history.json")}.items():
         monkeypatch.setattr(engine,name,value)
     backup.write_text('{"vams":{"cash":128}}')
     pf.write_text("[BROKEN")
