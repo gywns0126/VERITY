@@ -311,7 +311,8 @@ def test_source_maintenance_stops_before_later_documents_without_spending_ledger
         receipts[0]: {"failures": 1, "reason": "source-fetch-failed"}}}
     writes = {}
 
-    def write_result(path, value):
+    def write_result(path, value, *, catalog=False):
+        assert catalog == (path.name == "member_map_auto_evidence.json")
         writes[path.name] = value
         path.write_text(json.dumps(value), encoding="utf-8")
 
