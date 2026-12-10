@@ -49,5 +49,12 @@ def test_kr_center_shows_content_dates_not_only_build_time():
     body = source()
     assert "데이터 기준일" in body
     assert "생성 시각이 아니라 각 원천 내용의 기준일입니다." in body
-    for label in ("가격·시장", "사업", "고용", "연간 실적", "자본"):
+    for label in ("사업", "고용", "연간 실적", "자본"):
         assert label in body
+
+
+def test_kr_center_replaces_inline_quote_with_naver_price_link():
+    body = source()
+    assert '"가격·시장"' not in body
+    assert '<a href={"https://stock.naver.com/domestic/stock/" + encodeURIComponent(ticker) + "/price"}' in body
+    assert "네이버 증권에서 시세 보기" in body

@@ -123,18 +123,6 @@ function dateText(value: unknown): string {
     return raw || "—"
 }
 
-function ValueChange({ label, before, after, pct, colors }: any) {
-    const n = Number(pct)
-    const color = Number.isFinite(n) && n !== 0 ? (n > 0 ? colors.up : colors.down) : colors.sub
-    return (
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(62px,.8fr) minmax(0,1.6fr) auto", gap: 8, alignItems: "center", padding: "8px 0", borderTop: `1px solid ${colors.line}` }}>
-            <span style={{ fontSize: 12, fontWeight: 700, color: colors.sub }}>{label}</span>
-            <span style={{ minWidth: 0, fontSize: 11.5, color: colors.faint, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{numberText(before, 3)} → <b style={{ color: colors.ink }}>{numberText(after, 3)}</b></span>
-            <span style={{ color, fontSize: 11.5, fontWeight: 800 }}>{percentText(pct)}</span>
-        </div>
-    )
-}
-
 function FactCell({ title, period, value, colors }: any) {
     const n = Number(value)
     const color = Number.isFinite(n) && n !== 0 ? (n > 0 ? colors.up : colors.down) : colors.ink
@@ -249,12 +237,10 @@ export default function PublicStockChangeCenter(props: Props) {
     const employment = stock?.employment_performance?.employment || {}
     const performance = stock?.employment_performance?.performance || {}
     const capital = stock?.capital_timeline || {}
-    const fields = Array.isArray(today.fields) ? today.fields : []
     const events = Array.isArray(capital.events) ? capital.events : []
     const narrow = width > 0 && width < 460
     const isUs = !onCanvas && !!ticker && !isKrTicker(ticker) && !/^CMD_/.test(ticker)
     const krSourceDates = [
-        ["가격·시장", today.as_of],
         ["사업", currentBusiness?.filed_at],
         ["고용", employment.as_of],
         ["연간 실적", performance.as_of],
@@ -408,8 +394,13 @@ export default function PublicStockChangeCenter(props: Props) {
 
             <section style={card} aria-labelledby="today-change-title">
                 <h3 id="today-change-title" style={title}>오늘 달라진 것</h3>
-                <div style={{ ...sub, marginTop: 4 }}>{dateText(today.previous_as_of)} → {dateText(today.as_of)} · 종목별 최근 두 거래일</div>
-                {fields.length > 0 ? fields.map((field: any) => <ValueChange key={field.key} label={field.label} before={field.before} after={field.after} pct={field.delta_pct} colors={C} />) : <div style={{ ...sub, marginTop: 12 }}>{today.status === "unchanged" ? "비교 필드 변화 없음" : "비교 가능한 두 거래일이 없습니다."}</div>}
+                {isKrTicker(ticker) && (
+                    <a href={"https://stock.naver.com/domestic/stock/" + encodeURIComponent(ticker) + "/price"}
+                        target="_blank" rel="noopener noreferrer"
+                        style={{ display: "inline-block", marginTop: 6, color: C.violet, fontSize: 11, fontWeight: 800 }}>
+                        네이버 증권에서 시세 보기
+                    </a>
+                )}
                 {(today.disclosures || []).map((event: any, index: number) => <a key={`${event.date}-${index}`} href={event.source_url || undefined} target="_blank" rel="noopener noreferrer" style={{ display: "block", marginTop: 8, color: C.violet, fontSize: 11, fontWeight: 700, textDecoration: "none" }}>{event.is_correction ? "정정 · " : ""}{event.label} · {event.title}</a>)}
             </section>
 
