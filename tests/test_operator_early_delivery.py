@@ -257,6 +257,7 @@ def test_actual_input_snapshot_survives_slim_disk_save_and_private_archive(uploa
     monkeypatch.setattr(engine, "DATA_DIR", str(data))
     monkeypatch.setattr(engine, "PORTFOLIO_PATH", str(data / "portfolio.json"))
     monkeypatch.setattr(engine, "RECOMMENDATIONS_PATH", str(data / "recommendations.json"))
+    monkeypatch.setattr(engine, "HISTORY_PATH", str(data / "history.json"))
     monkeypatch.setattr(engine, "VERITY_MODE", "prod")
     engine.save_portfolio(portfolio)
     body = (data / "portfolio.json").read_bytes()
