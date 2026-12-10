@@ -76,3 +76,15 @@ def derived_meta(*rows: dict) -> dict:
         "fetched_at": fetched, "last_successful_at": successful,
         "stale": stale, "reused": any(row.get("reused", False) for row in rows),
     }
+
+
+# 계열별 기대 갱신 주기(일). 이 값의 EXPIRY_MULT 배를 넘으면 D3.
+EXPECTED_CADENCE_DAYS = {
+    "dgs10": 1, "dgs2": 1, "vix_close": 1, "hy_spread": 1,
+    "breakeven_inflation_10y": 1, "cape": 1, "korea_gov_10y": 1,
+    "fed_balance_sheet": 7,
+    "core_cpi": 31, "cpi_yoy": 31, "unemployment_rate": 31, "m2": 31,
+    "consumer_sentiment": 31, "us_recession_smoothed_prob": 31,
+    "gdp_growth": 31, "korea_policy_rate": 31, "korea_discount_rate": 31,
+}
+EXPIRY_MULT = 3.0          # 정상 지연과 고장을 가르는 배수. 보수적으로 넉넉히.

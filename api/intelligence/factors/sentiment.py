@@ -33,10 +33,12 @@ def _compute_sentiment_score(
 
     cons = stock.get("consensus", {})
     opinion_num = cons.get("investment_opinion_numeric")
+    opinion_source = "consensus.investment_opinion_numeric"
     if opinion_num is not None:
         try:
             cons_opinion_score = _clip(float(opinion_num) * 20)
         except (TypeError, ValueError):
+            opinion_source = "neutral_invalid_opinion"
             cons_opinion_score = 50.0
     else:
         # 2026-05-19 S4 fix — US 종목 fallback (equity_research_brief.recommendation_mean).
@@ -49,8 +51,10 @@ def _compute_sentiment_score(
         ac = (stock.get("equity_research_brief") or {}).get("analyst_consensus") or {}
         rm = ac.get("recommendation_mean")
         if isinstance(rm, (int, float)) and 0 < rm <= 5:
+            opinion_source = "equity_research_brief.analyst_consensus.recommendation_mean"
             cons_opinion_score = _clip((6.0 - float(rm)) * 20.0)
         else:
+            opinion_source = "neutral_missing_opinion"
             cons_opinion_score = 50.0
 
     # 크립토 매크로 센서 반영 (보조 가중치)
@@ -287,6 +291,7 @@ def _compute_sentiment_score(
         "market_level_excluded": list(_MARKET_LEVEL_EXCLUDED),
         "selection_basis": "stock_level_4 (2026-08-15 재편 — PREREG_FORMULA_RESTRUCTURE)",
         # ── G6 ──
+        "consensus_opinion_source": opinion_source,
         "active_axes": sorted(_active_keys),          # 🚨 분모 먼저 (RULE 13)
         "neutral_valued": _neutral,                   # 값이 정확히 50 인 활성 축
         "neutral_weight_share": round(_aw_neutral / _aw_total, 4) if _aw_total else None,

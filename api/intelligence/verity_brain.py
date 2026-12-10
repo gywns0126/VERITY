@@ -1688,6 +1688,7 @@ def analyze_stock(
         grade = "CAUTION"
         stock.setdefault("overrides_applied", []).append("ai_upside_relax")
 
+    applied_macro_cap = None
     if macro_override:
         # 🚨 max_grade 부재 = 관측 전용 오버라이드(2026-08-06 금리 관측). 기본값 "WATCH" 를
         # 주면 관측만으로 전 종목이 WATCH 로 깎인다 — 등급 차단 제거의 정반대.
@@ -1698,6 +1699,7 @@ def analyze_stock(
             # cap 이 실제 발동했을 때만 overrides_applied 에 mode 기록 (audit 용).
             # primary mode 는 most_restrictive 시그널 = 실제 cap 결정 주체.
             _mo_mode = macro_override.get("mode")
+            applied_macro_cap = {"mode": _mo_mode, "before": _pre_cap, "after": grade}
             if _mo_mode and _mo_mode not in stock["overrides_applied"]:
                 stock["overrides_applied"].append(_mo_mode)
 
@@ -1793,6 +1795,8 @@ def analyze_stock(
     return {
         "brain_score": brain_score,
         "raw_brain_score": raw_brain_score,
+        "cape_sizing_penalty": _macro_mult_meta["cape_penalty"],
+        "macro_cap_applied": applied_macro_cap,
         # 2026-06-17 RULE7: 자기 산식 가설/N 단일출처 메타 — UI 하드코딩('N=14d') 의존 제거.
         # 모든 소비 컴포넌트가 이 플래그로 일관된 '가설' 라벨 렌더(실 N 은 VAMS validation 병합).
         "validation": {

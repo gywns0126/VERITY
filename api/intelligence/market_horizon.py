@@ -938,7 +938,8 @@ def compute_market_horizon(portfolio: dict) -> Dict[str, Any]:
     # unknown = 데이터 결손 센티넬이지 국면 변경 X. 매크로 국면은 run 단위로 안 바뀜 —
     # FRED 미적재 라이트 run 이 직전 known stage (euphoria 등) 를 unknown 으로 덮어쓰면
     # euphoria↔unknown 깜빡임 + 매 왕복마다 spurious cycle 변경 alert. 직전 known stage 유지.
-    if stage == "unknown":
+    quality = (portfolio.get("analysis_input_quality") or {}).get("macro") or {}
+    if stage == "unknown" and not quality:
         _prev_stage = _load_horizon_state().get("cycle_stage")
         if _prev_stage and _prev_stage != "unknown":
             logger.info(
@@ -969,7 +970,8 @@ def compute_market_horizon(portfolio: dict) -> Dict[str, Any]:
     signals.extend(_us_sentiment_signals(portfolio.get("us_sentiment") or {}))
 
     # cycle_stage 변경 감지 + 텔레그램 alert (V2, 2026-05-07)
-    _alert_stage_change(stage, recession_p, cape_p, horizon_12m_med, verdict)
+    if stage != "unknown" or not quality:
+        _alert_stage_change(stage, recession_p, cape_p, horizon_12m_med, verdict)
 
     # signal 임계 cross alert (V2.1, 2026-05-07) — cycle 변경 외 작은 신호 변동
     curr_thresholds = _classify_signal_thresholds(

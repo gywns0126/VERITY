@@ -54,6 +54,8 @@ def test_public_recommendation_shapes_remove_only_diagnostic_fields(tmp_path, sh
 def test_public_portfolio_pipeline_strips_diagnostics_and_preserves_news(tmp_path):
     source = {"recommendations": [record()], "headlines": [{"title": "news"}],
               "analysis_changes": {"current_count": 1, "changed_count": 1},
+              "analysis_input_quality": {"checked_at": "private-clock"},
+              "us_brief_coverage": {"affected_candidates": [{"ticker": "PRIVATE"}]},
               "source_alignment": {"status": "partial"},
               "fundamental_source_evidence": {"private": True}}
     private_copy = deepcopy(source)
@@ -67,6 +69,8 @@ def test_public_portfolio_pipeline_strips_diagnostics_and_preserves_news(tmp_pat
     assert "source_alignment" not in public
     assert "fundamental_source_evidence" not in public
     assert "analysis_changes" not in public
+    assert "us_brief_coverage" not in public
+    assert "analysis_input_quality" not in public
     assert source == private_copy
 
 
@@ -75,3 +79,11 @@ def test_in_memory_sanitizer_does_not_mutate_private_sec_evidence():
     private_copy = deepcopy(source)
     assert_public_record(load("sanitize_recommendations")._sanitize_rec(source))
     assert source == private_copy
+
+def test_only_operator_flow_source_trace_is_removed():
+    flow = {"flow_score": 60, "_us_flow_detail": {
+        "insider_mspr": 70, "us_flow_observed_fields": ["insider_sentiment.mspr"]}}
+    rec = {"flow": flow}
+    assert load("sanitize_recommendations")._sanitize_rec(rec) == {
+        "flow": {"flow_score": 60, "_us_flow_detail": {"insider_mspr": 70}}}
+    assert rec["flow"]["_us_flow_detail"]["us_flow_observed_fields"]

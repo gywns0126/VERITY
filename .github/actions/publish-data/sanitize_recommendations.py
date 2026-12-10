@@ -89,6 +89,11 @@ def _sanitize_rec(rec: dict) -> dict:
     if isinstance(sec, dict):
         out["sec_financials"] = {k: v for k, v in sec.items()
                                  if k not in ("_source_evidence", "_source_identity")}
+    flow = out.get("flow")
+    detail = flow.get("_us_flow_detail") if isinstance(flow, dict) else None
+    if isinstance(detail, dict) and "us_flow_observed_fields" in detail:
+        out["flow"] = {**flow, "_us_flow_detail": {
+            k: v for k, v in detail.items() if k != "us_flow_observed_fields"}}
     s = out.get("sentiment")
     if isinstance(s, dict):
         out["sentiment"] = {k: v for k, v in s.items() if k in _SENTIMENT_KEEP}

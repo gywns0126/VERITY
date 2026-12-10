@@ -240,6 +240,13 @@ def build_consensus_block(
             "flow_fallback_note": "컨센서스 없음 — 외국인·기관 수급 점수로 대체",
             "warnings": warnings,
         }
+        detail = flow.get("_us_flow_detail") or {}
+        if isinstance(detail.get("us_flow_observed_fields"), list):
+            block["flow_input"] = {
+                "source": ("neutral_flow_collection_error" if detail.get("collection_failed") else
+                           "us_flow" if detail["us_flow_observed_fields"] else "neutral_missing_us_flow_inputs"),
+                "observed_fields": list(detail["us_flow_observed_fields"]),
+            }
         # analyst 메타는 항상 부착 (consensus 미가용시에도 audit 가치)
         _attach_analyst_report_meta(block, analyst_report_data, warnings)
         _attach_export_divergence(block, upside_pct, op_yoy, export_row, warnings)
@@ -350,7 +357,9 @@ def load_trade_export_by_ticker() -> Dict[str, Dict[str, Any]]:
     return out
 
 
-def merge_fundamental_with_consensus(fundamental_score: int, consensus_block: Dict[str, Any]) -> int:
+def merge_fundamental_with_consensus(
+    fundamental_score: int, consensus_block: Dict[str, Any], *, record: bool = False,
+) -> int:
     """펀더멘털에 컨센서스(또는 수급 대체)를 소폭 반영."""
     cs = consensus_block.get("consensus_score")
     if cs is None:
@@ -359,4 +368,10 @@ def merge_fundamental_with_consensus(fundamental_score: int, consensus_block: Di
         c = int(cs)
     except (TypeError, ValueError):
         return fundamental_score
-    return int(round(_clip(0.82 * fundamental_score + 0.18 * c, 0, 100)))
+    merged = int(round(_clip(0.82 * fundamental_score + 0.18 * c, 0, 100)))
+    if record:
+        consensus_block["fundamental_blend_receipt"] = {
+            "fundamental_input": fundamental_score, "consensus_input": c,
+            "merged_before_adjustments": merged,
+        }
+    return merged

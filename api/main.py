@@ -599,6 +599,23 @@ def build_price_map(portfolio: dict, kis_broker=None) -> dict:
     return price_map
 
 
+def _score_with_macro_penalty(*, fundamental_score, macro, ticker, receipt, **factors):
+    """Record only the last calculation that returned a multi-factor result."""
+    penalty = fundamental_penalty_from_macro(macro)
+    adjusted = max(0, fundamental_score - penalty) if penalty else fundamental_score
+    result = compute_multi_factor_score(fundamental_score=adjusted, **factors)
+    source = None
+    if ((macro.get("fred") or {}).get("dgs10") or {}).get("change_5d_pp") is not None:
+        source = "fred.dgs10"
+    elif (macro.get("us_10y") or {}).get("change_pct") is not None:
+        source = "us_10y"
+    receipt.setdefault("multifactor_fundamental_by_ticker", {})[str(ticker)] = {
+        "source_field": source, "rule_penalty": penalty, "before": fundamental_score,
+        "after": adjusted, "applied_delta": adjusted - fundamental_score,
+    }
+    return result
+
+
 def enrich_with_analysis(candidates: list, macro: dict) -> list:
     """Sprint 2: 각 후보 종목에 기술적/감성/수급/컨센서스/멀티팩터 분석 추가"""
     macro_mood = macro.get("market_mood", {"score": 50, "label": "중립"})
@@ -641,7 +658,7 @@ def enrich_with_analysis(candidates: list, macro: dict) -> list:
                 equity_research_brief=stock.get("equity_research_brief"),
             )
             stock["consensus"] = cblock
-            fund_c = merge_fundamental_with_consensus(stock.get("safety_score", 50), cblock)
+            fund_c = merge_fundamental_with_consensus(stock.get("safety_score", 50), cblock, record=True)
 
             # 멀티팩터 통합 점수
             mf = compute_multi_factor_score(
@@ -1735,8 +1752,10 @@ def main():
     # 빈값 = 실데이터 공백(deadman switch 가 macro 검사), N 시간 stale 실데이터가 항상 우위.
     _macro_stale = None if (_macro_snap and _macro_snap.get("macro")) else load_macro_snapshot_stale_ok()
 
+    _scoring_snapshot = None
     if _macro_snap and _macro_snap.get("macro"):
-        macro = _macro_snap["macro"]
+        _scoring_snapshot = _macro_snap
+        macro = dict(_macro_snap["macro"])
         if isinstance(macro, dict):
             macro.setdefault("collected_at", _macro_snap.get("collected_at"))
         print(f"  매크로: snapshot cache hit ({_macro_snap.get('collected_at')})")
@@ -1748,13 +1767,24 @@ def main():
         if not macro and _macro_stale and _macro_stale.get("macro"):
             # 빈 {} 대신 stale 실데이터 (forward-fill). staleness 표기 의무
             # (feedback_macro_timestamp_policy: collected_at + _stale 메타 — fresh 처럼 노출 금지).
-            macro = _macro_stale["macro"]
+            _scoring_snapshot = _macro_stale
+            macro = dict(_macro_stale["macro"])
             if isinstance(macro, dict):
                 macro["_stale"] = True
                 macro["collected_at"] = _macro_stale.get("collected_at")
             print(f"  ⚠️ 매크로: inline fetch 실패 → stale snapshot degrade ({_macro_stale.get('collected_at')})")
         elif not macro:
             macro = {}
+    from api.utils.analysis_input_quality import (
+        attach_new_listings, filter_macro_inputs, load_input_limits,
+    )
+    _quality_at = now_kst()
+    _input_limits = load_input_limits(DATA_DIR)
+    macro, _macro_receipt = filter_macro_inputs(macro, _scoring_snapshot, _quality_at, _input_limits)
+    _input_quality = {
+        "checked_at": _quality_at.isoformat(), "mode": mode, "input_status": "unknown",
+        "macro": _macro_receipt, "new_listings": {"score_input": "not_evaluated"},
+    }
     mood = macro.get("market_mood", {})
     fred = macro.get("fred") or {}
     fred_note = ""
@@ -1784,6 +1814,7 @@ def main():
             portfolio = load_portfolio()
             portfolio["updated_at"] = now_kst().strftime("%Y-%m-%dT%H:%M:%S+09:00")
             portfolio["market_summary"] = market_summary
+            portfolio["analysis_input_quality"] = _input_quality
             portfolio["macro"] = macro
             portfolio["system_health"] = system_health
             portfolio["cost_monitor"] = _build_cost_monitor(
@@ -1817,6 +1848,7 @@ def main():
                                    if mode in ("full", "full_us", "quick") else {})
     portfolio["updated_at"] = now_kst().strftime("%Y-%m-%dT%H:%M:%S+09:00")
     portfolio["market_summary"] = market_summary
+    portfolio["analysis_input_quality"] = _input_quality
     portfolio["macro"] = macro
     portfolio["system_health"] = system_health
 
@@ -2790,16 +2822,6 @@ def main():
     print(f"  최종 후보: {len(candidates)}개 종목")
     tracer.log_filter("pipeline", 0, len(candidates))
 
-    # ── STEP 2.01 equity_research_brief attach (Brain v6 prep, 2026-05-17) ──
-    # US 종목에 data/equity_research/<TICKER>.json 부착. _compute_fact_score 가
-    # equity_brief_verdict component (weight 0.03) 산출. 데이터 부재 시 50 neutral.
-    try:
-        from api.utils.equity_brief_attach import attach_briefs_to_stocks
-        attached = attach_briefs_to_stocks(candidates)
-        print(f"  equity_brief attached: {attached} (US 종목)")
-    except Exception as e:
-        print(f"  equity_brief attach 실패 (skip, fact_score 영향 없음): {e}")
-
     # ── STEP 2.05 폐기 (2026-05-10) ──
     # wide_scan 호출이 candidates(60개) 위에 있어 "5,000 raw → 22% cut" Coarse Filter 의도 위반.
     # 정정: wide_scan 호출을 stock_filter 의 get_all_stock_data 직후로 이동.
@@ -2878,6 +2900,16 @@ def main():
                 print(f"  + [pool 13F] 거장 순매수 TOP{len(_sm_items)} 강제 편입 {_sm_added}개 (총 {len(candidates)}개)")
     except Exception as _sm_e:  # noqa: BLE001
         print(f"  [pool 13F] 스킵: {type(_sm_e).__name__}: {_sm_e}")
+
+    portfolio.pop("us_brief_coverage", None)
+    us_brief_attempt = {}
+    # Verify briefs after the candidate cohort is assembled and before scoring.
+    try:
+        from api.utils.equity_brief_attach import attach_briefs_to_stocks
+        attached = attach_briefs_to_stocks(candidates, receipt=us_brief_attempt)
+        print(f"  equity_brief attached: {attached} (US 종목)")
+    except Exception as e:
+        print(f"  equity_brief attach 실패 (부착 근거 미확인): {e}")
 
     # ── STEP 3: quick + full — 기술적 + 수급 + 컨센서스 ──
     portfolio["analysis_provenance"]["analysis_candidate_count"] = len(candidates)
@@ -2967,6 +2999,8 @@ def main():
         except Exception as _flow_err:
             print(f"      수급 수집 실패(폴백): {_flow_err}")
             flow = {"flow_score": 50, "flow_signals": []}
+            if stock.get("currency") == "USD":
+                flow["_us_flow_detail"] = {"us_flow_observed_fields": [], "collection_failed": True}
         stock["flow"] = flow
 
         try:
@@ -3028,13 +3062,11 @@ def main():
             raw_c = {"ok": False, "error": str(_cons_err)}
             cblock = {}
         stock["consensus"] = cblock
-        fund_c = merge_fundamental_with_consensus(stock.get("safety_score", 50), cblock)
-        mp = fundamental_penalty_from_macro(macro)
-        if mp:
-            fund_c = max(0, fund_c - mp)
+        fund_c = merge_fundamental_with_consensus(stock.get("safety_score", 50), cblock, record=True)
 
         try:
-            mf = compute_multi_factor_score(
+            mf = _score_with_macro_penalty(
+                macro=macro, ticker=stock.get("ticker"), receipt=_macro_receipt,
                 fundamental_score=fund_c,
                 technical=tech, sentiment=sentiment, flow=flow, macro_mood=macro_mood,
                 social_sentiment=stock.get("social_sentiment"),
@@ -3170,12 +3202,10 @@ def main():
 
             # 퀀트 팩터로 멀티팩터 재계산
             fund_c = merge_fundamental_with_consensus(
-                stock.get("safety_score", 50), stock.get("consensus", {})
+                stock.get("safety_score", 50), stock.get("consensus", {}), record=True
             )
-            mp = fundamental_penalty_from_macro(macro)
-            if mp:
-                fund_c = max(0, fund_c - mp)
-            stock["multi_factor"] = compute_multi_factor_score(
+            stock["multi_factor"] = _score_with_macro_penalty(
+                macro=macro, ticker=stock.get("ticker"), receipt=_macro_receipt,
                 fundamental_score=fund_c,
                 technical=stock.get("technical", {}),
                 sentiment=stock.get("sentiment", {}),
@@ -3830,13 +3860,11 @@ def main():
                 cm = stock.get("commodity_margin") or {}
                 fund_base = merge_fundamental_with_consensus(
                     stock.get("safety_score", 50),
-                    stock.get("consensus", {}),
+                    stock.get("consensus", {}), record=True
                 )
                 fund_adj = apply_commodity_adjustment_to_fundamental(fund_base, cm)
-                mp = fundamental_penalty_from_macro(macro)
-                if mp:
-                    fund_adj = max(0, fund_adj - mp)
-                stock["multi_factor"] = compute_multi_factor_score(
+                stock["multi_factor"] = _score_with_macro_penalty(
+                    macro=macro, ticker=stock.get("ticker"), receipt=_macro_receipt,
                     fundamental_score=fund_adj,
                     technical=stock.get("technical", {}),
                     sentiment=stock.get("sentiment", {}),
@@ -4236,6 +4264,7 @@ def main():
                 print(f"  ⚠️ 외부 리스크 스캔 스킵: {e}")
 
     # ── STEP 5.9: Verity Brain — 종합 판단 엔진 ──
+    brain_stocks = {}
     print("\n[5.9] Verity Brain 종합 판단")
 
     # US/KR 모드별로 recommendations를 MERGE (상대 시장 종목 보존)
@@ -4264,6 +4293,8 @@ def main():
     for r in kept:
         if r.get("ticker") in _fresh_tickers:
             continue  # dedup 에서 신규가 이기므로 이월 아님
+        prior_stamp = r.get("_carried")
+        revalidate_brief = isinstance(prior_stamp, dict) and prior_stamp.get("brief_revalidation_required")
         r["_carried"] = {
             "as_of": r.get("collected_at") or portfolio.get("updated_at"),
             "reason": "opposite_market_scope",
@@ -4271,6 +4302,8 @@ def main():
                               "multi_factor", "technical"],
             "note": "이 레코드는 이번 런에서 재분석되지 않았다 — 등급·거시캡은 이월 시점 기준",
         }
+        if revalidate_brief:
+            r["_carried"]["brief_revalidation_required"] = True
         _carried_n += 1
     # 신규로 재분석된 레코드는 과거 이월 스탬프를 지운다 (stale 스탬프 잔존 방지)
     for r in candidates:
@@ -4287,6 +4320,8 @@ def main():
     print(f"  [MERGE] 이월 자기신고 {_carried_n}건 (_carried 스탬프)")
     portfolio["recommendations"] = deduped
     candidates = deduped
+    from api.utils.equity_brief_attach import discard_invalid_carried_briefs
+    frozen_brief_tickers = discard_invalid_carried_briefs(candidates, us_brief_attempt)
 
     try:
         from api.collectors.niche_intel import build_niche_data
@@ -4381,21 +4416,8 @@ def main():
     except Exception as _ac_e:
         print(f"  analyst_consensus_yf 주입 실패(무시): {_ac_e}")
 
-    # new_listings 주입 — 막스 5번째 사이클 신호 "신규 딜 품질" source.
-    # data/new_listings.json (월 1회 KRX IPO collector cron 커밋) read-only.
-    # market_horizon.classify_new_listing_quality 가 portfolio["new_listings"] 6키 소비.
-    # 파일 부재/형식 어긋남 시 신호 None (graceful). [[project_new_listings_collector_2026_06_07]].
-    try:
-        _nl_path = os.path.join(DATA_DIR, "new_listings.json")
-        if os.path.exists(_nl_path):
-            with open(_nl_path, encoding="utf-8") as _nlf:
-                _nl_data = json.load(_nlf) or {}
-            if isinstance(_nl_data, dict) and _nl_data.get("recent_3m_count") is not None:
-                portfolio["new_listings"] = _nl_data
-                print(f"  new_listings 주입: recent={_nl_data.get('recent_3m_count')} "
-                      f"baseline={_nl_data.get('baseline_5y_count')} (막스 신규 딜 품질 source)")
-    except Exception as _nl_e:  # noqa: BLE001
-        print(f"  new_listings 주입 실패(무시): {_nl_e}")
+    attach_new_listings(portfolio, os.path.join(DATA_DIR, "new_listings.json"),
+                        _input_quality, _input_limits, now_kst())
 
     # 미장 sentiment/positioning 관측 주입 — market_horizon modest informational prior.
     # ⚠️ cycle_stage/verdict 가중 0 (사전등록 N≥50 전 → brain 불간섭). [[project_us_market_observations_2026_06_07]].
@@ -4426,6 +4448,20 @@ def main():
     except Exception as _vg_e:  # noqa: BLE001
         print(f"  [value_guards] 스킵(채점 무영향): {type(_vg_e).__name__}: {_vg_e}")
 
+    # Brain sizes and grades from market_horizon. Rebuild with this run's inputs
+    # before scoring, so yesterday's percentile/cycle cannot reintroduce blocked data.
+    try:
+        from api.intelligence.market_horizon import compute_market_horizon
+        portfolio["market_horizon"] = compute_market_horizon(portfolio)
+        _input_quality["new_listings"]["horizon_signal_emitted"] = any(
+            signal.get("name") == "new_listing_quality"
+            for signal in portfolio["market_horizon"].get("signals", [])
+        )
+    except Exception as _mh_err:  # noqa: BLE001
+        print(f"  [WARN] market_horizon 산출 실패(무시): {_mh_err}")
+        portfolio["market_horizon"] = {"_error": str(_mh_err)[:200]}
+        _input_quality["input_status"] = "partial"
+
     # Diagnose the actual post-overlay records passed to Brain. Pure metadata only.
     _alignment_counts = _attach_source_alignment_to_records(candidates)
     print(f"  [source_alignment] pre-brain {_alignment_counts}")
@@ -4438,19 +4474,33 @@ def main():
     try:
         from api.intelligence.verity_brain import reset_ic_cache
         reset_ic_cache()
-        brain_result = verity_brain_analyze(candidates, portfolio)
+        # A carried multifactor score may still contain the old brief. Keep its
+        # previous grade as history until its own market is analyzed again.
+        brain_candidates = [s for s in candidates if s.get("ticker") not in frozen_brief_tickers]
+        brain_result = verity_brain_analyze(brain_candidates, portfolio)
+        # Receipt of actual consumers. Admitting a field alone does not prove
+        # that a threshold fired or that an individual candidate's score changed.
+        _macro_receipt["brain_evaluated"] = True
+        _macro_receipt["market_mood_scores"] = {
+            k: (macro.get(k) or {}).get("score") for k in ("market_mood", "market_mood_us")
+        }
+        _macro_receipt["cape_percentile_used"] = portfolio["market_horizon"].get("cape_percentile")
+        _macro_receipt["bubble_warning_emitted"] = bool((brain_result.get("market_brain") or {}).get("bubble_warning"))
+        _macro_receipt["override_selected"] = (brain_result.get("macro_override") or {}).get("mode")
+        _macro_receipt["grade_caps_applied"] = {
+            str(row["ticker"]): row["macro_cap_applied"]
+            for row in brain_result.get("stocks", [])
+            if row.get("ticker") in _fresh_tickers and row.get("macro_cap_applied")
+        }
+        _macro_receipt["cape_sizing_penalty_by_ticker"] = {
+            str(row["ticker"]): row["cape_sizing_penalty"]
+            for row in brain_result.get("stocks", [])
+            if row.get("ticker") in _fresh_tickers and "cape_sizing_penalty" in row
+        }
         portfolio["verity_brain"] = {
             "macro_override": brain_result.get("macro_override"),
             "market_brain": brain_result.get("market_brain"),
         }
-
-        # MarketHorizon V0 — 시장 사이클/horizon 분포 산출
-        try:
-            from api.intelligence.market_horizon import compute_market_horizon
-            portfolio["market_horizon"] = compute_market_horizon(portfolio)
-        except Exception as _mh_err:  # noqa: BLE001
-            print(f"  [WARN] market_horizon 산출 실패(무시): {_mh_err}")
-            portfolio["market_horizon"] = {"_error": str(_mh_err)[:200]}
 
         # ATR Migration Summary — Phase 0 (5/16 verdict 까지) 운영 가시성
         try:
@@ -4460,7 +4510,7 @@ def main():
             print(f"  [WARN] atr_migration summary 실패(무시): {_am_err}")
             portfolio["atr_migration"] = {"_error": str(_am_err)[:200]}
         brain_stocks = {r["ticker"]: r for r in (brain_result.get("stocks") or [])}
-        for stock in candidates:
+        for stock in brain_candidates:
             br = brain_stocks.get(stock.get("ticker"), {})
             stock["verity_brain"] = {
                 "brain_score": br.get("brain_score", 0),
@@ -4507,7 +4557,15 @@ def main():
     except Exception as e:
         print(f"  ⚠️ Verity Brain 스킵: {e}")
         tracer.log_error("verity_brain", e)
+        _input_quality["input_status"] = "partial"
+        _macro_receipt["brain_processing_incomplete"] = True
         portfolio.setdefault("verity_brain", {})
+
+    from api.utils.equity_brief_attach import summarize_brief_coverage
+    portfolio["us_brief_coverage"] = summarize_brief_coverage(
+        candidates, us_brief_attempt, brain_stocks,
+    )
+    portfolio["us_brief_coverage"]["checked_at"] = now_kst().isoformat(timespec="seconds")
 
     # 옛 STEP 5.95 (post-brain Perplexity 스캔) = STEP 5.89 으로 이동 (2026-05-19).
     # 순서 결함 fix — brain 직전 attach 로 perplexity_risk_score 정상 작동.

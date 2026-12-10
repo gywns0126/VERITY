@@ -517,6 +517,17 @@ def _calc_yield_spread(data: dict) -> dict:
             **derived_meta(data.get("us_10y", {}), data.get("us_2y", {}))}
 
 
+def rebuild_scoring_summaries(data, blocked):
+    """Recompute stored aggregates on the admitted inputs without any provider call."""
+    if "us_10y" in blocked or "us_2y" in blocked:
+        data.pop("yield_spread", None)
+    for name, market in (("market_mood", "kr"), ("market_mood_us", "us")):
+        data[name] = _assess_market_mood(data, market=market)
+    data["macro_diagnosis"] = _build_diagnosis(data, market="kr")
+    data["macro_diagnosis_us"] = _build_diagnosis(data, market="us")
+    data["capital_flow"] = _compute_capital_flow(data)
+
+
 def _assess_market_mood(data: dict, market: str = "kr") -> dict:
     mood_score = 50
 
@@ -525,9 +536,9 @@ def _assess_market_mood(data: dict, market: str = "kr") -> dict:
         mood_score -= 20
     elif vix > 25:
         mood_score -= 10
-    elif vix < 15:
+    elif 0 < vix < 15:
         mood_score += 10
-    elif vix < 20:
+    elif 0 < vix < 20:
         mood_score += 5
 
     if market == "us":
@@ -625,7 +636,7 @@ def _build_diagnosis(data: dict, market: str = "kr") -> list:
         diags.append({"type": "risk", "text": f"VIX {vix} — 시장 공포 극심, 현금 비중 확대 권고"})
     elif vix > 25:
         diags.append({"type": "warning", "text": f"VIX {vix} — 변동성 높음, 보수적 접근"})
-    elif vix < 15:
+    elif 0 < vix < 15:
         diags.append({"type": "positive", "text": f"VIX {vix} — 시장 안정, 위험자산 우호적"})
 
     if market == "us":

@@ -130,6 +130,27 @@ def compute_us_flow(stock: Dict[str, Any]) -> Dict[str, Any]:
 
     score = max(0.0, min(100.0, score))
 
+    # Name inputs actually read by this computation. A measured zero is evidence.
+    observed = []
+    for group, field, value in (
+        ("insider_sentiment", "mspr", insider.get("mspr")),
+        ("institutional_ownership", "change_pct", inst.get("change_pct")),
+        ("analyst_consensus", "upside_pct", consensus.get("upside_pct")),
+        ("options_flow", "put_call_ratio", pc_ratio),
+        ("earnings_surprises[0]", "surprise_pct", earnings[0].get("surprise_pct") if earnings else None),
+    ):
+        if value is not None:
+            observed.append(f"{group}.{field}")
+    if total_analysts > 0:
+        observed.append("analyst_consensus.buy_hold_sell")
+    if short_pct is not None:
+        if short.get("short_pct") is not None:
+            observed.append("short_interest.short_pct")
+        elif fh_metrics.get("short_pct_outstanding"):
+            observed.append("finnhub_metrics.short_pct_outstanding")
+        else:
+            observed.append("finnhub_metrics.short_pct_float")
+
     return {
         "flow_score": round(score),
         "flow_signals": signals,
@@ -143,6 +164,7 @@ def compute_us_flow(stock: Dict[str, Any]) -> Dict[str, Any]:
         "inst_consec_buy": 0,
         "inst_consec_sell": 0,
         "_us_flow_detail": {
+            "us_flow_observed_fields": observed,
             "insider_mspr": mspr,
             "inst_change_pct": inst_chg,
             "analyst_buy_ratio": round(buy / total_analysts, 2) if total_analysts > 0 else None,

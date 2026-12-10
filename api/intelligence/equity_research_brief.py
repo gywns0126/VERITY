@@ -227,8 +227,10 @@ def _parse_brief_json(content: str, ticker: str) -> Optional[Dict[str, Any]]:
         return None
     try:
         obj = json.loads(content[start:end + 1])
-        if obj.get("ticker", "").upper() != ticker.upper():
-            obj["ticker"] = ticker
+        if not isinstance(obj, dict) or not isinstance(obj.get("ticker"), str):
+            return None
+        if obj["ticker"].upper() != ticker.upper():
+            return None
         return obj
     except json.JSONDecodeError as e:
         print(f"[brief] {ticker} JSON parse error: {e}", file=sys.stderr)

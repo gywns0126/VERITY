@@ -71,3 +71,20 @@ test("equal coverage does not hide changed measurement axes, missing fields or s
         assert.ok(html.includes(text), text)
     assert.doesNotMatch(html, /0.8 → 0.8/)
 })
+
+test("analysis input display distinguishes original dates, neutral inputs and zero weight", () => {
+    const code = fs.readFileSync(path.resolve(__dirname, "../operator-web/app/components/AnalysisInputs.tsx"), "utf8")
+    const panel = {}
+    vm.runInNewContext(ts.transpileModule(code, { compilerOptions: {
+        module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022,
+    } }).outputText, { exports: panel, require: appRequire })
+    const quality = { checked_at: "2026-12-03", new_listings: { observed_at: "2026-11-23", score_input: "excluded" }}
+    const briefs = { eligible_count: 2, attached_count: 0, affected_candidates: [
+        { ticker: "TEST1", consensus_source: "neutral_missing_us_flow_inputs", direct_fact_consensus_weight: 0,
+          sentiment_opinion_source: "consensus.investment_opinion_numeric", sentiment_opinion_weighted: true },
+        { ticker: "TEST2", consensus_source: "unobserved" },
+    ] }
+    const html = renderToStaticMarkup(panel.default({ quality, briefs }))
+    for (const item of ["2026-11-23", "점수 산식에서 제외", "미국 브리프 0/2", "TEST1", "TEST2",
+        "수급 원자료 없음", "가중치 0%", "가중치 미확인", "가중 반영"]) assert.ok(html.includes(item), item)
+})
