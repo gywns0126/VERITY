@@ -69,6 +69,29 @@ jobs:
           python -m api.builders.us_disclosure_forensics_builder --merge-feed-only
           python scripts/audit/us_forensics_coverage.py --output data/metadata/us_forensics_coverage.json
 
+      # Preserve the build before rebase can replace the worktree. These files
+      # are evidence, never a publish input or a substitute for the source guards.
+      - name: Prepare SEC recovery snapshot
+        id: recovery
+        env:
+          SOURCE_HEAD: ${{ steps.build.outputs.source_head }}
+          US_PRIORITY_FINGERPRINT: ${{ steps.build.outputs.us_priority_fingerprint }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_HEAD"
+          [[ "$US_PRIORITY_FINGERPRINT" =~ ^[0-9a-f]{64}$ ]]
+          recovery="$RUNNER_TEMP/us-disclosure-recovery"
+          mkdir "$recovery"
+          mkdir -p "$recovery/data/metadata"
+          outputs=(data/us_disclosure_feed.json data/us_disclosure_forensics.json data/metadata/us_forensics_coverage.json)
+          for path in "${outputs[@]}"; do
+            test -s "$path"
+            cp "$path" "$recovery/$path"
+          done
+          cd "$recovery"
+          printf 'source_head=%s\nus_priority_fingerprint=%s\n' "$SOURCE_HEAD" "$US_PRIORITY_FINGERPRINT" > build.txt
+          shasum -a 256 build.txt "${outputs[@]}" > SHA256SUMS
+
       - name: Commit US disclosure artifacts
         id: durable
         env:
@@ -126,7 +149,11 @@ jobs:
             # and the original source/code binding on EVERY attempt.
             git diff --quiet "$persist_head" HEAD -- "${persist_paths[@]}"
             git diff --quiet "$persist_head" -- "${persist_paths[@]}"
-            git diff --quiet "$SOURCE_HEAD" HEAD -- "${input_paths[@]}"
+            if ! git diff --quiet "$SOURCE_HEAD" HEAD -- "${input_paths[@]}"; then
+              echo '::error::SEC build inputs or publisher changed after collection. Publication blocked.'
+              git diff --name-only "$SOURCE_HEAD" HEAD -- "${input_paths[@]}"
+              exit 1
+            fi
             git diff --quiet "$SOURCE_HEAD" -- "${input_paths[@]}"
             check_us_priority --ref HEAD
             check_us_priority
@@ -152,6 +179,15 @@ jobs:
             echo '::error::US disclosure persistence exhausted four concurrent-main attempts; publication remains blocked.'
             exit 1
           fi
+
+      - name: Retain SEC recovery evidence on persistence failure
+        if: ${{ failure() && steps.recovery.outcome == 'success' && steps.durable.outcome == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: us-disclosure-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/us-disclosure-recovery/
+          retention-days: 1
+          if-no-files-found: error
 
       - name: Publish to VERITY-data + Vercel Blob
         # The shared action refetches main to retain unrelated public updates.
