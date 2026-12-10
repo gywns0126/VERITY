@@ -43,24 +43,46 @@ concurrency:
 jobs:
   judge:
     if: >-
-      (github.event_name == 'workflow_dispatch' && inputs.mode == 'judge') ||
-      (github.event.workflow_run.conclusion == 'success' &&
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.mode == 'judge') ||
+      ((github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure') &&
        github.event.workflow_run.head_branch == 'main' &&
        github.event.workflow_run.head_repository.full_name == github.repository)
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
     # Up to ten paid attempts, each with a 90s socket wait plus budget/archive RPCs.
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check the completed source stages on a partial run
+        id: source_gate
+        if: github.event.workflow_run.conclusion == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          set -euo pipefail
+          ready=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs?per_page=100" |
+            jq -rf scripts/member-map/judgment-input-ready.jq)
+          echo "ready=$ready" >> "$GITHUB_OUTPUT"
+          echo "Verified company-facts source stages on upstream attempt $RUN_ID/$ATTEMPT: $ready" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$ready" != true ]; then
+            echo "::error::The upstream attempt did not verify the inputs required for private judgment."
+            exit 1
+          fi
       - name: Read-only source plan
+        if: github.event.workflow_run.conclusion != 'failure' || steps.source_gate.outputs.ready == 'true'
         run: python3 scripts/member-map/run-company-judgments.py --limit 1
       - name: Run bounded private judgment proposals
+        if: github.event.workflow_run.conclusion != 'failure' || steps.source_gate.outputs.ready == 'true'
         env:
           PORTFOLIO_AI_OPERATING_ENABLED: '1'
           PORTFOLIO_AI_LEDGER: supabase

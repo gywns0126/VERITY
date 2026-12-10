@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import socket
 import sqlite3
+import subprocess
 import sys
 from types import SimpleNamespace
 import urllib.error
@@ -682,16 +683,43 @@ def test_trusted_main_host_constructs_the_shared_budget_without_rpc(worker, monk
     assert seen == [("https://synthetic.invalid", "synthetic-service-key")]
 
 
-def test_workflow_is_read_only_main_pinned_and_only_accepts_trusted_successful_upstream():
+@pytest.mark.parametrize("change,ready", [
+    (None, True),
+    (("Backfill company facts", "failure"), False),
+    (("Refresh public business overviews from local raw rows", "skipped"), False),
+    (("Commit", "skipped"), False),
+    (("Unexpected step", "cancelled"), False),
+    (("Build path-free automatic evidence catalog", "skipped"), False),
+])
+def test_partial_upstream_requires_committed_sources_and_isolated_catalog_failure(change, ready):
+    outcomes = {"Backfill company facts": "success",
+                "Refresh public business overviews from local raw rows": "success",
+                "Commit": "success", "Build path-free automatic evidence catalog": "failure"}
+    if change:
+        outcomes[change[0]] = change[1]
+    job = {"name": "backfill", "status": "completed", "conclusion": "failure",
+           "steps": [{"name": key, "conclusion": value} for key, value in outcomes.items()]}
+    completed = subprocess.run(
+        ["jq", "-f", str(ROOT / "scripts/member-map/judgment-input-ready.jq")],
+        input=json.dumps({"jobs": [job], "total_count": 1}), text=True, capture_output=True, check=True)
+    assert json.loads(completed.stdout) is ready
+
+
+def test_workflow_is_read_only_and_checks_the_trusted_upstream_attempt_before_spending():
     source = WORKFLOW.read_text()
     assert re.search(r"(?m)^permissions:\n  contents: read\n", source)
-    assert source.count("permissions:") == 1 and not re.search(r"(?m)^\s+[\w-]+: write\s*$", source)
+    assert "actions: read" in source and not re.search(r"(?m)^\s+[\w-]+: write\s*$", source)
     assert "workflows: ['kr-company-facts-backfill']" in source
     assert "types: [completed]" in source and "branches: [main]" in source
+    assert "(github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.mode == 'judge')" in source
     assert "github.event.workflow_run.conclusion == 'success'" in source
     assert "github.event.workflow_run.head_branch == 'main'" in source
     assert "github.event.workflow_run.head_repository.full_name == github.repository" in source
-    assert "ref: main" in source and "persist-credentials: false" in source
+    assert "ref: ${{ github.sha }}" in source and "persist-credentials: false" in source
+    assert "/attempts/$ATTEMPT/jobs" in source
+    guard = "if: github.event.workflow_run.conclusion != 'failure' || steps.source_gate.outputs.ready == 'true'"
+    for step in ("Read-only source plan", "Run bounded private judgment proposals"):
+        assert f"      - name: {step}\n        {guard}" in source
     assert "cancel-in-progress: false" in source
     assert "schedule:" not in source and "pull_request:" not in source
     assert "actions/upload-artifact" not in source and "git push" not in source
