@@ -2,52 +2,53 @@
   "schema_version": 1,
   "producer": "RSSScout",
   "clock_kind": "source_query_attempt",
-  "started_at": "2026-12-10T10:32:58.710289+09:00",
-  "finished_at": "2026-12-10T10:32:59.040979+09:00",
-  "run_id": "48448891597",
+  "started_at": "2026-12-10T11:03:00.181001+09:00",
+  "finished_at": "2026-12-10T11:03:00.644194+09:00",
+  "run_id": "48452936315",
   "run_attempt": "1",
-  "input_commit": "533771db57646dd9e67a17fd672dbcdec365c4e3",
+  "input_commit": "0cf5bbb7a21749fe8fc5d55c656dce755edfd00d",
   "scope": {
     "kind": "configured_rss_feed_query",
     "expected_feeds": 3,
-    "successful_feeds": 2,
+    "successful_feeds": 3,
     "asset_scope": "filtered incremental headlines; retained rows not revalidated"
   },
-  "outcome": "partial_failure",
+  "outcome": "complete",
   "new_rows": 0,
   "feeds": [
     {
       "source": "SEC 공식 발표",
       "url": "https://www.sec.gov/news/pressreleases.rss",
-      "started_at": "2026-12-10T10:32:58.776077+09:00",
+      "started_at": "2026-12-10T11:03:00.271213+09:00",
       "outcome": "success",
       "entries": 25,
       "usable_entries": 25,
       "entries_without_source_date": 0,
       "http_status": 200,
-      "finished_at": "2026-12-10T10:32:58.870234+09:00"
+      "finished_at": "2026-12-10T11:03:00.419569+09:00"
     },
     {
       "source": "CNBC",
       "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-      "started_at": "2026-12-10T10:32:58.870491+09:00",
+      "started_at": "2026-12-10T11:03:00.419915+09:00",
       "outcome": "success",
       "entries": 30,
       "usable_entries": 30,
       "entries_without_source_date": 0,
       "http_status": 200,
-      "finished_at": "2026-12-10T10:32:58.940265+09:00"
+      "finished_at": "2026-12-10T11:03:00.542466+09:00"
     },
     {
       "source": "Fed 공식 발표",
       "url": "https://www.federalreserve.gov/feeds/press_all.xml",
-      "started_at": "2026-12-10T10:32:58.940449+09:00",
-      "outcome": "http_error",
-      "entries": 0,
-      "usable_entries": 0,
+      "started_at": "2026-12-10T11:03:00.542709+09:00",
+      "outcome": "success",
+      "entries": 20,
+      "usable_entries": 20,
       "entries_without_source_date": 0,
-      "http_status": 404,
-      "finished_at": "2026-12-10T10:32:59.038057+09:00"
+      "http_status": 200,
+      "finished_at": "2026-12-10T11:03:00.638960+09:00",
+      "warning_type": "CharacterEncodingOverride"
     }
   ],
   "new_rows_scope": "selected before retention limit; not a full-file refresh",
