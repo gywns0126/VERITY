@@ -41,6 +41,13 @@ _CAPTURE_FIELDS = ('contract_facts', 'documentFamilies', 'contract_terminations'
 _JSON_LIMIT = 8 * 1024 * 1024
 
 
+def _catalog_bytes(value):
+    raw = json.dumps(value, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    if len(raw) > min(_JSON_LIMIT, PUBLIC_SOURCE_MAX_BYTES['member_map_auto_evidence.json']):
+        raise ValueError('local-evidence-too-large')
+    return raw
+
+
 def _strict_object(pairs):
     result = {}
     for key, value in pairs:
@@ -136,20 +143,25 @@ def refresh_base(previous, base_path):
         if field in previous:
             refreshed[field] = deepcopy(previous[field])
     _validate_capture_fields(previous, refreshed)
-    if len(json.dumps(refreshed, ensure_ascii=False, indent=2).encode('utf-8')) > _JSON_LIMIT:
-        raise ValueError('local-evidence-too-large')
+    _catalog_bytes(refreshed)
     return refreshed
 
 
-def write_result(path, value):
+def write_result(path, value, *, catalog=False):
     """A replay may reuse identical output, never overwrite different evidence."""
-    raw = json.dumps(value, ensure_ascii=False, indent=2).encode('utf-8')
+    raw = _catalog_bytes(value) if catalog else json.dumps(value, ensure_ascii=False, indent=2).encode('utf-8')
     try:
         with path.open('xb') as handle:
             handle.write(raw)
     except FileExistsError:
-        if path.is_symlink() or path.read_bytes() != raw:
-            raise ValueError('existing-capture-output-differs') from None
+        if not path.is_symlink():
+            existing = path.read_bytes()
+            if existing == raw:
+                return
+            # Prior reparse artifacts were emitted using this exact representation.
+            if catalog and existing == json.dumps(value, ensure_ascii=False, indent=2).encode('utf-8'):
+                return
+        raise ValueError('existing-capture-output-differs') from None
 
 
 def _replace_local(source_dir, baseline, evidence, output_dir, *, contract_only):
@@ -158,9 +170,7 @@ def _replace_local(source_dir, baseline, evidence, output_dir, *, contract_only)
                           != {key: value for key, value in evidence.items() if key not in _CAPTURE_FIELDS}):
         raise ValueError('non-contract-evidence-change')
     _validate_capture_fields(baseline, evidence)
-    raw = json.dumps(evidence, ensure_ascii=False, indent=2).encode('utf-8')
-    if len(raw) > min(_JSON_LIMIT, PUBLIC_SOURCE_MAX_BYTES[filename]):
-        raise ValueError('local-evidence-too-large')
+    raw = _catalog_bytes(evidence)
     directory = os.open(source_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     lock_fd, temporary = None, None
     try:
@@ -341,7 +351,7 @@ def reparse(sources, directory):
     evidence[field], evidence['documentFamilies'] = list(facts.values()), list(families.values())
     preserve_source_titles(evidence, sources)
     output = directory / 'member_map_auto_evidence.reparsed.json'
-    write_result(output, evidence)
+    write_result(output, evidence, catalog=True)
     summary = {'reparsed': accepted, 'total': len(manifest['documents']), 'rejected': rejected,
                'new_public_gets': 0, 'output': str(output)}
     write_result(directory / 'reparse-summary.json', summary)
@@ -476,14 +486,12 @@ def main():
             cli.error('Financial backfill requires a new output directory')
         baseline = _read_regular_json(args.source_dir / 'member_map_auto_evidence.json')
         evidence, proof = backfill_same_sha_financial(baseline, args.backfill_financial_from)
-        raw = json.dumps(evidence, ensure_ascii=False, indent=2).encode('utf-8')
-        if len(raw) > min(_JSON_LIMIT, PUBLIC_SOURCE_MAX_BYTES['member_map_auto_evidence.json']):
-            raise ValueError('local-evidence-too-large')
+        raw = _catalog_bytes(evidence)
         proof.update(input_canonical_sha256=hashlib.sha256(json.dumps(baseline, ensure_ascii=False,
             sort_keys=True, separators=(',', ':')).encode()).hexdigest(),
             candidate_sha256=hashlib.sha256(raw).hexdigest())
         args.output_dir.mkdir(parents=True, exist_ok=False)
-        write_result(args.output_dir / 'member_map_auto_evidence.financial-backfill.json', evidence)
+        write_result(args.output_dir / 'member_map_auto_evidence.financial-backfill.json', evidence, catalog=True)
         write_result(args.output_dir / 'financial-backfill-proof.json', proof)
         print(json.dumps({'input': proof['input'], 'counts': proof['counts'], 'public_gets': 0,
                           'ai_calls': 0, 'applied': False, 'output': str(args.output_dir)}))
@@ -500,7 +508,7 @@ def main():
             _validate_capture_fields(baseline, baseline)
             evidence = refresh_base(baseline, args.refresh_base)
             args.output_dir.mkdir(parents=True, exist_ok=False)
-            write_result(args.output_dir / 'member_map_auto_evidence.refreshed.json', evidence)
+            write_result(args.output_dir / 'member_map_auto_evidence.refreshed.json', evidence, catalog=True)
             local_update = None
             if args.apply_local:
                 local_update = apply_refreshed_local(args.source_dir, baseline, evidence, args.output_dir)
@@ -596,8 +604,8 @@ def main():
     result['parsed'] = sum(row['status'] == 'parsed' for row in result['documents'])
     result['attempted'] = len(result['documents'])
     result['not_attempted'] = result['selected'] - result['attempted']
-    for filename, content in [('manifest.json', result), ('member_map_auto_evidence.json', evidence)]:
-        (args.output_dir / filename).write_text(json.dumps(content, ensure_ascii=False, indent=2) + '\n')
+    (args.output_dir / 'manifest.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+    write_result(args.output_dir / 'member_map_auto_evidence.json', evidence, catalog=True)
     print(json.dumps({'selected': result['selected'], 'parsed': result['parsed'], 'public_gets': result['public_gets']}))
     apply_if_requested(evidence)
 
