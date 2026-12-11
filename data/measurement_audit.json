@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-11T17:37:40+09:00",
+ "as_of": "2026-12-11T21:03:33+09:00",
  "version": "measurement_audit_v4",
  "status": "FAIL",
  "failing": [
@@ -79,7 +79,7 @@
    "fallback_covered": [
     {
      "key": "close",
-     "coverage": "91/91",
+     "coverage": "61/61",
      "via": [
       "current_price",
       "price"
@@ -90,7 +90,7 @@
     },
     {
      "key": "operating_income",
-     "coverage": "62/91",
+     "coverage": "49/61",
      "via": [
       "revenue + operating_margin",
       "sec_financials.operating_income"
@@ -101,7 +101,7 @@
     },
     {
      "key": "prev_year",
-     "coverage": "91/91",
+     "coverage": "61/61",
      "via": [
       "fscore_deltas"
      ],
@@ -111,7 +111,7 @@
     },
     {
      "key": "sub_sector",
-     "coverage": "87/91",
+     "coverage": "61/61",
      "via": [
       "industry"
      ],
@@ -121,7 +121,7 @@
     },
     {
      "key": "total_debt",
-     "coverage": "33/91",
+     "coverage": "33/61",
      "via": [
       "sec_financials.total_debt",
       "total_assets + debt_ratio"
@@ -135,7 +135,7 @@
     {
      "key": "sec_risk_flags",
      "source": "portfolio.sec_risk_scan.ok",
-     "events_scanned": 9,
+     "events_scanned": 10,
      "detail": "수집·후보 매칭 정상 수행, 현재 후보와 일치한 위험 이벤트 0건",
      "modules": [
       "red_flags.py"
@@ -278,8 +278,8 @@
     }
    },
    "gate_pct_coverage": {
-    "with_pct": 55,
-    "scored": 55,
+    "with_pct": 25,
+    "scored": 25,
     "ok": true
    },
    "dead_guards": [],
