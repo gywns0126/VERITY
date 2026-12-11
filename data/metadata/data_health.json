@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated_at": "2026-12-11T23:13:03.260748+09:00",
+  "generated_at": "2026-12-12T00:13:03.770206+09:00",
   "source": "data_health_builder — 데이터 무결 신호 집계(판정·수정 0)"
  },
  "status": "amber",
@@ -9,11 +9,11 @@
   "연간 재무 미해결 수집 오류 60칸",
   "연간 재무 원천 기간 공란 1칸",
   "신선도 감시 대상 누락·미측정",
-  "비P0 stale 7건"
+  "비P0 stale 3건"
  ],
  "evidence": {
   "publish_verify": {
-   "generated_at": "2026-12-11T23:13:03.197038+09:00",
+   "generated_at": "2026-12-12T00:13:03.707893+09:00",
    "max_age_h": 3,
    "age_h": 0.0,
    "status": "fresh"
@@ -21,19 +21,19 @@
   "coverage": {
    "generated_at": "2026-12-11T20:47:16.323722+09:00",
    "max_age_h": 96,
-   "age_h": 2.43,
+   "age_h": 3.43,
    "status": "fresh"
   },
   "freshness": {
-   "generated_at": "2026-12-11T23:12:57.838818+09:00",
+   "generated_at": "2026-12-12T00:12:58.758654+09:00",
    "max_age_h": 3,
-   "age_h": 0.002,
+   "age_h": 0.001,
    "status": "fresh"
   },
   "annual_backfill": {
    "generated_at": "2026-12-10T20:33:30.972263+00:00",
    "max_age_h": 48,
-   "age_h": 17.659,
+   "age_h": 18.659,
    "status": "fresh"
   }
  },
@@ -42,11 +42,11 @@
   "recent": []
  },
  "publish_verify": {
-  "generated_at": "2026-12-11T23:13:03.197038+09:00",
+  "generated_at": "2026-12-12T00:13:03.707893+09:00",
   "ok": true,
   "failed": 0,
   "checked": 4,
-  "max_cdn_age_s": 50623,
+  "max_cdn_age_s": 54224,
   "files": [
    {
     "file": "stock_report_public.json",
@@ -56,7 +56,7 @@
      "PBR": 95.4
     },
     "total": 2570,
-    "cdn_age_s": 7502,
+    "cdn_age_s": 11103,
     "error": null
    },
    {
@@ -67,7 +67,7 @@
      "PBR": 76.4
     },
     "total": 5259,
-    "cdn_age_s": 12847,
+    "cdn_age_s": 16448,
     "error": null
    },
    {
@@ -78,7 +78,7 @@
      "PBR": 74.1
     },
     "total": 3985,
-    "cdn_age_s": 50623,
+    "cdn_age_s": 54224,
     "error": null
    },
    {
@@ -107,38 +107,42 @@
   "last_run_at": "2026-12-11T20:47:16.487503+09:00"
  },
  "freshness": {
-  "generated_at": "2026-12-11T23:12:57.838818+09:00",
+  "generated_at": "2026-12-12T00:12:58.758654+09:00",
   "summary": {
-   "fresh": 53,
-   "stale": 7,
-   "closed": 3,
+   "fresh": 27,
+   "stale": 3,
+   "closed": 32,
    "discontinued": 3,
-   "unmeasured": 1,
+   "unmeasured": 2,
    "p0": {
     "total": 8,
-    "fresh": 5,
-    "closed": 3,
-    "active": 5,
-    "unmeasured": 0
+    "fresh": 2,
+    "closed": 5,
+    "active": 2,
+    "unmeasured": 1
    },
    "p1": {
     "total": 22,
-    "fresh": 18,
-    "closed": 0,
-    "active": 20,
+    "fresh": 8,
+    "closed": 12,
+    "active": 8,
     "unmeasured": 0
    },
    "p2": {
     "total": 37,
-    "fresh": 30,
-    "closed": 0,
-    "active": 36,
+    "fresh": 17,
+    "closed": 15,
+    "active": 21,
     "unmeasured": 1
    }
   },
-  "stream_count": 66,
-  "skipped_count": 1,
+  "stream_count": 65,
+  "skipped_count": 2,
   "unmeasured_streams": [
+   {
+    "id": "news_flash",
+    "reason": "no_ts"
+   },
    {
     "id": "logo_map",
     "reason": "no_ts",
@@ -147,15 +151,15 @@
   ],
   "producer_evidence": {
    "news_flash": {
-    "status": "bound_query_complete",
-    "completed_at": "2026-12-11T23:02:54.181273+09:00",
+    "status": "bound_query_incomplete",
+    "completed_at": "2026-12-12T00:03:12.029471+09:00",
     "clock_kind": "source_query_attempt",
     "asset_binding": "verified_sha256",
     "source_freshness_verified": false,
     "all_records_revalidated": false,
-    "outcome": "complete",
+    "outcome": "partial_failure",
     "expected_feeds": 3,
-    "successful_feeds": 3,
+    "successful_feeds": 2,
     "new_rows": 0
    },
    "dividends_kr": {
@@ -197,56 +201,28 @@
   },
   "stale_p0": [],
   "stale_other": [
-   "kr_close_latest",
-   "kr_index_daily",
    "broker_guide",
    "equity_research",
-   "hot_stock",
-   "ipo_watch",
-   "kr_chart_daily"
+   "ipo_watch"
   ],
   "stale_other_details": [
    {
-    "id": "kr_close_latest",
-    "last_ts": "2026-12-04T00:00:00+09:00",
-    "age_eff_min": 8593.0,
-    "max_age_min": 4320
-   },
-   {
-    "id": "kr_index_daily",
-    "last_ts": "2026-12-04T00:00:00+09:00",
-    "age_eff_min": 8593.0,
-    "max_age_min": 4320
-   },
-   {
     "id": "broker_guide",
     "last_ts": "2026-11-01T16:37:22.931169+09:00",
-    "age_eff_min": 57995.6,
+    "age_eff_min": 58055.6,
     "max_age_min": 50400
    },
    {
     "id": "equity_research",
     "last_ts": "2026-11-23T10:14:19+09:00",
-    "age_eff_min": 26698.6,
+    "age_eff_min": 26758.7,
     "max_age_min": 12960
-   },
-   {
-    "id": "hot_stock",
-    "last_ts": "2026-12-04T00:00:00+09:00",
-    "age_eff_min": 8593.0,
-    "max_age_min": 4320
    },
    {
     "id": "ipo_watch",
     "last_ts": "2026-11-16T12:06:02.066408+09:00",
-    "age_eff_min": 36666.9,
+    "age_eff_min": 36726.9,
     "max_age_min": 12960
-   },
-   {
-    "id": "kr_chart_daily",
-    "last_ts": "2026-12-04T00:00:00+09:00",
-    "age_eff_min": 8593.0,
-    "max_age_min": 4320
    }
   ]
  },
