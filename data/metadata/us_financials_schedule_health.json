@@ -1,10 +1,19 @@
 {
-  "checked_at": "2026-12-12T03:13:56.119203Z",
+  "checked_at": "2026-12-12T04:13:49.735227Z",
   "slot": "2026-12-11T10:30:00Z",
   "status": "delivered",
   "severity": "PASS",
   "acceptance_scope": "workflow_delivery_only",
   "inspected_runs": [
+    {
+      "id": 48926180493,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "e25a58df6eb8e6f344e7ecbf37a478d6c5040d2f",
+      "created_at": "2026-12-12T03:37:47Z",
+      "duplicate_noop": true
+    },
     {
       "id": 48764211897,
       "event": "repository_dispatch",
@@ -17,7 +26,7 @@
   "attempt_count": 1,
   "delivery_run_id": 48764211897,
   "expected_slot_count": 1,
-  "inspected_run_count": 1,
+  "inspected_run_count": 2,
   "reason": "required_workflow_steps_delivered",
   "alert_state": {
     "2026-10-19T10:30:00Z|unknown": "2026-10-19T20:14:04.764398Z",
