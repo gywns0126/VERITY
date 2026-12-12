@@ -42,6 +42,13 @@ consensus+팩트)가 strip 대상 키를 전혀 쓰지 않음을 사전 검증(�
 
 원본 `data/` 는 그대로 둔다 — VAMS · 페이퍼 트랙 · 오퍼레이터는 계속 쓴다. 막는 것은 **발행**뿐이다.
 
+🚨 2026-12-12 (2차) — 내부 값 5종 strip 추가 (PM 승인). safety_pct · factor_z · promoted_by ·
+data_quality_fixes · dart_business_analysis.business_health_score. 소비 파손 0 확인 — 라이브 스크립트 묶음과
+public-probe 에서 출현 0건. 부수 효과: chat_hybrid/brain_client.py 의 "DART 건전성" 한 줄이 공개본 기준으로는
+더 이상 나오지 않는다(None 가드가 있어 오류는 없다).
+아직 남는 자체 점수(이번 범위 밖, PM 판단 대기): technical.technical_score · flow.flow_score · sentiment.score ·
+dart_related_party.related_party_risk_score · dart_litigation.litigation_risk_score · pbr_normalized_neutral.
+
 신규 held 점수 필드 추가 시 STRIP_KEYS 갱신 또는 STRIP_PAT 로 자동 포착.
 """
 from __future__ import annotations
@@ -89,6 +96,12 @@ STRIP_KEYS = {
     #   timing = action(BUY·SELL 등) · label("매수 고려" 등) · timing_score · reasons.
     #   timing_signal 은 위에 이미 있으나 이름이 달라 timing 은 걸리지 않았다.
     "recommendation", "timing",
+    # 🚨 2026-12-12 내부 값 4키 (PM 승인 "5종도 지우기" — 공개 발행 금지, 백엔드 유지).
+    #   실측(12/12 발행본 2파일 각 78건): safety_pct 40 · factor_z 40 · promoted_by 20 · data_quality_fixes 36.
+    #   safety_pct = 안심점수 분위(하위 20% 배제 게이트의 입력) · factor_z = 요소별 표준점수 ·
+    #   promoted_by = 멀티배거 선별 표시(사전등록 문서 이름 포함) · data_quality_fixes = 내부 보정 기록.
+    #   다섯 번째 = dart_business_analysis.business_health_score 는 중첩 키라 _sanitize_rec 에서 뺀다.
+    "safety_pct", "factor_z", "promoted_by", "data_quality_fixes",
 }
 # 패턴 백스톱 — 미래 추가 점수/등급/판정 필드 누출 방지 (팩트 미포착)
 STRIP_PAT = re.compile(r"brain|score_break|verdict|fscore|lynch", re.IGNORECASE)
@@ -108,6 +121,11 @@ def _sanitize_rec(rec: dict) -> dict:
     if isinstance(sec, dict):
         out["sec_financials"] = {k: v for k, v in sec.items()
                                  if k not in ("_source_evidence", "_source_identity")}
+    # 2026-12-12 — LLM 이 매긴 사업 건강 점수(27/78)만 뺀다. 같은 dict 의 서술 필드는 이번 범위 밖.
+    dba = out.get("dart_business_analysis")
+    if isinstance(dba, dict) and "business_health_score" in dba:
+        out["dart_business_analysis"] = {k: v for k, v in dba.items()
+                                         if k != "business_health_score"}
     s = out.get("sentiment")
     if isinstance(s, dict):
         out["sentiment"] = {k: v for k, v in s.items() if k in _SENTIMENT_KEEP}
