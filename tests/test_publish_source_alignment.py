@@ -20,6 +20,9 @@ def load(name):
 def record():
     return {"ticker": "A", "price": 100, "recommendation": "WATCH",
             "timing": {"timing_score": 66, "action": "BUY", "label": "매수 고려", "reasons": ["fixture"]},
+            "safety_pct": 0.49, "factor_z": {"per": 1.6}, "data_quality_fixes": ["fixture_fix"],
+            "promoted_by": {"source": "multibagger", "basis": "fixture"},
+            "dart_business_analysis": {"business_health_score": 60, "bsns_year": "2025"},
             "source_alignment": {"status": "partial", "fields": {"private_definition": {}}},
             "analysis_change": {"changes": {"grade": {"before": "WATCH", "after": "BUY"}}},
             "evidence_snapshot": {"input_snapshot": {"private_input": 1}, "input_hash": "fixture"},
@@ -32,7 +35,9 @@ def record():
 
 def assert_public_record(rec):
     # 2026-12-12 — 판정 글자(recommendation · timing)는 공개본에 남지 않는다.
+    # 같은 날 2차 — 내부 값 5종도 남지 않는다. 중첩 점수는 그 키만 빠지고 같은 dict 의 사실 필드는 남는다.
     assert rec == {"ticker": "A", "price": 100,
+                   "dart_business_analysis": {"bsns_year": "2025"},
                    "sec_financials": {"revenue": 1000, "roe": 5}}
 
 
@@ -117,6 +122,13 @@ def test_real_publication_copy_carries_no_verdict_labels(tmp_path):
     public = json.loads(publication.read_text(encoding="utf-8"))
     assert len(public) == len(records)
     assert not any("recommendation" in rec or "timing" in rec for rec in public)
+    internal = ("safety_pct", "factor_z", "promoted_by", "data_quality_fixes")
+    assert not any(key in rec for rec in public for key in internal)
+    assert not any("business_health_score" in (rec.get("dart_business_analysis") or {}) for rec in public)
+    # 서술 필드는 이번 범위 밖 — 점수 하나만 빠져야 한다.
+    kept = [rec["ticker"] for rec in public if isinstance(rec.get("dart_business_analysis"), dict)]
+    had = [rec["ticker"] for rec in records if isinstance(rec.get("dart_business_analysis"), dict)]
+    assert kept == had
     leaked = sorted({path for rec in public for path in _verdict_label_paths(rec)})
     assert leaked == [], f"판정 문자열이 공개본에 남는다: {leaked}"
     assert source.read_bytes() == original_bytes
