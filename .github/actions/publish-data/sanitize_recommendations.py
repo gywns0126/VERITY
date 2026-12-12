@@ -2,7 +2,7 @@
 """publish-data: recommendations.json 공개 발행본 held-2027 자체 점수·산식·LLM 서술 strip.
 
 원본 data/recommendations.json(내부 파이프라인·비공개 소비)은 건드리지 않고, _public_dist 발행
-복사본에서만 crown-jewel 키를 제거한다. 공개 Blob = 팩트 + 뉴스 + recommendation/consensus 만 노출.
+복사본에서만 crown-jewel 키를 제거한다. 공개 Blob = 팩트 + 뉴스 만 노출 (2026-12-12 판정 글자 제거 후).
 
 배경(2026-07-10): recommendations.json 이 raw 로 공개 Blob 발행되며 brain_score·score_breakdown
 (가중치 실값)·ai_verdict 등 자체 산식이 직접 fetch 로 노출 → RULE 7(점수 2027 held) + 유리박스
@@ -27,7 +27,21 @@ consensus+팩트)가 strip 대상 키를 전혀 쓰지 않음을 사전 검증(�
 
 원본 `data/` 는 그대로 둔다 — 오퍼레이터·백엔드 산식은 계속 쓴다. 막는 것은 **발행**뿐이다.
 
-⚠️ recommendation(AVOID/BUY 문자열) = 페이지 소비 중, RULE 7 별도 검토 큐
+🚨 2026-12-12 — recommendation / timing **strip 추가** (PM 승인 "공개 발행본의 추천 글자부터 지운다").
+
+종전 이 자리에는 "recommendation = 페이지 소비 중, RULE 7 별도 검토 큐" 라고 적혀 있었다. 실측(12/12):
+  · 라이브 blob 2파일(recommendations.json · portfolio.json) 각 78건 전부가 두 키를 들고 나갔다.
+    recommendation = CAUTION 16 · WATCH 56 · AVOID 6
+    timing.action  = BUY 39 · STRONG_BUY 9 · HOLD 20 · SELL 9 · STRONG_SELL 1 (label "매수 고려" 등,
+    timing_score · reasons 에 "AI 상승확률" 문구 포함) — 자체 산식의 매수·매도 표시가 무인증 공개였다.
+  · 소비 파손 0 확인 — public-probe 81파일에서 두 값 읽기 0건, www.alphanest.kr 17페이지가 내려 주는
+    스크립트 묶음 72개(8.7MB)에서 단수형 recommendation · timing_score · .timing 출현 0건.
+  · 값 전체 깊이 검색에서 매수·매도 성격 문자열이 든 자리는 이 두 키뿐이었다(다른 경로 0).
+  · 알려진 부수 효과: vercel-api 챗 문맥(chat.py · chat_hybrid/brain_client.py)이 공개 portfolio.json 을
+    기본 주소로 읽는다. 발행 뒤 그 문맥의 판정·타이밍 칸은 비거나 "?" 가 된다(등급·Brain 칸은 7/23 부터 이미 "?").
+
+원본 `data/` 는 그대로 둔다 — VAMS · 페이퍼 트랙 · 오퍼레이터는 계속 쓴다. 막는 것은 **발행**뿐이다.
+
 신규 held 점수 필드 추가 시 STRIP_KEYS 갱신 또는 STRIP_PAT 로 자동 포착.
 """
 from __future__ import annotations
@@ -50,12 +64,12 @@ STRIP_KEYS = {
     "source_alignment", "fundamental_source_evidence", "_source_evidence", "_source_identity",
     "analysis_change", "evidence_snapshot", "rec_price_evidence", "analysis_changes",
     # 2026-08-03 display_verdict 게이트 — LLM 합의 원본(참고 관측)은 비공개.
-    # display_verdict 자체는 STRIP_PAT(r"verdict") 자동 포착. recommendation 문자열만 공개.
+    # display_verdict 자체는 STRIP_PAT(r"verdict") 자동 포착. recommendation 도 2026-12-12 부터 strip(아래).
     "analyst_view",
     # 🚨 2026-08-21 — 이월 자기신고 스탬프(api/main.py MERGE). 오퍼레이터 진단용이다.
     #   `frozen_fields` 가 verity_brain·overrides_applied·multi_factor 를 **이름으로**
     #   담는데 셋 다 이미 STRIP_KEYS 대상 = 값은 막고 구조 이름은 새는 형태가 된다.
-    #   공개 Blob 계약은 "팩트+뉴스+recommendation+consensus" 이고 이월 여부는 그 밖이다.
+    #   공개 Blob 계약은 "팩트+뉴스" 이고 이월 여부는 그 밖이다.
     "_carried",
     # Internal fundamental-filter/scoring diagnostic; retain only in operator inputs.
     "_turnaround",
@@ -70,8 +84,13 @@ STRIP_KEYS = {
     # 2026-08-20 — yfinance 컨센서스 오퍼레이터 주입분(api/main.py). 원본 파일이 manifest
     #   `banned` 이므로 파생 필드도 같은 class 다. 이름이 달라 위 키에 안 걸린다.
     "analyst_consensus_yf",
+    # 🚨 2026-12-12 판정 글자 2키 (PM 승인 — 공개 발행 금지, 백엔드 유지).
+    #   recommendation = Brain 등급에서 온 최종 배지 문자열.
+    #   timing = action(BUY·SELL 등) · label("매수 고려" 등) · timing_score · reasons.
+    #   timing_signal 은 위에 이미 있으나 이름이 달라 timing 은 걸리지 않았다.
+    "recommendation", "timing",
 }
-# 패턴 백스톱 — 미래 추가 점수/등급/판정 필드 누출 방지 (consensus/recommendation/팩트 미포착)
+# 패턴 백스톱 — 미래 추가 점수/등급/판정 필드 누출 방지 (팩트 미포착)
 STRIP_PAT = re.compile(r"brain|score_break|verdict|fscore|lynch", re.IGNORECASE)
 
 

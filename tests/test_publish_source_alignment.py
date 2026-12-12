@@ -19,6 +19,7 @@ def load(name):
 
 def record():
     return {"ticker": "A", "price": 100, "recommendation": "WATCH",
+            "timing": {"timing_score": 66, "action": "BUY", "label": "매수 고려", "reasons": ["fixture"]},
             "source_alignment": {"status": "partial", "fields": {"private_definition": {}}},
             "analysis_change": {"changes": {"grade": {"before": "WATCH", "after": "BUY"}}},
             "evidence_snapshot": {"input_snapshot": {"private_input": 1}, "input_hash": "fixture"},
@@ -30,7 +31,8 @@ def record():
 
 
 def assert_public_record(rec):
-    assert rec == {"ticker": "A", "price": 100, "recommendation": "WATCH",
+    # 2026-12-12 — 판정 글자(recommendation · timing)는 공개본에 남지 않는다.
+    assert rec == {"ticker": "A", "price": 100,
                    "sec_financials": {"revenue": 1000, "roe": 5}}
 
 
@@ -75,3 +77,46 @@ def test_in_memory_sanitizer_does_not_mutate_private_sec_evidence():
     private_copy = deepcopy(source)
     assert_public_record(load("sanitize_recommendations")._sanitize_rec(source))
     assert source == private_copy
+
+
+_VERDICT_LABELS = {"STRONG_BUY", "BUY", "WATCH", "CAUTION", "AVOID", "HOLD", "SELL", "STRONG_SELL",
+                   "매수 고려", "매도 고려", "강력 매수", "매수", "매도", "관망", "회피"}
+
+
+def _verdict_label_paths(value, path=()):
+    if isinstance(value, dict):
+        for key, child in value.items():
+            yield from _verdict_label_paths(child, path + (key,))
+    elif isinstance(value, list):
+        for child in value:
+            yield from _verdict_label_paths(child, path + ("[]",))
+    elif isinstance(value, str) and value.strip() in _VERDICT_LABELS:
+        yield ".".join(path)
+
+
+def test_real_publication_copy_carries_no_verdict_labels(tmp_path):
+    """2026-12-12 — 키 이름이 아니라 **값**으로 지킨다.
+
+    recommendation · timing 두 키만 막으면, 같은 문자열이 다른 이름의 키로 추가될 때 다시 샌다
+    (timing_signal 은 막고 timing 은 놓친 것이 그 형태였다). 발행 복사본 어느 깊이에도
+    매수·매도 판정 문자열이 값으로 남지 않아야 한다.
+    """
+    source = Path(__file__).resolve().parents[1] / "data" / "recommendations.json"
+    if not source.exists():
+        pytest.skip("recommendations.json 없음")
+    try:
+        records = json.loads(source.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        pytest.skip("파싱 불가 (크론 쓰기 중)")
+    if not isinstance(records, list) or not records:
+        pytest.skip("비어 있음")
+    original_bytes = source.read_bytes()
+    publication = tmp_path / "recommendations.json"
+    publication.write_bytes(original_bytes)
+    assert load("sanitize_recommendations").main(str(publication)) == 0
+    public = json.loads(publication.read_text(encoding="utf-8"))
+    assert len(public) == len(records)
+    assert not any("recommendation" in rec or "timing" in rec for rec in public)
+    leaked = sorted({path for rec in public for path in _verdict_label_paths(rec)})
+    assert leaked == [], f"판정 문자열이 공개본에 남는다: {leaked}"
+    assert source.read_bytes() == original_bytes

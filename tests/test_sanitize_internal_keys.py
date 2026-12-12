@@ -101,7 +101,9 @@ def test_turnaround_diagnostic_is_removed_only_from_public_copy(tmp_path, shape)
     result = json.loads(public_copy.read_text(encoding="utf-8"))
     published = (result[0] if shape == "list" else result["recommendations"][0]
                  if shape == "portfolio" else result["SYNTH"])
-    assert published == {key: value for key, value in source.items() if key != "_turnaround"}
+    # 2026-12-12 — recommendation(판정 글자)도 공개본에서 빠진다. 원본 row 는 그대로다.
+    assert published == {key: value for key, value in source.items()
+                         if key not in ("_turnaround", "recommendation")}
     assert row == source
 
 
