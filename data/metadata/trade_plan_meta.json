@@ -1,45 +1,45 @@
 {
   "version": "v0",
-  "computed_at": "2026-12-12T01:06:31.790286+00:00",
+  "computed_at": "2026-12-12T11:48:52.989986+00:00",
   "status": "active",
   "sample_size": {
     "total": 137,
-    "open": 26,
-    "closed": 111,
-    "with_h5": 119,
-    "with_h14": 97,
-    "with_h30": 79,
+    "open": 25,
+    "closed": 112,
+    "with_h5": 120,
+    "with_h14": 99,
+    "with_h30": 80,
     "min_for_decompose": 30
   },
   "horizon_summary": {
     "h5": {
       "horizon_days": 5,
-      "n": 119,
-      "hit_rate_pct": 49.58,
+      "n": 120,
+      "hit_rate_pct": 49.17,
       "median_return_pct": 0.0,
-      "mean_return_pct": -0.54,
-      "ic": 0.153
+      "mean_return_pct": -0.72,
+      "ic": 0.152
     },
     "h14": {
       "horizon_days": 14,
-      "n": 97,
-      "hit_rate_pct": 58.76,
+      "n": 99,
+      "hit_rate_pct": 57.58,
       "median_return_pct": 1.87,
-      "mean_return_pct": -0.21,
-      "ic": 0.062
+      "mean_return_pct": -0.5,
+      "ic": 0.075
     },
     "h30": {
       "horizon_days": 30,
-      "n": 79,
-      "hit_rate_pct": 49.37,
-      "median_return_pct": -0.14,
-      "mean_return_pct": -4.39,
-      "ic": 0.164
+      "n": 80,
+      "hit_rate_pct": 48.75,
+      "median_return_pct": -0.23,
+      "mean_return_pct": -4.62,
+      "ic": 0.167
     }
   },
   "feature_decomposition": {
     "rsi": {
-      "n": 97,
+      "n": 99,
       "boundaries": [
         37.56,
         44.29,
@@ -58,20 +58,20 @@
         },
         {
           "q": 2,
-          "n": 25,
-          "mean_return_pct": -5.7
+          "n": 26,
+          "mean_return_pct": -5.74
         },
         {
           "q": 3,
-          "n": 22,
-          "mean_return_pct": 2.6
+          "n": 23,
+          "mean_return_pct": 1.5
         }
       ]
     },
     "macd_hist": {
-      "n": 97,
+      "n": 99,
       "boundaries": [
-        -287.41,
+        -294.02,
         -0.99,
         0.13
       ],
@@ -79,17 +79,17 @@
         {
           "q": 0,
           "n": 25,
-          "mean_return_pct": -6.55
+          "mean_return_pct": -5.96
         },
         {
           "q": 1,
-          "n": 24,
-          "mean_return_pct": -0.07
+          "n": 25,
+          "mean_return_pct": -1.57
         },
         {
           "q": 2,
-          "n": 24,
-          "mean_return_pct": 1.43
+          "n": 25,
+          "mean_return_pct": 1.1
         },
         {
           "q": 3,
@@ -99,27 +99,27 @@
       ]
     },
     "vol_ratio": {
-      "n": 97,
+      "n": 99,
       "boundaries": [
-        0.72,
-        0.93,
+        0.66,
+        0.91,
         1.21
       ],
       "quartile_mean_return_pct": [
         {
           "q": 0,
           "n": 25,
-          "mean_return_pct": -4.14
+          "mean_return_pct": -4.68
         },
         {
           "q": 1,
-          "n": 24,
-          "mean_return_pct": 3.53
+          "n": 25,
+          "mean_return_pct": 2.2
         },
         {
           "q": 2,
-          "n": 25,
-          "mean_return_pct": 0.27
+          "n": 26,
+          "mean_return_pct": 0.8
         },
         {
           "q": 3,
@@ -129,9 +129,9 @@
       ]
     },
     "foreign_5d_sum": {
-      "n": 97,
+      "n": 99,
       "boundaries": [
-        -581.0,
+        -13370.0,
         0.0,
         0.0
       ],
@@ -139,12 +139,12 @@
         {
           "q": 0,
           "n": 25,
-          "mean_return_pct": -1.61
+          "mean_return_pct": -2.63
         },
         {
           "q": 1,
-          "n": 50,
-          "mean_return_pct": 0.56
+          "n": 52,
+          "mean_return_pct": 0.47
         },
         {
           "q": 2,
@@ -159,7 +159,7 @@
       ]
     },
     "technical_score": {
-      "n": 97,
+      "n": 99,
       "boundaries": [
         42.0,
         45.0,
@@ -168,8 +168,8 @@
       "quartile_mean_return_pct": [
         {
           "q": 0,
-          "n": 42,
-          "mean_return_pct": -3.75
+          "n": 44,
+          "mean_return_pct": -4.25
         },
         {
           "q": 1,
@@ -189,7 +189,7 @@
       ]
     },
     "safety_score": {
-      "n": 56,
+      "n": 57,
       "boundaries": [
         67.0,
         78.0,
@@ -208,8 +208,8 @@
         },
         {
           "q": 2,
-          "n": 15,
-          "mean_return_pct": 7.32
+          "n": 16,
+          "mean_return_pct": 5.46
         },
         {
           "q": 3,
@@ -219,7 +219,7 @@
       ]
     },
     "flow_score": {
-      "n": 97,
+      "n": 99,
       "boundaries": [
         50.0,
         50.0,
@@ -228,8 +228,8 @@
       "quartile_mean_return_pct": [
         {
           "q": 0,
-          "n": 62,
-          "mean_return_pct": 2.26
+          "n": 64,
+          "mean_return_pct": 1.73
         },
         {
           "q": 1,
@@ -251,9 +251,9 @@
   },
   "sector_breakdown": {
     "Industrials": {
-      "n": 11,
-      "hit_rate_pct": 54.55,
-      "median_return_pct": 3.24
+      "n": 12,
+      "hit_rate_pct": 50.0,
+      "median_return_pct": 1.59
     },
     "Communication Services": {
       "n": 15,
@@ -271,9 +271,9 @@
       "median_return_pct": 1.03
     },
     "Energy": {
-      "n": 23,
-      "hit_rate_pct": 73.91,
-      "median_return_pct": 3.3
+      "n": 24,
+      "hit_rate_pct": 70.83,
+      "median_return_pct": 3.22
     },
     "Basic Materials": {
       "n": 7,
@@ -295,22 +295,22 @@
     }
   },
   "verdict_strength": {
-    "n": 97,
+    "n": 99,
     "multi_score_boundaries": [
-      52.0,
+      51.0,
       55.0,
       58.0
     ],
     "quartile_mean_return_pct": [
       {
         "q": 0,
-        "n": 28,
-        "mean_return_pct": 1.8
+        "n": 25,
+        "mean_return_pct": 0.38
       },
       {
         "q": 1,
-        "n": 28,
-        "mean_return_pct": -2.17
+        "n": 33,
+        "mean_return_pct": -1.49
       },
       {
         "q": 2,
@@ -338,9 +338,9 @@
         "median_return_pct": 6.15
       },
       "60d_plus": {
-        "n": 65,
-        "hit_rate_pct": 53.85,
-        "median_return_pct": 1.0
+        "n": 67,
+        "hit_rate_pct": 52.24,
+        "median_return_pct": 0.92
       }
     }
   },
