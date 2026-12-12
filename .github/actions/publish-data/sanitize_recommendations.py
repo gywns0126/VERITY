@@ -46,8 +46,15 @@ consensus+팩트)가 strip 대상 키를 전혀 쓰지 않음을 사전 검증(�
 data_quality_fixes · dart_business_analysis.business_health_score. 소비 파손 0 확인 — 라이브 스크립트 묶음과
 public-probe 에서 출현 0건. 부수 효과: chat_hybrid/brain_client.py 의 "DART 건전성" 한 줄이 공개본 기준으로는
 더 이상 나오지 않는다(None 가드가 있어 오류는 없다).
-아직 남는 자체 점수(이번 범위 밖, PM 판단 대기): technical.technical_score · flow.flow_score · sentiment.score ·
-dart_related_party.related_party_risk_score · dart_litigation.litigation_risk_score · pbr_normalized_neutral.
+
+🚨 2026-12-12 (3차) — 자체 점수 5종 strip 추가 (PM 승인 "확인 후 지우기"). technical.technical_score ·
+flow.flow_score · sentiment.score · dart_related_party.related_party_risk_score ·
+dart_litigation.litigation_risk_score. 소비 0 확인 — 라이브 스크립트 묶음·public-probe 에서 키 이름 출현 0건,
+vercel-api 에서 공개본의 이 값을 읽는 곳 0건(stock.py 는 같은 이름을 자체 계산하고, brain_breakdown.py 는
+7/23 부터 비어 있는 verity_brain 쪽을 읽는다).
+🚫 pbr_normalized_neutral 은 **지우지 않는다** — 점수가 아니라 정직성 표시다. 이 표시가 붙은 36/78 건은
+pbr 이 전부 1.0 인데 실제 값이 아니라 결측을 메운 자리값이다(verity_brain.py 가 None·0 이하를 1.0 으로 바꾼다).
+표시를 지우면 자리값이 사실처럼 보인다. 고칠 방향은 표시 삭제가 아니라 공개본 pbr 을 비우는 것(PM 판단 대기).
 
 신규 held 점수 필드 추가 시 STRIP_KEYS 갱신 또는 STRIP_PAT 로 자동 포착.
 """
@@ -111,7 +118,19 @@ STRIP_PAT = re.compile(r"brain|score_break|verdict|fscore|lynch", re.IGNORECASE)
 # PublicNewsTab 등이 쓰는 하위 필드 = headline_count·top_headline_links 뿐.
 # detail(13소스 세부, 항목당 ~2.7KB) = 공개 소비 0 + 내부 신호 구조 노출(봉인 정합) → strip.
 # top_headlines(links 와 중복 텍스트) = 소비 0 → strip. 전송(br/gzip) 기준 파일 ~15-20% 절감.
-_SENTIMENT_KEEP = {"score", "positive", "negative", "neutral", "headline_count", "top_headline_links"}
+# 2026-12-12 — score(자체 감성 점수, 78/78) 제외. 라이브 스크립트는 top_headline_links 만 읽는다.
+_SENTIMENT_KEEP = {"positive", "negative", "neutral", "headline_count", "top_headline_links"}
+
+# 중첩 자체 점수 (2026-12-12 PM 승인). 부모 dict 는 남기고 점수 키만 뺀다.
+#   실측(발행본 78건): technical_score 78 · flow_score 78 · related_party_risk_score 27 ·
+#   litigation_risk_score 27 · business_health_score 27(#693 에서 이미 제거, 여기로 합침).
+_NESTED_STRIP = {
+    "dart_business_analysis": frozenset(("business_health_score",)),
+    "technical": frozenset(("technical_score",)),
+    "flow": frozenset(("flow_score",)),
+    "dart_related_party": frozenset(("related_party_risk_score",)),
+    "dart_litigation": frozenset(("litigation_risk_score",)),
+}
 
 
 def _sanitize_rec(rec: dict) -> dict:
@@ -121,11 +140,11 @@ def _sanitize_rec(rec: dict) -> dict:
     if isinstance(sec, dict):
         out["sec_financials"] = {k: v for k, v in sec.items()
                                  if k not in ("_source_evidence", "_source_identity")}
-    # 2026-12-12 — LLM 이 매긴 사업 건강 점수(27/78)만 뺀다. 같은 dict 의 서술 필드는 이번 범위 밖.
-    dba = out.get("dart_business_analysis")
-    if isinstance(dba, dict) and "business_health_score" in dba:
-        out["dart_business_analysis"] = {k: v for k, v in dba.items()
-                                         if k != "business_health_score"}
+    # 2026-12-12 — 중첩된 자체 점수만 뺀다. 같은 dict 의 사실·서술 필드는 남긴다(_NESTED_STRIP).
+    for parent, drop in _NESTED_STRIP.items():
+        child = out.get(parent)
+        if isinstance(child, dict) and drop & child.keys():
+            out[parent] = {k: v for k, v in child.items() if k not in drop}
     s = out.get("sentiment")
     if isinstance(s, dict):
         out["sentiment"] = {k: v for k, v in s.items() if k in _SENTIMENT_KEEP}

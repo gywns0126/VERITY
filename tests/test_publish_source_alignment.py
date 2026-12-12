@@ -23,6 +23,12 @@ def record():
             "safety_pct": 0.49, "factor_z": {"per": 1.6}, "data_quality_fixes": ["fixture_fix"],
             "promoted_by": {"source": "multibagger", "basis": "fixture"},
             "dart_business_analysis": {"business_health_score": 60, "bsns_year": "2025"},
+            "technical": {"rsi": 51.4, "technical_score": 66},
+            "flow": {"foreign_net": -10, "flow_score": 50},
+            "sentiment": {"score": 50, "headline_count": 0, "detail": {"private": 1}},
+            "dart_related_party": {"related_party_risk_score": 85, "bsns_year": "2025"},
+            "dart_litigation": {"litigation_risk_score": 15, "bsns_year": "2025"},
+            "pbr": 1.0, "pbr_normalized_neutral": True,
             "source_alignment": {"status": "partial", "fields": {"private_definition": {}}},
             "analysis_change": {"changes": {"grade": {"before": "WATCH", "after": "BUY"}}},
             "evidence_snapshot": {"input_snapshot": {"private_input": 1}, "input_hash": "fixture"},
@@ -38,6 +44,13 @@ def assert_public_record(rec):
     # 같은 날 2차 — 내부 값 5종도 남지 않는다. 중첩 점수는 그 키만 빠지고 같은 dict 의 사실 필드는 남는다.
     assert rec == {"ticker": "A", "price": 100,
                    "dart_business_analysis": {"bsns_year": "2025"},
+                   # 3차 — 중첩 자체 점수는 그 키만 빠진다.
+                   "technical": {"rsi": 51.4}, "flow": {"foreign_net": -10},
+                   "sentiment": {"headline_count": 0},
+                   "dart_related_party": {"bsns_year": "2025"},
+                   "dart_litigation": {"bsns_year": "2025"},
+                   # pbr 자리값 표시는 남긴다 — 지우면 1.0 이 실제 값처럼 보인다.
+                   "pbr": 1.0, "pbr_normalized_neutral": True,
                    "sec_financials": {"revenue": 1000, "roe": 5}}
 
 
@@ -125,6 +138,17 @@ def test_real_publication_copy_carries_no_verdict_labels(tmp_path):
     internal = ("safety_pct", "factor_z", "promoted_by", "data_quality_fixes")
     assert not any(key in rec for rec in public for key in internal)
     assert not any("business_health_score" in (rec.get("dart_business_analysis") or {}) for rec in public)
+    nested = {"technical": "technical_score", "flow": "flow_score", "sentiment": "score",
+              "dart_related_party": "related_party_risk_score",
+              "dart_litigation": "litigation_risk_score"}
+    for parent, key in nested.items():
+        assert not any(key in (rec.get(parent) or {}) for rec in public), f"{parent}.{key}"
+        before = [rec["ticker"] for rec in records if isinstance(rec.get(parent), dict)]
+        after = [rec["ticker"] for rec in public if isinstance(rec.get(parent), dict)]
+        assert before == after, f"{parent} 부모 dict 가 사라졌다"
+    # pbr 자리값 표시는 공개본에 남아야 한다.
+    assert ([rec["ticker"] for rec in public if rec.get("pbr_normalized_neutral")]
+            == [rec["ticker"] for rec in records if rec.get("pbr_normalized_neutral")])
     # 서술 필드는 이번 범위 밖 — 점수 하나만 빠져야 한다.
     kept = [rec["ticker"] for rec in public if isinstance(rec.get("dart_business_analysis"), dict)]
     had = [rec["ticker"] for rec in records if isinstance(rec.get("dart_business_analysis"), dict)]
