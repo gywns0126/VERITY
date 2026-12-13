@@ -43,6 +43,7 @@ for (const _k of Object.keys(LIGHT)) C[_k] = "var(--an-" + _ANP + "-" + _k + ")"
 const DEFAULT_MACRO = "https://rte5guenhonw9fzn.public.blob.vercel-storage.com/macro_snapshot.json"
 const DEFAULT_EXPO = "https://rte5guenhonw9fzn.public.blob.vercel-storage.com/commodity_exposure.json"
 const DEFAULT_REPORT = "/stock"
+const isKrIndex = (key: string) => key === "kospi" || key === "kosdaq"
 
 const BINANCE_REST = "https://data-api.binance.vision/api/v3/ticker/24hr"
 const BINANCE_KLINE = "https://data-api.binance.vision/api/v3/klines"
@@ -51,8 +52,8 @@ const CRYPTO_SYMS = ["BTCUSDT", "ETHUSDT", "XRPUSDT", "SOLUSDT", "DOGEUSDT"]
 
 // 실시간 접근 = 네이버 딥링크(증권사 서빙 = 재배포 아님).
 const NAVER_URL: Record<string, string> = {
-    kospi: "https://m.stock.naver.com/domestic/index/KOSPI/total",
-    kosdaq: "https://m.stock.naver.com/domestic/index/KOSDAQ/total",
+    kospi: "https://stock.naver.com/domestic/index/KOSPI/price",
+    kosdaq: "https://stock.naver.com/domestic/index/KOSDAQ/price",
     sp500: "https://m.stock.naver.com/worldstock/index/.INX/total",
     nasdaq: "https://m.stock.naver.com/worldstock/index/.IXIC/total",
     dow: "https://m.stock.naver.com/worldstock/index/.DJI/total",
@@ -282,6 +283,7 @@ export default function PublicMarketBoard(props: Props) {
         return GROUPS.map((g) => ({
             title: g.title,
             items: g.items.map((it) => {
+                if (isKrIndex(it.key)) return { ...it, hasVal: false, pending: false }
                 if (onCanvas) {
                     const demo: Record<string, [number, number]> = { kospi: [6820.6, -6.37], kosdaq: [791.84, -4.53], sp500: [7572.03, 1.08], nasdaq: [26259.91, 1.9], dow: [52568.99, 0.14], sox: [12717.2, 1.2], nikkei: [42180.0, 0.4], dax: [24992.32, -0.2], vix: [16.17, 2.31], usdkrw: [1531.5, 0.53], us_10y: [4.62, 0.0], us_2y: [3.84, 0.0], gold: [4070.8, -0.5], silver: [52.1, 0.8], copper: [4.62, 0.3], wti_oil: [80.09, -1.1], btc: [64286, 2.32], eth: [1878, 5.55], xrp: [2.41, 0.58], sol: [77.36, 1.6], doge: [0.3821, -1.04] }
                     const [v, cp] = demo[it.key] || [100, 0]
@@ -295,7 +297,7 @@ export default function PublicMarketBoard(props: Props) {
                     const hasVal = value != null && isFinite(Number(value)) && Number(value) > 0
                     return { ...it, value, change_pct: cr ? cr.chg : undefined, spark: sp && sp.length >= 2 ? sp : null, dec: hasVal ? cryptoDec(Number(value)) : 2, dataDate: "", hasVal, pending: !hasVal && !cryptoLive }
                 }
-                // macro (전일 종가 값) — KR 지수 포함(yfinance). data_date = 실 종가 봉 날짜.
+                // macro (전일 종가 값). 국내 지수는 위 링크 전용 분기에서 처리한다.
                 const node = M ? M[it.mkey || it.key] : undefined
                 const value = node && node.value
                 const change_pct = node && (node.change_pct != null ? node.change_pct : node.change_percent)
@@ -303,7 +305,7 @@ export default function PublicMarketBoard(props: Props) {
                 const arr = sn && Array.isArray(sn.sparkline) ? sn.sparkline.map((x: any) => Number(x)).filter((x: number) => isFinite(x)) : null
                 const hasVal = value != null && isFinite(Number(value)) && Number(value) !== 0
                 return { ...it, value, change_pct, dataDate: node && node.data_date, spark: arr && arr.length >= 2 ? arr : null, hasVal, pending: !hasVal && !macroLoaded }
-            }).filter((it: any) => it.hasVal || it.pending),
+            }).filter((it: any) => isKrIndex(it.key) || it.hasVal || it.pending),
         })).filter((g) => g.items.length > 0)
     }, [M, onCanvas, macroLoaded, cryptoRows, cryptoSpark, cryptoLive])
 
@@ -328,6 +330,17 @@ export default function PublicMarketBoard(props: Props) {
     }
 
     const card = (it: any) => {
+        if (isKrIndex(it.key)) {
+            return (
+                <div key={it.key} style={{ background: C.card, borderRadius: 11, padding: "8px 10px", minWidth: 0 }}>
+                    <div style={{ fontSize: 12, fontWeight: 800, color: C.ink }}>{it.name}</div>
+                    <a href={NAVER_URL[it.key]} target="_blank" rel="noopener noreferrer"
+                        style={{ display: "inline-block", marginTop: 4, fontSize: 11, fontWeight: 700, color: C.sub }}>
+                        네이버 증권에서 시세 보기
+                    </a>
+                </div>
+            )
+        }
         const cp = Number(it.change_pct)
         const col = !isFinite(cp) ? C.flat : cp > 0 ? C.up : cp < 0 ? C.down : C.flat
         const sign = isFinite(cp) && cp > 0 ? "+" : ""
@@ -427,7 +440,7 @@ export default function PublicMarketBoard(props: Props) {
             <style>{`@keyframes vsrShimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}`}</style>
             <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
                 <span style={{ fontSize: 18, fontWeight: 800, letterSpacing: "-0.4px" }}>글로벌 시세</span>
-                <span style={{ fontSize: 10.5, fontWeight: 600, color: C.faint }}>크립토 실시간 · 나머지 전일 종가 + 네이버 실시간 링크</span>
+                <span style={{ fontSize: 10.5, fontWeight: 600, color: C.faint }}>국내 지수는 네이버 증권 · 해외 지수는 전일 종가 · 크립토 실시간</span>
             </div>
 
             {rows.length === 0 ? (
@@ -447,7 +460,7 @@ export default function PublicMarketBoard(props: Props) {
             )}
 
             <div style={{ fontSize: 10, color: C.faint, fontWeight: 600, marginTop: 2, lineHeight: 1.5 }}>
-                크립토 = Binance 실시간 · 지수 레벨 = 전일 종가 '숫자'(사실) · 실시간은 네이버 딥링크 · 상승 빨강/하락 파랑
+                국내 지수는 네이버 증권에서 확인 · 해외 지수는 전일 종가 · 크립토는 Binance 실시간
             </div>
         </div>
     )

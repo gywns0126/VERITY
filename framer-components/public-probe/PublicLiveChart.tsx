@@ -117,9 +117,7 @@ function isKrSecurityCode(tk: string): boolean {
 // 증권사(네이버)가 서빙 = 재배포 아님. 실시간·무료·합법 딥링크.
 function naverUrl(tk: string): string {
     if (!isKrSecurityCode(tk)) return "https://finance.naver.com/"
-    return isMobileWidth()
-        ? "https://m.stock.naver.com/domestic/stock/" + tk + "/total"
-        : "https://finance.naver.com/item/main.naver?code=" + tk
+    return "https://stock.naver.com/domestic/stock/" + encodeURIComponent(tk) + "/price"
 }
 /* 🚨 미국 차트 = TradingView Advanced Chart 임베드 (2026-07-30, PM "차트를 아예 못 보여준다고?").
    2026-07-04 에 TV 를 접은 이유는 **KRX 심볼이 임베드에서 거부**됐기 때문이지 위젯 자체가 아니었다
@@ -512,132 +510,14 @@ export default function PublicLiveChart(props: Props) {
         return () => ro.disconnect()
     }, [])
 
-    /* 데이터 — Blob 청크 fetch (sessionStorage 캐시, cache-fallback). 종목 미포함 = 정직한 빈 상태. */
+    // Public domestic quotes are link-only. Never request price history here.
     useEffect(() => {
         if (onCanvas) {
             setFull(demoCandles())
             setName("미리보기")
-            return
         }
-        setFull([])
-        setNoData(false)
-        setName("")
-        setIsEtf(false)
-        setHoverIdx(null)
-        if (!tk) return
-        let alive = true
-        const url = base + "/kr_chart_daily/chunk_" + chunkOf(tk) + ".json"
-        const cacheKey = "krchart_" + chunkOf(tk)
-        const apply = (doc: any): boolean => {
-            const ent = doc && doc.stocks && doc.stocks[tk]
-            if (ent && Array.isArray(ent.c) && ent.c.length > 1) {
-                if (alive) {
-                    setFull(ent.c)
-                    setName(ent.n || tk)
-                }
-                return true
-            }
-            return false
-        }
-        /* ETF 폴백 — 금융위 주식시세정보(kr_chart_daily)는 **주식만** 담는다. ETF/ETN 은 청크에
-           아예 없어 옛 코드가 곧장 "시세 정보 없음"으로 떨어졌다(PM 지적 2026-07-28).
-           ETF 는 KRX etf_bydd_trd 백필(etf_hist/{code}.json)이 종가·NAV·좌수·순자산을 갖고 있다.
-           OHLC 가 없으므로 캔들 대신 종가 라인 + NAV 라인으로 그린다.
-           행 = [날짜, 종가x4, 순자산(막대), NAV, 상장좌수] — 뒤 2칸이 ETF 전용. */
-        const tryEtf = () => {
-            fetch(base + "/etf_hist/" + tk + ".json")
-                .then((r) => (r.ok ? r.json() : null))
-                .then((d) => {
-                    if (!alive) return
-                    const ds = d && Array.isArray(d.d) ? d.d : null
-                    if (!ds) {
-                        setNoData(true)
-                        return
-                    }
-                    const rows: number[][] = []
-                    for (let i = 0; i < ds.length; i++) {
-                        const px = Number(d.c ? d.c[i] : NaN)
-                        if (!isFinite(px) || px <= 0) continue // 휴장/결측일 = 건너뜀
-                        const nav = Number(d.v ? d.v[i] : NaN)
-                        const ast = Number(d.a ? d.a[i] : NaN)
-                        const shr = Number(d.s ? d.s[i] : NaN)
-                        rows.push([
-                            Number(ds[i]),
-                            px,
-                            px,
-                            px,
-                            px,
-                            isFinite(ast) ? ast : 0,
-                            isFinite(nav) ? nav : 0,
-                            isFinite(shr) ? shr : 0,
-                        ])
-                    }
-                    if (rows.length > 1) {
-                        rows.sort((a, b) => a[0] - b[0])
-                        setFull(rows)
-                        setName(d.n || tk)
-                        setIsEtf(true)
-                    } else setNoData(true)
-                })
-                .catch(() => {
-                    if (alive) setNoData(true)
-                })
-        }
-        fetch(url)
-            .then((r) => (r.ok ? r.json() : null))
-            .then((doc) => {
-                if (!alive) return
-                if (doc) {
-                    try {
-                        sessionStorage.setItem(cacheKey, JSON.stringify(doc))
-                    } catch (e) {}
-                    if (!apply(doc)) tryEtf() // 청크 수신 OK · 종목 없음 = ETF 일 수 있음
-                } else {
-                    try {
-                        const c = sessionStorage.getItem(cacheKey)
-                        if (!(c && apply(JSON.parse(c)))) tryEtf()
-                    } catch (e) {
-                        tryEtf()
-                    }
-                }
-            })
-            .catch(() => {
-                try {
-                    const c = sessionStorage.getItem(cacheKey)
-                    if (!(c && apply(JSON.parse(c)))) {
-                        /* 네트워크 오류 = 스켈레톤 유지 */
-                    }
-                } catch (e) {}
-            })
-        return () => {
-            alive = false
-        }
-    }, [tk, base, onCanvas])
-
-    /* 전체(MAX) 탭 — 히스토리 lazy fetch (탭 선택 시에만 1회). [] = 미보유(최근 청크만으로 표시). */
-    const [histFull, setHistFull] = useState<number[][] | null>(null)
-    useEffect(() => {
-        setHistFull(null)
-    }, [tk])
-    useEffect(() => {
-        // ETF 는 etf_hist 자체가 전체 히스토리 — 별도 kr_chart_history 없음(404 방지)
-        if (onCanvas || range !== "전체" || !tk || histFull || isEtf) return
-        let alive = true
-        fetch(base + "/kr_chart_history/" + tk + ".json")
-            .then((r) => (r.ok ? r.json() : null))
-            .then((d) => {
-                if (alive)
-                    setHistFull(
-                        d && Array.isArray(d.c) && d.c.length > 1 ? d.c : []
-                    )
-            })
-            .catch(() => {
-                if (alive) setHistFull([])
-            })
-        return () => {
-            alive = false
-        }
-    }, [range, tk, base, onCanvas, histFull])
+    }, [onCanvas])
+    const histFull: number[][] | null = null
 
     /* 파생 — 52주(전체 250d) 고저 + MA 는 full 기준 계산 후 range 슬라이스 (경계 왜곡 방지) */
     const view = useMemo(() => {
@@ -1261,6 +1141,18 @@ export default function PublicLiveChart(props: Props) {
                         />
                     ))}
                 </div>
+            </div>
+        )
+    }
+
+    if (tk) {
+        return (
+            <div ref={wrapRef} style={{ ...wrap, minHeight: 0, height: "auto", padding: "12px 16px" }}>
+                <style>{AN_PALETTE}</style>
+                <a href={naverUrl(tk)} target="_blank" rel="noopener noreferrer"
+                    style={{ color: C.ink, fontSize: 13, fontWeight: 800 }}>
+                    네이버 증권에서 시세 보기
+                </a>
             </div>
         )
     }

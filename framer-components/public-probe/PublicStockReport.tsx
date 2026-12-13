@@ -297,9 +297,6 @@ const UNIVERSE_URL =
 // 수급(외국인·기관 순매매) 전용 — 회전 수집이라 **가격 용도로는 쓰지 말 것**(종목마다 날짜 상이).
 const DEFAULT_FLOW =
     "https://rte5guenhonw9fzn.public.blob.vercel-storage.com/stock_flow_5d.json"
-// 종가·전일 종가 (금융위 공공데이터, 전 종목 동일 거래일) — 가격/등락률은 전부 이쪽.
-const CLOSE_LATEST_URL =
-    "https://rte5guenhonw9fzn.public.blob.vercel-storage.com/kr_close_latest.json"
 const DEFAULT_FORENSICS =
     "https://rte5guenhonw9fzn.public.blob.vercel-storage.com/disclosure_forensics.json"
 const DEFAULT_INSIDER =
@@ -319,8 +316,6 @@ const ETF_HIST_BASE =
     "https://rte5guenhonw9fzn.public.blob.vercel-storage.com/etf_hist/"
 const US_ETF_URL =
     "https://rte5guenhonw9fzn.public.blob.vercel-storage.com/us_etf.json"
-const KR_INDEX_URL =
-    "https://rte5guenhonw9fzn.public.blob.vercel-storage.com/kr_index_daily.json"
 const CROSS_KR_URL =
     "https://rte5guenhonw9fzn.public.blob.vercel-storage.com/cross_gics_kr.json" // KR↔US 교차피어: KR 섹터 중앙값
 const CROSS_US_URL =
@@ -339,10 +334,7 @@ function isExplicitTickerQuery(raw: any): boolean {
 }
 function naverStockUrl(tk: string): string {
     if (!isKrSecurityCode(tk)) return ""
-    const mobile = typeof window !== "undefined" && window.innerWidth < 720
-    return mobile
-        ? "https://m.stock.naver.com/domestic/stock/" + tk + "/total"
-        : "https://finance.naver.com/item/main.naver?code=" + tk
+    return "https://stock.naver.com/domestic/stock/" + encodeURIComponent(tk) + "/price"
 }
 const RECENTS_KEY = "verity_recent_tickers" // nav 검색(PublicStockSearch)과 공유
 function readRecents(): any[] {
@@ -1042,199 +1034,23 @@ function fmtUSDcompact(v: any, ccy?: string, fx?: number): string {
 // Catmull-Rom → cubic bezier 부드러운 곡선 path (유선형 추이용)
 /* 🧺 ETF/ETN 구성 블록 — etf_flow.json(KRX 공시 사실). 기업 리포트 대신 렌더 (2026-07-10 PM).
    흐름 = Δ상장좌수×NAV(설정/환매, 가격효과 제거). RULE 7 — 관측 사실만, 미추적 = 안내(가짜 데이터 0). */
-/* 📈 지수 뷰 — kr_index_daily.json(금융위 공공데이터). 레벨·추이 차트·기간수익률. 사실만(RULE 7). */
-function IndexReportBlock({ C, narrow, name, doc }: any) {
-    const HEAD = "Pretendard, -apple-system, sans-serif"
-    const card: any = {
-        background: C.card,
-        borderRadius: 16,
-        padding: "16px 18px",
-        boxShadow: "0 1px 3px rgba(0,0,0,0.04)",
-    }
-    const idx = doc && doc.indices ? doc.indices[name] : null
-    const ser: any[] = idx && Array.isArray(idx.c) ? idx.c : []
-    const dd = (n: any) => {
-        const s = String(n)
-        return s.length === 8
-            ? s.slice(2, 4) + "." + s.slice(4, 6) + "." + s.slice(6, 8)
-            : s
-    }
-    const head = (
-        <div
-            style={{
-                display: "flex",
-                alignItems: "baseline",
-                gap: 9,
-                flexWrap: "wrap",
-                marginBottom: 4,
-            }}
-        >
-            <span
-                style={{
-                    fontFamily: HEAD,
-                    fontSize: narrow ? 20 : 23,
-                    fontWeight: 800,
-                    letterSpacing: "-0.5px",
-                }}
-            >
-                {name}
-            </span>
-            <span
-                style={{
-                    fontSize: 11,
-                    fontWeight: 800,
-                    color: C.vt,
-                    background: C.vtS,
-                    borderRadius: 7,
-                    padding: "3px 9px",
-                }}
-            >
-                지수{idx && idx.csf ? " · " + idx.csf : ""}
-            </span>
-        </div>
-    )
-    if (!idx || ser.length === 0) {
-        return (
-            <div style={{ marginTop: 14 }}>
-                {head}
-                <div style={card}>
-                    <div
-                        style={{ fontSize: 13, color: C.sub, fontWeight: 600 }}
-                    >
-                        지수 데이터를 불러오지 못했어요
-                    </div>
-                </div>
-            </div>
-        )
-    }
-    const last = ser[ser.length - 1]
-    const level = Number(last[1]),
-        chg = Number(last[2])
-    const periodPct = Number(ser[0][1])
-        ? ((level - Number(ser[0][1])) / Number(ser[0][1])) * 100
-        : null
-    const closes = ser.map((s) => Number(s[1]))
-    const mn = Math.min(...closes),
-        mx = Math.max(...closes),
-        rng = mx - mn || 1
-    const CW = 320,
-        CH = 90,
-        PX = 4,
-        PY = 8
-    const pts = ser.map((s, i) => ({
-        x: PX + (i / Math.max(1, ser.length - 1)) * (CW - PX * 2),
-        y: PY + (1 - (Number(s[1]) - mn) / rng) * (CH - PY * 2),
-    }))
-    const linePath = pts
-        .map(
-            (p, i) =>
-                (i === 0 ? "M" : "L") + p.x.toFixed(1) + " " + p.y.toFixed(1)
-        )
-        .join(" ")
-    const upC = chg >= 0 ? C.up : C.down
+/* 국내 지수 리포트 — 공개 지수 시세는 네이버 증권 링크로 안내한다. */
+function IndexReportBlock({ C, name }: any) {
+    const key = String(name || "").toUpperCase().replace(/\s/g, "")
+    const indexId = ({
+        코스피: "KOSPI", KOSPI: "KOSPI", 코스닥: "KOSDAQ", KOSDAQ: "KOSDAQ",
+    } as Record<string, string>)[key]
+    const href = indexId
+        ? "https://stock.naver.com/domestic/index/" + indexId + "/price"
+        : "https://m.stock.naver.com/search?query=" + encodeURIComponent(name)
     return (
-        <div style={{ marginTop: 14 }}>
-            {head}
-            <div style={card}>
-                <div
-                    style={{
-                        display: "flex",
-                        alignItems: "baseline",
-                        gap: 10,
-                        flexWrap: "wrap",
-                    }}
-                >
-                    <span
-                        style={{
-                            fontFamily: HEAD,
-                            fontSize: 30,
-                            fontWeight: 800,
-                            color: C.ink,
-                            letterSpacing: "-1px",
-                        }}
-                    >
-                        {level.toLocaleString(undefined, {
-                            maximumFractionDigits: 2,
-                        })}
-                    </span>
-                    <span style={{ fontSize: 15, fontWeight: 800, color: upC }}>
-                        {chg >= 0 ? "+" : ""}
-                        {chg}%
-                    </span>
-                </div>
-                {pts.length >= 2 && (
-                    <svg
-                        width="100%"
-                        viewBox={`0 0 ${CW} ${CH}`}
-                        style={{ display: "block", marginTop: 10 }}
-                    >
-                        <path
-                            d={linePath}
-                            fill="none"
-                            stroke={upC}
-                            strokeWidth={2.2}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                        <circle
-                            cx={pts[pts.length - 1].x}
-                            cy={pts[pts.length - 1].y}
-                            r={3.4}
-                            fill={upC}
-                        />
-                    </svg>
-                )}
-                <div
-                    style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        fontSize: 10.5,
-                        color: C.faint,
-                        fontWeight: 600,
-                        marginTop: 2,
-                    }}
-                >
-                    <span>{dd(ser[0][0])}</span>
-                    <span>{dd(last[0])}</span>
-                </div>
-                <div
-                    style={{
-                        fontSize: 12.5,
-                        color: C.sub,
-                        fontWeight: 700,
-                        marginTop: 8,
-                    }}
-                >
-                    최근 {ser.length}거래일 · 기간{" "}
-                    <span
-                        style={{
-                            color:
-                                periodPct != null && periodPct >= 0
-                                    ? C.up
-                                    : C.down,
-                        }}
-                    >
-                        {periodPct != null
-                            ? (periodPct >= 0 ? "+" : "") +
-                              periodPct.toFixed(1) +
-                              "%"
-                            : "—"}
-                    </span>
-                </div>
-                <div
-                    style={{
-                        fontSize: 11,
-                        color: C.faint,
-                        fontWeight: 600,
-                        marginTop: 8,
-                        lineHeight: 1.5,
-                    }}
-                >
-                    금융위 공공데이터 · T+1 EOD(전일 종가) · KRX 지수 사실 ·
-                    점수·추천 아님
-                </div>
-            </div>
-        </div>
+        <section style={{ marginTop: 14, background: C.card, borderRadius: 16, padding: "16px 18px" }}>
+            <h2 style={{ margin: "0 0 8px", color: C.ink, fontSize: 20 }}>{name}</h2>
+            <a href={href} target="_blank" rel="noopener noreferrer"
+                style={{ fontSize: 13, fontWeight: 800, color: C.ink }}>
+                네이버 증권에서 시세 보기
+            </a>
+        </section>
     )
 }
 
@@ -1300,45 +1116,10 @@ function EtfReportBlock({
     const fxInfo = useAnFx(_onCanvasE, isUs && ccy === "KRW")
     const krw = isUs && ccy === "KRW" && fxInfo.ok
 
-    /* 🚨 2026-07-28 구성종목 히트맵 — 타일 면적 = 비중.
-       색은 시장마다 의미가 다르다. 같아 보이게 만들면 거짓이 되므로 라벨에 명시한다.
-       · KR = 전일 등락률(빨강/파랑). kr_close_latest.json 의 종가·전일 종가로 계산.
-         🚨 되돌리지 말 것 (2026-08-01) — stock_flow_5d 는 회전 수집이라 마지막 2행이 **연속
-         거래일이 아닐 수 있다**(예: 7/07 과 6/24). 그걸 "전일 등락률"로 표기하면 거짓이 된다.
-       · US = 비중 농도. 미국 구성종목의 일별 등락은 재배포 권리가 없어 발행 자체를 안 한다.
-       임베드(TradingView 등) 대신 자체 구현 — 남의 위젯은 우리 데이터가 아니고, 과거에 iframe
-       높이가 Fit 이면 0 으로 계산돼 위젯이 통째로 사라지는 사고도 있었다. */
+    // ETF constituents display holdings weights, not domestic quote changes.
     const holdings: any[] =
         e && Array.isArray(e.top_holdings) ? e.top_holdings : []
-    const holdKey = holdings.map((h: any) => String(h.t || "")).join(",")
-    const [holdChg, setHoldChg] = useState<Record<string, number>>({})
-    useEffect(() => {
-        setHoldChg({})
-        if (isUs || !holdKey) return
-        const codes = holdKey
-            .split(",")
-            .filter((c: string) => /^\d{6}$/.test(c))
-        if (!codes.length) return
-        let alive = true
-        fetch(CLOSE_LATEST_URL)
-            .then((r) => (r.ok ? r.json() : null))
-            .then((d) => {
-                if (!alive || !d || !d.prices) return
-                const pv = d.prev || {}
-                const out: Record<string, number> = {}
-                for (const c of codes) {
-                    const c1 = Number(d.prices[c])
-                    const c0 = Number(pv[c])
-                    if (isFinite(c1) && isFinite(c0) && c0 > 0)
-                        out[c] = ((c1 - c0) / c0) * 100
-                }
-                setHoldChg(out)
-            })
-            .catch(() => {})
-        return () => {
-            alive = false
-        }
-    }, [holdKey, isUs])
+    const holdChg: Record<string, number> = {}
     const hist = (doc && doc.history && doc.history[ticker]) || []
     const series: any[] = []
     let cum = 0
@@ -1698,9 +1479,7 @@ function EtfReportBlock({
                         lineHeight: 1.5,
                     }}
                 >
-                    {isUs
-                        ? "칸을 누르면 그 종목 리포트로 이동해요 · 미국 일별 등락은 재배포 권리가 없어 색은 비중 크기예요"
-                        : "전일 종가 대비 · 색이 진할수록 ±3%에 가까워요 · 칸을 누르면 그 종목으로 이동해요"}{" "}
+                    색은 비중 크기예요 · 칸을 누르면 그 종목 리포트로 이동해요{" "}
                     · 상위 {heatTiles.length}종 (전체 아님)
                 </div>
             </div>
@@ -2368,10 +2147,10 @@ function EtfReportBlock({
                                 flexWrap: "wrap",
                             }}
                         >
-                            {kv(
-                                "종가",
-                                Number(e.close).toLocaleString() + "원"
-                            )}
+                            <a href={naverStockUrl(ticker)} target="_blank" rel="noopener noreferrer"
+                                style={{ fontSize: 12, fontWeight: 800, color: C.ink }}>
+                                네이버 증권에서 시세 보기
+                            </a>
                             {kv(
                                 "NAV",
                                 Math.round(Number(e.nav)).toLocaleString() +
@@ -4068,12 +3847,6 @@ function FlowDivergingChart({
                             >
                                 {fmtSharesExact(v)}
                             </span>
-                            {r.close != null ? (
-                                <span style={{ color: C.faint }}>
-                                    {" "}
-                                    · 종가 {wonStr(r.close)}
-                                </span>
-                            ) : null}
                         </div>
                     )
                 })()}
@@ -4657,14 +4430,9 @@ export default function PublicStockReport(props: Props) {
     }, [kind, onCanvas])
     const isUsEtf = kind === "etf" && !isKrSecurityCode(selTicker)
     useEffect(() => {
-        if (onCanvas || (kind !== "etf" && kind !== "index")) return
+        if (onCanvas || kind !== "etf") return
         let alive = true
-        const url =
-            kind === "index"
-                ? KR_INDEX_URL
-                : isUsEtf
-                  ? US_ETF_URL
-                  : ETF_FLOW_URL // 지수 / US·KR ETF
+        const url = isUsEtf ? US_ETF_URL : ETF_FLOW_URL
         fetch(url)
             .then((r) => (r.ok ? r.json() : null))
             .then((d) => {
@@ -6056,9 +5824,7 @@ export default function PublicStockReport(props: Props) {
                 {searchBox}
                 <IndexReportBlock
                     C={C}
-                    narrow={narrow}
                     name={String(uEntI.name || selTicker)}
-                    doc={etfDoc}
                 />
             </div>
         )
@@ -6290,7 +6056,7 @@ export default function PublicStockReport(props: Props) {
                                 textDecoration: "none",
                             }}
                         >
-                            실시간 시세·호가 · 네이버 ↗
+                            네이버 증권에서 시세 보기
                         </a>
                     </div>
                 )}
@@ -6303,10 +6069,10 @@ export default function PublicStockReport(props: Props) {
                             marginTop: 9,
                         }}
                     >
-                        {header &&
+                        {!isKrSecurityCode(s.ticker) && header &&
                             header.range_52w &&
                             metaItem("52주", header.range_52w)}
-                        {header &&
+                        {!isKrSecurityCode(s.ticker) && header &&
                             header.trading_value &&
                             metaItem("거래대금", money(header.trading_value))}
                         {header &&
@@ -6662,33 +6428,6 @@ export default function PublicStockReport(props: Props) {
                                                     {fmtSharesExact(r.inst_net)}
                                                 </span>
                                             </div>
-                                            {r.close != null && (
-                                                <div
-                                                    style={{
-                                                        display: "flex",
-                                                        justifyContent:
-                                                            "space-between",
-                                                        fontSize: 12.5,
-                                                    }}
-                                                >
-                                                    <span
-                                                        style={{
-                                                            color: C.sub,
-                                                            fontWeight: 600,
-                                                        }}
-                                                    >
-                                                        종가
-                                                    </span>
-                                                    <span
-                                                        style={{
-                                                            fontWeight: 800,
-                                                            color: C.ink,
-                                                        }}
-                                                    >
-                                                        {wonStr(r.close)}
-                                                    </span>
-                                                </div>
-                                            )}
                                             <div
                                                 style={{
                                                     fontSize: 11,
