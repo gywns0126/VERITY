@@ -4,10 +4,10 @@
     "hit_rate_14d": null,
     "hit_rate_30d": null,
     "sample_7d": 0,
-    "sample_14d": 8,
+    "sample_14d": 0,
     "sample_30d": 0,
     "hits_7d": 0,
-    "hits_14d": 4,
+    "hits_14d": 0,
     "hits_30d": 0,
     "hit_rate_7d_ci95": null,
     "hit_rate_14d_ci95": null,
@@ -24,7 +24,7 @@
   },
   "_corrections_meta": {
     "version": "2.0-missing-price-unresolved",
-    "applied_at": "2026-12-15 16:58:06.380102+09:00",
+    "applied_at": "2026-12-16 07:23:32.264180+09:00",
     "tx_cost_pct_round_trip": 0.03,
     "delisted_return_pct": null,
     "missing_price_policy": "unresolved; no synthetic return; incomplete cohort headline metrics null",
@@ -34,7 +34,7 @@
       "applied": true,
       "method": "rec_price = T+1 영업일 snapshot 의 ticker 가격 (사용자 매수 가능 가격 근사)",
       "skip_policy": "진입 가격 결측은 unresolved에 보존하고 전체 성과 판정을 보류",
-      "fixed_at": "2026-12-15 16:58:06.380104+09:00"
+      "fixed_at": "2026-12-16 07:23:32.264184+09:00"
     },
     "limitations": [
       "T+1 시가 = 다음날 분석 cron snapshot price (실제 시가 ≠ snapshot 시점 price 가능 — micro-bias 잔존)",
@@ -51,195 +51,24 @@
       "unresolved_count": 0,
       "coverage_pct": null,
       "unresolved": [],
-      "evaluation_date": "2026-12-15",
-      "snapshot_date": "2026-12-08",
+      "evaluation_date": "2026-12-16",
+      "snapshot_date": "2026-12-09",
       "price_gap_count": 0,
       "price_gaps": [],
-      "entry_snapshot_date": "2026-12-09"
+      "entry_snapshot_date": "2026-12-10"
     },
     "14d": {
-      "evaluation_status": "partial",
-      "cohort_size": 13,
-      "evaluated_count": 8,
-      "unresolved_count": 5,
-      "coverage_pct": 61.5,
-      "unresolved": [
-        {
-          "ticker": "001540",
-          "name": "안국약품",
-          "reason": "missing_entry_price"
-        },
-        {
-          "ticker": "251970",
-          "name": "펌텍코리아",
-          "reason": "missing_evaluation_price"
-        },
-        {
-          "ticker": "NFLX",
-          "name": "Netflix",
-          "reason": "missing_entry_price"
-        },
-        {
-          "ticker": "FOXA",
-          "name": "FOXA",
-          "reason": "missing_entry_price"
-        },
-        {
-          "ticker": "HAL",
-          "name": "HAL",
-          "reason": "missing_entry_price"
-        }
-      ],
-      "evaluation_date": "2026-12-15",
-      "snapshot_date": "2026-12-01",
-      "price_gap_count": 9,
-      "price_gaps": [
-        {
-          "ticker": "001540",
-          "role": "entry",
-          "snapshot_date": "2026-12-02",
-          "snapshot_updated_at": "2026-12-02T23:10:55+09:00",
-          "market": "KOSDAQ",
-          "currency": "KRW",
-          "price_basis": null,
-          "recovery_status": "unresolved",
-          "recovery_requires": [
-            "matching_identity",
-            "matching_quote_date_and_time",
-            "matching_currency",
-            "matching_adjustment_definition"
-          ]
-        },
-        {
-          "ticker": "001540",
-          "role": "evaluation",
-          "snapshot_date": "2026-12-15",
-          "snapshot_updated_at": "2026-12-15T16:07:37+09:00",
-          "market": "KOSDAQ",
-          "currency": "KRW",
-          "price_basis": null,
-          "recovery_status": "unresolved",
-          "recovery_requires": [
-            "matching_identity",
-            "matching_quote_date_and_time",
-            "matching_currency",
-            "matching_adjustment_definition"
-          ]
-        },
-        {
-          "ticker": "251970",
-          "role": "evaluation",
-          "snapshot_date": "2026-12-15",
-          "snapshot_updated_at": "2026-12-15T16:07:37+09:00",
-          "market": "KOSDAQ",
-          "currency": "KRW",
-          "price_basis": null,
-          "recovery_status": "unresolved",
-          "recovery_requires": [
-            "matching_identity",
-            "matching_quote_date_and_time",
-            "matching_currency",
-            "matching_adjustment_definition"
-          ]
-        },
-        {
-          "ticker": "NFLX",
-          "role": "entry",
-          "snapshot_date": "2026-12-02",
-          "snapshot_updated_at": "2026-12-02T23:10:55+09:00",
-          "market": "NASDAQ",
-          "currency": "USD",
-          "price_basis": null,
-          "recovery_status": "unresolved",
-          "recovery_requires": [
-            "matching_identity",
-            "matching_quote_date_and_time",
-            "matching_currency",
-            "matching_adjustment_definition"
-          ]
-        },
-        {
-          "ticker": "NFLX",
-          "role": "evaluation",
-          "snapshot_date": "2026-12-15",
-          "snapshot_updated_at": "2026-12-15T16:07:37+09:00",
-          "market": "NASDAQ",
-          "currency": "USD",
-          "price_basis": null,
-          "recovery_status": "unresolved",
-          "recovery_requires": [
-            "matching_identity",
-            "matching_quote_date_and_time",
-            "matching_currency",
-            "matching_adjustment_definition"
-          ]
-        },
-        {
-          "ticker": "FOXA",
-          "role": "entry",
-          "snapshot_date": "2026-12-02",
-          "snapshot_updated_at": "2026-12-02T23:10:55+09:00",
-          "market": "NASDAQ",
-          "currency": "USD",
-          "price_basis": null,
-          "recovery_status": "unresolved",
-          "recovery_requires": [
-            "matching_identity",
-            "matching_quote_date_and_time",
-            "matching_currency",
-            "matching_adjustment_definition"
-          ]
-        },
-        {
-          "ticker": "FOXA",
-          "role": "evaluation",
-          "snapshot_date": "2026-12-15",
-          "snapshot_updated_at": "2026-12-15T16:07:37+09:00",
-          "market": "NASDAQ",
-          "currency": "USD",
-          "price_basis": null,
-          "recovery_status": "unresolved",
-          "recovery_requires": [
-            "matching_identity",
-            "matching_quote_date_and_time",
-            "matching_currency",
-            "matching_adjustment_definition"
-          ]
-        },
-        {
-          "ticker": "HAL",
-          "role": "entry",
-          "snapshot_date": "2026-12-02",
-          "snapshot_updated_at": "2026-12-02T23:10:55+09:00",
-          "market": "NYSE",
-          "currency": "USD",
-          "price_basis": null,
-          "recovery_status": "unresolved",
-          "recovery_requires": [
-            "matching_identity",
-            "matching_quote_date_and_time",
-            "matching_currency",
-            "matching_adjustment_definition"
-          ]
-        },
-        {
-          "ticker": "HAL",
-          "role": "evaluation",
-          "snapshot_date": "2026-12-15",
-          "snapshot_updated_at": "2026-12-15T16:07:37+09:00",
-          "market": "NYSE",
-          "currency": "USD",
-          "price_basis": null,
-          "recovery_status": "unresolved",
-          "recovery_requires": [
-            "matching_identity",
-            "matching_quote_date_and_time",
-            "matching_currency",
-            "matching_adjustment_definition"
-          ]
-        }
-      ],
-      "entry_snapshot_date": "2026-12-02"
+      "evaluation_status": "no_recommendations",
+      "cohort_size": 0,
+      "evaluated_count": 0,
+      "unresolved_count": 0,
+      "coverage_pct": null,
+      "unresolved": [],
+      "evaluation_date": "2026-12-16",
+      "snapshot_date": "2026-12-02",
+      "price_gap_count": 0,
+      "price_gaps": [],
+      "entry_snapshot_date": "2026-12-03"
     },
     "30d": {
       "evaluation_status": "no_recommendations",
@@ -248,11 +77,11 @@
       "unresolved_count": 0,
       "coverage_pct": null,
       "unresolved": [],
-      "evaluation_date": "2026-12-15",
-      "snapshot_date": "2026-11-14",
+      "evaluation_date": "2026-12-16",
+      "snapshot_date": "2026-11-16",
       "price_gap_count": 0,
       "price_gaps": [],
-      "entry_snapshot_date": "2026-11-16"
+      "entry_snapshot_date": "2026-11-17"
     }
   },
   "factor_health": {
@@ -263,26 +92,15 @@
       "prediction"
     ],
     "decaying": [
-      "mean_reversion",
       "brain_score",
-      "sentiment",
-      "quality"
+      "mean_reversion",
+      "volatility",
+      "quality",
+      "sentiment"
     ],
     "total_factors": 15
   },
   "ic_adjustments_active": [
-    {
-      "factor": "timing",
-      "multiplier": 0.0,
-      "status": "DEAD",
-      "ic_recent": 0.0
-    },
-    {
-      "factor": "prediction",
-      "multiplier": 0.0,
-      "status": "DEAD",
-      "ic_recent": 0.0
-    },
     {
       "factor": "consensus",
       "multiplier": 0.0,
@@ -294,8 +112,20 @@
       "multiplier": 0.0,
       "status": "DEAD",
       "ic_recent": 0.0
+    },
+    {
+      "factor": "prediction",
+      "multiplier": 0.0,
+      "status": "DEAD",
+      "ic_recent": 0.0
+    },
+    {
+      "factor": "timing",
+      "multiplier": 0.0,
+      "status": "DEAD",
+      "ic_recent": 0.0
     }
   ],
   "feedback_loop_status": "frozen",
-  "generated_at": "2026-12-15 16:58:06.428384+09:00"
+  "generated_at": "2026-12-16 07:23:32.297022+09:00"
 }
