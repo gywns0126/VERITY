@@ -1,25 +1,25 @@
 {
  "_meta": {
-  "generated_at": "2026-12-16T09:44:27+09:00",
+  "generated_at": "2026-12-17T00:46:33+09:00",
   "lookback_days": 45,
-  "sessions_scanned": 29,
+  "sessions_scanned": 30,
   "sessions_missed": [
-   "2026-12-15(HTTPError)",
+   "2026-12-16(HTTPError)",
    "2026-11-11(HTTPError)"
   ],
   "counts": {
-   "filings": 711,
-   "companies": 200,
+   "filings": 730,
+   "companies": 202,
    "by_stage": {
-    "신청": 87,
-    "정정(심사중)": 80,
+    "신청": 88,
+    "정정(심사중)": 81,
     "가격확정": 19,
     "거래소등록": 14
    },
    "spac_likely": 15,
-   "has_ticker_now": 162,
+   "has_ticker_now": 164,
    "priced_secondary_excluded": 19,
-   "foreign_issuer": 57,
+   "foreign_issuer": 58,
    "priced_parse_ok": 0
   },
   "source": "SEC EDGAR daily-index form.YYYYMMDD.idx (무료·인증 0)",
@@ -30,11 +30,12 @@
    "cik": "1973276",
    "name": "LIS Technologies Inc",
    "forms": {
+    "CERT": 1,
     "8-A12B": 1,
     "S-1/A": 3
    },
    "first_filed": "20261105",
-   "last_filed": "20261211",
+   "last_filed": "20261215",
    "lineage": true,
    "stage": 4,
    "stage_ko": "거래소등록",
@@ -453,6 +454,63 @@
    }
   },
   {
+   "cik": "1888014",
+   "name": "AKANDA CORP.",
+   "forms": {
+    "F-1": 1,
+    "424B4": 1,
+    "F-1/A": 2
+   },
+   "first_filed": "20261106",
+   "last_filed": "20261215",
+   "lineage": true,
+   "stage": 3,
+   "stage_ko": "가격확정",
+   "amend_count": 2,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1888014&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "4899",
+    "sic_desc": "Communications Services, NEC",
+    "is_blank_check": false,
+    "ticker": "AKAN",
+    "region": "NEW ROMNEY, X0",
+    "state_of_inc": "A6"
+   },
+   "pre_existing_reporter": true
+  },
+  {
+   "cik": "1756064",
+   "name": "Our Bond, Inc.",
+   "forms": {
+    "S-1": 3,
+    "424B4": 2
+   },
+   "first_filed": "20261127",
+   "last_filed": "20261215",
+   "lineage": true,
+   "stage": 3,
+   "stage_ko": "가격확정",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1756064&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "4899",
+    "sic_desc": "Communications Services, NEC",
+    "is_blank_check": false,
+    "ticker": "OBAI",
+    "region": "BOSTON, MA",
+    "state_of_inc": "DE"
+   },
+   "pre_existing_reporter": true
+  },
+  {
    "cik": "1173313",
    "name": "ABVC BIOPHARMA, INC.",
    "forms": {
@@ -566,34 +624,6 @@
    "pre_existing_reporter": true
   },
   {
-   "cik": "1888014",
-   "name": "AKANDA CORP.",
-   "forms": {
-    "424B4": 1,
-    "F-1/A": 2
-   },
-   "first_filed": "20261106",
-   "last_filed": "20261208",
-   "lineage": true,
-   "stage": 3,
-   "stage_ko": "가격확정",
-   "amend_count": 2,
-   "is_foreign_issuer": true,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1888014&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "4899",
-    "sic_desc": "Communications Services, NEC",
-    "is_blank_check": false,
-    "ticker": "AKAN",
-    "region": "NEW ROMNEY, X0",
-    "state_of_inc": "A6"
-   },
-   "pre_existing_reporter": true
-  },
-  {
    "cik": "832489",
    "name": "GeoVax Labs, Inc.",
    "forms": {
@@ -619,34 +649,6 @@
     "is_blank_check": false,
     "ticker": "GOVX",
     "region": "SMYRNA, GA",
-    "state_of_inc": "DE"
-   },
-   "pre_existing_reporter": true
-  },
-  {
-   "cik": "1756064",
-   "name": "Our Bond, Inc.",
-   "forms": {
-    "424B4": 2,
-    "S-1": 2
-   },
-   "first_filed": "20261127",
-   "last_filed": "20261207",
-   "lineage": true,
-   "stage": 3,
-   "stage_ko": "가격확정",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1756064&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "4899",
-    "sic_desc": "Communications Services, NEC",
-    "is_blank_check": false,
-    "ticker": "OBAI",
-    "region": "BOSTON, MA",
     "state_of_inc": "DE"
    },
    "pre_existing_reporter": true
@@ -994,6 +996,112 @@
    "pre_existing_reporter": true
   },
   {
+   "cik": "1880995",
+   "name": "Alopexx, Inc.",
+   "forms": {
+    "S-1/A": 3
+   },
+   "first_filed": "20261106",
+   "last_filed": "20261215",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 3,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1880995&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "2836",
+    "sic_desc": "Biological Products, (No Diagnostic Substances)",
+    "is_blank_check": false,
+    "ticker": null,
+    "region": "CAMBRIDGE, MA",
+    "state_of_inc": null
+   }
+  },
+  {
+   "cik": "2162540",
+   "name": "American Barrick Gold Corp",
+   "forms": {
+    "S-1/A": 2,
+    "S-1": 1
+   },
+   "first_filed": "20261110",
+   "last_filed": "20261215",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 2,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2162540&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "1040",
+    "sic_desc": "Gold and Silver Ores",
+    "is_blank_check": false,
+    "ticker": "ABGC",
+    "region": "HENDERSON, NV",
+    "state_of_inc": "DE"
+   }
+  },
+  {
+   "cik": "1670747",
+   "name": "BirchBioMed Inc.",
+   "forms": {
+    "S-1/A": 2
+   },
+   "first_filed": "20261119",
+   "last_filed": "20261215",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 2,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1670747&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "2834",
+    "sic_desc": "Pharmaceutical Preparations",
+    "is_blank_check": false,
+    "ticker": "BRBM",
+    "region": "KING CITY, A6",
+    "state_of_inc": "A1"
+   }
+  },
+  {
+   "cik": "1490171",
+   "name": "Earlens Corp",
+   "forms": {
+    "S-1/A": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261124",
+   "last_filed": "20261215",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1490171&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "3842",
+    "sic_desc": "Orthopedic, Prosthetic & Surgical Appliances & Supplies",
+    "is_blank_check": false,
+    "ticker": "EARS",
+    "region": "MENLO PARK, CA",
+    "state_of_inc": "DE"
+   }
+  },
+  {
    "cik": "2144445",
    "name": "UC Automotive Holdings Inc.",
    "forms": {
@@ -1097,33 +1205,6 @@
     "is_blank_check": false,
     "ticker": "AUUD",
     "region": "BOULDER, CO",
-    "state_of_inc": "DE"
-   }
-  },
-  {
-   "cik": "2162540",
-   "name": "American Barrick Gold Corp",
-   "forms": {
-    "S-1/A": 1,
-    "S-1": 1
-   },
-   "first_filed": "20261110",
-   "last_filed": "20261211",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2162540&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "1040",
-    "sic_desc": "Gold and Silver Ores",
-    "is_blank_check": false,
-    "ticker": "ABGC",
-    "region": "HENDERSON, NV",
     "state_of_inc": "DE"
    }
   },
@@ -1645,16 +1726,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2066836&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "3842",
-    "sic_desc": "Orthopedic, Prosthetic & Surgical Appliances & Supplies",
-    "is_blank_check": false,
-    "ticker": "CNXU",
-    "region": "RENO, NV",
-    "state_of_inc": "NV"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2066836&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2142104",
@@ -1671,16 +1743,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2142104&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "3281",
-    "sic_desc": "Cut Stone & Stone Products",
-    "is_blank_check": false,
-    "ticker": null,
-    "region": "DALLAS, TX",
-    "state_of_inc": "TX"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2142104&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2146369",
@@ -1697,16 +1760,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2146369&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "8200",
-    "sic_desc": "Services-Educational Services",
-    "is_blank_check": false,
-    "ticker": null,
-    "region": "SHERIDAN, WY",
-    "state_of_inc": "WY"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2146369&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2045931",
@@ -1951,23 +2005,6 @@
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2123920&type=S-1&dateb=&owner=include&count=20"
   },
   {
-   "cik": "1880995",
-   "name": "Alopexx, Inc.",
-   "forms": {
-    "S-1/A": 2
-   },
-   "first_filed": "20261106",
-   "last_filed": "20261124",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 2,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1880995&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
    "cik": "840715",
    "name": "CLEARONE INC",
    "forms": {
@@ -2070,23 +2107,6 @@
    "is_spac_likely": false,
    "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2128185&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "1670747",
-   "name": "BirchBioMed Inc.",
-   "forms": {
-    "S-1/A": 1
-   },
-   "first_filed": "20261119",
-   "last_filed": "20261119",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1670747&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1620704",
@@ -2618,6 +2638,40 @@
    "is_spac_likely": false,
    "has_ticker_now": false,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=777917&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "1916241",
+   "name": "ParaZero Technologies Ltd.",
+   "forms": {
+    "F-1": 1
+   },
+   "first_filed": "20261215",
+   "last_filed": "20261215",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1916241&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "1621672",
+   "name": "Superplanet, Inc.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261215",
+   "last_filed": "20261215",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1621672&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1643918",
@@ -3468,23 +3522,6 @@
    "is_spac_likely": false,
    "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1580149&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "1490171",
-   "name": "Earlens Corp",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261124",
-   "last_filed": "20261124",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1490171&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2101698",
