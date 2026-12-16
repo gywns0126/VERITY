@@ -963,7 +963,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -996,9 +996,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "pbr_normalized_neutral": true,
     "data_quality_fixes": [
       "pbr_invalid_to_1.0"
@@ -1026,7 +1024,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -1074,10 +1072,8 @@
       },
       "final_score": 60,
       "raw_brain_score": 60.0,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 60,
@@ -1339,14 +1335,14 @@
         "score": 53,
         "components": {
           "news_sentiment": 55,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 53,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -1412,15 +1408,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 33.3,
-        "max_pct": 3,
-        "rationale": "Kelly 33.3% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 33.3% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "브이티: 브레인 60점 (팩트 63 / 심리 53 / VCI +10) | 팩트 최강 quant_quality(87) / 최약 quant_volatility(41) | 퀀트: 퀄리티↑87 | V5: Graham가치↑72 | 지분: 최대주주 정철 16.96% | VCI: 팩트 우위 — 시장이 아직 미반영 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | 브이티: 브레인 60점 (팩트 63 / 심리 53 / VCI +10) | 팩트 최강 quant_quality(87) / 최약 quant_volatility(41) | 퀀트: 퀄리티↑87 | V5: Graham가치↑72 | 지분: 최대주주 정철 16.96% | VCI: 팩트 우위 — 시장이 아직 미반영 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 63점 (매수) — 관찰 필요",
@@ -2307,7 +2303,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -2373,7 +2369,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -2684,14 +2680,14 @@
         "score": 57,
         "components": {
           "news_sentiment": 64,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 57,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -2765,7 +2761,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "흥구석유: 브레인 58점 (팩트 57 / 심리 57 / VCI +0) | 팩트 최강 quant_quality(72) / 최약 canslim_growth(45) | 지분: 최대주주 김상우 29.57% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "흥구석유: 브레인 58점 (팩트 57 / 심리 57 / VCI +0) | 팩트 최강 quant_quality(72) / 최약 canslim_growth(45) | 지분: 최대주주 김상우 29.57% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 51점 (관망) — 관찰 필요",
@@ -3351,33 +3347,33 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 20.8,
+      "up_probability": 20.9,
       "prediction_std": 18.3,
       "confidence_interval": [
         0.0,
-        89.8
+        88.8
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.69,
-      "conformal_width_pct": 89.8,
+      "conformal_q_hat": 0.6794,
+      "conformal_width_pct": 88.8,
       "prediction_set": [
         0
       ],
-      "model_accuracy": 50.2,
+      "model_accuracy": 50.1,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
           "wf_accuracy": 49.0,
-          "val_accuracy": 48.6,
+          "val_accuracy": 51.4,
           "wf_folds": 6,
           "weight": 0.49
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.0,
+          "wf_accuracy": 48.7,
           "val_accuracy": 54.3,
           "wf_folds": 6,
-          "weight": 0.49
+          "weight": 0.4867
         },
         "catboost": {
           "architecture": "gbdt",
@@ -3403,11 +3399,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 37.5996,
-        "rsi14": 23.5385,
-        "macd_hist": 20.3396,
-        "drawdown_20d": 19.9652,
-        "rsi7": 18.8973
+        "volatility_20d": 40.5982,
+        "rsi14": 26.2058,
+        "drawdown_20d": 22.6321,
+        "macd_hist": 19.6757,
+        "return_1d": 17.9816
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -3429,7 +3425,7 @@
         "RSI 67.5 고평가 접근",
         "MACD 상승반전 신호",
         "이동평균 정배열 — 상승 추세",
-        "AI 상승확률 20.8% — 강한 하락 신호"
+        "AI 상승확률 20.9% — 강한 하락 신호"
       ]
     },
     "low_52w": 12700.0,
@@ -4313,7 +4309,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -4374,7 +4370,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -4440,7 +4436,7 @@
         "components": {
           "multi_factor": 47.0,
           "consensus": 50.0,
-          "prediction": 20.8,
+          "prediction": 20.9,
           "backtest": 50.5,
           "timing": 49.0,
           "commodity_margin": 40.8,
@@ -4685,14 +4681,14 @@
         "score": 55,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 55,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -4766,7 +4762,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "한컴: 브레인 50점 (팩트 47 / 심리 55 / VCI -8) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(9) | 퀀트: 고변동↓9 | 지분: 최대주주 (주)한컴위드 26.73% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "한컴: 브레인 50점 (팩트 47 / 심리 55 / VCI -8) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(9) | 퀀트: 고변동↓9 | 지분: 최대주주 (주)한컴위드 26.73% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 47점 (관망) — 관찰 필요",
@@ -5697,7 +5693,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -5758,7 +5754,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -6069,14 +6065,14 @@
         "score": 56,
         "components": {
           "news_sentiment": 61,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 56,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -6160,7 +6156,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "제룡전기: 브레인 48점 (팩트 52 / 심리 56 / VCI -4) | 팩트 최강 quant_quality(83) / 최약 quant_volatility(21) | 퀀트: 모멘텀↓24 | 퀄리티↑83 | 고변동↓21 | 지분: 최대주주 박종태 17.93% | 하향조정: 공매도 비율 주의 12.9% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "제룡전기: 브레인 48점 (팩트 52 / 심리 56 / VCI -4) | 팩트 최강 quant_quality(83) / 최약 quant_volatility(21) | 퀀트: 모멘텀↓24 | 퀄리티↑83 | 고변동↓21 | 지분: 최대주주 박종태 17.93% | 하향조정: 공매도 비율 주의 12.9% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 60점 (매수) — 관찰 필요",
@@ -7207,7 +7203,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -7268,7 +7264,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -7579,14 +7575,14 @@
         "score": 56,
         "components": {
           "news_sentiment": 62,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 56,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -7660,7 +7656,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "자화전자: 브레인 52점 (팩트 51 / 심리 56 / VCI -5) | 팩트 최강 quant_quality(75) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓20 | 퀄리티↑75 | 고변동↓15 | 지분: 최대주주 김상면 17.01% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "자화전자: 브레인 52점 (팩트 51 / 심리 56 / VCI -5) | 팩트 최강 quant_quality(75) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓20 | 퀄리티↑75 | 고변동↓15 | 지분: 최대주주 김상면 17.01% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 54점 (관망) — 관찰 필요",
@@ -8767,7 +8763,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -8828,7 +8824,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -9139,14 +9135,14 @@
         "score": 47,
         "components": {
           "news_sentiment": 44,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 47,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -9230,7 +9226,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "파라다이스: 브레인 48점 (팩트 46 / 심리 47 / VCI -1) | 팩트 최강 graham_value(70) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓20 | 고변동↓15 | V5: Graham가치↑70 | 지분: 최대주주 (주)파라다이스글로벌 37.62% | NAV +41.4% 할증 | 레드플래그(즉시회피): 공매도 비율 5일 평균 17.5% (과다) | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "파라다이스: 브레인 48점 (팩트 46 / 심리 47 / VCI -1) | 팩트 최강 graham_value(70) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓20 | 고변동↓15 | V5: Graham가치↑70 | 지분: 최대주주 (주)파라다이스글로벌 37.62% | NAV +41.4% 할증 | 레드플래그(즉시회피): 공매도 비율 5일 평균 17.5% (과다) | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "AVOID",
     "ai_verdict": "멀티팩터 42점 (주의) — 리스크 주의",
@@ -9799,20 +9795,20 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 65.5,
-      "prediction_std": 23.0,
+      "up_probability": 65.3,
+      "prediction_std": 22.7,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7072,
+      "conformal_q_hat": 0.7125,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 48.2,
+      "model_accuracy": 48.3,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -9823,10 +9819,10 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 46.7,
+          "wf_accuracy": 47.3,
           "val_accuracy": 41.4,
           "wf_folds": 6,
-          "weight": 0.4667
+          "weight": 0.4733
         },
         "catboost": {
           "architecture": "gbdt",
@@ -9852,11 +9848,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 45.688,
-        "macd_hist": 34.4903,
-        "volume_price_trend": 22.6667,
-        "drawdown_20d": 21.7356,
-        "vol_ratio": 21.519
+        "volatility_20d": 44.0213,
+        "macd_hist": 37.157,
+        "volume_price_trend": 20.6667,
+        "rsi14": 20.5648,
+        "drawdown_20d": 20.0689
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -9877,7 +9873,7 @@
       "reasons": [
         "RSI 35.15 저평가 구간",
         "이동평균 역배열 — 하락 추세",
-        "AI 상승확률 65.5% — 강한 매수 신호",
+        "AI 상승확률 65.3% — 강한 매수 신호",
         "수급 비우호적"
       ]
     },
@@ -10154,7 +10150,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -10215,7 +10211,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -10281,7 +10277,7 @@
         "components": {
           "multi_factor": 50.0,
           "consensus": 31.0,
-          "prediction": 65.5,
+          "prediction": 65.3,
           "backtest": 21.4,
           "timing": 58.0,
           "commodity_margin": 58.2,
@@ -10526,14 +10522,14 @@
         "score": 54,
         "components": {
           "news_sentiment": 58,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 54,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -10607,7 +10603,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "강원랜드: 브레인 55점 (팩트 52 / 심리 54 / VCI -2) | 팩트 최강 graham_value(67) / 최약 quant_quality(44) | 지분: 최대주주 한국광해광업공단 36.27% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "강원랜드: 브레인 55점 (팩트 52 / 심리 54 / VCI -2) | 팩트 최강 graham_value(67) / 최약 quant_quality(44) | 지분: 최대주주 한국광해광업공단 36.27% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 50점 (관망) — 관찰 필요",
@@ -11719,7 +11715,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -11780,7 +11776,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -12091,14 +12087,14 @@
         "score": 53,
         "components": {
           "news_sentiment": 56,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 53,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -12172,7 +12168,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "신세계 I&C: 브레인 54점 (팩트 51 / 심리 53 / VCI -2) | 팩트 최강 quant_quality(77) / 최약 quant_volatility(21) | 퀀트: 퀄리티↑77 | 고변동↓21 | 지분: 최대주주 (주)이마트 43.86% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "신세계 I&C: 브레인 54점 (팩트 51 / 심리 53 / VCI -2) | 팩트 최강 quant_quality(77) / 최약 quant_volatility(21) | 퀀트: 퀄리티↑77 | 고변동↓21 | 지분: 최대주주 (주)이마트 43.86% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 56점 (관망) — 관찰 필요",
@@ -15453,7 +15449,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -15514,7 +15510,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -15825,14 +15821,14 @@
         "score": 55,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 55,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -15916,7 +15912,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "CJ ENM: 브레인 47점 (팩트 44 / 심리 55 / VCI -11) | 팩트 최강 quant_quality(64) / 최약 quant_volatility(9) | 퀀트: 고변동↓9 | 지분: 최대주주 CJ(주) 40.07% | NAV -70.0% 할인 | 하향조정: 공매도 비율 주의 9.3% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "CJ ENM: 브레인 47점 (팩트 44 / 심리 55 / VCI -11) | 팩트 최강 quant_quality(64) / 최약 quant_volatility(9) | 퀀트: 고변동↓9 | 지분: 최대주주 CJ(주) 40.07% | NAV -70.0% 할인 | 하향조정: 공매도 비율 주의 9.3% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 46점 (관망) — 관찰 필요",
@@ -16806,7 +16802,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -16867,7 +16863,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -17178,14 +17174,14 @@
         "score": 55,
         "components": {
           "news_sentiment": 59,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 55,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -17269,7 +17265,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "SFA반도체: 브레인 46점 (팩트 40 / 심리 55 / VCI -15) | 팩트 최강 canslim_growth(55) / 최약 quant_volatility(24) | 퀀트: 고변동↓24 | 지분: 최대주주 에스에프에이 54.95% | VCI: 심리 과열 — 팩트 대비 고평가 주의 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "SFA반도체: 브레인 46점 (팩트 40 / 심리 55 / VCI -15) | 팩트 최강 canslim_growth(55) / 최약 quant_volatility(24) | 퀀트: 고변동↓24 | 지분: 최대주주 에스에프에이 54.95% | VCI: 심리 과열 — 팩트 대비 고평가 주의 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 48점 (관망) — 관찰 필요",
@@ -18291,6 +18287,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 0.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 0,
+      "amount": 0.0,
+      "high_52w": 0.0,
+      "low_52w": 0.0,
+      "per": 0.0,
+      "pbr": 0.0,
+      "eps": 0.0,
+      "market_cap": 0.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "RBC",
@@ -18303,7 +18313,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -18665,14 +18675,14 @@
         "score": 50,
         "components": {
           "news_sentiment": 51,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 50,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -18766,7 +18776,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "RBC: 브레인 50점 (팩트 57 / 심리 50 / VCI +7) | 팩트 최강 canslim_growth(70) / 최약 quant_volatility(41) | V5: CANSLIM↑70 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -45.52 (대량 매도) | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "RBC: 브레인 50점 (팩트 57 / 심리 50 / VCI +7) | 팩트 최강 canslim_growth(70) / 최약 quant_volatility(41) | V5: CANSLIM↑70 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -45.52 (대량 매도) | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 52점 (관망) — 관찰 필요",
@@ -19673,7 +19683,7 @@
         "AI 상승확률 63.8%"
       ]
     },
-    "low_52w": 64.52320861816406,
+    "low_52w": 64.52320098876953,
     "price_1m": 75.75211334228516,
     "price_3m": 72.32952117919922,
     "price_6m": 75.76630401611328,
@@ -19775,6 +19785,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 72.88,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 1,
+      "amount": 73.0,
+      "high_52w": 81.9259,
+      "low_52w": 64.2301,
+      "per": 26.11,
+      "pbr": 2.02,
+      "eps": 2.79,
+      "market_cap": 13346150000.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "REG",
@@ -19787,7 +19811,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 5,
     "quadrant_info": {
@@ -20151,14 +20175,14 @@
         "score": 48,
         "components": {
           "news_sentiment": 45,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 49,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -20242,7 +20266,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "REG: 브레인 49점 (팩트 49 / 심리 48 / VCI +1) | 팩트 최강 quant_volatility(70) / 최약 quant_quality(40) | US 미수집: 옵션플로우 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "REG: 브레인 49점 (팩트 49 / 심리 48 / VCI +1) | 팩트 최강 quant_volatility(70) / 최약 quant_quality(40) | US 미수집: 옵션플로우 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 47점 (관망) — 관찰 필요",
@@ -21220,7 +21244,7 @@
         "이동평균 정배열 — 상승 추세"
       ]
     },
-    "low_52w": 599.3486328125,
+    "low_52w": 599.3485717773438,
     "price_1m": 951.430419921875,
     "price_3m": 788.6463012695312,
     "price_6m": 606.602783203125,
@@ -21337,6 +21361,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 1020.33,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 194,
+      "amount": 196136.0,
+      "high_52w": 1104.4495,
+      "low_52w": 590.2288,
+      "per": 22.53,
+      "pbr": 3.15,
+      "eps": 45.3,
+      "market_cap": 103697158230.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "REGN",
@@ -21349,7 +21387,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 5,
     "quadrant_info": {
@@ -21711,14 +21749,14 @@
         "score": 55,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 53,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -21811,7 +21849,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "REGN: 브레인 58점 (팩트 66 / 심리 55 / VCI +11) | 팩트 최강 quant_volatility(73) / 최약 graham_value(60) | 퀀트: 모멘텀↑79 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -41.46 (대량 매도) | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "REGN: 브레인 58점 (팩트 66 / 심리 55 / VCI +11) | 팩트 최강 quant_volatility(73) / 최약 graham_value(60) | 퀀트: 모멘텀↑79 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -41.46 (대량 매도) | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 59점 (관망) — 관찰 필요",
@@ -22788,6 +22826,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 24.2,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 2394,
+      "amount": 58789.0,
+      "high_52w": 28.0,
+      "low_52w": 12.1,
+      "per": 14.66,
+      "pbr": 4.22,
+      "eps": 1.65,
+      "market_cap": 5179104194.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "RELY",
@@ -22802,7 +22854,7 @@
       "credit": {
         "debt_ratio_pct": 18.2
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 5,
     "quadrant_info": {
@@ -23164,14 +23216,14 @@
         "score": 51,
         "components": {
           "news_sentiment": 53,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 51,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -23264,7 +23316,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "RELY: 브레인 56점 (팩트 66 / 심리 51 / VCI +15) | 팩트 최강 graham_value(84) / 최약 quant_volatility(38) | V5: Graham가치↑84 | CANSLIM↑73 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -45.41 (대량 매도) | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "RELY: 브레인 56점 (팩트 66 / 심리 51 / VCI +15) | 팩트 최강 graham_value(84) / 최약 quant_volatility(38) | V5: Graham가치↑84 | CANSLIM↑73 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -45.41 (대량 매도) | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 53점 (관망) — 관찰 필요",
@@ -24009,24 +24061,24 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 72.2,
-      "prediction_std": 20.1,
+      "up_probability": 71.4,
+      "prediction_std": 18.9,
       "confidence_interval": [
-        3.9,
+        2.3,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.6826,
-      "conformal_width_pct": 96.1,
+      "conformal_q_hat": 0.6905,
+      "conformal_width_pct": 97.7,
       "prediction_set": [
         1
       ],
-      "model_accuracy": 56.6,
+      "model_accuracy": 56.5,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
           "wf_accuracy": 56.0,
-          "val_accuracy": 56.9,
+          "val_accuracy": 54.2,
           "wf_folds": 7,
           "weight": 0.56
         },
@@ -24039,10 +24091,10 @@
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 58.0,
-          "val_accuracy": 56.9,
+          "wf_accuracy": 57.7,
+          "val_accuracy": 55.6,
           "wf_folds": 7,
-          "weight": 0.58
+          "weight": 0.5771
         },
         "mlp": {
           "architecture": "neural_net",
@@ -24061,11 +24113,11 @@
       },
       "confidence_level": "medium",
       "top_features": {
-        "macd_hist": 36.8896,
-        "volatility_20d": 36.4755,
-        "vol_ratio": 21.7874,
-        "volume_price_trend": 21.7241,
-        "return_1d": 18.7405
+        "macd_hist": 36.728,
+        "volatility_20d": 36.174,
+        "vol_ratio": 22.1427,
+        "volume_price_trend": 21.8986,
+        "return_1d": 18.9475
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -24085,11 +24137,11 @@
       "color": "#888",
       "reasons": [
         "이동평균 역배열 — 하락 추세",
-        "AI 상승확률 72.2% — 강한 매수 신호",
+        "AI 상승확률 71.4% — 강한 매수 신호",
         "수급 비우호적"
       ]
     },
-    "low_52w": 31.280885696411133,
+    "low_52w": 31.2808837890625,
     "price_1m": 37.43000030517578,
     "price_3m": 37.9830207824707,
     "price_6m": 31.68415069580078,
@@ -24192,6 +24244,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 0.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 0,
+      "amount": 0.0,
+      "high_52w": 0.0,
+      "low_52w": 0.0,
+      "per": 0.0,
+      "pbr": 0.0,
+      "eps": 0.0,
+      "market_cap": 0.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "REXR",
@@ -24204,7 +24270,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 5,
     "quadrant_info": {
@@ -24321,7 +24387,7 @@
         "components": {
           "multi_factor": 49.0,
           "consensus": 40.0,
-          "prediction": 72.2,
+          "prediction": 71.4,
           "backtest": 57.2,
           "timing": 50.0,
           "commodity_margin": 56.5,
@@ -24568,14 +24634,14 @@
         "score": 54,
         "components": {
           "news_sentiment": 58,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 52,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -24659,7 +24725,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "REXR: 브레인 53점 (팩트 52 / 심리 54 / VCI -2) | 팩트 최강 quant_volatility(79) / 최약 quant_quality(36) | 퀀트: 저변동↑79 | US 미수집: 옵션플로우 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "REXR: 브레인 53점 (팩트 52 / 심리 54 / VCI -2) | 팩트 최강 quant_volatility(79) / 최약 quant_quality(36) | 퀀트: 저변동↑79 | US 미수집: 옵션플로우 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 49점 (관망) — 관찰 필요",
@@ -25688,6 +25754,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 249.76,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 138,
+      "amount": 34575.0,
+      "high_52w": 304.3456,
+      "low_52w": 185.944,
+      "per": 25.16,
+      "pbr": 2.73,
+      "eps": 9.93,
+      "market_cap": 21115809344.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "RGLD",
@@ -25700,7 +25780,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 4,
     "quadrant_info": {
@@ -26062,14 +26142,14 @@
         "score": 57,
         "components": {
           "news_sentiment": 64,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 54,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -26162,7 +26242,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "RGLD: 브레인 55점 (팩트 61 / 심리 57 / VCI +4) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(41) | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -79.95 (대량 매도) | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "RGLD: 브레인 55점 (팩트 61 / 심리 57 / VCI +4) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(41) | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -79.95 (대량 매도) | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 55점 (관망) — 관찰 필요",
@@ -27101,7 +27181,7 @@
         "AI 상승확률 55.9%"
       ]
     },
-    "low_52w": 139.38803100585938,
+    "low_52w": 139.3880157470703,
     "price_1m": 167.10000610351562,
     "price_3m": 163.21035766601562,
     "price_6m": 157.66542053222656,
@@ -27207,6 +27287,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 0.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 0,
+      "amount": 0.0,
+      "high_52w": 0.0,
+      "low_52w": 0.0,
+      "per": 0.0,
+      "pbr": 0.0,
+      "eps": 0.0,
+      "market_cap": 0.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "RJF",
@@ -27219,7 +27313,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "quadrant_info": {
       "quadrant": "growth_up_inflation_up",
@@ -27245,9 +27339,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "timing_signal": {
       "score": 51.2,
       "signal": "NEUTRAL",
@@ -27319,10 +27411,8 @@
       },
       "final_score": 60,
       "raw_brain_score": 60.0,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 60,
@@ -27587,14 +27677,14 @@
         "score": 53,
         "components": {
           "news_sentiment": 57,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 52,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -27670,15 +27760,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 33.3,
-        "max_pct": 3,
-        "rationale": "Kelly 33.3% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 33.3% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "RJF: 브레인 60점 (팩트 63 / 심리 53 / VCI +10) | 팩트 최강 quant_volatility(79) / 최약 quant_quality(46) | 퀀트: 저변동↑79 | V5: Graham가치↑72 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | RJF: 브레인 60점 (팩트 63 / 심리 53 / VCI +10) | 팩트 최강 quant_volatility(79) / 최약 quant_quality(46) | 퀀트: 저변동↑79 | V5: Graham가치↑72 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 57점 (관망) — 관찰 필요",
@@ -28660,6 +28750,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 85.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 1557,
+      "amount": 131404.0,
+      "high_52w": 174.1,
+      "low_52w": 62.26,
+      "per": 35.02,
+      "pbr": 6.42,
+      "eps": 2.43,
+      "market_cap": 9103160000.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "RMBS",
@@ -28672,7 +28776,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 5,
     "quadrant_info": {
@@ -29034,14 +29138,14 @@
         "score": 53,
         "components": {
           "news_sentiment": 56,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 52,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -29134,7 +29238,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "RMBS: 브레인 47점 (팩트 51 / 심리 53 / VCI -2) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓22 | 고변동↓15 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -57.90 (대량 매도) | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "RMBS: 브레인 47점 (팩트 51 / 심리 53 / VCI -2) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓22 | 고변동↓15 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -57.90 (대량 매도) | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 49점 (관망) — 관찰 필요",
@@ -29956,12 +30060,12 @@
         99.6
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.6826,
+      "conformal_q_hat": 0.6827,
       "conformal_width_pct": 99.6,
       "prediction_set": [
         0
       ],
-      "model_accuracy": 49.5,
+      "model_accuracy": 49.4,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -29986,10 +30090,10 @@
         },
         "mlp": {
           "architecture": "neural_net",
-          "wf_accuracy": 48.6,
+          "wf_accuracy": 48.3,
           "val_accuracy": 45.8,
           "wf_folds": 7,
-          "weight": 0.4857
+          "weight": 0.4829
         },
         "logistic": {
           "architecture": "linear",
@@ -30143,6 +30247,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 0.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 0,
+      "amount": 0.0,
+      "high_52w": 0.0,
+      "low_52w": 0.0,
+      "per": 0.0,
+      "pbr": 0.0,
+      "eps": 0.0,
+      "market_cap": 0.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "RMD",
@@ -30157,7 +30275,7 @@
       "credit": {
         "debt_ratio_pct": 10.0
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 7,
     "quadrant_info": {
@@ -30184,9 +30302,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "timing_signal": {
       "score": 52.7,
       "signal": "NEUTRAL",
@@ -30258,10 +30374,8 @@
       },
       "final_score": 62,
       "raw_brain_score": 62.1,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 62,
@@ -30523,14 +30637,14 @@
         "score": 53,
         "components": {
           "news_sentiment": 57,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 52,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -30606,15 +30720,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 36.7,
-        "max_pct": 3,
-        "rationale": "Kelly 36.7% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 36.7% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "RMD: 브레인 62점 (팩트 66 / 심리 53 / VCI +13) | 팩트 최강 quant_volatility(79) / 최약 canslim_growth(56) | 퀀트: 저변동↑79 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | RMD: 브레인 62점 (팩트 66 / 심리 53 / VCI +13) | 팩트 최강 quant_volatility(79) / 최약 canslim_growth(56) | 퀀트: 저변동↑79 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 60점 (매수) — 관찰 필요",
@@ -31665,6 +31779,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 462.9905,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 108,
+      "amount": 47936.0,
+      "high_52w": 507.24,
+      "low_52w": 304.4284,
+      "per": 18.28,
+      "pbr": 2.39,
+      "eps": 25.33,
+      "market_cap": 45852912354.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "ROP",
@@ -31677,7 +31805,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 5,
     "quadrant_info": {
@@ -31704,9 +31832,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "timing_signal": {
       "score": 49.7,
       "signal": "WEAK",
@@ -31778,10 +31904,8 @@
       },
       "final_score": 61,
       "raw_brain_score": 61.4,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 61,
@@ -32043,14 +32167,14 @@
         "score": 53,
         "components": {
           "news_sentiment": 55,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 54,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -32126,15 +32250,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 35.0,
-        "max_pct": 3,
-        "rationale": "Kelly 35.0% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 35.0% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "ROP: 브레인 61점 (팩트 65 / 심리 53 / VCI +12) | 팩트 최강 quant_volatility(79) / 최약 canslim_growth(56) | 퀀트: 저변동↑79 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | ROP: 브레인 61점 (팩트 65 / 심리 53 / VCI +12) | 팩트 최강 quant_volatility(79) / 최약 canslim_growth(56) | 퀀트: 저변동↑79 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 58점 (관망) — 관찰 필요",
@@ -32971,14 +33095,14 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 60.1,
+      "up_probability": 60.2,
       "prediction_std": 17.0,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.6507,
+      "conformal_q_hat": 0.6505,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
@@ -32988,10 +33112,10 @@
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 46.6,
+          "wf_accuracy": 47.4,
           "val_accuracy": 58.3,
           "wf_folds": 7,
-          "weight": 0.4657
+          "weight": 0.4743
         },
         "lightgbm": {
           "architecture": "gbdt",
@@ -33002,10 +33126,10 @@
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 45.4,
+          "wf_accuracy": 44.6,
           "val_accuracy": 56.9,
           "wf_folds": 7,
-          "weight": 0.4543
+          "weight": 0.4457
         },
         "mlp": {
           "architecture": "neural_net",
@@ -33024,11 +33148,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 40.0907,
-        "macd_hist": 26.3124,
-        "ma20_ratio": 21.5578,
-        "return_5d": 20.0816,
-        "vol_ratio": 19.9387
+        "volatility_20d": 40.0863,
+        "macd_hist": 26.3346,
+        "ma20_ratio": 21.5568,
+        "return_5d": 20.0808,
+        "vol_ratio": 19.9365
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -33048,13 +33172,13 @@
       "color": "#FCA5A5",
       "reasons": [
         "MACD 데드크로스 — 하락전환",
-        "AI 상승확률 60.1%"
+        "AI 상승확률 60.2%"
       ]
     },
     "low_52w": 91.73639678955078,
     "price_1m": 103.79000091552734,
     "price_3m": 98.6117172241211,
-    "price_6m": 105.84626007080078,
+    "price_6m": 105.84626770019531,
     "fscore_deltas": {
       "n_delta_computed": 0,
       "data_source": "no_snapshots"
@@ -33163,6 +33287,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 0.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 0,
+      "amount": 0.0,
+      "high_52w": 0.0,
+      "low_52w": 0.0,
+      "per": 0.0,
+      "pbr": 0.0,
+      "eps": 0.0,
+      "market_cap": 0.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "RPM",
@@ -33175,7 +33313,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 5,
     "quadrant_info": {
@@ -33292,7 +33430,7 @@
         "components": {
           "multi_factor": 55.0,
           "consensus": 53.0,
-          "prediction": 60.1,
+          "prediction": 60.2,
           "backtest": 53.0,
           "timing": 43.0,
           "commodity_margin": 58.3,
@@ -33537,14 +33675,14 @@
         "score": 52,
         "components": {
           "news_sentiment": 51,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 59,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -33628,7 +33766,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "RPM: 브레인 59점 (팩트 62 / 심리 52 / VCI +10) | 팩트 최강 quant_quality(70) / 최약 graham_value(52) | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "RPM: 브레인 59점 (팩트 62 / 심리 52 / VCI +10) | 팩트 최강 quant_quality(70) / 최약 graham_value(52) | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 55점 (관망) — 관찰 필요",
@@ -34498,7 +34636,7 @@
         "AI 상승확률 60.0%"
       ]
     },
-    "low_52w": 33.11605453491211,
+    "low_52w": 33.116050720214844,
     "price_1m": 50.34541702270508,
     "price_3m": 39.018943786621094,
     "price_6m": 36.49665069580078,
@@ -34612,6 +34750,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 0.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 0,
+      "amount": 0.0,
+      "high_52w": 0.0,
+      "low_52w": 0.0,
+      "per": 0.0,
+      "pbr": 0.0,
+      "eps": 0.0,
+      "market_cap": 0.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "RRC",
@@ -34624,7 +34776,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 7,
     "quadrant_info": {
@@ -34651,9 +34803,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "timing_signal": {
       "score": 49.5,
       "signal": "WEAK",
@@ -34725,10 +34875,8 @@
       },
       "final_score": 64,
       "raw_brain_score": 64.5,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 64,
@@ -34990,14 +35138,14 @@
         "score": 54,
         "components": {
           "news_sentiment": 56,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 55,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -35073,15 +35221,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 40.0,
-        "max_pct": 3,
-        "rationale": "Kelly 40.0% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 40.0% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "RRC: 브레인 64점 (팩트 69 / 심리 54 / VCI +15) | 팩트 최강 graham_value(75) / 최약 canslim_growth(55) | V5: Graham가치↑75 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | RRC: 브레인 64점 (팩트 69 / 심리 54 / VCI +15) | 팩트 최강 graham_value(75) / 최약 canslim_growth(55) | V5: Graham가치↑75 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 60점 (매수) — 관찰 필요",
@@ -36102,6 +36250,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 0.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 0,
+      "amount": 0.0,
+      "high_52w": 0.0,
+      "low_52w": 0.0,
+      "per": 0.0,
+      "pbr": 0.0,
+      "eps": 0.0,
+      "market_cap": 0.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "ZWS",
@@ -36114,7 +36276,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 8,
     "quadrant_info": {
@@ -36141,9 +36303,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "timing_signal": {
       "score": 48.1,
       "signal": "WEAK",
@@ -36215,10 +36375,8 @@
       },
       "final_score": 62,
       "raw_brain_score": 62.0,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 62,
@@ -36480,14 +36638,14 @@
         "score": 55,
         "components": {
           "news_sentiment": 58,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 57,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -36563,15 +36721,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 36.7,
-        "max_pct": 3,
-        "rationale": "Kelly 36.7% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 36.7% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "ZWS: 브레인 62점 (팩트 65 / 심리 55 / VCI +10) | 팩트 최강 quant_volatility(79) / 최약 canslim_growth(53) | 퀀트: 저변동↑79 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | ZWS: 브레인 62점 (팩트 65 / 심리 55 / VCI +10) | 팩트 최강 quant_volatility(79) / 최약 canslim_growth(53) | 퀀트: 저변동↑79 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 58점 (관망) — 관찰 필요",
@@ -37352,41 +37510,41 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 49.3,
-      "prediction_std": 17.2,
+      "up_probability": 49.0,
+      "prediction_std": 17.8,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.8557,
+      "conformal_q_hat": 0.8562,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 49.9,
+      "model_accuracy": 50.3,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 50.9,
-          "val_accuracy": 58.3,
+          "wf_accuracy": 51.4,
+          "val_accuracy": 59.7,
           "wf_folds": 7,
-          "weight": 0.5086
+          "weight": 0.5143
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.7,
-          "val_accuracy": 61.1,
+          "wf_accuracy": 50.9,
+          "val_accuracy": 59.7,
           "wf_folds": 7,
-          "weight": 0.4971
+          "weight": 0.5086
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.4,
-          "val_accuracy": 56.9,
+          "wf_accuracy": 50.0,
+          "val_accuracy": 55.6,
           "wf_folds": 7,
-          "weight": 0.4943
+          "weight": 0.5
         },
         "mlp": {
           "architecture": "neural_net",
@@ -37405,11 +37563,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "macd_hist": 44.6564,
-        "volatility_20d": 34.1667,
-        "ma5_ratio": 28.9962,
-        "vol_ratio": 16.8219,
-        "drawdown_20d": 16.0676
+        "macd_hist": 43.9142,
+        "volatility_20d": 37.4889,
+        "ma5_ratio": 27.5683,
+        "bb_position": 16.9036,
+        "drawdown_20d": 15.8808
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -37433,7 +37591,7 @@
         "이동평균 역배열 — 하락 추세"
       ]
     },
-    "low_52w": 5.553877353668213,
+    "low_52w": 5.553876876831055,
     "price_1m": 10.034704208374023,
     "price_3m": 11.916829109191895,
     "price_6m": 10.122384071350098,
@@ -37546,6 +37704,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 9.1499,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 153,
+      "amount": 1397.0,
+      "high_52w": 13.264,
+      "low_52w": 5.5252,
+      "per": 137.39,
+      "pbr": 1.13,
+      "eps": 0.07,
+      "market_cap": 3471645908.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "PTEN",
@@ -37558,7 +37730,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 5,
     "quadrant_info": {
@@ -37675,7 +37847,7 @@
         "components": {
           "multi_factor": 51.0,
           "consensus": 49.0,
-          "prediction": 49.3,
+          "prediction": 49.0,
           "backtest": 65.6,
           "timing": 40.0,
           "commodity_margin": 23.9,
@@ -37921,14 +38093,14 @@
         "score": 50,
         "components": {
           "news_sentiment": 48,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 55,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -38029,7 +38201,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "PTEN: 브레인 43점 (팩트 47 / 심리 50 / VCI -3) | 팩트 최강 quant_quality(60) / 최약 quant_volatility(30) | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -51.10 (대량 매도) | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "PTEN: 브레인 43점 (팩트 47 / 심리 50 / VCI -3) | 팩트 최강 quant_quality(60) / 최약 quant_volatility(30) | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -51.10 (대량 매도) | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 51점 (관망) — 관찰 필요",
@@ -39030,6 +39202,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 0.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 0,
+      "amount": 0.0,
+      "high_52w": 0.0,
+      "low_52w": 0.0,
+      "per": 0.0,
+      "pbr": 0.0,
+      "eps": 0.0,
+      "market_cap": 0.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "RRX",
@@ -39042,7 +39228,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 7,
     "quadrant_info": {
@@ -39405,14 +39591,14 @@
         "score": 55,
         "components": {
           "news_sentiment": 56,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 61,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -39496,7 +39682,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "RRX: 브레인 47점 (팩트 43 / 심리 55 / VCI -12) | 팩트 최강 quant_quality(62) / 최약 quant_volatility(21) | 퀀트: 고변동↓21 | US 미수집: 옵션플로우 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "RRX: 브레인 47점 (팩트 43 / 심리 55 / VCI -12) | 팩트 최강 quant_quality(62) / 최약 quant_volatility(21) | 퀀트: 고변동↓21 | US 미수집: 옵션플로우 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 47점 (관망) — 관찰 필요",
@@ -40769,7 +40955,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -40830,7 +41016,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -41141,14 +41327,14 @@
         "score": 51,
         "components": {
           "news_sentiment": 52,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 51,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -41232,7 +41418,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "신성델타테크: 브레인 36점 (팩트 40 / 심리 51 / VCI -11) | 팩트 최강 quant_quality(56) / 최약 quant_volatility(9) | 퀀트: 고변동↓9 | 지분: 최대주주 구본상 17.5% | NAV +252.5% 할증 | 하향조정: 공매도 비율 주의 9.7% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "신성델타테크: 브레인 36점 (팩트 40 / 심리 51 / VCI -11) | 팩트 최강 quant_quality(56) / 최약 quant_volatility(9) | 퀀트: 고변동↓9 | 지분: 최대주주 구본상 17.5% | NAV +252.5% 할증 | 하향조정: 공매도 비율 주의 9.7% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 46점 (관망) — 관찰 필요",
@@ -45913,7 +46099,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -45974,7 +46160,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -46288,14 +46474,14 @@
         "score": 48,
         "components": {
           "news_sentiment": 46,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 48,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -46388,7 +46574,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "한화투자증권: 브레인 36점 (팩트 35 / 심리 48 / VCI -13) | 팩트 최강 graham_value(55) / 최약 quant_volatility(21) | 퀀트: 모멘텀↓21 | 고변동↓21 | 지분: 최대주주 한화자산운용(주) 46.08% | VCI: 심리 과열 — 팩트 대비 고평가 주의 | 하향조정: 공매도 비율 주의 10.5% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "한화투자증권: 브레인 36점 (팩트 35 / 심리 48 / VCI -13) | 팩트 최강 graham_value(55) / 최약 quant_volatility(21) | 퀀트: 모멘텀↓21 | 고변동↓21 | 지분: 최대주주 한화자산운용(주) 46.08% | VCI: 심리 과열 — 팩트 대비 고평가 주의 | 하향조정: 공매도 비율 주의 10.5% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 38점 (주의) — 리스크 주의",
@@ -47483,7 +47669,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -47516,9 +47702,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "pbr_normalized_neutral": true,
     "data_quality_fixes": [
       "pbr_invalid_to_1.0"
@@ -47546,7 +47730,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -47594,10 +47778,8 @@
       },
       "final_score": 65,
       "raw_brain_score": 64.7,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 65,
@@ -47859,14 +48041,14 @@
         "score": 57,
         "components": {
           "news_sentiment": 63,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 57,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -47932,15 +48114,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 41.7,
-        "max_pct": 3,
-        "rationale": "Kelly 41.7% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 41.7% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "디아이: 브레인 65점 (팩트 68 / 심리 57 / VCI +11) | 팩트 최강 graham_value(87) / 최약 quant_volatility(32) | 퀀트: 퀄리티↑81 | V5: Graham가치↑87 | 지분: 최대주주 박원호 15.01% | VCI: 팩트 우위 — 시장이 아직 미반영 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | 디아이: 브레인 65점 (팩트 68 / 심리 57 / VCI +11) | 팩트 최강 graham_value(87) / 최약 quant_volatility(32) | 퀀트: 퀄리티↑81 | V5: Graham가치↑87 | 지분: 최대주주 박원호 15.01% | VCI: 팩트 우위 — 시장이 아직 미반영 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 56점 (관망) — 관찰 필요",
@@ -48513,19 +48695,19 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 15.9,
-      "prediction_std": 6.5,
+      "up_probability": 15.7,
+      "prediction_std": 6.4,
       "confidence_interval": [
         0.0,
-        86.7
+        86.1
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.708,
-      "conformal_width_pct": 86.7,
+      "conformal_q_hat": 0.7045,
+      "conformal_width_pct": 86.1,
       "prediction_set": [
         0
       ],
-      "model_accuracy": 47.8,
+      "model_accuracy": 47.5,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -48536,10 +48718,10 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 52.0,
+          "wf_accuracy": 50.3,
           "val_accuracy": 48.6,
           "wf_folds": 6,
-          "weight": 0.52
+          "weight": 0.5033
         },
         "catboost": {
           "architecture": "gbdt",
@@ -48565,11 +48747,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 39.2978,
-        "vol_ratio": 30.0739,
-        "macd_hist": 24.2444,
-        "return_1d": 22.3958,
-        "drawdown_20d": 20.4955
+        "volatility_20d": 40.9645,
+        "vol_ratio": 26.7406,
+        "return_5d": 23.1802,
+        "macd_hist": 20.911,
+        "return_1d": 19.7291
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -48590,7 +48772,7 @@
       "reasons": [
         "MACD 상승반전 신호",
         "이동평균 정배열 — 상승 추세",
-        "AI 상승확률 15.9% — 강한 하락 신호"
+        "AI 상승확률 15.7% — 강한 하락 신호"
       ]
     },
     "low_52w": 11510.0,
@@ -48928,7 +49110,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -48989,7 +49171,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -49055,7 +49237,7 @@
         "components": {
           "multi_factor": 55.0,
           "consensus": 52.0,
-          "prediction": 15.9,
+          "prediction": 15.7,
           "backtest": 66.5,
           "timing": 54.0,
           "commodity_margin": 59.2,
@@ -49301,14 +49483,14 @@
         "score": 51,
         "components": {
           "news_sentiment": 51,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 51,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -49392,7 +49574,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "지니언스: 브레인 59점 (팩트 59 / 심리 51 / VCI +8) | 팩트 최강 quant_quality(87) / 최약 quant_volatility(15) | 퀀트: 퀄리티↑87 | 고변동↓15 | 지분: 최대주주 이동범 31.54% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "지니언스: 브레인 59점 (팩트 59 / 심리 51 / VCI +8) | 팩트 최강 quant_quality(87) / 최약 quant_volatility(15) | 퀀트: 퀄리티↑87 | 고변동↓15 | 지분: 최대주주 이동범 31.54% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 55점 (관망) — 관찰 필요",
@@ -50461,7 +50643,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -50494,9 +50676,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "pbr_normalized_neutral": true,
     "data_quality_fixes": [
       "pbr_invalid_to_1.0"
@@ -50524,7 +50704,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -50572,10 +50752,8 @@
       },
       "final_score": 61,
       "raw_brain_score": 61.3,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 61,
@@ -50838,14 +51016,14 @@
         "score": 54,
         "components": {
           "news_sentiment": 57,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 54,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -50911,15 +51089,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 35.0,
-        "max_pct": 3,
-        "rationale": "Kelly 35.0% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 35.0% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "원익QnC: 브레인 61점 (팩트 63 / 심리 54 / VCI +9) | 팩트 최강 graham_value(77) / 최약 quant_volatility(32) | 퀀트: 퀄리티↑77 | V5: Graham가치↑77 | 지분: 최대주주 (주)원익홀딩스 21.0% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | 원익QnC: 브레인 61점 (팩트 63 / 심리 54 / VCI +9) | 팩트 최강 graham_value(77) / 최약 quant_volatility(32) | 퀀트: 퀄리티↑77 | V5: Graham가치↑77 | 지분: 최대주주 (주)원익홀딩스 21.0% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 53점 (관망) — 관찰 필요",
@@ -52509,7 +52687,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -52542,9 +52720,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "pbr_normalized_neutral": true,
     "data_quality_fixes": [
       "pbr_invalid_to_1.0"
@@ -52572,7 +52748,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -52620,10 +52796,8 @@
       },
       "final_score": 62,
       "raw_brain_score": 62.1,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 62,
@@ -52885,14 +53059,14 @@
         "score": 54,
         "components": {
           "news_sentiment": 58,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 54,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -52958,15 +53132,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 36.7,
-        "max_pct": 3,
-        "rationale": "Kelly 36.7% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 36.7% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "케이씨: 브레인 62점 (팩트 67 / 심리 54 / VCI +13) | 팩트 최강 graham_value(82) / 최약 quant_volatility(38) | 퀀트: 모멘텀↑80 | V5: Graham가치↑82 | CANSLIM↑78 | 지분: 최대주주 고상걸 27.01% | NAV +72.1% 할증 | VCI: 팩트 우위 — 시장이 아직 미반영 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | 케이씨: 브레인 62점 (팩트 67 / 심리 54 / VCI +13) | 팩트 최강 graham_value(82) / 최약 quant_volatility(38) | 퀀트: 모멘텀↑80 | V5: Graham가치↑82 | CANSLIM↑78 | 지분: 최대주주 고상걸 27.01% | NAV +72.1% 할증 | VCI: 팩트 우위 — 시장이 아직 미반영 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 60점 (매수) — 관찰 필요",
@@ -53908,7 +54082,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -53969,7 +54143,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -54280,14 +54454,14 @@
         "score": 56,
         "components": {
           "news_sentiment": 61,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 56,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -54361,7 +54535,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "GS피앤엘: 브레인 58점 (팩트 56 / 심리 56 / VCI +0) | 팩트 최강 graham_value(82) / 최약 quant_volatility(30) | 퀀트: 모멘텀↓20 | V5: Graham가치↑82 | 지분: 최대주주 ㈜GS 58.62% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "GS피앤엘: 브레인 58점 (팩트 56 / 심리 56 / VCI +0) | 팩트 최강 graham_value(82) / 최약 quant_volatility(30) | 퀀트: 모멘텀↓20 | V5: Graham가치↑82 | 지분: 최대주주 ㈜GS 58.62% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 48점 (관망) — 관찰 필요",
@@ -55536,7 +55710,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -55597,7 +55771,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -55909,14 +56083,14 @@
         "score": 55,
         "components": {
           "news_sentiment": 59,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 55,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -55990,7 +56164,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "예스티: 브레인 55점 (팩트 53 / 심리 55 / VCI -2) | 팩트 최강 quant_quality(73) / 최약 quant_volatility(24) | 퀀트: 고변동↓24 | 지분: 최대주주 장동복 21.24% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "예스티: 브레인 55점 (팩트 53 / 심리 55 / VCI -2) | 팩트 최강 quant_quality(73) / 최약 quant_volatility(24) | 퀀트: 고변동↓24 | 지분: 최대주주 장동복 21.24% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 57점 (관망) — 관찰 필요",
@@ -56934,7 +57108,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -56967,9 +57141,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "pbr_normalized_neutral": true,
     "data_quality_fixes": [
       "pbr_invalid_to_1.0"
@@ -56997,7 +57169,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -57045,10 +57217,8 @@
       },
       "final_score": 64,
       "raw_brain_score": 63.7,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 64,
@@ -57311,14 +57481,14 @@
         "score": 54,
         "components": {
           "news_sentiment": 58,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 54,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -57384,15 +57554,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 40.0,
-        "max_pct": 3,
-        "rationale": "Kelly 40.0% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 40.0% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "네오셈: 브레인 64점 (팩트 65 / 심리 54 / VCI +11) | 팩트 최강 graham_value(87) / 최약 quant_volatility(44) | V5: Graham가치↑87 | 지분: 최대주주 염동현 41.65% | VCI: 팩트 우위 — 시장이 아직 미반영 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | 네오셈: 브레인 64점 (팩트 65 / 심리 54 / VCI +11) | 팩트 최강 graham_value(87) / 최약 quant_volatility(44) | V5: Graham가치↑87 | 지분: 최대주주 염동현 41.65% | VCI: 팩트 우위 — 시장이 아직 미반영 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 58점 (관망) — 관찰 필요",
@@ -58370,7 +58540,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -58403,9 +58573,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "pbr_normalized_neutral": true,
     "data_quality_fixes": [
       "pbr_invalid_to_1.0"
@@ -58433,7 +58601,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -58481,10 +58649,8 @@
       },
       "final_score": 60,
       "raw_brain_score": 59.8,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 60,
@@ -58746,14 +58912,14 @@
         "score": 55,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 55,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -58819,15 +58985,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 33.3,
-        "max_pct": 3,
-        "rationale": "Kelly 33.3% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 33.3% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "풍산홀딩스: 브레인 60점 (팩트 59 / 심리 55 / VCI +4) | 팩트 최강 graham_value(82) / 최약 quant_volatility(27) | V5: Graham가치↑82 | 지분: 최대주주 류진 37.61% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | 풍산홀딩스: 브레인 60점 (팩트 59 / 심리 55 / VCI +4) | 팩트 최강 graham_value(82) / 최약 quant_volatility(27) | V5: Graham가치↑82 | 지분: 최대주주 류진 37.61% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 50점 (관망) — 관찰 필요",
@@ -59856,7 +60022,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -59917,7 +60083,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -60229,14 +60395,14 @@
         "score": 55,
         "components": {
           "news_sentiment": 59,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 55,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -60310,7 +60476,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "에코프로에이치엔: 브레인 54점 (팩트 50 / 심리 55 / VCI -5) | 팩트 최강 canslim_growth(60) / 최약 quant_volatility(38) | 퀀트: 모멘텀↓23 | 지분: 최대주주 ㈜에코프로 31.09% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "에코프로에이치엔: 브레인 54점 (팩트 50 / 심리 55 / VCI -5) | 팩트 최강 canslim_growth(60) / 최약 quant_volatility(38) | 퀀트: 모멘텀↓23 | 지분: 최대주주 ㈜에코프로 31.09% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 47점 (관망) — 관찰 필요",
@@ -60910,13 +61076,13 @@
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.8825,
+      "conformal_q_hat": 0.8822,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 45.1,
+      "model_accuracy": 45.0,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -60927,10 +61093,10 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 48.3,
+          "wf_accuracy": 47.7,
           "val_accuracy": 32.9,
           "wf_folds": 6,
-          "weight": 0.4833
+          "weight": 0.4767
         },
         "catboost": {
           "architecture": "gbdt",
@@ -61949,7 +62115,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -62010,7 +62176,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -62321,14 +62487,14 @@
         "score": 57,
         "components": {
           "news_sentiment": 64,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 57,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -62402,7 +62568,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "와이지-원: 브레인 51점 (팩트 48 / 심리 57 / VCI -9) | 팩트 최강 quant_quality(62) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓22 | 고변동↓15 | 지분: 최대주주 송호근 14.05% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "와이지-원: 브레인 51점 (팩트 48 / 심리 57 / VCI -9) | 팩트 최강 quant_quality(62) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓22 | 고변동↓15 | 지분: 최대주주 송호근 14.05% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 49점 (관망) — 관찰 필요",
@@ -63484,7 +63650,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -63553,7 +63719,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -63865,14 +64031,14 @@
         "score": 56,
         "components": {
           "news_sentiment": 61,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 56,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -63946,7 +64112,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "네패스: 브레인 56점 (팩트 54 / 심리 56 / VCI -2) | 팩트 최강 quant_quality(80) / 최약 quant_volatility(24) | 퀀트: 모멘텀↓19 | 퀄리티↑80 | 고변동↓24 | 지분: 최대주주 이창우 23.53% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "네패스: 브레인 56점 (팩트 54 / 심리 56 / VCI -2) | 팩트 최강 quant_quality(80) / 최약 quant_volatility(24) | 퀀트: 모멘텀↓19 | 퀄리티↑80 | 고변동↓24 | 지분: 최대주주 이창우 23.53% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 53점 (관망) — 관찰 필요",
@@ -65118,7 +65284,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -65179,7 +65345,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -65490,14 +65656,14 @@
         "score": 52,
         "components": {
           "news_sentiment": 53,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 52,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -65571,7 +65737,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "대덕: 브레인 54점 (팩트 53 / 심리 52 / VCI +1) | 팩트 최강 quant_quality(68) / 최약 quant_volatility(30) | 퀀트: 모멘텀↓21 | 지분: 최대주주 김영재 21.74% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "대덕: 브레인 54점 (팩트 53 / 심리 52 / VCI +1) | 팩트 최강 quant_quality(68) / 최약 quant_volatility(30) | 퀀트: 모멘텀↓21 | 지분: 최대주주 김영재 21.74% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 50점 (관망) — 관찰 필요",
@@ -66659,7 +66825,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -66700,9 +66866,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "pbr_normalized_neutral": true,
     "data_quality_fixes": [
       "pbr_invalid_to_1.0"
@@ -66730,7 +66894,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -66778,10 +66942,8 @@
       },
       "final_score": 60,
       "raw_brain_score": 59.5,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 60,
@@ -67043,14 +67205,14 @@
         "score": 55,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 55,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -67116,15 +67278,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 33.3,
-        "max_pct": 3,
-        "rationale": "Kelly 33.3% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 33.3% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "엘티씨: 브레인 60점 (팩트 60 / 심리 55 / VCI +5) | 팩트 최강 quant_quality(87) / 최약 quant_volatility(24) | 퀀트: 퀄리티↑87 | 고변동↓24 | 지분: 최대주주 최호성 27.49% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | 엘티씨: 브레인 60점 (팩트 60 / 심리 55 / VCI +5) | 팩트 최강 quant_quality(87) / 최약 quant_volatility(24) | 퀀트: 퀄리티↑87 | 고변동↓24 | 지분: 최대주주 최호성 27.49% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 55점 (관망) — 관찰 필요",
@@ -68051,7 +68213,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -68112,7 +68274,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -68424,14 +68586,14 @@
         "score": 55,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 55,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -68505,7 +68667,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "쏘카: 브레인 49점 (팩트 47 / 심리 55 / VCI -8) | 팩트 최강 canslim_growth(60) / 최약 quant_volatility(41) | 지분: 최대주주 유한책임회사 에스오큐알아이 19.73% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "쏘카: 브레인 49점 (팩트 47 / 심리 55 / VCI -8) | 팩트 최강 canslim_growth(60) / 최약 quant_volatility(41) | 지분: 최대주주 유한책임회사 에스오큐알아이 19.73% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 49점 (관망) — 관찰 필요",
@@ -69551,7 +69713,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -69612,7 +69774,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -69923,14 +70085,14 @@
         "score": 47,
         "components": {
           "news_sentiment": 45,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 47,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -70004,7 +70166,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "유바이오로직스: 브레인 59점 (팩트 64 / 심리 47 / VCI +17) | 팩트 최강 quant_quality(91) / 최약 quant_volatility(47) | 퀀트: 퀄리티↑91 | 지분: 최대주주 ㈜바이오노트 19.92% | VCI: 팩트 우위 — 시장이 아직 미반영 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "유바이오로직스: 브레인 59점 (팩트 64 / 심리 47 / VCI +17) | 팩트 최강 quant_quality(91) / 최약 quant_volatility(47) | 퀀트: 퀄리티↑91 | 지분: 최대주주 ㈜바이오노트 19.92% | VCI: 팩트 우위 — 시장이 아직 미반영 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 55점 (관망) — 관찰 필요",
@@ -70596,41 +70758,41 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 69.6,
-      "prediction_std": 16.5,
+      "up_probability": 68.3,
+      "prediction_std": 14.7,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7357,
+      "conformal_q_hat": 0.7349,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 43.7,
+      "model_accuracy": 43.9,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 42.3,
+          "wf_accuracy": 42.7,
           "val_accuracy": 45.7,
           "wf_folds": 6,
-          "weight": 0.4233
+          "weight": 0.4267
         },
         "lightgbm": {
           "architecture": "gbdt",
           "wf_accuracy": 40.7,
-          "val_accuracy": 38.6,
+          "val_accuracy": 41.4,
           "wf_folds": 6,
           "weight": 0.4067
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 46.3,
+          "wf_accuracy": 46.7,
           "val_accuracy": 48.6,
           "wf_folds": 6,
-          "weight": 0.4633
+          "weight": 0.4667
         },
         "mlp": {
           "architecture": "neural_net",
@@ -70649,11 +70811,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 33.9548,
-        "vol_ratio": 24.8904,
-        "rsi14": 24.8143,
-        "macd_hist": 23.3655,
-        "drawdown_20d": 19.7029
+        "volatility_20d": 32.2882,
+        "rsi14": 27.1476,
+        "vol_ratio": 23.8904,
+        "volume_price_trend": 21.6653,
+        "macd_hist": 21.3655
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -70672,7 +70834,7 @@
       "label": "매수 고려",
       "color": "#86EFAC",
       "reasons": [
-        "AI 상승확률 69.6% — 강한 매수 신호"
+        "AI 상승확률 68.3% — 강한 매수 신호"
       ]
     },
     "low_52w": 5430.0,
@@ -71189,7 +71351,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -71222,9 +71384,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "pbr_normalized_neutral": true,
     "data_quality_fixes": [
       "pbr_invalid_to_1.0"
@@ -71252,7 +71412,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -71300,10 +71460,8 @@
       },
       "final_score": 61,
       "raw_brain_score": 60.6,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 61,
@@ -71320,7 +71478,7 @@
         "components": {
           "multi_factor": 58.0,
           "consensus": 58.0,
-          "prediction": 69.6,
+          "prediction": 68.3,
           "backtest": 57.7,
           "timing": 60.0,
           "commodity_margin": 48.5,
@@ -71565,14 +71723,14 @@
         "score": 56,
         "components": {
           "news_sentiment": 62,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 56,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -71638,15 +71796,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 35.0,
-        "max_pct": 3,
-        "rationale": "Kelly 35.0% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 35.0% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "TYM: 브레인 61점 (팩트 64 / 심리 56 / VCI +8) | 팩트 최강 quant_quality(91) / 최약 quant_volatility(38) | 퀀트: 퀄리티↑91 | 지분: 최대주주 김   식 22.09% | NAV +128.1% 할증 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | TYM: 브레인 61점 (팩트 64 / 심리 56 / VCI +8) | 팩트 최강 quant_quality(91) / 최약 quant_volatility(38) | 퀀트: 퀄리티↑91 | 지분: 최대주주 김   식 22.09% | NAV +128.1% 할증 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 58점 (관망) — 관찰 필요",
@@ -72567,7 +72725,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -72600,9 +72758,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "pbr_normalized_neutral": true,
     "data_quality_fixes": [
       "pbr_invalid_to_1.0"
@@ -72630,7 +72786,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -72678,10 +72834,8 @@
       },
       "final_score": 66,
       "raw_brain_score": 66.1,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 66,
@@ -72943,14 +73097,14 @@
         "score": 57,
         "components": {
           "news_sentiment": 63,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 57,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -73016,15 +73170,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 43.3,
-        "max_pct": 3,
-        "rationale": "Kelly 43.3% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 43.3% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "오킨스전자: 브레인 66점 (팩트 70 / 심리 57 / VCI +13) | 팩트 최강 quant_quality(95) / 최약 quant_volatility(38) | 퀀트: 모멘텀↓25 | 퀄리티↑95 | V5: Graham가치↑82 | 지분: 최대주주 전진국 12.14% | VCI: 팩트 우위 — 시장이 아직 미반영 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | 오킨스전자: 브레인 66점 (팩트 70 / 심리 57 / VCI +13) | 팩트 최강 quant_quality(95) / 최약 quant_volatility(38) | 퀀트: 모멘텀↓25 | 퀄리티↑95 | V5: Graham가치↑82 | 지분: 최대주주 전진국 12.14% | VCI: 팩트 우위 — 시장이 아직 미반영 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 59점 (관망) — 관찰 필요",
@@ -73600,7 +73754,7 @@
     },
     "prediction": {
       "up_probability": 18.5,
-      "prediction_std": 25.5,
+      "prediction_std": 25.4,
       "confidence_interval": [
         0.0,
         94.9
@@ -73949,7 +74103,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -73982,9 +74136,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "pbr_normalized_neutral": true,
     "data_quality_fixes": [
       "pbr_invalid_to_1.0"
@@ -74012,7 +74164,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -74060,10 +74212,8 @@
       },
       "final_score": 64,
       "raw_brain_score": 64.3,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 64,
@@ -74326,14 +74476,14 @@
         "score": 56,
         "components": {
           "news_sentiment": 61,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 56,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -74399,15 +74549,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 40.0,
-        "max_pct": 3,
-        "rationale": "Kelly 40.0% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 40.0% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "유니퀘스트: 브레인 64점 (팩트 65 / 심리 56 / VCI +9) | 팩트 최강 graham_value(87) / 최약 quant_volatility(24) | 퀀트: 모멘텀↑75 | 퀄리티↑75 | 고변동↓24 | V5: Graham가치↑87 | CANSLIM↑73 | 지분: 최대주주 임 창 완 45.93% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | 유니퀘스트: 브레인 64점 (팩트 65 / 심리 56 / VCI +9) | 팩트 최강 graham_value(87) / 최약 quant_volatility(24) | 퀀트: 모멘텀↑75 | 퀄리티↑75 | 고변동↓24 | V5: Graham가치↑87 | CANSLIM↑73 | 지분: 최대주주 임 창 완 45.93% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 60점 (매수) — 관찰 필요",
@@ -75931,7 +76081,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -75992,7 +76142,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -76306,14 +76456,14 @@
         "score": 55,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 55,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -76394,7 +76544,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "한온시스템: 브레인 52점 (팩트 48 / 심리 55 / VCI -7) | 팩트 최강 quant_quality(59) / 최약 quant_volatility(30) | 지분: 최대주주 한국타이어앤테크놀로지(주) 51.07% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "한온시스템: 브레인 52점 (팩트 48 / 심리 55 / VCI -7) | 팩트 최강 quant_quality(59) / 최약 quant_volatility(30) | 지분: 최대주주 한국타이어앤테크놀로지(주) 51.07% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 51점 (관망) — 관찰 필요",
@@ -77628,7 +77778,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -77689,7 +77839,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -78003,14 +78153,14 @@
         "score": 52,
         "components": {
           "news_sentiment": 54,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 52,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -78091,7 +78241,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "휴젤: 브레인 55점 (팩트 53 / 심리 52 / VCI +1) | 팩트 최강 graham_value(67) / 최약 quant_volatility(41) | 지분: 최대주주 Aphrodite Acquisition\nHoldings LLC 43.53% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "휴젤: 브레인 55점 (팩트 53 / 심리 52 / VCI +1) | 팩트 최강 graham_value(67) / 최약 quant_volatility(41) | 지분: 최대주주 Aphrodite Acquisition\nHoldings LLC 43.53% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 52점 (관망) — 관찰 필요",
@@ -78209,9 +78359,9 @@
     "market_cap": 221565616128,
     "high_52w": 133.88999938964844,
     "drop_from_high_pct": -1.25,
-    "per": 23.04,
+    "per": 23.5,
     "pbr": 2.02,
-    "eps": 5.63,
+    "eps": 5.52,
     "div_yield": 1.51,
     "fundamental_missing_fields": [],
     "debt_ratio": 40.3,
@@ -79167,6 +79317,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 0.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 0,
+      "amount": 0.0,
+      "high_52w": 0.0,
+      "low_52w": 0.0,
+      "per": 0.0,
+      "pbr": 0.0,
+      "eps": 0.0,
+      "market_cap": 0.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "Walt Disney",
@@ -79179,7 +79343,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -79206,9 +79370,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "timing_signal": {
       "score": 54.7,
       "signal": "NEUTRAL",
@@ -79280,10 +79442,8 @@
       },
       "final_score": 61,
       "raw_brain_score": 60.8,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 61,
@@ -79545,14 +79705,14 @@
         "score": 58,
         "components": {
           "news_sentiment": 64,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 63,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -79612,7 +79772,7 @@
         "auto_avoid_detail": [],
         "downgrade_detail": [
           {
-            "text": "PBR×PER 46.5 > 22.5 (Graham 기준)",
+            "text": "PBR×PER 47.5 > 22.5 (Graham 기준)",
             "event_date": null,
             "freshness": "FRESH",
             "days_since_event": null,
@@ -79620,7 +79780,7 @@
           }
         ],
         "dedup_excluded": [
-          "PBR×PER 46.5 > 22.5 (Graham 기준)"
+          "PBR×PER 47.5 > 22.5 (Graham 기준)"
         ],
         "has_critical": false,
         "downgrade_count": 0,
@@ -79628,15 +79788,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 35.0,
-        "max_pct": 3,
-        "rationale": "Kelly 35.0% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 35.0% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Walt Disney: 브레인 61점 (팩트 62 / 심리 58 / VCI +4) | 팩트 최강 canslim_growth(78) / 최약 quant_volatility(50) | 퀀트: 모멘텀↑78 | V5: CANSLIM↑78 | US 미수집: 옵션플로우 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | Walt Disney: 브레인 61점 (팩트 62 / 심리 58 / VCI +4) | 팩트 최강 canslim_growth(78) / 최약 quant_volatility(50) | 퀀트: 모멘텀↑78 | V5: CANSLIM↑78 | US 미수집: 옵션플로우 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 57점 (관망) — 관찰 필요",
@@ -81043,7 +81203,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -81104,7 +81264,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -81418,14 +81578,14 @@
         "score": 53,
         "components": {
           "news_sentiment": 55,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 53,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -81506,7 +81666,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "실리콘투: 브레인 50점 (팩트 47 / 심리 53 / VCI -6) | 팩트 최강 graham_value(67) / 최약 quant_volatility(21) | 퀀트: 고변동↓21 | 지분: 최대주주 김성운 29.09% | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "실리콘투: 브레인 50점 (팩트 47 / 심리 53 / VCI -6) | 팩트 최강 graham_value(67) / 최약 quant_volatility(21) | 퀀트: 고변동↓21 | 지분: 최대주주 김성운 29.09% | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 45점 (관망) — 관찰 필요",
@@ -82390,7 +82550,7 @@
         "수급 우호적"
       ]
     },
-    "low_52w": 24.774633407592773,
+    "low_52w": 24.77463150024414,
     "price_1m": 45.386959075927734,
     "price_3m": 56.77800369262695,
     "price_6m": 33.75962829589844,
@@ -82504,6 +82664,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 0.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 0,
+      "amount": 0.0,
+      "high_52w": 0.0,
+      "low_52w": 0.0,
+      "per": 0.0,
+      "pbr": 0.0,
+      "eps": 0.0,
+      "market_cap": 0.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "ManpowerGroup Inc.",
@@ -82518,7 +82692,7 @@
       "credit": {
         "debt_ratio_pct": 81.4
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 1,
     "quadrant_info": {
@@ -82545,9 +82719,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "timing_signal": {
       "score": 48.4,
       "signal": "WEAK",
@@ -82619,10 +82791,8 @@
       },
       "final_score": 65,
       "raw_brain_score": 65.3,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 65,
@@ -82884,14 +83054,14 @@
         "score": 52,
         "components": {
           "news_sentiment": 53,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 53,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -82967,15 +83137,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 41.7,
-        "max_pct": 3,
-        "rationale": "Kelly 41.7% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 41.7% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "ManpowerGroup Inc.: 브레인 65점 (팩트 71 / 심리 52 / VCI +19) | 팩트 최강 graham_value(80) / 최약 quant_quality(64) | V5: Graham가치↑80 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | ManpowerGroup Inc.: 브레인 65점 (팩트 71 / 심리 52 / VCI +19) | 팩트 최강 graham_value(80) / 최약 quant_quality(64) | V5: Graham가치↑80 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 58점 (관망) — 관찰 필요",
@@ -83544,34 +83714,34 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 62.0,
-      "prediction_std": 11.7,
+      "up_probability": 60.2,
+      "prediction_std": 10.9,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7791,
+      "conformal_q_hat": 0.794,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 47.7,
+      "model_accuracy": 48.1,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 46.7,
-          "val_accuracy": 32.9,
+          "wf_accuracy": 48.3,
+          "val_accuracy": 31.4,
           "wf_folds": 6,
-          "weight": 0.4667
+          "weight": 0.4833
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 48.0,
+          "wf_accuracy": 48.3,
           "val_accuracy": 31.4,
           "wf_folds": 6,
-          "weight": 0.48
+          "weight": 0.4833
         },
         "catboost": {
           "architecture": "gbdt",
@@ -83597,11 +83767,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 55.4919,
-        "drawdown_20d": 21.4462,
-        "volume_price_trend": 20.1793,
-        "vol_ratio": 19.7782,
-        "rsi7": 19.2076
+        "volatility_20d": 52.8281,
+        "drawdown_20d": 23.7809,
+        "volume_price_trend": 22.1778,
+        "rsi7": 19.5397,
+        "vol_ratio": 19.4469
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -83621,10 +83791,10 @@
       "color": "#86EFAC",
       "reasons": [
         "MACD 상승반전 신호",
-        "AI 상승확률 62.0%"
+        "AI 상승확률 60.2%"
       ]
     },
-    "low_52w": 87091.828125,
+    "low_52w": 87091.8203125,
     "price_1m": 137000.0,
     "price_3m": 202000.0,
     "price_6m": 233356.09375,
@@ -86762,7 +86932,7 @@
       "credit": {
         "ig_spread_pp": 0.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -86823,7 +86993,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1353.44,
+        "usdkrw": 1351.49,
         "cape_pct": 98.0,
         "us_10y": 4.86,
         "us_10y_percentile": 64.4,
@@ -86889,7 +87059,7 @@
         "components": {
           "multi_factor": 49.0,
           "consensus": 49.0,
-          "prediction": 62.0,
+          "prediction": 60.2,
           "backtest": 67.0,
           "timing": 63.0,
           "commodity_margin": 21.9,
@@ -87137,14 +87307,14 @@
         "score": 52,
         "components": {
           "news_sentiment": 54,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 30,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 52,
-          "fx_sentiment": 15.8,
-          "commodity_sentiment": 55.63,
+          "fx_sentiment": 18.05,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 59.45,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -87235,7 +87405,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "LG전자: 브레인 53점 (팩트 54 / 심리 52 / VCI +2) | 팩트 최강 graham_value(77) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓23 | 고변동↓15 | V5: Graham가치↑77 | 지분: 최대주주 ㈜LG 35.26% | NAV +190.5% 할증 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "LG전자: 브레인 53점 (팩트 54 / 심리 52 / VCI +2) | 팩트 최강 graham_value(77) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓23 | 고변동↓15 | V5: Graham가치↑77 | 지분: 최대주주 ㈜LG 35.26% | NAV +190.5% 할증 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 49점 (관망) — 관찰 필요",
@@ -88269,6 +88439,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 0.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 0,
+      "amount": 0.0,
+      "high_52w": 0.0,
+      "low_52w": 0.0,
+      "per": 0.0,
+      "pbr": 0.0,
+      "eps": 0.0,
+      "market_cap": 0.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "ExxonMobil",
@@ -88281,7 +88465,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 0,
     "quadrant_info": {
@@ -88308,9 +88492,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "timing_signal": {
       "score": 54.0,
       "signal": "NEUTRAL",
@@ -88382,10 +88564,8 @@
       },
       "final_score": 62,
       "raw_brain_score": 62.4,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 62,
@@ -88648,14 +88828,14 @@
         "score": 54,
         "components": {
           "news_sentiment": 57,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 57,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -88739,15 +88919,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 36.7,
-        "max_pct": 3,
-        "rationale": "Kelly 36.7% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 36.7% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "ExxonMobil: 브레인 62점 (팩트 66 / 심리 54 / VCI +12) | 팩트 최강 graham_value(80) / 최약 quant_volatility(59) | V5: Graham가치↑80 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | ExxonMobil: 브레인 62점 (팩트 66 / 심리 54 / VCI +12) | 팩트 최강 graham_value(80) / 최약 quant_volatility(59) | V5: Graham가치↑80 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 55점 (관망) — 관찰 필요",
@@ -89630,14 +89810,14 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 66.2,
-      "prediction_std": 9.0,
+      "up_probability": 64.1,
+      "prediction_std": 10.6,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7254,
+      "conformal_q_hat": 0.7183,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
@@ -89654,17 +89834,17 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 50.0,
-          "val_accuracy": 47.2,
+          "wf_accuracy": 50.6,
+          "val_accuracy": 48.6,
           "wf_folds": 7,
-          "weight": 0.5
+          "weight": 0.5057
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.1,
+          "wf_accuracy": 48.9,
           "val_accuracy": 41.7,
           "wf_folds": 7,
-          "weight": 0.4914
+          "weight": 0.4886
         },
         "mlp": {
           "architecture": "neural_net",
@@ -89683,11 +89863,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 36.0154,
-        "macd_hist": 31.5577,
-        "vol_ratio": 30.9664,
-        "ma20_ratio": 22.573,
-        "rsi14": 18.8353
+        "macd_hist": 34.5577,
+        "volatility_20d": 34.3487,
+        "vol_ratio": 29.2997,
+        "rsi14": 21.5019,
+        "ma5_ratio": 20.2072
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -89701,17 +89881,17 @@
       "test_samples": 72
     },
     "timing": {
-      "timing_score": 62,
+      "timing_score": 57,
       "action": "BUY",
       "label": "매수 고려",
       "color": "#86EFAC",
       "reasons": [
         "RSI 30.26 저평가 구간",
         "이동평균 역배열 — 하락 추세",
-        "AI 상승확률 66.2% — 강한 매수 신호"
+        "AI 상승확률 64.1%"
       ]
     },
-    "low_52w": 98.64149475097656,
+    "low_52w": 98.6414794921875,
     "price_1m": 155.47000122070312,
     "price_3m": 144.49778747558594,
     "price_6m": 131.38438415527344,
@@ -89825,6 +90005,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 0.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 0,
+      "amount": 0.0,
+      "high_52w": 0.0,
+      "low_52w": 0.0,
+      "per": 0.0,
+      "pbr": 0.0,
+      "eps": 0.0,
+      "market_cap": 0.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "EOG",
@@ -89837,7 +90031,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 4,
     "quadrant_info": {
@@ -89864,9 +90058,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "fx_shock"
-    ],
+    "overrides_applied": [],
     "timing_signal": {
       "score": 51.2,
       "signal": "NEUTRAL",
@@ -89938,10 +90130,8 @@
       },
       "final_score": 73,
       "raw_brain_score": 72.7,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "fx_shock"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 73,
@@ -89958,9 +90148,9 @@
         "components": {
           "multi_factor": 58.0,
           "consensus": 55.0,
-          "prediction": 66.2,
+          "prediction": 64.1,
           "backtest": 61.1,
-          "timing": 62.0,
+          "timing": 57.0,
           "commodity_margin": 23.5,
           "export_trade": 65.0,
           "moat_quality": 70.0,
@@ -90203,14 +90393,14 @@
         "score": 53,
         "components": {
           "news_sentiment": 55,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 54,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -90261,7 +90451,7 @@
               "passed": false
             },
             {
-              "name": "VIX 역사적 극단 (24.55)",
+              "name": "VIX 역사적 극단 (24.27)",
               "passed": false
             },
             {
@@ -90309,15 +90499,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 55.0,
-        "max_pct": 3,
-        "rationale": "Kelly 55.0% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 55.0% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "EOG: 브레인 73점 (팩트 74 / 심리 53 / VCI +21) | 팩트 최강 graham_value(97) / 최약 quant_volatility(59) | V5: Graham가치↑97 | VCI: 팩트 좋은데 심리 과도 비관 → 역발상 매수 | US 미수집: 옵션플로우 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "[만기/프로그램 강등] US 쿼드위칭 D-2 | EOG: 브레인 73점 (팩트 74 / 심리 53 / VCI +21) | 팩트 최강 graham_value(97) / 최약 quant_volatility(59) | V5: Graham가치↑97 | VCI: 팩트 좋은데 심리 과도 비관 → 역발상 매수 | US 미수집: 옵션플로우 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 58점 (관망) — 관찰 필요",
@@ -91257,7 +91447,7 @@
         "AI 상승확률 33.0% — 강한 하락 신호"
       ]
     },
-    "low_52w": 103.90138244628906,
+    "low_52w": 103.9013900756836,
     "price_1m": 121.31999969482422,
     "price_3m": 131.97503662109375,
     "price_6m": 142.27117919921875,
@@ -91361,6 +91551,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 0.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 0,
+      "amount": 0.0,
+      "high_52w": 0.0,
+      "low_52w": 0.0,
+      "per": 0.0,
+      "pbr": 0.0,
+      "eps": 0.0,
+      "market_cap": 0.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "Citigroup Inc.",
@@ -91376,7 +91580,7 @@
         "debt_ratio_pct": 173.2,
         "note": "부채비율 173% — 평균 이상"
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "quadrant_info": {
       "quadrant": "growth_up_inflation_up",
@@ -91740,14 +91944,14 @@
         "score": 56,
         "components": {
           "news_sentiment": 58,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 62,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -91831,7 +92035,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Citigroup Inc.: 브레인 56점 (팩트 63 / 심리 56 / VCI +7) | 팩트 최강 graham_value(92) / 최약 quant_quality(40) | V5: Graham가치↑92 | US 미수집: 옵션플로우 | 하향조정: FCF $-74,152M (음수) | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "Citigroup Inc.: 브레인 56점 (팩트 63 / 심리 56 / VCI +7) | 팩트 최강 graham_value(92) / 최약 quant_quality(40) | V5: Graham가치↑92 | US 미수집: 옵션플로우 | 하향조정: FCF $-74,152M (음수) | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 52점 (관망) — 관찰 필요",
@@ -92691,7 +92895,7 @@
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7246,
+      "conformal_q_hat": 0.7245,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
@@ -92722,10 +92926,10 @@
         },
         "mlp": {
           "architecture": "neural_net",
-          "wf_accuracy": 50.3,
+          "wf_accuracy": 50.6,
           "val_accuracy": 37.5,
           "wf_folds": 7,
-          "weight": 0.5029
+          "weight": 0.5057
         },
         "logistic": {
           "architecture": "linear",
@@ -92870,6 +93074,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 0.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 0,
+      "amount": 0.0,
+      "high_52w": 0.0,
+      "low_52w": 0.0,
+      "per": 0.0,
+      "pbr": 0.0,
+      "eps": 0.0,
+      "market_cap": 0.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "Morgan Stanley",
@@ -92882,7 +93100,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "quadrant_info": {
       "quadrant": "growth_up_inflation_up",
@@ -93246,14 +93464,14 @@
         "score": 53,
         "components": {
           "news_sentiment": 55,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 56,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -93337,7 +93555,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Morgan Stanley: 브레인 55점 (팩트 56 / 심리 53 / VCI +3) | 팩트 최강 graham_value(72) / 최약 quant_quality(42) | V5: Graham가치↑72 | US 미수집: 옵션플로우 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "Morgan Stanley: 브레인 55점 (팩트 56 / 심리 53 / VCI +3) | 팩트 최강 graham_value(72) / 최약 quant_quality(42) | V5: Graham가치↑72 | US 미수집: 옵션플로우 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 50점 (관망) — 관찰 필요",
@@ -94182,14 +94400,14 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 71.0,
-      "prediction_std": 12.0,
+      "up_probability": 72.9,
+      "prediction_std": 7.3,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7329,
+      "conformal_q_hat": 0.7416,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
@@ -94221,7 +94439,7 @@
         "mlp": {
           "architecture": "neural_net",
           "wf_accuracy": 52.3,
-          "val_accuracy": 37.5,
+          "val_accuracy": 36.1,
           "wf_folds": 7,
           "weight": 0.5229
         },
@@ -94235,11 +94453,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 41.3088,
-        "vol_ratio": 23.9454,
-        "volume_price_trend": 23.0942,
-        "macd_hist": 22.5155,
-        "rsi14": 20.6756
+        "volatility_20d": 43.9755,
+        "volume_price_trend": 25.0942,
+        "macd_hist": 24.1822,
+        "vol_ratio": 22.6121,
+        "rsi14": 21.6756
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -94260,7 +94478,7 @@
       "reasons": [
         "MACD 상승반전 신호",
         "이동평균 역배열 — 하락 추세",
-        "AI 상승확률 71.0% — 강한 매수 신호",
+        "AI 상승확률 72.9% — 강한 매수 신호",
         "수급 우호적"
       ]
     },
@@ -94379,6 +94597,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 0.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 0,
+      "amount": 0.0,
+      "high_52w": 0.0,
+      "low_52w": 0.0,
+      "per": 0.0,
+      "pbr": 0.0,
+      "eps": 0.0,
+      "market_cap": 0.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "Cummins Inc.",
@@ -94391,7 +94623,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -94508,7 +94740,7 @@
         "components": {
           "multi_factor": 54.0,
           "consensus": 63.0,
-          "prediction": 71.0,
+          "prediction": 72.9,
           "backtest": 40.0,
           "timing": 66.0,
           "commodity_margin": 36.6,
@@ -94753,14 +94985,14 @@
         "score": 49,
         "components": {
           "news_sentiment": 46,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 55,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -94844,7 +95076,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Cummins Inc.: 브레인 55점 (팩트 58 / 심리 49 / VCI +9) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(33) | 퀀트: 모멘텀↓24 | US 미수집: 옵션플로우 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "Cummins Inc.: 브레인 55점 (팩트 58 / 심리 49 / VCI +9) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(33) | 퀀트: 모멘텀↓24 | US 미수집: 옵션플로우 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 54점 (관망) — 관찰 필요",
@@ -95803,6 +96035,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 150.92,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 1436973,
+      "amount": 215689848.0,
+      "high_52w": 225.64,
+      "low_52w": 104.83,
+      "per": 414.84,
+      "pbr": 11.59,
+      "eps": 0.36,
+      "market_cap": 1244567967720.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "Space Exploration Technologies Corp.",
@@ -95815,7 +96061,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 0,
     "quadrant_info": {
@@ -96178,14 +96424,14 @@
         "score": 55,
         "components": {
           "news_sentiment": 56,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 60,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -96269,7 +96515,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Space Exploration Technologies Corp.: 브레인 44점 (팩트 40 / 심리 55 / VCI -15) | 팩트 최강 canslim_growth(50) / 최약 quant_volatility(30) | VCI: 심리 과열 — 팩트 대비 고평가 주의 | US 미수집: 옵션플로우 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "Space Exploration Technologies Corp.: 브레인 44점 (팩트 40 / 심리 55 / VCI -15) | 팩트 최강 canslim_growth(50) / 최약 quant_volatility(30) | VCI: 심리 과열 — 팩트 대비 고평가 주의 | US 미수집: 옵션플로우 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 48점 (관망) — 관찰 필요",
@@ -97095,20 +97341,20 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 55.9,
-      "prediction_std": 6.8,
+      "up_probability": 55.7,
+      "prediction_std": 6.2,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.6506,
+      "conformal_q_hat": 0.6522,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 46.1,
+      "model_accuracy": 45.8,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -97119,17 +97365,17 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 44.9,
-          "val_accuracy": 55.6,
+          "wf_accuracy": 44.6,
+          "val_accuracy": 59.7,
           "wf_folds": 7,
-          "weight": 0.4486
+          "weight": 0.4457
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 47.1,
+          "wf_accuracy": 46.3,
           "val_accuracy": 56.9,
           "wf_folds": 7,
-          "weight": 0.4714
+          "weight": 0.4629
         },
         "mlp": {
           "architecture": "neural_net",
@@ -97149,10 +97395,10 @@
       "confidence_level": "low",
       "top_features": {
         "volatility_20d": 32.8693,
-        "macd_hist": 27.0294,
+        "macd_hist": 27.3627,
         "drawdown_20d": 25.4083,
-        "volume_price_trend": 21.8635,
-        "return_5d": 20.6383
+        "return_5d": 21.305,
+        "volume_price_trend": 20.8635
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -97172,12 +97418,12 @@
       "color": "#86EFAC",
       "reasons": [
         "MACD 상승반전 신호",
-        "AI 상승확률 55.9%"
+        "AI 상승확률 55.7%"
       ]
     },
-    "low_52w": 524.4181518554688,
+    "low_52w": 524.4180908203125,
     "price_1m": 625.9315185546875,
-    "price_3m": 681.251220703125,
+    "price_3m": 681.2511596679688,
     "price_6m": 566.6992797851562,
     "fscore_deltas": {
       "n_delta_computed": 0,
@@ -97286,6 +97532,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 667.71,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 128695,
+      "amount": 85429464.0,
+      "high_52w": 779.2234,
+      "low_52w": 518.9713,
+      "per": 22.77,
+      "pbr": 6.27,
+      "eps": 29.33,
+      "market_cap": 1478623763700.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "Meta Platforms",
@@ -97298,7 +97558,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 4,
     "quadrant_info": {
@@ -97415,7 +97675,7 @@
         "components": {
           "multi_factor": 53.0,
           "consensus": 51.0,
-          "prediction": 55.9,
+          "prediction": 55.7,
           "backtest": 58.7,
           "timing": 63.0,
           "commodity_margin": 50.0,
@@ -97660,14 +97920,14 @@
         "score": 53,
         "components": {
           "news_sentiment": 53,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 60,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -97760,7 +98020,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Meta Platforms: 브레인 52점 (팩트 58 / 심리 53 / VCI +5) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(30) | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -50.22 (대량 매도) | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "Meta Platforms: 브레인 52점 (팩트 58 / 심리 53 / VCI +5) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(30) | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -50.22 (대량 매도) | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 53점 (관망) — 관찰 필요",
@@ -98592,19 +98852,19 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 72.2,
-      "prediction_std": 15.6,
+      "up_probability": 72.7,
+      "prediction_std": 16.2,
       "confidence_interval": [
-        11.3,
+        11.7,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.6092,
-      "conformal_width_pct": 88.7,
+      "conformal_q_hat": 0.6104,
+      "conformal_width_pct": 88.3,
       "prediction_set": [
         1
       ],
-      "model_accuracy": 52.3,
+      "model_accuracy": 52.2,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -98615,10 +98875,10 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 56.3,
+          "wf_accuracy": 55.7,
           "val_accuracy": 61.1,
           "wf_folds": 7,
-          "weight": 0.5629
+          "weight": 0.5571
         },
         "catboost": {
           "architecture": "gbdt",
@@ -98644,11 +98904,11 @@
       },
       "confidence_level": "medium",
       "top_features": {
-        "volatility_20d": 43.0522,
-        "macd_hist": 27.5189,
-        "drawdown_20d": 26.0154,
-        "volume_price_trend": 18.7566,
-        "rsi14": 17.3819
+        "volatility_20d": 42.0524,
+        "macd_hist": 29.1854,
+        "drawdown_20d": 25.349,
+        "volume_price_trend": 19.4229,
+        "rsi14": 16.7154
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -98667,7 +98927,7 @@
       "label": "매수 고려",
       "color": "#86EFAC",
       "reasons": [
-        "AI 상승확률 72.2% — 강한 매수 신호"
+        "AI 상승확률 72.7% — 강한 매수 신호"
       ]
     },
     "low_52w": 470.0482482910156,
@@ -98776,6 +99036,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 0.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 0,
+      "amount": 0.0,
+      "high_52w": 0.0,
+      "low_52w": 0.0,
+      "per": 0.0,
+      "pbr": 0.0,
+      "eps": 0.0,
+      "market_cap": 0.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "Mastercard",
@@ -98788,7 +99062,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 8,
     "quadrant_info": {
@@ -98905,7 +99179,7 @@
         "components": {
           "multi_factor": 55.0,
           "consensus": 56.0,
-          "prediction": 72.2,
+          "prediction": 72.7,
           "backtest": 76.9,
           "timing": 60.0,
           "commodity_margin": 50.0,
@@ -99151,14 +99425,14 @@
         "score": 53,
         "components": {
           "news_sentiment": 52,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 60,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -99242,7 +99516,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Mastercard: 브레인 56점 (팩트 57 / 심리 53 / VCI +4) | 팩트 최강 quant_volatility(79) / 최약 graham_value(44) | 퀀트: 모멘텀↑79 | 저변동↑79 | US 미수집: 옵션플로우 | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "Mastercard: 브레인 56점 (팩트 57 / 심리 53 / VCI +4) | 팩트 최강 quant_volatility(79) / 최약 graham_value(44) | 퀀트: 모멘텀↑79 | 저변동↑79 | US 미수집: 옵션플로우 | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 55점 (관망) — 관찰 필요",
@@ -100079,41 +100353,41 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 76.0,
-      "prediction_std": 14.6,
+      "up_probability": 75.2,
+      "prediction_std": 14.7,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.8317,
+      "conformal_q_hat": 0.8377,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 53.6,
+      "model_accuracy": 53.8,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 52.9,
-          "val_accuracy": 56.9,
+          "wf_accuracy": 53.4,
+          "val_accuracy": 55.6,
           "wf_folds": 7,
-          "weight": 0.5286
+          "weight": 0.5343
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 51.4,
+          "wf_accuracy": 51.7,
           "val_accuracy": 55.6,
           "wf_folds": 7,
-          "weight": 0.5143
+          "weight": 0.5171
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 52.3,
+          "wf_accuracy": 52.6,
           "val_accuracy": 52.8,
           "wf_folds": 7,
-          "weight": 0.5229
+          "weight": 0.5257
         },
         "mlp": {
           "architecture": "neural_net",
@@ -100132,11 +100406,11 @@
       },
       "confidence_level": "medium",
       "top_features": {
-        "volatility_20d": 32.0897,
-        "bb_position": 26.6277,
+        "volatility_20d": 32.0919,
+        "bb_position": 26.6281,
         "macd_hist": 25.9422,
-        "volume_price_trend": 24.4502,
-        "return_1d": 24.2388
+        "volume_price_trend": 24.4498,
+        "return_1d": 24.2387
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -100157,13 +100431,13 @@
       "reasons": [
         "RSI 67.21 고평가 접근",
         "MACD 상승반전 신호",
-        "AI 상승확률 76.0% — 강한 매수 신호"
+        "AI 상승확률 75.2% — 강한 매수 신호"
       ]
     },
     "low_52w": 72.402099609375,
     "price_1m": 94.5199966430664,
     "price_3m": 109.81427764892578,
-    "price_6m": 116.4413070678711,
+    "price_6m": 116.44129943847656,
     "fscore_deltas": {
       "n_delta_computed": 0,
       "data_source": "no_snapshots"
@@ -100274,6 +100548,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 119.7858,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 39936,
+      "amount": 4766173.0,
+      "high_52w": 129.3781,
+      "low_52w": 71.8592,
+      "per": 31.88,
+      "pbr": 9.13,
+      "eps": 3.76,
+      "market_cap": 472249527210.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "Cisco",
@@ -100288,7 +100576,7 @@
       "credit": {
         "debt_ratio_pct": 58.7
       },
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 7,
     "quadrant_info": {
@@ -100405,7 +100693,7 @@
         "components": {
           "multi_factor": 52.0,
           "consensus": 51.0,
-          "prediction": 76.0,
+          "prediction": 75.2,
           "backtest": 75.1,
           "timing": 63.0,
           "commodity_margin": 23.5,
@@ -100650,14 +100938,14 @@
         "score": 56,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 60,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -100758,7 +101046,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Cisco: 브레인 47점 (팩트 50 / 심리 56 / VCI -6) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(21) | 퀀트: 고변동↓21 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -58.06 (대량 매도) | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "Cisco: 브레인 47점 (팩트 50 / 심리 56 / VCI -6) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(21) | 퀀트: 고변동↓21 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -58.06 (대량 매도) | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 52점 (관망) — 관찰 필요",
@@ -101794,6 +102082,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 180.53,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 1546,
+      "amount": 279132.0,
+      "high_52w": 197.87,
+      "low_52w": 115.5301,
+      "per": 33.74,
+      "pbr": 11.42,
+      "eps": 5.35,
+      "market_cap": 76649427400.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "ABNB",
@@ -101806,7 +102108,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -102168,14 +102470,14 @@
         "score": 54,
         "components": {
           "news_sentiment": 55,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 59,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -102268,7 +102570,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "ABNB: 브레인 53점 (팩트 60 / 심리 54 / VCI +6) | 팩트 최강 quant_quality(70) / 최약 graham_value(52) | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -46.72 (대량 매도) | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "ABNB: 브레인 53점 (팩트 60 / 심리 54 / VCI +6) | 팩트 최강 quant_quality(70) / 최약 graham_value(52) | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -46.72 (대량 매도) | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 56점 (관망) — 관찰 필요",
@@ -102340,7 +102642,7 @@
     "volume": 6907100,
     "trading_value": 2178154027,
     "market_cap": 117223071744,
-    "high_52w": 799.1890128833173,
+    "high_52w": 799.188947460872,
     "drop_from_high_pct": -60.54,
     "per": 11.09,
     "pbr": 12.53,
@@ -103107,13 +103409,13 @@
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.863,
+      "conformal_q_hat": 0.8632,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 61.2,
+      "model_accuracy": 61.3,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -103124,10 +103426,10 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 59.1,
+          "wf_accuracy": 59.7,
           "val_accuracy": 38.9,
           "wf_folds": 7,
-          "weight": 0.5914
+          "weight": 0.5971
         },
         "catboost": {
           "architecture": "gbdt",
@@ -103295,6 +103597,20 @@
         }
       }
     },
+    "kis_overseas_price": {
+      "current": 328.0,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "volume": 55307,
+      "amount": 17780090.0,
+      "high_52w": 799.1886,
+      "low_52w": 165.2068,
+      "per": 12.74,
+      "pbr": 13.12,
+      "eps": 25.74,
+      "market_cap": 122777944000.0,
+      "source": "kis"
+    },
     "niche_data": {
       "trends": {
         "keyword": "Western Digital Corporation",
@@ -103307,7 +103623,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-16T21:20:35+09:00"
+      "updated_at": "2026-12-16T22:18:50+09:00"
     },
     "us_fscore": 7,
     "quadrant_info": {
@@ -103669,14 +103985,14 @@
         "score": 56,
         "components": {
           "news_sentiment": 58,
-          "x_sentiment": 49,
+          "x_sentiment": 44,
           "market_mood": 40,
           "consensus_opinion": 50.0,
           "crypto_macro": 37,
-          "market_fear_greed": 22.0,
+          "market_fear_greed": 24.0,
           "social_sentiment": 62,
           "fx_sentiment": 50.0,
-          "commodity_sentiment": 55.63,
+          "commodity_sentiment": 54.69,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
           "macro_headlines": 50.0,
@@ -103777,7 +104093,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Western Digital Corporation: 브레인 52점 (팩트 57 / 심리 56 / VCI +1) | 팩트 최강 graham_value(79) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓19 | 고변동↓15 | V5: Graham가치↑79 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -69.44 (대량 매도) | 매크로 환율 급변동: USD/KRW 1353.44원 +2.28% — 원화 급락 (수입주·내수주 압박), 외인 자금 신호 (최근 78d 90d std σ=0.76%, 3σ=2.27% / Q95 압력 (+1.43%, 5% 상단 tail))"
+      "reasoning": "Western Digital Corporation: 브레인 52점 (팩트 57 / 심리 56 / VCI +1) | 팩트 최강 graham_value(79) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓19 | 고변동↓15 | V5: Graham가치↑79 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -69.44 (대량 매도) | 매크로 부정: [패닉 1단계] VIX 24.27 / 무드 30점 / S&P -1.3% — 하락 초기, 신규 진입 축소 권고"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 51점 (관망) — 관찰 필요",
