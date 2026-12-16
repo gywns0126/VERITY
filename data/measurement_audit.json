@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-16T08:13:43+09:00",
+ "as_of": "2026-12-16T13:55:20+09:00",
  "version": "measurement_audit_v4",
  "status": "FAIL",
  "failing": [
@@ -79,7 +79,7 @@
    "fallback_covered": [
     {
      "key": "close",
-     "coverage": "62/62",
+     "coverage": "78/78",
      "via": [
       "current_price",
       "price"
@@ -90,7 +90,7 @@
     },
     {
      "key": "operating_income",
-     "coverage": "49/62",
+     "coverage": "48/78",
      "via": [
       "revenue + operating_margin",
       "sec_financials.operating_income"
@@ -101,7 +101,7 @@
     },
     {
      "key": "prev_year",
-     "coverage": "62/62",
+     "coverage": "78/78",
      "via": [
       "fscore_deltas"
      ],
@@ -111,7 +111,7 @@
     },
     {
      "key": "sub_sector",
-     "coverage": "59/62",
+     "coverage": "77/78",
      "via": [
       "industry"
      ],
@@ -121,7 +121,7 @@
     },
     {
      "key": "total_debt",
-     "coverage": "34/62",
+     "coverage": "33/78",
      "via": [
       "sec_financials.total_debt",
       "total_assets + debt_ratio"
@@ -191,7 +191,7 @@
    "ok": false,
    "rules_defined": 24,
    "rules_fired": 15,
-   "stock_days": 12249,
+   "stock_days": 12220,
    "never_fired": [
     {
      "rule": "공매도 시장 상위 10 종목 (KIS)",
@@ -245,7 +245,7 @@
    "constant_inputs": [
     {
      "input": "kis_credit_balance.credit_rate",
-     "n_present": 20,
+     "n_present": 19,
      "constant_value": 0.0,
      "severity": "high"
     }
@@ -278,8 +278,8 @@
     }
    },
    "gate_pct_coverage": {
-    "with_pct": 25,
-    "scored": 25,
+    "with_pct": 40,
+    "scored": 40,
     "ok": true
    },
    "dead_guards": [],
