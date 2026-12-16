@@ -1,36 +1,170 @@
 {
  "_meta": {
-  "generated_at": "2026-12-15T06:03:21+09:00",
+  "generated_at": "2026-12-16T09:44:27+09:00",
   "lookback_days": 45,
-  "sessions_scanned": 23,
+  "sessions_scanned": 29,
   "sessions_missed": [
-   "2026-12-14(HTTPError)",
-   "2026-12-11(HTTPError)",
-   "2026-12-10(HTTPError)",
-   "2026-12-09(HTTPError)",
-   "2026-12-08(HTTPError)",
-   "2026-12-07(HTTPError)",
+   "2026-12-15(HTTPError)",
    "2026-11-11(HTTPError)"
   ],
   "counts": {
-   "filings": 566,
-   "companies": 168,
+   "filings": 711,
+   "companies": 200,
    "by_stage": {
-    "신청": 77,
-    "정정(심사중)": 69,
-    "가격확정": 12,
-    "거래소등록": 10
+    "신청": 87,
+    "정정(심사중)": 80,
+    "가격확정": 19,
+    "거래소등록": 14
    },
-   "spac_likely": 13,
-   "has_ticker_now": 137,
-   "priced_secondary_excluded": 12,
-   "foreign_issuer": 49,
+   "spac_likely": 15,
+   "has_ticker_now": 162,
+   "priced_secondary_excluded": 19,
+   "foreign_issuer": 57,
    "priced_parse_ok": 0
   },
   "source": "SEC EDGAR daily-index form.YYYYMMDD.idx (무료·인증 0)",
   "basis": "상장 전 파이프라인 관측. 단계 = 신청(S-1/F-1) → 정정 → 가격확정(424B4) → 거래소등록(8-A12B/CERT). 🚨 424B4 는 계보(S-1/F-1)가 있을 때만 가격확정으로 인정한다 — 선반 인출·채권 발행이 같은 폼을 쓴다. 🚨 2차 발행 배제는 **시점 기준**이다 — pre_existing_reporter=true(등록 이전에 이미 10-K/10-Q 를 내던 회사)면 IPO 가 아니다. '지금 티커 보유' 로 거르면 방금 상장한 진짜 IPO 가 전부 탈락한다(2026-08-17 자가 오류). SPAC 표시는 회사명 휴리스틱이지 공시 본문 판정이 아니다. watch list = 후보 신호(가설 N=0), 추천 아님 (RULE 7)."
  },
  "items": [
+  {
+   "cik": "1973276",
+   "name": "LIS Technologies Inc",
+   "forms": {
+    "8-A12B": 1,
+    "S-1/A": 3
+   },
+   "first_filed": "20261105",
+   "last_filed": "20261211",
+   "lineage": true,
+   "stage": 4,
+   "stage_ko": "거래소등록",
+   "amend_count": 3,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1973276&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "2810",
+    "sic_desc": "Industrial Inorganic Chemicals",
+    "is_blank_check": false,
+    "ticker": "LIS",
+    "region": "NEW YORK, NY",
+    "state_of_inc": "NV"
+   }
+  },
+  {
+   "cik": "2115027",
+   "name": "Cryptex Digital Market Cap ETF",
+   "forms": {
+    "8-A12B": 1,
+    "S-1/A": 1
+   },
+   "first_filed": "20261110",
+   "last_filed": "20261210",
+   "lineage": true,
+   "stage": 4,
+   "stage_ko": "거래소등록",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2115027&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "6221",
+    "sic_desc": "Commodity Contracts Brokers & Dealers",
+    "is_blank_check": false,
+    "ticker": "BAGZ",
+    "region": "SHERIDAN, WY",
+    "state_of_inc": "DE"
+   }
+  },
+  {
+   "cik": "2107904",
+   "name": "LIBERTYSTREAM INFRASTRUCTURE PARTNERS INC.",
+   "forms": {
+    "8-A12B": 1,
+    "S-1/A": 2,
+    "S-1": 1
+   },
+   "first_filed": "20261123",
+   "last_filed": "20261209",
+   "lineage": true,
+   "stage": 4,
+   "stage_ko": "거래소등록",
+   "amend_count": 2,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2107904&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "2810",
+    "sic_desc": "Industrial Inorganic Chemicals",
+    "is_blank_check": false,
+    "ticker": "LSTM",
+    "region": "DALLAS, TX",
+    "state_of_inc": "TX"
+   }
+  },
+  {
+   "cik": "1793497",
+   "name": "VS Trust",
+   "forms": {
+    "8-A12B": 1,
+    "CERT": 1,
+    "S-1/A": 1
+   },
+   "first_filed": "20261202",
+   "last_filed": "20261209",
+   "lineage": true,
+   "stage": 4,
+   "stage_ko": "거래소등록",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1793497&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "6221",
+    "sic_desc": "Commodity Contracts Brokers & Dealers",
+    "is_blank_check": false,
+    "ticker": "UVIX",
+    "region": "PALM BEACH GARDENS, FL",
+    "state_of_inc": "DE"
+   }
+  },
+  {
+   "cik": "2160422",
+   "name": "Kartoon Studios Acquisition Corp",
+   "forms": {
+    "S-1/A": 3,
+    "8-A12B": 1,
+    "CERT": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261105",
+   "last_filed": "20261207",
+   "lineage": true,
+   "stage": 4,
+   "stage_ko": "거래소등록",
+   "amend_count": 3,
+   "is_foreign_issuer": false,
+   "is_spac_likely": true,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2160422&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "6770",
+    "sic_desc": "Blank Checks",
+    "is_blank_check": true,
+    "ticker": "KACQ",
+    "region": "BEVERLY HILLS, CA",
+    "state_of_inc": "E9"
+   }
+  },
   {
    "cik": "2133939",
    "name": "Football Manager SPAC Inc.",
@@ -128,35 +262,6 @@
     "parse_ok": false,
     "reason": "주식수 문구 없음",
     "source_url": "https://www.sec.gov/Archives/edgar/data/2137779/000119312526485374/d154414d424b4.htm"
-   }
-  },
-  {
-   "cik": "2160422",
-   "name": "Kartoon Studios Acquisition Corp",
-   "forms": {
-    "8-A12B": 1,
-    "CERT": 1,
-    "S-1/A": 2,
-    "S-1": 1
-   },
-   "first_filed": "20261105",
-   "last_filed": "20261201",
-   "lineage": true,
-   "stage": 4,
-   "stage_ko": "거래소등록",
-   "amend_count": 2,
-   "is_foreign_issuer": false,
-   "is_spac_likely": true,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2160422&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "6770",
-    "sic_desc": "Blank Checks",
-    "is_blank_check": true,
-    "ticker": "KACQ",
-    "region": "BEVERLY HILLS, CA",
-    "state_of_inc": "E9"
    }
   },
   {
@@ -346,6 +451,205 @@
     "region": "BRENTWOOD, TN",
     "state_of_inc": "DE"
    }
+  },
+  {
+   "cik": "1173313",
+   "name": "ABVC BIOPHARMA, INC.",
+   "forms": {
+    "S-1": 1,
+    "424B4": 4
+   },
+   "first_filed": "20261113",
+   "last_filed": "20261210",
+   "lineage": true,
+   "stage": 3,
+   "stage_ko": "가격확정",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1173313&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "2834",
+    "sic_desc": "Pharmaceutical Preparations",
+    "is_blank_check": false,
+    "ticker": "ABVC",
+    "region": "FREMONT, CA",
+    "state_of_inc": "NV"
+   },
+   "pre_existing_reporter": true
+  },
+  {
+   "cik": "2093536",
+   "name": "Arxis, Inc.",
+   "forms": {
+    "424B4": 1,
+    "S-1MEF": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261207",
+   "last_filed": "20261209",
+   "lineage": true,
+   "stage": 3,
+   "stage_ko": "가격확정",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2093536&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "3728",
+    "sic_desc": "Aircraft Parts & Auxiliary Equipment, NEC",
+    "is_blank_check": false,
+    "ticker": "ARXS",
+    "region": "BLOOMFIELD, CT",
+    "state_of_inc": "DE"
+   },
+   "pre_existing_reporter": true
+  },
+  {
+   "cik": "1614744",
+   "name": "PURPLE BIOTECH LTD.",
+   "forms": {
+    "424B4": 1,
+    "F-1": 1
+   },
+   "first_filed": "20261202",
+   "last_filed": "20261209",
+   "lineage": true,
+   "stage": 3,
+   "stage_ko": "가격확정",
+   "amend_count": 0,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1614744&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "2834",
+    "sic_desc": "Pharmaceutical Preparations",
+    "is_blank_check": false,
+    "ticker": "PPBT",
+    "region": "REHOVOT, L3",
+    "state_of_inc": "L3"
+   },
+   "pre_existing_reporter": true
+  },
+  {
+   "cik": "2065636",
+   "name": "SOLV Energy, Inc.",
+   "forms": {
+    "424B4": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261207",
+   "last_filed": "20261209",
+   "lineage": true,
+   "stage": 3,
+   "stage_ko": "가격확정",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2065636&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "1600",
+    "sic_desc": "Heavy Construction Other Than Bldg Const - Contractors",
+    "is_blank_check": false,
+    "ticker": "MWH",
+    "region": "SAN DIEGO, CA",
+    "state_of_inc": "DE"
+   },
+   "pre_existing_reporter": true
+  },
+  {
+   "cik": "1888014",
+   "name": "AKANDA CORP.",
+   "forms": {
+    "424B4": 1,
+    "F-1/A": 2
+   },
+   "first_filed": "20261106",
+   "last_filed": "20261208",
+   "lineage": true,
+   "stage": 3,
+   "stage_ko": "가격확정",
+   "amend_count": 2,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1888014&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "4899",
+    "sic_desc": "Communications Services, NEC",
+    "is_blank_check": false,
+    "ticker": "AKAN",
+    "region": "NEW ROMNEY, X0",
+    "state_of_inc": "A6"
+   },
+   "pre_existing_reporter": true
+  },
+  {
+   "cik": "832489",
+   "name": "GeoVax Labs, Inc.",
+   "forms": {
+    "424B4": 1,
+    "S-1MEF": 1,
+    "S-1/A": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261104",
+   "last_filed": "20261207",
+   "lineage": true,
+   "stage": 3,
+   "stage_ko": "가격확정",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=832489&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "2834",
+    "sic_desc": "Pharmaceutical Preparations",
+    "is_blank_check": false,
+    "ticker": "GOVX",
+    "region": "SMYRNA, GA",
+    "state_of_inc": "DE"
+   },
+   "pre_existing_reporter": true
+  },
+  {
+   "cik": "1756064",
+   "name": "Our Bond, Inc.",
+   "forms": {
+    "424B4": 2,
+    "S-1": 2
+   },
+   "first_filed": "20261127",
+   "last_filed": "20261207",
+   "lineage": true,
+   "stage": 3,
+   "stage_ko": "가격확정",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1756064&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "4899",
+    "sic_desc": "Communications Services, NEC",
+    "is_blank_check": false,
+    "ticker": "OBAI",
+    "region": "BOSTON, MA",
+    "state_of_inc": "DE"
+   },
+   "pre_existing_reporter": true
   },
   {
    "cik": "1671584",
@@ -690,6 +994,536 @@
    "pre_existing_reporter": true
   },
   {
+   "cik": "2144445",
+   "name": "UC Automotive Holdings Inc.",
+   "forms": {
+    "F-1/A": 1,
+    "F-1": 1
+   },
+   "first_filed": "20261106",
+   "last_filed": "20261214",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2144445&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "5500",
+    "sic_desc": "Retail-Auto Dealers & Gasoline Stations",
+    "is_blank_check": false,
+    "ticker": null,
+    "region": "RICHMOND",
+    "state_of_inc": "A1"
+   }
+  },
+  {
+   "cik": "1895249",
+   "name": "ConnectM Technology Solutions, Inc.",
+   "forms": {
+    "S-1/A": 3
+   },
+   "first_filed": "20261109",
+   "last_filed": "20261214",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 3,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1895249&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "1700",
+    "sic_desc": "Construction - Special Trade Contractors",
+    "is_blank_check": false,
+    "ticker": "CNTM",
+    "region": "MARLBOROUGH, MA",
+    "state_of_inc": "DE"
+   }
+  },
+  {
+   "cik": "2160342",
+   "name": "Fairmount Biotech Opportunities Corp.",
+   "forms": {
+    "S-1/A": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261202",
+   "last_filed": "20261214",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": true,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2160342&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "6770",
+    "sic_desc": "Blank Checks",
+    "is_blank_check": true,
+    "ticker": "FFM",
+    "region": "WEST CONSHOHOCKEN, PA",
+    "state_of_inc": "DE"
+   }
+  },
+  {
+   "cik": "1554818",
+   "name": "AUDDIA INC.",
+   "forms": {
+    "S-1/A": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261127",
+   "last_filed": "20261211",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1554818&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "7374",
+    "sic_desc": "Services-Computer Processing & Data Preparation",
+    "is_blank_check": false,
+    "ticker": "AUUD",
+    "region": "BOULDER, CO",
+    "state_of_inc": "DE"
+   }
+  },
+  {
+   "cik": "2162540",
+   "name": "American Barrick Gold Corp",
+   "forms": {
+    "S-1/A": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261110",
+   "last_filed": "20261211",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2162540&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "1040",
+    "sic_desc": "Gold and Silver Ores",
+    "is_blank_check": false,
+    "ticker": "ABGC",
+    "region": "HENDERSON, NV",
+    "state_of_inc": "DE"
+   }
+  },
+  {
+   "cik": "2158764",
+   "name": "Ja-Lika Corp",
+   "forms": {
+    "S-1/A": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261102",
+   "last_filed": "20261211",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2158764&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "7371",
+    "sic_desc": "Services-Computer Programming Services",
+    "is_blank_check": false,
+    "ticker": null,
+    "region": "SHERIDAN, WY",
+    "state_of_inc": "WY"
+   }
+  },
+  {
+   "cik": "2140589",
+   "name": "Laris Growth Acquisition Corp.",
+   "forms": {
+    "S-1/A": 1
+   },
+   "first_filed": "20261211",
+   "last_filed": "20261211",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": true,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2140589&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "6770",
+    "sic_desc": "Blank Checks",
+    "is_blank_check": true,
+    "ticker": "LARS",
+    "region": "GRAND CAYMAN",
+    "state_of_inc": "E9"
+   }
+  },
+  {
+   "cik": "2049977",
+   "name": "Starton Holdings, Inc.",
+   "forms": {
+    "S-1/A": 1
+   },
+   "first_filed": "20261211",
+   "last_filed": "20261211",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2049977&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "2834",
+    "sic_desc": "Pharmaceutical Preparations",
+    "is_blank_check": false,
+    "ticker": null,
+    "region": "PARAMUS, NJ",
+    "state_of_inc": "DE"
+   }
+  },
+  {
+   "cik": "2045151",
+   "name": "Tailored Brands, Inc. / DE",
+   "forms": {
+    "S-1/A": 1
+   },
+   "first_filed": "20261211",
+   "last_filed": "20261211",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2045151&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "5600",
+    "sic_desc": "Retail-Apparel & Accessory Stores",
+    "is_blank_check": false,
+    "ticker": null,
+    "region": "NEW YORK, NY",
+    "state_of_inc": null
+   }
+  },
+  {
+   "cik": "2070237",
+   "name": "Hacker Interstellar Inc.",
+   "forms": {
+    "F-1/A": 1
+   },
+   "first_filed": "20261210",
+   "last_filed": "20261210",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2070237&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "7370",
+    "sic_desc": "Services-Computer Programming, Data Processing, Etc.",
+    "is_blank_check": false,
+    "ticker": "SOUD",
+    "region": "BEIJING",
+    "state_of_inc": "E9"
+   }
+  },
+  {
+   "cik": "2070087",
+   "name": "Koei Group Co., Ltd.",
+   "forms": {
+    "F-1/A": 2
+   },
+   "first_filed": "20261124",
+   "last_filed": "20261210",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 2,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2070087&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "4953",
+    "sic_desc": "Refuse Systems",
+    "is_blank_check": false,
+    "ticker": "KOEI",
+    "region": "KONAN, MINATO-KU",
+    "state_of_inc": "M0"
+   }
+  },
+  {
+   "cik": "2024258",
+   "name": "PHAOS TECHNOLOGY HOLDINGS (CAYMAN) Ltd",
+   "forms": {
+    "F-1/A": 1,
+    "F-1": 1
+   },
+   "first_filed": "20261120",
+   "last_filed": "20261210",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2024258&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "3823",
+    "sic_desc": "Industrial Instruments For Measurement, Display, and Control",
+    "is_blank_check": false,
+    "ticker": "POAS",
+    "region": "SINGAPORE",
+    "state_of_inc": "U0"
+   }
+  },
+  {
+   "cik": "2078532",
+   "name": "Red Wisdom Creation Ltd",
+   "forms": {
+    "F-1/A": 2
+   },
+   "first_filed": "20261209",
+   "last_filed": "20261210",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 2,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2078532&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "7310",
+    "sic_desc": "Services-Advertising",
+    "is_blank_check": false,
+    "ticker": null,
+    "region": "HONG KONG",
+    "state_of_inc": "E9"
+   }
+  },
+  {
+   "cik": "2161470",
+   "name": "Holvek Technologies Corp",
+   "forms": {
+    "S-1/A": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261105",
+   "last_filed": "20261210",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2161470&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "7372",
+    "sic_desc": "Services-Prepackaged Software",
+    "is_blank_check": false,
+    "ticker": null,
+    "region": "SHERIDAN, WY",
+    "state_of_inc": "WY"
+   }
+  },
+  {
+   "cik": "2135148",
+   "name": "Kalohexis, Inc.",
+   "forms": {
+    "S-1/A": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261125",
+   "last_filed": "20261209",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2135148&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "2834",
+    "sic_desc": "Pharmaceutical Preparations",
+    "is_blank_check": false,
+    "ticker": null,
+    "region": "NORTHBROOK, IL",
+    "state_of_inc": "TX"
+   }
+  },
+  {
+   "cik": "1795851",
+   "name": "Stewards, Inc.",
+   "forms": {
+    "S-1/A": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261127",
+   "last_filed": "20261209",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1795851&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "6153",
+    "sic_desc": "Short-Term Business Credit Institutions",
+    "is_blank_check": false,
+    "ticker": "SWRD",
+    "region": "LAUDERHILL, FL",
+    "state_of_inc": "NV"
+   }
+  },
+  {
+   "cik": "2143673",
+   "name": "Uranium Royalty Corp.",
+   "forms": {
+    "S-1/A": 1
+   },
+   "first_filed": "20261209",
+   "last_filed": "20261209",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2143673&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "1090",
+    "sic_desc": "Miscellaneous Metal Ores",
+    "is_blank_check": false,
+    "ticker": "UROY",
+    "region": "LAKEWOOD, CO",
+    "state_of_inc": "DE"
+   }
+  },
+  {
+   "cik": "2092291",
+   "name": "Timwood Holdings Ltd",
+   "forms": {
+    "F-1/A": 2
+   },
+   "first_filed": "20261125",
+   "last_filed": "20261208",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 2,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2092291&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "4581",
+    "sic_desc": "Airports, Flying Fields & Airport Terminal Services",
+    "is_blank_check": false,
+    "ticker": "TIWD",
+    "region": "CHEUNG SHA WAN, KOWLOON",
+    "state_of_inc": "E9"
+   }
+  },
+  {
+   "cik": "2155673",
+   "name": "Cashlin",
+   "forms": {
+    "S-1/A": 1
+   },
+   "first_filed": "20261207",
+   "last_filed": "20261207",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2155673&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "7372",
+    "sic_desc": "Services-Prepackaged Software",
+    "is_blank_check": false,
+    "ticker": null,
+    "region": "LONDON",
+    "state_of_inc": "WY"
+   }
+  },
+  {
+   "cik": "2064307",
+   "name": "ContextLogic Holdings Inc.",
+   "forms": {
+    "S-1/A": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261120",
+   "last_filed": "20261207",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2064307&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "1400",
+    "sic_desc": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)",
+    "is_blank_check": false,
+    "ticker": "LOGC",
+    "region": "OAKLAND, CA",
+    "state_of_inc": "DE"
+   }
+  },
+  {
    "cik": "2136246",
    "name": "BEHNEH Ltd",
    "forms": {
@@ -714,61 +1548,6 @@
     "ticker": "BENE",
     "region": "SINGAPORE",
     "state_of_inc": "E9"
-   }
-  },
-  {
-   "cik": "2107904",
-   "name": "LIBERTYSTREAM INFRASTRUCTURE PARTNERS INC.",
-   "forms": {
-    "S-1/A": 1,
-    "S-1": 1
-   },
-   "first_filed": "20261123",
-   "last_filed": "20261204",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2107904&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "2810",
-    "sic_desc": "Industrial Inorganic Chemicals",
-    "is_blank_check": false,
-    "ticker": "LSTM",
-    "region": "DALLAS, TX",
-    "state_of_inc": "TX"
-   }
-  },
-  {
-   "cik": "832489",
-   "name": "GeoVax Labs, Inc.",
-   "forms": {
-    "S-1MEF": 1,
-    "S-1/A": 1,
-    "S-1": 1
-   },
-   "first_filed": "20261104",
-   "last_filed": "20261204",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=832489&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "2834",
-    "sic_desc": "Pharmaceutical Preparations",
-    "is_blank_check": false,
-    "ticker": "GOVX",
-    "region": "SMYRNA, GA",
-    "state_of_inc": "DE"
    }
   },
   {
@@ -930,32 +1709,6 @@
    }
   },
   {
-   "cik": "1793497",
-   "name": "VS Trust",
-   "forms": {
-    "S-1/A": 1
-   },
-   "first_filed": "20261202",
-   "last_filed": "20261202",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1793497&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "6221",
-    "sic_desc": "Commodity Contracts Brokers & Dealers",
-    "is_blank_check": false,
-    "ticker": "UVIX",
-    "region": "PALM BEACH GARDENS, FL",
-    "state_of_inc": "DE"
-   }
-  },
-  {
    "cik": "2045931",
    "name": "Aimei Health Technology II Co., Ltd.",
    "forms": {
@@ -968,18 +1721,9 @@
    "stage_ko": "정정(심사중)",
    "amend_count": 1,
    "is_foreign_issuer": false,
-   "is_spac_likely": true,
+   "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2045931&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "6770",
-    "sic_desc": "Blank Checks",
-    "is_blank_check": true,
-    "ticker": "AHJK",
-    "region": "HANGZHOU CITY, F4",
-    "state_of_inc": "E9"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2045931&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1019034",
@@ -996,16 +1740,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1019034&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "7372",
-    "sic_desc": "Services-Prepackaged Software",
-    "is_blank_check": false,
-    "ticker": "BKYI",
-    "region": "HOLMDEL, NJ",
-    "state_of_inc": "DE"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1019034&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "720762",
@@ -1022,16 +1757,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=720762&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "3760",
-    "sic_desc": "Guided Missiles & Space Vehicles & Parts",
-    "is_blank_check": false,
-    "ticker": "NIMU",
-    "region": "MIAMI BEACH, FL",
-    "state_of_inc": "FL"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=720762&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2123380",
@@ -1048,16 +1774,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": true,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2123380&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "6770",
-    "sic_desc": "Blank Checks",
-    "is_blank_check": true,
-    "ticker": "GVAC",
-    "region": "CITY OF INDUSTRY, CA",
-    "state_of_inc": "E9"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2123380&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2156248",
@@ -1075,16 +1792,7 @@
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2156248&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "5040",
-    "sic_desc": "Wholesale-Professional & Commercial Equipment & Supplies",
-    "is_blank_check": false,
-    "ticker": null,
-    "region": "HONG KONG",
-    "state_of_inc": "E9"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2156248&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2030763",
@@ -1101,16 +1809,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2030763&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "5122",
-    "sic_desc": "Wholesale-Drugs, Proprietaries & Druggists' Sundries",
-    "is_blank_check": false,
-    "ticker": "MEDS",
-    "region": "TAMPA, FL",
-    "state_of_inc": "DE"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2030763&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2127447",
@@ -1128,16 +1827,7 @@
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2127447&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "7900",
-    "sic_desc": "Services-Amusement & Recreation Services",
-    "is_blank_check": false,
-    "ticker": null,
-    "region": "KOWLOON",
-    "state_of_inc": "K3"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2127447&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2075335",
@@ -1154,42 +1844,7 @@
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2075335&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "7373",
-    "sic_desc": "Services-Computer Integrated Systems Design",
-    "is_blank_check": false,
-    "ticker": "RZAI",
-    "region": "VANCOUVER",
-    "state_of_inc": "A1"
-   }
-  },
-  {
-   "cik": "2092291",
-   "name": "Timwood Holdings Ltd",
-   "forms": {
-    "F-1/A": 1
-   },
-   "first_filed": "20261125",
-   "last_filed": "20261125",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": true,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2092291&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "4581",
-    "sic_desc": "Airports, Flying Fields & Airport Terminal Services",
-    "is_blank_check": false,
-    "ticker": "TIWD",
-    "region": "CHEUNG SHA WAN, KOWLOON",
-    "state_of_inc": "E9"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2075335&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2158099",
@@ -1207,16 +1862,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": true,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2158099&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "6770",
-    "sic_desc": "Blank Checks",
-    "is_blank_check": true,
-    "ticker": "AICP",
-    "region": "NEW YORK, NY",
-    "state_of_inc": "E9"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2158099&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2136449",
@@ -1233,16 +1879,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": true,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2136449&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "6770",
-    "sic_desc": "Blank Checks",
-    "is_blank_check": true,
-    "ticker": "CSCM",
-    "region": "NEW YORK, NY",
-    "state_of_inc": "E9"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2136449&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1842556",
@@ -1259,16 +1896,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1842556&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "1311",
-    "sic_desc": "Crude Petroleum & Natural Gas",
-    "is_blank_check": false,
-    "ticker": "EONR",
-    "region": "HOUSTON, TX",
-    "state_of_inc": "DE"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1842556&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1712762",
@@ -1286,16 +1914,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1712762&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "8731",
-    "sic_desc": "Services-Commercial Physical & Biological Research",
-    "is_blank_check": false,
-    "ticker": "BIAF",
-    "region": "SAN ANTONIO, TX",
-    "state_of_inc": "DE"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1712762&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2065232",
@@ -1312,16 +1931,7 @@
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2065232&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "5190",
-    "sic_desc": "Wholesale-Miscellaneous Nondurable Goods",
-    "is_blank_check": false,
-    "ticker": "FIT",
-    "region": "FO TAN, NEW TERRITORIES",
-    "state_of_inc": null
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2065232&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2123920",
@@ -1338,42 +1948,7 @@
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2123920&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "7311",
-    "sic_desc": "Services-Advertising Agencies",
-    "is_blank_check": false,
-    "ticker": "FMSN",
-    "region": "SINGAPORE",
-    "state_of_inc": "E9"
-   }
-  },
-  {
-   "cik": "2070087",
-   "name": "Koei Group Co., Ltd.",
-   "forms": {
-    "F-1/A": 1
-   },
-   "first_filed": "20261124",
-   "last_filed": "20261124",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": true,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2070087&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "4953",
-    "sic_desc": "Refuse Systems",
-    "is_blank_check": false,
-    "ticker": "KOEI",
-    "region": "KONAN, MINATO-KU",
-    "state_of_inc": "M0"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2123920&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1880995",
@@ -1390,16 +1965,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1880995&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "2836",
-    "sic_desc": "Biological Products, (No Diagnostic Substances)",
-    "is_blank_check": false,
-    "ticker": null,
-    "region": "CAMBRIDGE, MA",
-    "state_of_inc": null
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1880995&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "840715",
@@ -1416,16 +1982,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=840715&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "3661",
-    "sic_desc": "Telephone & Telegraph Apparatus",
-    "is_blank_check": false,
-    "ticker": "CLRO",
-    "region": "WEST JORDAN, UT",
-    "state_of_inc": "NV"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=840715&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1894954",
@@ -1443,16 +2000,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1894954&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "3690",
-    "sic_desc": "Miscellaneous Electrical Machinery, Equipment & Supplies",
-    "is_blank_check": false,
-    "ticker": "XPON",
-    "region": "REDMOND, OR",
-    "state_of_inc": "NV"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1894954&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1695295",
@@ -1470,16 +2018,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1695295&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "5190",
-    "sic_desc": "Wholesale-Miscellaneous Nondurable Goods",
-    "is_blank_check": false,
-    "ticker": "HYFM",
-    "region": "SHOEMAKERSVILLE, PA",
-    "state_of_inc": "DE"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1695295&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2148546",
@@ -1496,94 +2035,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2148546&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "4812",
-    "sic_desc": "Radiotelephone Communications",
-    "is_blank_check": false,
-    "ticker": null,
-    "region": "GRAPEVINE, TX",
-    "state_of_inc": "TX"
-   }
-  },
-  {
-   "cik": "1888014",
-   "name": "AKANDA CORP.",
-   "forms": {
-    "F-1/A": 2
-   },
-   "first_filed": "20261106",
-   "last_filed": "20261120",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 2,
-   "is_foreign_issuer": true,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1888014&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "4899",
-    "sic_desc": "Communications Services, NEC",
-    "is_blank_check": false,
-    "ticker": "AKAN",
-    "region": "NEW ROMNEY, X0",
-    "state_of_inc": "A6"
-   }
-  },
-  {
-   "cik": "1895249",
-   "name": "ConnectM Technology Solutions, Inc.",
-   "forms": {
-    "S-1/A": 2
-   },
-   "first_filed": "20261109",
-   "last_filed": "20261120",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 2,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1895249&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "1700",
-    "sic_desc": "Construction - Special Trade Contractors",
-    "is_blank_check": false,
-    "ticker": "CNTM",
-    "region": "MARLBOROUGH, MA",
-    "state_of_inc": "DE"
-   }
-  },
-  {
-   "cik": "1973276",
-   "name": "LIS Technologies Inc",
-   "forms": {
-    "S-1/A": 3
-   },
-   "first_filed": "20261105",
-   "last_filed": "20261120",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 3,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1973276&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "2810",
-    "sic_desc": "Industrial Inorganic Chemicals",
-    "is_blank_check": false,
-    "ticker": "LIS",
-    "region": "NEW YORK, NY",
-    "state_of_inc": "NV"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2148546&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2049323",
@@ -1600,16 +2052,7 @@
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2049323&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "7900",
-    "sic_desc": "Services-Amusement & Recreation Services",
-    "is_blank_check": false,
-    "ticker": null,
-    "region": "KOWLOON BAY, K3",
-    "state_of_inc": null
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2049323&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2128185",
@@ -1626,16 +2069,7 @@
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2128185&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "6411",
-    "sic_desc": "Insurance Agents, Brokers & Service",
-    "is_blank_check": false,
-    "ticker": "TFP",
-    "region": "LONDON",
-    "state_of_inc": "D0"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2128185&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1670747",
@@ -1652,16 +2086,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1670747&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "2834",
-    "sic_desc": "Pharmaceutical Preparations",
-    "is_blank_check": false,
-    "ticker": null,
-    "region": "KING CITY, A6",
-    "state_of_inc": "A1"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1670747&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1620704",
@@ -1678,16 +2103,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1620704&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "2870",
-    "sic_desc": "Agricultural Chemicals",
-    "is_blank_check": false,
-    "ticker": "MXRX",
-    "region": "CANOGA PARK, CA",
-    "state_of_inc": "NV"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1620704&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2133037",
@@ -2016,23 +2432,6 @@
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2108671&type=S-1&dateb=&owner=include&count=20"
   },
   {
-   "cik": "2115027",
-   "name": "Cryptex Digital Market Cap ETF",
-   "forms": {
-    "S-1/A": 1
-   },
-   "first_filed": "20261110",
-   "last_filed": "20261110",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2115027&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
    "cik": "2108121",
    "name": "Ionetix Corp / DE /",
    "forms": {
@@ -2221,6 +2620,380 @@
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=777917&type=S-1&dateb=&owner=include&count=20"
   },
   {
+   "cik": "1643918",
+   "name": "Biodexa Pharmaceuticals Plc",
+   "forms": {
+    "F-1": 2
+   },
+   "first_filed": "20261214",
+   "last_filed": "20261214",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1643918&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "2108275",
+   "name": "Energia Acquisition Corp",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261214",
+   "last_filed": "20261214",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": true,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2108275&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "2016221",
+   "name": "Everli Global Holdings Inc.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261214",
+   "last_filed": "20261214",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2016221&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "2152849",
+   "name": "Game Foundry Ai Inc",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261214",
+   "last_filed": "20261214",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2152849&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "1558569",
+   "name": "iSpecimen Inc.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261214",
+   "last_filed": "20261214",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1558569&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "2098395",
+   "name": "IMC Rare Earths Ltd",
+   "forms": {
+    "F-1": 1
+   },
+   "first_filed": "20261211",
+   "last_filed": "20261211",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2098395&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "1987189",
+   "name": "Smart Logistics Global Ltd",
+   "forms": {
+    "F-1": 1
+   },
+   "first_filed": "20261211",
+   "last_filed": "20261211",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1987189&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "1690842",
+   "name": "GraniteShares Platinum Trust",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261211",
+   "last_filed": "20261211",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1690842&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "2168935",
+   "name": "KeySavings Bancorp, Inc.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261211",
+   "last_filed": "20261211",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2168935&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "2057930",
+   "name": "CITYLIFE CREATOR Ltd",
+   "forms": {
+    "F-1": 1
+   },
+   "first_filed": "20261210",
+   "last_filed": "20261210",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2057930&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "2097702",
+   "name": "GOWell Energy Technology",
+   "forms": {
+    "F-1": 1
+   },
+   "first_filed": "20261210",
+   "last_filed": "20261210",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2097702&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "1544227",
+   "name": "Tempest Therapeutics, Inc.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261210",
+   "last_filed": "20261210",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1544227&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "2032341",
+   "name": "CYABRA, INC.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261209",
+   "last_filed": "20261209",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2032341&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "2163649",
+   "name": "Judys Acquisition",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261209",
+   "last_filed": "20261209",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2163649&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "2081284",
+   "name": "CPL Biopharma, Inc./NY",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261208",
+   "last_filed": "20261208",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2081284&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "1342958",
+   "name": "KUSTOM ENTERTAINMENT, INC.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261208",
+   "last_filed": "20261208",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1342958&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "1527352",
+   "name": "Nexalin Technology, Inc.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261208",
+   "last_filed": "20261208",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1527352&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "1840102",
+   "name": "SPECIFICITY, INC.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261208",
+   "last_filed": "20261208",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1840102&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "1879403",
+   "name": "Stratum Holdings Corp.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261208",
+   "last_filed": "20261208",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1879403&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "1989930",
+   "name": "Founder Group Ltd",
+   "forms": {
+    "F-1": 1
+   },
+   "first_filed": "20261207",
+   "last_filed": "20261207",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1989930&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "1630212",
+   "name": "Change Agents Corporation.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261207",
+   "last_filed": "20261207",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1630212&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "64463",
+   "name": "Soluna Holdings, Inc",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261207",
+   "last_filed": "20261207",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=64463&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
    "cik": "2166322",
    "name": "Card Edge Technology, Inc.",
    "forms": {
@@ -2357,40 +3130,6 @@
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1875091&type=S-1&dateb=&owner=include&count=20"
   },
   {
-   "cik": "1614744",
-   "name": "PURPLE BIOTECH LTD.",
-   "forms": {
-    "F-1": 1
-   },
-   "first_filed": "20261202",
-   "last_filed": "20261202",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": true,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1614744&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "2160342",
-   "name": "Fairmount Biotech Opportunities Corp.",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261202",
-   "last_filed": "20261202",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2160342&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
    "cik": "2033264",
    "name": "Vertical Data Inc.",
    "forms": {
@@ -2406,23 +3145,6 @@
    "is_spac_likely": false,
    "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2033264&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "1756064",
-   "name": "Our Bond, Inc.",
-   "forms": {
-    "S-1": 2
-   },
-   "first_filed": "20261127",
-   "last_filed": "20261201",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1756064&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1563568",
@@ -2493,23 +3215,6 @@
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1584547&type=S-1&dateb=&owner=include&count=20"
   },
   {
-   "cik": "1554818",
-   "name": "AUDDIA INC.",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261127",
-   "last_filed": "20261127",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1554818&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
    "cik": "2093101",
    "name": "Atrium Therapeutics, Inc.",
    "forms": {
@@ -2559,23 +3264,6 @@
    "is_spac_likely": true,
    "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2152050&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "1795851",
-   "name": "Stewards, Inc.",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261127",
-   "last_filed": "20261127",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1795851&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2136084",
@@ -2729,23 +3417,6 @@
    "is_spac_likely": false,
    "has_ticker_now": false,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2166611&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "2135148",
-   "name": "Kalohexis, Inc.",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261125",
-   "last_filed": "20261125",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2135148&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2044241",
@@ -2918,23 +3589,6 @@
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1998560&type=S-1&dateb=&owner=include&count=20"
   },
   {
-   "cik": "2024258",
-   "name": "PHAOS TECHNOLOGY HOLDINGS (CAYMAN) Ltd",
-   "forms": {
-    "F-1": 1
-   },
-   "first_filed": "20261120",
-   "last_filed": "20261120",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": true,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2024258&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
    "cik": "2041208",
    "name": "Tactical Resources Corp.",
    "forms": {
@@ -2984,23 +3638,6 @@
    "is_spac_likely": false,
    "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1985554&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "2064307",
-   "name": "ContextLogic Holdings Inc.",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261120",
-   "last_filed": "20261120",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2064307&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2101833",
@@ -3275,23 +3912,6 @@
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2024114&type=S-1&dateb=&owner=include&count=20"
   },
   {
-   "cik": "2162540",
-   "name": "American Barrick Gold Corp",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261110",
-   "last_filed": "20261110",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2162540&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
    "cik": "1975940",
    "name": "Fly-E Group, Inc.",
    "forms": {
@@ -3360,23 +3980,6 @@
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1916331&type=S-1&dateb=&owner=include&count=20"
   },
   {
-   "cik": "2144445",
-   "name": "UC Automotive Holdings Inc.",
-   "forms": {
-    "F-1": 1
-   },
-   "first_filed": "20261106",
-   "last_filed": "20261106",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": true,
-   "is_spac_likely": false,
-   "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2144445&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
    "cik": "2114402",
    "name": "AParadise III Acquisition Corp.",
    "forms": {
@@ -3428,23 +4031,6 @@
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2156369&type=S-1&dateb=&owner=include&count=20"
   },
   {
-   "cik": "2161470",
-   "name": "Holvek Technologies Corp",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261105",
-   "last_filed": "20261105",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2161470&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
    "cik": "2128984",
    "name": "Churchill Capital Corp XIV",
    "forms": {
@@ -3477,23 +4063,6 @@
    "is_spac_likely": false,
    "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2020228&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "2158764",
-   "name": "Ja-Lika Corp",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261102",
-   "last_filed": "20261102",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2158764&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1838987",
