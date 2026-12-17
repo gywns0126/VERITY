@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-17T12:13:21+09:00",
+ "as_of": "2026-12-17T17:24:13+09:00",
  "version": "measurement_audit_v4",
  "status": "FAIL",
  "failing": [
@@ -47,12 +47,6 @@
      ]
     },
     {
-     "key": "kis_credit_balance",
-     "modules": [
-      "red_flags.py"
-     ]
-    },
-    {
      "key": "kis_financial_ratio",
      "modules": [
       "fact.py",
@@ -65,12 +59,6 @@
      "key": "kis_program_trade",
      "modules": [
       "fact.py"
-     ]
-    },
-    {
-     "key": "kis_short_sale",
-     "modules": [
-      "red_flags.py"
      ]
     },
     {
@@ -90,7 +78,7 @@
    "fallback_covered": [
     {
      "key": "close",
-     "coverage": "40/40",
+     "coverage": "75/75",
      "via": [
       "current_price",
       "price"
@@ -101,7 +89,7 @@
     },
     {
      "key": "operating_income",
-     "coverage": "32/40",
+     "coverage": "52/75",
      "via": [
       "revenue + operating_margin",
       "sec_financials.operating_income"
@@ -112,7 +100,7 @@
     },
     {
      "key": "prev_year",
-     "coverage": "40/40",
+     "coverage": "75/75",
      "via": [
       "fscore_deltas"
      ],
@@ -122,7 +110,7 @@
     },
     {
      "key": "sub_sector",
-     "coverage": "40/40",
+     "coverage": "74/75",
      "via": [
       "industry"
      ],
@@ -132,7 +120,7 @@
     },
     {
      "key": "total_debt",
-     "coverage": "17/40",
+     "coverage": "34/75",
      "via": [
       "sec_financials.total_debt",
       "total_assets + debt_ratio"
@@ -153,7 +141,7 @@
      ]
     }
    ],
-   "detail": "레코드에 한 번도 없는 키 9종 — 해당 채점 축이 조용히 죽어 있다",
+   "detail": "레코드에 한 번도 없는 키 7종 — 해당 채점 축이 조용히 죽어 있다",
    "status": "REGRESSION"
   },
   "price_scale": {
@@ -180,13 +168,13 @@
      "verdict": "거의 미발동 — 표본 부족으로 검증 불가"
     },
     {
-     "rule": "fx_shock",
-     "fired_days": 2,
-     "activation_pct": 1.0,
+     "rule": "dr_copper_recession",
+     "fired_days": 1,
+     "activation_pct": 0.5,
      "verdict": "거의 미발동 — 표본 부족으로 검증 불가"
     },
     {
-     "rule": "dr_copper_recession",
+     "rule": "fx_shock",
      "fired_days": 1,
      "activation_pct": 0.5,
      "verdict": "거의 미발동 — 표본 부족으로 검증 불가"
@@ -198,9 +186,9 @@
     "never_on_pct": 5.0,
     "watch_pct": 85.0
    },
-   "days_without_any_cap": 45,
-   "days_without_any_cap_pct": 22.5,
-   "detail": "상시/미발동 등급 규칙 4종 — oil_geopolitical_shock(1.0%), panic_stage2(1.0%), fx_shock(1.0%), dr_copper_recession(0.5%). cap 없는 날 45/200일",
+   "days_without_any_cap": 46,
+   "days_without_any_cap_pct": 23.0,
+   "detail": "상시/미발동 등급 규칙 4종 — oil_geopolitical_shock(1.0%), panic_stage2(1.0%), dr_copper_recession(0.5%), fx_shock(0.5%). cap 없는 날 46/200일",
    "note": "임계 조정은 사전등록 대상(RULE 7). 본 검사는 판정만 한다.",
    "status": "REGRESSION"
   },
@@ -208,7 +196,7 @@
    "ok": false,
    "rules_defined": 24,
    "rules_fired": 15,
-   "stock_days": 12258,
+   "stock_days": 12279,
    "never_fired": [
     {
      "rule": "공매도 시장 상위 10 종목 (KIS)",
@@ -284,8 +272,8 @@
     }
    },
    "gate_pct_coverage": {
-    "with_pct": 25,
-    "scored": 25,
+    "with_pct": 37,
+    "scored": 37,
     "ok": true
    },
    "dead_guards": [],
