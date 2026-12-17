@@ -1,24 +1,23 @@
 {
  "_meta": {
-  "generated_at": "2026-12-17T00:46:33+09:00",
+  "generated_at": "2026-12-17T20:28:16+09:00",
   "lookback_days": 45,
-  "sessions_scanned": 30,
+  "sessions_scanned": 31,
   "sessions_missed": [
-   "2026-12-16(HTTPError)",
    "2026-11-11(HTTPError)"
   ],
   "counts": {
-   "filings": 730,
-   "companies": 202,
+   "filings": 751,
+   "companies": 206,
    "by_stage": {
     "신청": 88,
-    "정정(심사중)": 81,
-    "가격확정": 19,
+    "정정(심사중)": 84,
+    "가격확정": 20,
     "거래소등록": 14
    },
-   "spac_likely": 15,
-   "has_ticker_now": 164,
-   "priced_secondary_excluded": 19,
+   "spac_likely": 17,
+   "has_ticker_now": 169,
+   "priced_secondary_excluded": 20,
    "foreign_issuer": 58,
    "priced_parse_ok": 0
   },
@@ -26,6 +25,42 @@
   "basis": "상장 전 파이프라인 관측. 단계 = 신청(S-1/F-1) → 정정 → 가격확정(424B4) → 거래소등록(8-A12B/CERT). 🚨 424B4 는 계보(S-1/F-1)가 있을 때만 가격확정으로 인정한다 — 선반 인출·채권 발행이 같은 폼을 쓴다. 🚨 2차 발행 배제는 **시점 기준**이다 — pre_existing_reporter=true(등록 이전에 이미 10-K/10-Q 를 내던 회사)면 IPO 가 아니다. '지금 티커 보유' 로 거르면 방금 상장한 진짜 IPO 가 전부 탈락한다(2026-08-17 자가 오류). SPAC 표시는 회사명 휴리스틱이지 공시 본문 판정이 아니다. watch list = 후보 신호(가설 N=0), 추천 아님 (RULE 7)."
  },
  "items": [
+  {
+   "cik": "2160422",
+   "name": "Kartoon Studios Acquisition Corp",
+   "forms": {
+    "424B4": 1,
+    "S-1/A": 3,
+    "8-A12B": 1,
+    "CERT": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261105",
+   "last_filed": "20261216",
+   "lineage": true,
+   "stage": 4,
+   "stage_ko": "거래소등록",
+   "amend_count": 3,
+   "is_foreign_issuer": false,
+   "is_spac_likely": true,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2160422&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "6770",
+    "sic_desc": "Blank Checks",
+    "is_blank_check": true,
+    "ticker": "KACQ",
+    "region": "BEVERLY HILLS, CA",
+    "state_of_inc": "E9"
+   },
+   "pre_existing_reporter": false,
+   "pricing": {
+    "parse_ok": false,
+    "reason": "주식수 문구 없음",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/2160422/000110465926137940/tm2627415-22_424b3.htm"
+   }
+  },
   {
    "cik": "1973276",
    "name": "LIS Technologies Inc",
@@ -135,35 +170,6 @@
     "ticker": "UVIX",
     "region": "PALM BEACH GARDENS, FL",
     "state_of_inc": "DE"
-   }
-  },
-  {
-   "cik": "2160422",
-   "name": "Kartoon Studios Acquisition Corp",
-   "forms": {
-    "S-1/A": 3,
-    "8-A12B": 1,
-    "CERT": 1,
-    "S-1": 1
-   },
-   "first_filed": "20261105",
-   "last_filed": "20261207",
-   "lineage": true,
-   "stage": 4,
-   "stage_ko": "거래소등록",
-   "amend_count": 3,
-   "is_foreign_issuer": false,
-   "is_spac_likely": true,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2160422&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "6770",
-    "sic_desc": "Blank Checks",
-    "is_blank_check": true,
-    "ticker": "KACQ",
-    "region": "BEVERLY HILLS, CA",
-    "state_of_inc": "E9"
    }
   },
   {
@@ -452,6 +458,35 @@
     "region": "BRENTWOOD, TN",
     "state_of_inc": "DE"
    }
+  },
+  {
+   "cik": "1554818",
+   "name": "AUDDIA INC.",
+   "forms": {
+    "424B4": 1,
+    "S-1/A": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261127",
+   "last_filed": "20261216",
+   "lineage": true,
+   "stage": 3,
+   "stage_ko": "가격확정",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1554818&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "7374",
+    "sic_desc": "Services-Computer Processing & Data Preparation",
+    "is_blank_check": false,
+    "ticker": "AUUD",
+    "region": "BOULDER, CO",
+    "state_of_inc": "DE"
+   },
+   "pre_existing_reporter": true
   },
   {
    "cik": "1888014",
@@ -996,6 +1031,113 @@
    "pre_existing_reporter": true
   },
   {
+   "cik": "1989930",
+   "name": "Founder Group Ltd",
+   "forms": {
+    "F-1/A": 1,
+    "F-1": 1
+   },
+   "first_filed": "20261207",
+   "last_filed": "20261216",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1989930&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "1700",
+    "sic_desc": "Construction - Special Trade Contractors",
+    "is_blank_check": false,
+    "ticker": "FGL",
+    "region": "SELANGOR DARUL EHSAN",
+    "state_of_inc": "D8"
+   }
+  },
+  {
+   "cik": "1946563",
+   "name": "60 DEGREES PHARMACEUTICALS, INC.",
+   "forms": {
+    "S-1": 1,
+    "S-1/A": 1
+   },
+   "first_filed": "20261216",
+   "last_filed": "20261216",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1946563&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "2834",
+    "sic_desc": "Pharmaceutical Preparations",
+    "is_blank_check": false,
+    "ticker": "SXTP",
+    "region": "WASHINGTON, DC",
+    "state_of_inc": "DE"
+   }
+  },
+  {
+   "cik": "1875655",
+   "name": "AEI CapForce II Investment Corp",
+   "forms": {
+    "S-1/A": 1
+   },
+   "first_filed": "20261216",
+   "last_filed": "20261216",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": true,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1875655&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "6770",
+    "sic_desc": "Blank Checks",
+    "is_blank_check": true,
+    "ticker": "AEIB",
+    "region": "KUALA LUMPUR, N8",
+    "state_of_inc": "E9"
+   }
+  },
+  {
+   "cik": "2127714",
+   "name": "ZA Acquisition Corp. I",
+   "forms": {
+    "S-1/A": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261109",
+   "last_filed": "20261216",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": true,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2127714&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "6770",
+    "sic_desc": "Blank Checks",
+    "is_blank_check": true,
+    "ticker": null,
+    "region": "RED BANK, NJ",
+    "state_of_inc": "DE"
+   }
+  },
+  {
    "cik": "1880995",
    "name": "Alopexx, Inc.",
    "forms": {
@@ -1116,7 +1258,7 @@
    "amend_count": 1,
    "is_foreign_issuer": true,
    "is_spac_likely": false,
-   "has_ticker_now": false,
+   "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2144445&type=S-1&dateb=&owner=include&count=20",
    "profile": {
     "available": true,
@@ -1178,33 +1320,6 @@
     "is_blank_check": true,
     "ticker": "FFM",
     "region": "WEST CONSHOHOCKEN, PA",
-    "state_of_inc": "DE"
-   }
-  },
-  {
-   "cik": "1554818",
-   "name": "AUDDIA INC.",
-   "forms": {
-    "S-1/A": 1,
-    "S-1": 1
-   },
-   "first_filed": "20261127",
-   "last_filed": "20261211",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1554818&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "7374",
-    "sic_desc": "Services-Computer Processing & Data Preparation",
-    "is_blank_check": false,
-    "ticker": "AUUD",
-    "region": "BOULDER, CO",
     "state_of_inc": "DE"
    }
   },
@@ -1620,16 +1735,7 @@
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2136246&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "7389",
-    "sic_desc": "Services-Business Services, NEC",
-    "is_blank_check": false,
-    "ticker": "BENE",
-    "region": "SINGAPORE",
-    "state_of_inc": "E9"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2136246&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1930510",
@@ -1646,16 +1752,7 @@
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1930510&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "8744",
-    "sic_desc": "Services-Facilities Support Management Services",
-    "is_blank_check": false,
-    "ticker": "VCIG",
-    "region": "KUALA LUMPUR",
-    "state_of_inc": "N8"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1930510&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2032545",
@@ -1673,16 +1770,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2032545&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "7389",
-    "sic_desc": "Services-Business Services, NEC",
-    "is_blank_check": false,
-    "ticker": "CJMB",
-    "region": "SPRING BRANCH, TX",
-    "state_of_inc": "NV"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2032545&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1838003",
@@ -1699,16 +1787,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1838003&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "3841",
-    "sic_desc": "Surgical & Medical Instruments & Apparatus",
-    "is_blank_check": false,
-    "ticker": null,
-    "region": "EAGAN, MN",
-    "state_of_inc": "MN"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1838003&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2066836",
@@ -2640,6 +2719,40 @@
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=777917&type=S-1&dateb=&owner=include&count=20"
   },
   {
+   "cik": "1648087",
+   "name": "AMERICAN REBEL HOLDINGS INC",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261216",
+   "last_filed": "20261216",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1648087&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "2163655",
+   "name": "Rainier Acquisition Corp II",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261216",
+   "last_filed": "20261216",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": true,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2163655&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
    "cik": "1916241",
    "name": "ParaZero Technologies Ltd.",
    "forms": {
@@ -2704,7 +2817,7 @@
    "amend_count": 0,
    "is_foreign_issuer": false,
    "is_spac_likely": true,
-   "has_ticker_now": false,
+   "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2108275&type=S-1&dateb=&owner=include&count=20"
   },
   {
@@ -2995,23 +3108,6 @@
    "is_spac_likely": false,
    "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1879403&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "1989930",
-   "name": "Founder Group Ltd",
-   "forms": {
-    "F-1": 1
-   },
-   "first_filed": "20261207",
-   "last_filed": "20261207",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": true,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1989930&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1630212",
@@ -3981,23 +4077,6 @@
    "is_spac_likely": false,
    "has_ticker_now": false,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1938570&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "2127714",
-   "name": "ZA Acquisition Corp. I",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261109",
-   "last_filed": "20261109",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": true,
-   "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2127714&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1916331",
