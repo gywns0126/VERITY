@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-18T19:03:16+09:00",
+  "collected_at": "2026-12-18T19:33:14+09:00",
   "schema_version": "v0",
   "spec": "crypto_regime_synthesis_v0 (사전등록 2026-06-24, PM 승인: 역발상+채점 지금)",
   "composite": {
@@ -16,7 +16,7 @@
       "active": true,
       "drivers": {
         "fng": 10.0,
-        "search_trend_pct": -48.1
+        "search_trend_pct": -48.2
       },
       "rule": "FNG≤25 역발상 on / ≥75 off · 검색 급등 caution"
     },
@@ -28,7 +28,7 @@
       "drivers": {
         "funding_signal": "neutral",
         "put_call_oi": 0.798,
-        "long_short_ratio": 2.16
+        "long_short_ratio": 2.17
       },
       "rule": "펀딩 과열 off · 풋콜≥1.2 역발상 on · 롱숏≥2 쏠림 off"
     },
@@ -61,7 +61,7 @@
       "active": false,
       "drivers": {
         "ssr": 3.7,
-        "stablecoin_supply_usd": 241008842942.19086
+        "stablecoin_supply_usd": 240951915489.75806
       },
       "rule": "스테이블 공급 추세 = 이력 누적 후 활성 · SSR 정보용"
     },
@@ -80,7 +80,7 @@
       "rule": "DeFiLlama 매출 추세=이력 누적 · 활성주소/NVT=TIDE 브릿지 후"
     }
   ],
-  "btc_price_at_call": 44296.0,
+  "btc_price_at_call": 44282.0,
   "trail": [
     {
       "date": "2026-09-20",
@@ -709,7 +709,7 @@
       "date": "2026-12-18",
       "call": "risk_off",
       "net_score": -2,
-      "btc_price": 44296.0,
+      "btc_price": 44282.0,
       "active_dims": 4
     }
   ],
@@ -719,14 +719,14 @@
         "horizon_days": 7,
         "n": 74,
         "hit_rate": 0.7027,
-        "mean_realized_return": -0.010782,
+        "mean_realized_return": -0.010786,
         "label": "예비 결과"
       },
       {
         "horizon_days": 30,
         "n": 64,
         "hit_rate": 0.7031,
-        "mean_realized_return": -0.037144,
+        "mean_realized_return": -0.037155,
         "label": "예비 결과"
       }
     ],
