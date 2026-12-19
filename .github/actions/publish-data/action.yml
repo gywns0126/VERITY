@@ -342,6 +342,12 @@ runs:
         echo "Source ref: $(git rev-parse origin/main)" >> _public_dist/_manifest.txt
         ls -lh _public_dist/
 
+    - name: Strip Korean market prices before any public write
+      shell: bash
+      run: |
+        # 금융위 시세 공공데이터 = 제4유형(2026-10-28~, 재배포 금지). 실패 시 발행 정지.
+        python3 "${{ github.action_path }}/strip_kr_market_data.py" _public_dist
+
     - name: Reconcile reviewed report cells before both public writes
       shell: bash
       run: |
