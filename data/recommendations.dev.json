@@ -505,12 +505,12 @@
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7635,
+      "conformal_q_hat": 0.7631,
       "conformal_width_pct": 99.2,
       "prediction_set": [
         1
       ],
-      "model_accuracy": 52.7,
+      "model_accuracy": 52.5,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -521,17 +521,17 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 52.3,
+          "wf_accuracy": 51.7,
           "val_accuracy": 32.9,
           "wf_folds": 6,
-          "weight": 0.5233
+          "weight": 0.5167
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 55.3,
+          "wf_accuracy": 55.0,
           "val_accuracy": 32.9,
           "wf_folds": 6,
-          "weight": 0.5533
+          "weight": 0.55
         },
         "mlp": {
           "architecture": "neural_net",
@@ -550,11 +550,11 @@
       },
       "confidence_level": "medium",
       "top_features": {
-        "volatility_20d": 30.1849,
-        "bb_position": 23.8885,
-        "vol_ratio": 23.3991,
-        "macd_hist": 22.6827,
-        "rsi14": 20.3896
+        "volatility_20d": 30.1869,
+        "bb_position": 23.8904,
+        "vol_ratio": 23.3979,
+        "macd_hist": 22.6844,
+        "rsi14": 20.3902
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -579,10 +579,10 @@
         "외국인·기관 강한 순매도"
       ]
     },
-    "low_52w": 103653.9921875,
+    "low_52w": 103654.0,
     "price_1m": 183100.0,
     "price_3m": 248197.21875,
-    "price_6m": 355930.1875,
+    "price_6m": 355930.21875,
     "fscore_deltas": {
       "delta_roa": 7.16,
       "c5_delta_leverage_negative": false,
@@ -734,7 +734,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -767,9 +767,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "rate_shock_up"
-    ],
+    "overrides_applied": [],
     "pbr_normalized_neutral": true,
     "data_quality_fixes": [
       "pbr_invalid_to_1.0"
@@ -797,10 +795,10 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1347.0,
+        "usdkrw": 1344.02,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -809,7 +807,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -845,10 +843,8 @@
       },
       "final_score": 68,
       "raw_brain_score": 68.0,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "rate_shock_up"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 68,
@@ -856,9 +852,9 @@
         "status": "hypothesis",
         "note": "자기 산식 가설 — 사전등록 검정 미통과 (검증 틀 v2 §7-3 승인 대기)"
       },
-      "grade": "WATCH",
-      "grade_label": "관망",
-      "grade_confidence": "soft",
+      "grade": "BUY",
+      "grade_label": "매수",
+      "grade_confidence": "firm",
       "data_coverage": 0.701,
       "fact_score": {
         "score": 69,
@@ -1110,17 +1106,17 @@
         "score": 49,
         "components": {
           "news_sentiment": 54,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 52,
-          "fx_sentiment": 40.85,
+          "fx_sentiment": 44.15,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 30.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -1205,17 +1201,17 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 46.7,
-        "max_pct": 3,
-        "rationale": "Kelly 46.7% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 46.7% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "삼성전자: 브레인 68점 (팩트 69 / 심리 49 / VCI +23) | 팩트 최강 quant_quality(91) / 최약 quant_volatility(30) | 퀀트: 모멘텀↓20 | 퀄리티↑91 | V5: Graham가치↑87 | VCI: 팩트 좋은데 심리 과도 비관 → 역발상 매수 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "삼성전자: 브레인 68점 (팩트 69 / 심리 49 / VCI +23) | 팩트 최강 quant_quality(91) / 최약 quant_volatility(30) | 퀀트: 모멘텀↓20 | 퀄리티↑91 | V5: Graham가치↑87 | VCI: 팩트 좋은데 심리 과도 비관 → 역발상 매수 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
-    "recommendation": "WATCH",
+    "recommendation": "BUY",
     "ai_verdict": "멀티팩터 50점 (관망) — 관찰 필요",
     "confidence": 50,
     "risk_flags": [],
@@ -1225,35 +1221,29 @@
     "detected_risk_keywords": [],
     "analyst_view": "WATCH",
     "display_verdict": {
-      "final": "WATCH",
-      "base_grade": "WATCH",
+      "final": "BUY",
+      "base_grade": "BUY",
       "gates": [],
       "analyst_view": "WATCH",
       "aligned": false,
       "owner": "brain",
-      "validation": "가설 — 자체 산식, 사전등록 검정 미통과 (검증 틀 v2 §7-3 승인 대기)",
-      "trigger_condition": {
-        "type": "ma20_reclaim",
-        "ma20": 182710,
-        "price": 178100,
-        "message": "MA20(182,710) 회복 시 관심 승격"
-      }
+      "validation": "가설 — 자체 산식, 사전등록 검정 미통과 (검증 틀 v2 §7-3 승인 대기)"
     },
     "current_price": 178100.0,
     "rec_price": 178100.0,
     "trade_plan": {
-      "rec": "WATCH",
+      "rec": "BUY",
       "entry_zone": {
         "low": 165180,
         "high": 178100,
-        "trigger": "진입 대기",
-        "active": false
+        "trigger": "BUY + BB하단~MA20 + RSI 43≤50 — 진입 가능",
+        "active": true
       },
-      "position_pct": 1.3,
+      "position_pct": null,
       "position_pct_range": {
-        "min": 0,
-        "max": 5,
-        "note": "관망 우선 — 진입 시 시범 비중"
+        "min": 5,
+        "max": 15,
+        "note": "단일 종목 한도 — portfolio 보고 수동 결정"
       },
       "exit_target": {
         "price": 202856,
@@ -1288,8 +1278,8 @@
         "risk_per_share": 24756.0
       },
       "transition_triggers": {
-        "current_verdict": "WATCH",
-        "current_action": "관망 — BUY 강등 시 부분 축소",
+        "current_verdict": "BUY",
+        "current_action": "보유 유지 / 신규 진입 검토",
         "rules": [
           "BUY → WATCH 강등 시: 50% 축소 권고",
           "→ AVOID 강등 시: 전량 청산 권고",
@@ -2049,7 +2039,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -2110,10 +2100,10 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1347.0,
+        "usdkrw": 1344.02,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -2122,7 +2112,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -2421,17 +2411,17 @@
         "score": 55,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 55,
-          "fx_sentiment": 40.85,
+          "fx_sentiment": 44.15,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -2502,7 +2492,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "삼성전기: 브레인 58점 (팩트 59 / 심리 55 / VCI +4) | 팩트 최강 graham_value(75) / 최약 quant_volatility(24) | 퀀트: 모멘텀↓20 | 퀄리티↑75 | 고변동↓24 | V5: Graham가치↑75 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "삼성전기: 브레인 58점 (팩트 59 / 심리 55 / VCI +4) | 팩트 최강 graham_value(75) / 최약 quant_volatility(24) | 퀀트: 모멘텀↓20 | 퀄리티↑75 | 고변동↓24 | V5: Graham가치↑75 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 55점 (관망) — 관찰 필요",
@@ -3101,20 +3091,20 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 50.4,
-      "prediction_std": 11.1,
+      "up_probability": 49.0,
+      "prediction_std": 10.5,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7731,
+      "conformal_q_hat": 0.7733,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 45.5,
+      "model_accuracy": 45.3,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -3125,17 +3115,17 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 46.0,
+          "wf_accuracy": 45.7,
           "val_accuracy": 50.0,
           "wf_folds": 6,
-          "weight": 0.46
+          "weight": 0.4567
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 46.3,
+          "wf_accuracy": 45.7,
           "val_accuracy": 41.4,
           "wf_folds": 6,
-          "weight": 0.4633
+          "weight": 0.4567
         },
         "mlp": {
           "architecture": "neural_net",
@@ -3154,11 +3144,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 36.4563,
-        "macd_hist": 27.8446,
-        "return_1d": 26.9523,
-        "volume_price_trend": 26.8556,
-        "rsi7": 23.0115
+        "volatility_20d": 38.123,
+        "macd_hist": 31.178,
+        "volume_price_trend": 27.1889,
+        "return_1d": 23.2857,
+        "rsi7": 21.6782
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -3324,7 +3314,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -3385,10 +3375,10 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1347.0,
+        "usdkrw": 1344.02,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -3397,7 +3387,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -3451,7 +3441,7 @@
         "components": {
           "multi_factor": 50.0,
           "consensus": 49.0,
-          "prediction": 50.4,
+          "prediction": 49.0,
           "backtest": 40.7,
           "timing": 53.0,
           "commodity_margin": 50.8,
@@ -3696,17 +3686,17 @@
         "score": 52,
         "components": {
           "news_sentiment": 53,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 52,
-          "fx_sentiment": 40.85,
+          "fx_sentiment": 44.15,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -3787,7 +3777,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "고려아연: 브레인 51점 (팩트 50 / 심리 52 / VCI -2) | 팩트 최강 graham_value(65) / 최약 quant_volatility(30) | 레드플래그(즉시회피): 공매도 비율 5일 평균 21.2% (과다) | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "고려아연: 브레인 51점 (팩트 50 / 심리 52 / VCI -2) | 팩트 최강 graham_value(65) / 최약 quant_volatility(30) | 레드플래그(즉시회피): 공매도 비율 5일 평균 21.2% (과다) | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "AVOID",
     "ai_verdict": "멀티팩터 50점 (관망) — 관찰 필요",
@@ -4591,7 +4581,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -4652,10 +4642,10 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1347.0,
+        "usdkrw": 1344.02,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -4664,7 +4654,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -4963,17 +4953,17 @@
         "score": 55,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 55,
-          "fx_sentiment": 40.85,
+          "fx_sentiment": 44.15,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -5044,7 +5034,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "현대모비스: 브레인 50점 (팩트 48 / 심리 55 / VCI -7) | 팩트 최강 graham_value(67) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓23 | 고변동↓15 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "현대모비스: 브레인 50점 (팩트 48 / 심리 55 / VCI -7) | 팩트 최강 graham_value(67) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓23 | 고변동↓15 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 54점 (관망) — 관찰 필요",
@@ -5638,20 +5628,20 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 54.7,
-      "prediction_std": 10.0,
+      "up_probability": 54.9,
+      "prediction_std": 9.8,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.8111,
+      "conformal_q_hat": 0.8093,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 47.3,
+      "model_accuracy": 46.9,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -5662,17 +5652,17 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.7,
-          "val_accuracy": 44.3,
+          "wf_accuracy": 48.3,
+          "val_accuracy": 45.7,
           "wf_folds": 6,
-          "weight": 0.4967
+          "weight": 0.4833
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 46.7,
-          "val_accuracy": 47.1,
+          "wf_accuracy": 46.0,
+          "val_accuracy": 50.0,
           "wf_folds": 6,
-          "weight": 0.4667
+          "weight": 0.46
         },
         "mlp": {
           "architecture": "neural_net",
@@ -5691,11 +5681,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "macd_hist": 38.5693,
-        "return_5d": 28.0136,
-        "rsi14": 22.369,
-        "volatility_20d": 21.5228,
-        "drawdown_20d": 20.869
+        "macd_hist": 36.0746,
+        "return_5d": 30.4982,
+        "rsi14": 22.7607,
+        "volatility_20d": 21.4123,
+        "return_1d": 18.4906
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -5869,7 +5859,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -5930,10 +5920,10 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1347.0,
+        "usdkrw": 1344.02,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -5942,7 +5932,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -5996,7 +5986,7 @@
         "components": {
           "multi_factor": 56.0,
           "consensus": 57.0,
-          "prediction": 54.7,
+          "prediction": 54.9,
           "backtest": 37.6,
           "timing": 58.0,
           "commodity_margin": 50.0,
@@ -6241,17 +6231,17 @@
         "score": 55,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 55,
-          "fx_sentiment": 40.85,
+          "fx_sentiment": 44.15,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -6322,7 +6312,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "SK텔레콤: 브레인 56점 (팩트 56 / 심리 55 / VCI +1) | 팩트 최강 quant_quality(69) / 최약 quant_volatility(41) | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "SK텔레콤: 브레인 56점 (팩트 56 / 심리 55 / VCI +1) | 팩트 최강 quant_quality(69) / 최약 quant_volatility(41) | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 56점 (관망) — 관찰 필요",
@@ -7155,7 +7145,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -7216,10 +7206,10 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1347.0,
+        "usdkrw": 1344.02,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -7228,7 +7218,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -7527,17 +7517,17 @@
         "score": 54,
         "components": {
           "news_sentiment": 57,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 54,
-          "fx_sentiment": 40.85,
+          "fx_sentiment": 44.15,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -7618,7 +7608,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "삼성에스디에스: 브레인 47점 (팩트 44 / 심리 54 / VCI -10) | 팩트 최강 quant_quality(64) / 최약 quant_volatility(9) | 퀀트: 고변동↓9 | VCI: 심리 과열 — 팩트 대비 고평가 주의 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "삼성에스디에스: 브레인 47점 (팩트 44 / 심리 54 / VCI -10) | 팩트 최강 quant_quality(64) / 최약 quant_volatility(9) | 퀀트: 고변동↓9 | VCI: 심리 과열 — 팩트 대비 고평가 주의 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 53점 (관망) — 관찰 필요",
@@ -8429,7 +8419,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -8490,10 +8480,10 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1347.0,
+        "usdkrw": 1344.02,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -8502,7 +8492,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -8802,17 +8792,17 @@
         "score": 53,
         "components": {
           "news_sentiment": 55,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 53,
-          "fx_sentiment": 40.85,
+          "fx_sentiment": 44.15,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -8893,7 +8883,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "SK이노베이션: 브레인 47점 (팩트 52 / 심리 53 / VCI -1) | 팩트 최강 quant_volatility(56) / 최약 canslim_growth(45) | 하향조정: 공매도 비율 주의 9.1% | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "SK이노베이션: 브레인 47점 (팩트 52 / 심리 53 / VCI -1) | 팩트 최강 quant_volatility(56) / 최약 canslim_growth(45) | 하향조정: 공매도 비율 주의 9.1% | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 52점 (관망) — 관찰 필요",
@@ -9696,7 +9686,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -9757,10 +9747,10 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1347.0,
+        "usdkrw": 1344.02,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -9769,7 +9759,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -10068,17 +10058,17 @@
         "score": 55,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 55,
-          "fx_sentiment": 40.85,
+          "fx_sentiment": 44.15,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -10159,7 +10149,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "기아: 브레인 53점 (팩트 59 / 심리 55 / VCI +4) | 팩트 최강 quant_quality(83) / 최약 canslim_growth(37) | 퀀트: 모멘텀↓22 | 퀄리티↑83 | 하향조정: 공매도 비율 주의 10.2% | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "기아: 브레인 53점 (팩트 59 / 심리 55 / VCI +4) | 팩트 최강 quant_quality(83) / 최약 canslim_growth(37) | 퀀트: 모멘텀↓22 | 퀄리티↑83 | 하향조정: 공매도 비율 주의 10.2% | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 57점 (관망) — 관찰 필요",
@@ -10733,32 +10723,32 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 72.9,
-      "prediction_std": 17.6,
+      "up_probability": 74.4,
+      "prediction_std": 19.3,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.8023,
+      "conformal_q_hat": 0.7973,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 48.2,
+      "model_accuracy": 48.1,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 44.0,
+          "wf_accuracy": 43.3,
           "val_accuracy": 35.7,
           "wf_folds": 6,
-          "weight": 0.44
+          "weight": 0.4333
         },
         "lightgbm": {
           "architecture": "gbdt",
           "wf_accuracy": 44.7,
-          "val_accuracy": 34.3,
+          "val_accuracy": 35.7,
           "wf_folds": 6,
           "weight": 0.4467
         },
@@ -10786,11 +10776,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 34.6935,
-        "macd_hist": 30.9052,
-        "rsi14": 25.0717,
-        "return_1d": 21.4145,
-        "ma20_ratio": 20.5183
+        "volatility_20d": 33.6935,
+        "macd_hist": 33.2386,
+        "rsi14": 24.7384,
+        "return_1d": 24.0812,
+        "ma20_ratio": 21.185
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -10811,11 +10801,11 @@
       "reasons": [
         "MACD 골든크로스 — 상승전환",
         "MACD 상승반전 신호",
-        "AI 상승확률 72.9% — 강한 매수 신호",
+        "AI 상승확률 74.4% — 강한 매수 신호",
         "외국인·기관 강한 순매수"
       ]
     },
-    "low_52w": 535416.5625,
+    "low_52w": 535416.625,
     "price_1m": 1091860.375,
     "price_3m": 1711856.5,
     "price_6m": 2633431.75,
@@ -10973,7 +10963,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -11042,10 +11032,10 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1347.0,
+        "usdkrw": 1344.02,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -11054,7 +11044,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -11108,7 +11098,7 @@
         "components": {
           "multi_factor": 63.0,
           "consensus": 74.0,
-          "prediction": 72.9,
+          "prediction": 74.4,
           "backtest": 73.0,
           "timing": 88.0,
           "commodity_margin": 63.0,
@@ -11353,17 +11343,17 @@
         "score": 53,
         "components": {
           "news_sentiment": 55,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 53,
-          "fx_sentiment": 40.85,
+          "fx_sentiment": 44.15,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -11434,7 +11424,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "SK하이닉스: 브레인 59점 (팩트 62 / 심리 53 / VCI +9) | 팩트 최강 quant_quality(100) / 최약 quant_volatility(24) | 퀀트: 모멘텀↓20 | 퀄리티↑100 | 고변동↓24 | VCI: 팩트 우위 — 시장이 아직 미반영 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "SK하이닉스: 브레인 59점 (팩트 62 / 심리 53 / VCI +9) | 팩트 최강 quant_quality(100) / 최약 quant_volatility(24) | 퀀트: 모멘텀↓20 | 퀄리티↑100 | 고변동↓24 | VCI: 팩트 우위 — 시장이 아직 미반영 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 63점 (매수) — 관찰 필요",
@@ -12034,41 +12024,41 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 44.9,
-      "prediction_std": 10.6,
+      "up_probability": 48.6,
+      "prediction_std": 6.7,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7751,
+      "conformal_q_hat": 0.7914,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 51.9,
+      "model_accuracy": 51.8,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 52.7,
-          "val_accuracy": 42.9,
+          "wf_accuracy": 51.7,
+          "val_accuracy": 45.7,
           "wf_folds": 6,
-          "weight": 0.5267
+          "weight": 0.5167
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.3,
-          "val_accuracy": 42.9,
+          "wf_accuracy": 49.0,
+          "val_accuracy": 45.7,
           "wf_folds": 6,
-          "weight": 0.4933
+          "weight": 0.49
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.0,
+          "wf_accuracy": 50.0,
           "val_accuracy": 42.9,
           "wf_folds": 6,
-          "weight": 0.49
+          "weight": 0.5
         },
         "mlp": {
           "architecture": "neural_net",
@@ -12087,11 +12077,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 38.5325,
-        "macd_hist": 29.5496,
-        "rsi14": 21.626,
-        "bb_position": 20.2982,
-        "return_5d": 20.2807
+        "volatility_20d": 38.8645,
+        "macd_hist": 23.8821,
+        "rsi14": 23.6227,
+        "return_5d": 21.2812,
+        "drawdown_20d": 21.2634
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -12105,13 +12095,12 @@
       "test_samples": 70
     },
     "timing": {
-      "timing_score": 53,
-      "action": "HOLD",
-      "label": "관망",
-      "color": "#888",
+      "timing_score": 58,
+      "action": "BUY",
+      "label": "매수 고려",
+      "color": "#86EFAC",
       "reasons": [
-        "MACD 상승반전 신호",
-        "AI 상승확률 44.9%"
+        "MACD 상승반전 신호"
       ]
     },
     "low_52w": 77456.5078125,
@@ -12266,7 +12255,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -12327,10 +12316,10 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1347.0,
+        "usdkrw": 1344.02,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -12339,7 +12328,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -12393,9 +12382,9 @@
         "components": {
           "multi_factor": 56.0,
           "consensus": 50.0,
-          "prediction": 44.9,
+          "prediction": 48.6,
           "backtest": 63.1,
-          "timing": 53.0,
+          "timing": 58.0,
           "commodity_margin": 40.5,
           "export_trade": 54.0,
           "moat_quality": 53.0,
@@ -12638,17 +12627,17 @@
         "score": 61,
         "components": {
           "news_sentiment": 71,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 61,
-          "fx_sentiment": 40.85,
+          "fx_sentiment": 44.15,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -12719,7 +12708,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "LG: 브레인 52점 (팩트 48 / 심리 61 / VCI -13) | 팩트 최강 graham_value(67) / 최약 quant_volatility(15) | 퀀트: 고변동↓15 | VCI: 심리 과열 — 팩트 대비 고평가 주의 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "LG: 브레인 52점 (팩트 48 / 심리 61 / VCI -13) | 팩트 최강 graham_value(67) / 최약 quant_volatility(15) | 퀀트: 고변동↓15 | VCI: 심리 과열 — 팩트 대비 고평가 주의 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 56점 (관망) — 관찰 필요",
@@ -13827,7 +13816,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 7,
     "quadrant_info": {
@@ -13881,7 +13870,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -13890,7 +13879,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -14189,7 +14178,7 @@
         "score": 53,
         "components": {
           "news_sentiment": 56,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -14199,7 +14188,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -14290,7 +14279,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Adobe: 브레인 47점 (팩트 45 / 심리 53 / VCI -8) | 팩트 최강 quant_quality(52) / 최약 graham_value(39) | VCI: 심리 과열 — 팩트 대비 고평가 주의 | US 미수집: 옵션플로우 | 레드플래그(즉시회피): PEG 22.2 (Lynch 절대 매도) | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Adobe: 브레인 47점 (팩트 45 / 심리 53 / VCI -8) | 팩트 최강 quant_quality(52) / 최약 graham_value(39) | VCI: 심리 과열 — 팩트 대비 고평가 주의 | US 미수집: 옵션플로우 | 레드플래그(즉시회피): PEG 22.2 (Lynch 절대 매도) | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "AVOID",
     "ai_verdict": "멀티팩터 55점 (관망) — 관찰 필요",
@@ -15338,7 +15327,7 @@
       "credit": {
         "debt_ratio_pct": 16.9
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -15392,7 +15381,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -15401,7 +15390,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -15700,7 +15689,7 @@
         "score": 55,
         "components": {
           "news_sentiment": 57,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -15710,7 +15699,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -15800,7 +15789,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Amazon: 브레인 52점 (팩트 53 / 심리 55 / VCI -2) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(41) | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -55.00 (대량 매도) | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Amazon: 브레인 52점 (팩트 53 / 심리 55 / VCI -2) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(41) | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -55.00 (대량 매도) | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 54점 (관망) — 관찰 필요",
@@ -16847,7 +16836,7 @@
       "credit": {
         "debt_ratio_pct": 51.8
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "quadrant_info": {
       "quadrant": "growth_up_inflation_up",
@@ -16900,7 +16889,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -16909,7 +16898,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -17210,7 +17199,7 @@
         "score": 52,
         "components": {
           "news_sentiment": 51,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -17220,7 +17209,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -17301,7 +17290,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Coinbase: 브레인 42점 (팩트 38 / 심리 52 / VCI -14) | 팩트 최강 canslim_growth(60) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓22 | 고변동↓15 | VCI: 심리 과열 — 팩트 대비 고평가 주의 | US 미수집: 옵션플로우 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Coinbase: 브레인 42점 (팩트 38 / 심리 52 / VCI -14) | 팩트 최강 canslim_growth(60) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓22 | 고변동↓15 | VCI: 심리 과열 — 팩트 대비 고평가 주의 | US 미수집: 옵션플로우 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 46점 (관망) — 관찰 필요",
@@ -18355,7 +18344,7 @@
       "credit": {
         "debt_ratio_pct": 58.7
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 7,
     "quadrant_info": {
@@ -18409,7 +18398,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -18418,7 +18407,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -18717,7 +18706,7 @@
         "score": 57,
         "components": {
           "news_sentiment": 62,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -18727,7 +18716,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -18817,7 +18806,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Cisco: 브레인 48점 (팩트 51 / 심리 57 / VCI -6) | 팩트 최강 canslim_growth(78) / 최약 quant_volatility(21) | 퀀트: 고변동↓21 | V5: CANSLIM↑78 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -61.55 (대량 매도) | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Cisco: 브레인 48점 (팩트 51 / 심리 57 / VCI -6) | 팩트 최강 canslim_growth(78) / 최약 quant_volatility(21) | 퀀트: 고변동↓21 | V5: CANSLIM↑78 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -61.55 (대량 매도) | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 50점 (관망) — 관찰 필요",
@@ -19667,41 +19656,41 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 49.3,
-      "prediction_std": 6.6,
+      "up_probability": 46.8,
+      "prediction_std": 4.9,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7364,
+      "conformal_q_hat": 0.7377,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 48.1,
+      "model_accuracy": 47.7,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.4,
-          "val_accuracy": 41.1,
+          "wf_accuracy": 49.7,
+          "val_accuracy": 43.8,
           "wf_folds": 7,
-          "weight": 0.4943
+          "weight": 0.4971
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 51.7,
-          "val_accuracy": 42.5,
+          "wf_accuracy": 48.9,
+          "val_accuracy": 39.7,
           "wf_folds": 7,
-          "weight": 0.5171
+          "weight": 0.4886
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 48.3,
-          "val_accuracy": 39.7,
+          "wf_accuracy": 48.6,
+          "val_accuracy": 41.1,
           "wf_folds": 7,
-          "weight": 0.4829
+          "weight": 0.4857
         },
         "mlp": {
           "architecture": "neural_net",
@@ -19720,11 +19709,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 46.071,
-        "macd_hist": 22.1578,
-        "ma20_ratio": 18.5995,
-        "volume_price_trend": 18.3344,
-        "bb_position": 17.9622
+        "volatility_20d": 43.8409,
+        "macd_hist": 24.6504,
+        "ma20_ratio": 19.2757,
+        "bb_position": 19.0202,
+        "return_1d": 18.2135
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -19888,7 +19877,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -19915,9 +19904,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "rate_shock_up"
-    ],
+    "overrides_applied": [],
     "timing_signal": {
       "score": 57.3,
       "signal": "NEUTRAL",
@@ -19944,7 +19931,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -19953,7 +19940,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -19989,10 +19976,8 @@
       },
       "final_score": 62,
       "raw_brain_score": 62.4,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "rate_shock_up"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 62,
@@ -20000,8 +19985,8 @@
         "status": "hypothesis",
         "note": "자기 산식 가설 — 사전등록 검정 미통과 (검증 틀 v2 §7-3 승인 대기)"
       },
-      "grade": "WATCH",
-      "grade_label": "관망",
+      "grade": "BUY",
+      "grade_label": "매수",
       "grade_confidence": "soft",
       "data_coverage": 0.682,
       "fact_score": {
@@ -20009,7 +19994,7 @@
         "components": {
           "multi_factor": 61.0,
           "consensus": 66.0,
-          "prediction": 49.3,
+          "prediction": 46.8,
           "backtest": 71.2,
           "timing": 55.0,
           "commodity_margin": 50.0,
@@ -20254,7 +20239,7 @@
         "score": 54,
         "components": {
           "news_sentiment": 55,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -20264,7 +20249,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -20337,15 +20322,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 36.7,
-        "max_pct": 3,
-        "rationale": "Kelly 36.7% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 36.7% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Walt Disney: 브레인 62점 (팩트 66 / 심리 54 / VCI +12) | 팩트 최강 canslim_growth(70) / 최약 graham_value(60) | V5: CANSLIM↑70 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Walt Disney: 브레인 62점 (팩트 66 / 심리 54 / VCI +12) | 팩트 최강 canslim_growth(70) / 최약 graham_value(60) | V5: CANSLIM↑70 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 61점 (매수) — 관찰 필요",
@@ -20358,8 +20343,10 @@
     "analyst_view": "WATCH",
     "display_verdict": {
       "final": "WATCH",
-      "base_grade": "WATCH",
-      "gates": [],
+      "base_grade": "BUY",
+      "gates": [
+        "soft_boundary"
+      ],
       "analyst_view": "WATCH",
       "aligned": false,
       "owner": "brain",
@@ -21312,7 +21299,7 @@
     "low_52w": 262.57000732421875,
     "price_1m": 272.4498291015625,
     "price_3m": 350.8893127441406,
-    "price_6m": 345.6409912109375,
+    "price_6m": 345.6410217285156,
     "fscore_deltas": {
       "n_delta_computed": 0,
       "data_source": "no_snapshots"
@@ -21449,7 +21436,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 5,
     "quadrant_info": {
@@ -21503,7 +21490,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -21512,7 +21499,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -21811,7 +21798,7 @@
         "score": 53,
         "components": {
           "news_sentiment": 53,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -21821,7 +21808,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -21902,7 +21889,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Alphabet: 브레인 58점 (팩트 56 / 심리 53 / VCI +3) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(33) | US 미수집: 옵션플로우 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Alphabet: 브레인 58점 (팩트 56 / 심리 53 / VCI +3) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(33) | US 미수집: 옵션플로우 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 59점 (관망) — 관찰 필요",
@@ -22928,7 +22915,7 @@
       "credit": {
         "debt_ratio_pct": 40.8
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -22982,7 +22969,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -22991,7 +22978,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -23290,7 +23277,7 @@
         "score": 48,
         "components": {
           "news_sentiment": 45,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -23300,7 +23287,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -23390,7 +23377,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Intel: 브레인 38점 (팩트 39 / 심리 48 / VCI -9) | 팩트 최강 quant_quality(60) / 최약 quant_volatility(24) | 퀀트: 모멘텀↓19 | 고변동↓24 | V5: Graham가치↓31 | VCI: 심리 과열 — 팩트 대비 고평가 주의 | US 미수집: 옵션플로우 | 하향조정: FCF $-4,949M (음수) | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Intel: 브레인 38점 (팩트 39 / 심리 48 / VCI -9) | 팩트 최강 quant_quality(60) / 최약 quant_volatility(24) | 퀀트: 모멘텀↓19 | 고변동↓24 | V5: Graham가치↓31 | VCI: 심리 과열 — 팩트 대비 고평가 주의 | US 미수집: 옵션플로우 | 하향조정: FCF $-4,949M (음수) | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 50점 (관망) — 관찰 필요",
@@ -24282,7 +24269,7 @@
         "수급 우호적"
       ]
     },
-    "low_52w": 200.0780487060547,
+    "low_52w": 200.0780792236328,
     "price_1m": 265.814453125,
     "price_3m": 267.8542785644531,
     "price_6m": 236.72616577148438,
@@ -24421,7 +24408,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 4,
     "quadrant_info": {
@@ -24475,7 +24462,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -24484,7 +24471,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -24783,7 +24770,7 @@
         "score": 55,
         "components": {
           "news_sentiment": 57,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -24793,7 +24780,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -24874,7 +24861,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Johnson & Johnson: 브레인 58점 (팩트 59 / 심리 55 / VCI +4) | 팩트 최강 quant_volatility(79) / 최약 graham_value(39) | 퀀트: 저변동↑79 | US 미수집: 옵션플로우 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Johnson & Johnson: 브레인 58점 (팩트 59 / 심리 55 / VCI +4) | 팩트 최강 quant_volatility(79) / 최약 graham_value(39) | 퀀트: 저변동↑79 | US 미수집: 옵션플로우 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 58점 (관망) — 관찰 필요",
@@ -25836,7 +25823,7 @@
         "AI 상승확률 57.6%"
       ]
     },
-    "low_52w": 524.4181518554688,
+    "low_52w": 524.4180908203125,
     "price_1m": 595.7645874023438,
     "price_3m": 736.037353515625,
     "price_6m": 561.3275756835938,
@@ -25978,7 +25965,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 4,
     "quadrant_info": {
@@ -26032,7 +26019,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -26041,7 +26028,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -26340,7 +26327,7 @@
         "score": 54,
         "components": {
           "news_sentiment": 54,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -26350,7 +26337,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -26440,7 +26427,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Meta Platforms: 브레인 52점 (팩트 57 / 심리 54 / VCI +3) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(21) | 퀀트: 고변동↓21 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -50.22 (대량 매도) | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Meta Platforms: 브레인 52점 (팩트 57 / 심리 54 / VCI +3) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(21) | 퀀트: 고변동↓21 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -50.22 (대량 매도) | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 51점 (관망) — 관찰 필요",
@@ -27289,20 +27276,20 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 32.2,
-      "prediction_std": 10.0,
+      "up_probability": 33.2,
+      "prediction_std": 9.6,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.784,
+      "conformal_q_hat": 0.7821,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 48.6,
+      "model_accuracy": 48.9,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -27320,10 +27307,10 @@
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 51.1,
-          "val_accuracy": 42.5,
+          "wf_accuracy": 52.9,
+          "val_accuracy": 39.7,
           "wf_folds": 7,
-          "weight": 0.5114
+          "weight": 0.5286
         },
         "mlp": {
           "architecture": "neural_net",
@@ -27342,11 +27329,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 34.8839,
-        "macd_hist": 33.0607,
-        "rsi14": 29.9524,
-        "vol_ratio": 22.9232,
-        "return_1d": 20.2773
+        "volatility_20d": 35.0857,
+        "macd_hist": 32.8097,
+        "rsi14": 29.7205,
+        "vol_ratio": 22.7573,
+        "return_1d": 20.3271
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -27366,7 +27353,7 @@
       "color": "#FCA5A5",
       "reasons": [
         "이동평균 역배열 — 하락 추세",
-        "AI 상승확률 32.2% — 강한 하락 신호"
+        "AI 상승확률 33.2% — 강한 하락 신호"
       ]
     },
     "low_52w": 351.488037109375,
@@ -27509,7 +27496,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -27563,7 +27550,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -27572,7 +27559,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -27626,7 +27613,7 @@
         "components": {
           "multi_factor": 54.0,
           "consensus": 51.0,
-          "prediction": 32.2,
+          "prediction": 33.2,
           "backtest": 48.2,
           "timing": 34.0,
           "commodity_margin": 68.4,
@@ -27871,7 +27858,7 @@
         "score": 57,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -27881,7 +27868,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -27971,7 +27958,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Microsoft: 브레인 55점 (팩트 57 / 심리 57 / VCI +0) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(33) | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -54.30 (대량 매도) | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Microsoft: 브레인 55점 (팩트 57 / 심리 57 / VCI +0) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(33) | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -54.30 (대량 매도) | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 54점 (관망) — 관찰 필요",
@@ -29001,7 +28988,7 @@
       "credit": {
         "debt_ratio_pct": 54.3
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 7,
     "quadrant_info": {
@@ -29028,9 +29015,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "rate_shock_up"
-    ],
+    "overrides_applied": [],
     "timing_signal": {
       "score": 58.0,
       "signal": "NEUTRAL",
@@ -29057,7 +29042,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -29066,7 +29051,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -29102,10 +29087,8 @@
       },
       "final_score": 61,
       "raw_brain_score": 60.6,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "rate_shock_up"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 61,
@@ -29113,8 +29096,8 @@
         "status": "hypothesis",
         "note": "자기 산식 가설 — 사전등록 검정 미통과 (검증 틀 v2 §7-3 승인 대기)"
       },
-      "grade": "WATCH",
-      "grade_label": "관망",
+      "grade": "BUY",
+      "grade_label": "매수",
       "grade_confidence": "soft",
       "data_coverage": 0.682,
       "fact_score": {
@@ -29367,7 +29350,7 @@
         "score": 55,
         "components": {
           "news_sentiment": 58,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -29377,7 +29360,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -29450,15 +29433,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 35.0,
-        "max_pct": 3,
-        "rationale": "Kelly 35.0% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 35.0% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Netflix: 브레인 61점 (팩트 63 / 심리 55 / VCI +8) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(53) | US 미수집: 옵션플로우 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Netflix: 브레인 61점 (팩트 63 / 심리 55 / VCI +8) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(53) | US 미수집: 옵션플로우 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 56점 (관망) — 관찰 필요",
@@ -29471,12 +29454,18 @@
     "analyst_view": "WATCH",
     "display_verdict": {
       "final": "WATCH",
-      "base_grade": "WATCH",
-      "gates": [],
+      "base_grade": "BUY",
+      "gates": [
+        "soft_boundary"
+      ],
       "analyst_view": "WATCH",
       "aligned": false,
       "owner": "brain",
-      "validation": "가설 — 자체 산식, 사전등록 검정 미통과 (검증 틀 v2 §7-3 승인 대기)"
+      "validation": "가설 — 자체 산식, 사전등록 검정 미통과 (검증 틀 v2 §7-3 승인 대기)",
+      "trigger_condition": {
+        "type": "timing_align",
+        "message": "타이밍 정렬 시 aligned 후보"
+      }
     },
     "current_price": 60.47999954223633,
     "rec_price": 60.47999954223633,
@@ -30561,7 +30550,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -30615,7 +30604,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -30624,7 +30613,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -30923,7 +30912,7 @@
         "score": 56,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -30933,7 +30922,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -31024,7 +31013,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Procter & Gamble: 브레인 60점 (팩트 61 / 심리 56 / VCI +5) | 팩트 최강 quant_volatility(94) / 최약 graham_value(27) | 퀀트: 저변동↑94 | V5: Graham가치↓27 | US 미수집: 옵션플로우 | 레드플래그(즉시회피): PEG 12.2 (Lynch 절대 매도) | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Procter & Gamble: 브레인 60점 (팩트 61 / 심리 56 / VCI +5) | 팩트 최강 quant_volatility(94) / 최약 graham_value(27) | 퀀트: 저변동↑94 | V5: Graham가치↓27 | US 미수집: 옵션플로우 | 레드플래그(즉시회피): PEG 12.2 (Lynch 절대 매도) | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "AVOID",
     "ai_verdict": "멀티팩터 59점 (관망) — 관찰 필요",
@@ -31953,7 +31942,7 @@
         "수급 비우호적"
       ]
     },
-    "low_52w": 122.26538848876953,
+    "low_52w": 122.26539611816406,
     "price_1m": 161.11534118652344,
     "price_3m": 197.1751251220703,
     "price_6m": 201.90390014648438,
@@ -32093,7 +32082,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 5,
     "quadrant_info": {
@@ -32147,7 +32136,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -32156,7 +32145,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -32456,7 +32445,7 @@
         "score": 45,
         "components": {
           "news_sentiment": 38,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -32466,7 +32455,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -32556,7 +32545,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Qualcomm: 브레인 44점 (팩트 50 / 심리 45 / VCI +5) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(15) | 퀀트: 고변동↓15 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -45.58 (대량 매도) | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Qualcomm: 브레인 44점 (팩트 50 / 심리 45 / VCI +5) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(15) | 퀀트: 고변동↓15 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -45.58 (대량 매도) | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 51점 (관망) — 관찰 필요",
@@ -33621,7 +33610,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 2,
     "quadrant_info": {
@@ -33675,7 +33664,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -33684,7 +33673,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -33983,7 +33972,7 @@
         "score": 52,
         "components": {
           "news_sentiment": 53,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -33993,7 +33982,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -34074,7 +34063,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Super Micro Computer: 브레인 50점 (팩트 56 / 심리 52 / VCI +4) | 팩트 최강 graham_value(97) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓24 | 고변동↓15 | V5: Graham가치↑97 | US 미수집: 옵션플로우 | 하향조정: FCF $-6,972M (음수) | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Super Micro Computer: 브레인 50점 (팩트 56 / 심리 52 / VCI +4) | 팩트 최강 graham_value(97) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓24 | 고변동↓15 | V5: Graham가치↑97 | US 미수집: 옵션플로우 | 하향조정: FCF $-6,972M (음수) | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 48점 (관망) — 관찰 필요",
@@ -34919,19 +34908,19 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 69.7,
-      "prediction_std": 17.4,
+      "up_probability": 69.8,
+      "prediction_std": 17.3,
       "confidence_interval": [
         1.9,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.678,
+      "conformal_q_hat": 0.6799,
       "conformal_width_pct": 98.1,
       "prediction_set": [
         1
       ],
-      "model_accuracy": 49.1,
+      "model_accuracy": 49.0,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -34942,15 +34931,15 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 51.4,
+          "wf_accuracy": 50.9,
           "val_accuracy": 41.1,
           "wf_folds": 7,
-          "weight": 0.5143
+          "weight": 0.5086
         },
         "catboost": {
           "architecture": "gbdt",
           "wf_accuracy": 46.6,
-          "val_accuracy": 38.4,
+          "val_accuracy": 35.6,
           "wf_folds": 7,
           "weight": 0.4657
         },
@@ -34971,11 +34960,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 30.6531,
-        "volume_price_trend": 27.5626,
-        "macd_hist": 23.7739,
-        "vol_ratio": 22.7416,
-        "rsi14": 20.83
+        "volatility_20d": 30.8074,
+        "volume_price_trend": 27.2483,
+        "macd_hist": 23.0139,
+        "vol_ratio": 22.7989,
+        "rsi14": 21.1652
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -34996,11 +34985,11 @@
       "reasons": [
         "MACD 상승반전 신호",
         "이동평균 역배열 — 하락 추세",
-        "AI 상승확률 69.7% — 강한 매수 신호",
+        "AI 상승확률 69.8% — 강한 매수 신호",
         "외국인·기관 강한 순매수"
       ]
     },
-    "low_52w": 254.33306884765625,
+    "low_52w": 254.3330841064453,
     "price_1m": 328.3629455566406,
     "price_3m": 370.5608825683594,
     "price_6m": 404.1398010253906,
@@ -35135,7 +35124,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "quadrant_info": {
       "quadrant": "growth_up_inflation_up",
@@ -35188,7 +35177,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -35197,7 +35186,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -35251,7 +35240,7 @@
         "components": {
           "multi_factor": 57.0,
           "consensus": 71.0,
-          "prediction": 69.7,
+          "prediction": 69.8,
           "backtest": 72.5,
           "timing": 70.0,
           "commodity_margin": 50.0,
@@ -35497,7 +35486,7 @@
         "score": 54,
         "components": {
           "news_sentiment": 54,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -35507,7 +35496,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -35588,7 +35577,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "UnitedHealth: 브레인 59점 (팩트 61 / 심리 54 / VCI +7) | 팩트 최강 quant_quality(66) / 최약 quant_volatility(53) | US 미수집: 옵션플로우 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "UnitedHealth: 브레인 59점 (팩트 61 / 심리 54 / VCI +7) | 팩트 최강 quant_quality(66) / 최약 quant_volatility(53) | US 미수집: 옵션플로우 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 57점 (관망) — 관찰 필요",
@@ -37127,7 +37116,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -37188,10 +37177,10 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1347.0,
+        "usdkrw": 1344.02,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -37200,7 +37189,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -37502,17 +37491,17 @@
         "score": 54,
         "components": {
           "news_sentiment": 57,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 54,
-          "fx_sentiment": 40.85,
+          "fx_sentiment": 44.15,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -37593,7 +37582,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "한온시스템: 브레인 48점 (팩트 49 / 심리 54 / VCI -5) | 팩트 최강 quant_quality(59) / 최약 quant_volatility(30) | 지분: 최대주주 한국타이어앤테크놀로지(주) 51.07% | 하향조정: 공매도 비율 주의 12.6% | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "한온시스템: 브레인 48점 (팩트 49 / 심리 54 / VCI -5) | 팩트 최강 quant_quality(59) / 최약 quant_volatility(30) | 지분: 최대주주 한국타이어앤테크놀로지(주) 51.07% | 하향조정: 공매도 비율 주의 12.6% | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 58점 (관망) — 관찰 필요",
@@ -38814,7 +38803,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -38875,10 +38864,10 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1347.0,
+        "usdkrw": 1344.02,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -38887,7 +38876,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -39189,17 +39178,17 @@
         "score": 49,
         "components": {
           "news_sentiment": 48,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 49,
-          "fx_sentiment": 40.85,
+          "fx_sentiment": 44.15,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -39280,7 +39269,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "휴젤: 브레인 50점 (팩트 55 / 심리 49 / VCI +6) | 팩트 최강 graham_value(67) / 최약 canslim_growth(42) | 지분: 최대주주 Aphrodite Acquisition\nHoldings LLC 43.53% | 하향조정: 공매도 비율 주의 13.4% | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "휴젤: 브레인 50점 (팩트 55 / 심리 49 / VCI +6) | 팩트 최강 graham_value(67) / 최약 canslim_growth(42) | 지분: 최대주주 Aphrodite Acquisition\nHoldings LLC 43.53% | 하향조정: 공매도 비율 주의 13.4% | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 56점 (관망) — 관찰 필요",
@@ -40690,7 +40679,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -40751,10 +40740,10 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1347.0,
+        "usdkrw": 1344.02,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -40763,7 +40752,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -41065,17 +41054,17 @@
         "score": 54,
         "components": {
           "news_sentiment": 58,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 54,
-          "fx_sentiment": 40.85,
+          "fx_sentiment": 44.15,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -41156,7 +41145,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "실리콘투: 브레인 44점 (팩트 45 / 심리 54 / VCI -9) | 팩트 최강 graham_value(67) / 최약 quant_volatility(15) | 퀀트: 고변동↓15 | 지분: 최대주주 김성운 29.09% | VCI: 심리 과열 — 팩트 대비 고평가 주의 | 하향조정: 공매도 비율 주의 11.1% | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "실리콘투: 브레인 44점 (팩트 45 / 심리 54 / VCI -9) | 팩트 최강 graham_value(67) / 최약 quant_volatility(15) | 퀀트: 고변동↓15 | 지분: 최대주주 김성운 29.09% | VCI: 심리 과열 — 팩트 대비 고평가 주의 | 하향조정: 공매도 비율 주의 11.1% | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 43점 (주의) — 리스크 주의",
@@ -41993,7 +41982,7 @@
         "수급 우호적"
       ]
     },
-    "low_52w": 24.77463150024414,
+    "low_52w": 24.774633407592773,
     "price_1m": 42.994544982910156,
     "price_3m": 56.738624572753906,
     "price_6m": 31.76102638244629,
@@ -42134,7 +42123,7 @@
       "credit": {
         "debt_ratio_pct": 81.4
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 1,
     "quadrant_info": {
@@ -42161,9 +42150,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "rate_shock_up"
-    ],
+    "overrides_applied": [],
     "timing_signal": {
       "score": 55.8,
       "signal": "NEUTRAL",
@@ -42190,7 +42177,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -42199,7 +42186,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -42235,10 +42222,8 @@
       },
       "final_score": 62,
       "raw_brain_score": 61.7,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "rate_shock_up"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 62,
@@ -42246,8 +42231,8 @@
         "status": "hypothesis",
         "note": "자기 산식 가설 — 사전등록 검정 미통과 (검증 틀 v2 §7-3 승인 대기)"
       },
-      "grade": "WATCH",
-      "grade_label": "관망",
+      "grade": "BUY",
+      "grade_label": "매수",
       "grade_confidence": "soft",
       "data_coverage": 0.682,
       "fact_score": {
@@ -42500,7 +42485,7 @@
         "score": 54,
         "components": {
           "news_sentiment": 58,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -42510,7 +42495,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -42583,15 +42568,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 36.7,
-        "max_pct": 3,
-        "rationale": "Kelly 36.7% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 36.7% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "ManpowerGroup Inc.: 브레인 62점 (팩트 65 / 심리 54 / VCI +11) | 팩트 최강 graham_value(80) / 최약 quant_volatility(50) | V5: Graham가치↑80 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "ManpowerGroup Inc.: 브레인 62점 (팩트 65 / 심리 54 / VCI +11) | 팩트 최강 graham_value(80) / 최약 quant_volatility(50) | V5: Graham가치↑80 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 57점 (관망) — 관찰 필요",
@@ -42604,12 +42589,18 @@
     "analyst_view": "WATCH",
     "display_verdict": {
       "final": "WATCH",
-      "base_grade": "WATCH",
-      "gates": [],
+      "base_grade": "BUY",
+      "gates": [
+        "soft_boundary"
+      ],
       "analyst_view": "WATCH",
       "aligned": false,
       "owner": "brain",
-      "validation": "가설 — 자체 산식, 사전등록 검정 미통과 (검증 틀 v2 §7-3 승인 대기)"
+      "validation": "가설 — 자체 산식, 사전등록 검정 미통과 (검증 틀 v2 §7-3 승인 대기)",
+      "trigger_condition": {
+        "type": "timing_align",
+        "message": "타이밍 정렬 시 aligned 후보"
+      }
     },
     "current_price": 45.95000076293945,
     "rec_price": 45.95000076293945,
@@ -43156,41 +43147,41 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 70.9,
-      "prediction_std": 12.0,
+      "up_probability": 69.5,
+      "prediction_std": 10.0,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.789,
+      "conformal_q_hat": 0.7769,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 48.1,
+      "model_accuracy": 48.2,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 45.3,
+          "wf_accuracy": 46.3,
           "val_accuracy": 32.9,
           "wf_folds": 6,
-          "weight": 0.4533
+          "weight": 0.4633
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 48.0,
-          "val_accuracy": 35.7,
+          "wf_accuracy": 47.0,
+          "val_accuracy": 38.6,
           "wf_folds": 6,
-          "weight": 0.48
+          "weight": 0.47
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.3,
+          "wf_accuracy": 50.0,
           "val_accuracy": 30.0,
           "wf_folds": 6,
-          "weight": 0.4933
+          "weight": 0.5
         },
         "mlp": {
           "architecture": "neural_net",
@@ -43209,11 +43200,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 55.8734,
-        "vol_ratio": 23.3066,
-        "drawdown_20d": 22.487,
-        "volume_price_trend": 21.7198,
-        "rsi14": 18.1188
+        "volatility_20d": 56.5389,
+        "drawdown_20d": 26.1524,
+        "volume_price_trend": 23.7183,
+        "vol_ratio": 20.3076,
+        "rsi14": 18.4534
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -43233,10 +43224,10 @@
       "color": "#86EFAC",
       "reasons": [
         "MACD 상승반전 신호",
-        "AI 상승확률 70.9% — 강한 매수 신호"
+        "AI 상승확률 69.5% — 강한 매수 신호"
       ]
     },
-    "low_52w": 87091.8203125,
+    "low_52w": 87091.828125,
     "price_1m": 130600.0,
     "price_3m": 197900.0,
     "price_6m": 227871.21875,
@@ -46391,7 +46382,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -46452,10 +46443,10 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1347.0,
+        "usdkrw": 1344.02,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -46464,7 +46455,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -46518,7 +46509,7 @@
         "components": {
           "multi_factor": 50.0,
           "consensus": 55.0,
-          "prediction": 70.9,
+          "prediction": 69.5,
           "backtest": 67.0,
           "timing": 68.0,
           "commodity_margin": 31.0,
@@ -46766,17 +46757,17 @@
         "score": 55,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 55,
-          "fx_sentiment": 40.85,
+          "fx_sentiment": 44.15,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -46847,7 +46838,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "LG전자: 브레인 54점 (팩트 54 / 심리 55 / VCI -1) | 팩트 최강 graham_value(77) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓24 | 고변동↓15 | V5: Graham가치↑77 | 지분: 최대주주 ㈜LG 35.26% | NAV +213.5% 할증 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "LG전자: 브레인 54점 (팩트 54 / 심리 55 / VCI -1) | 팩트 최강 graham_value(77) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓24 | 고변동↓15 | V5: Graham가치↑77 | 지분: 최대주주 ㈜LG 35.26% | NAV +213.5% 할증 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 50점 (관망) — 관찰 필요",
@@ -47771,7 +47762,7 @@
         "AI 상승확률 90.7% — 강한 매수 신호"
       ]
     },
-    "low_52w": 113.67762756347656,
+    "low_52w": 113.6776351928711,
     "price_1m": 158.92999267578125,
     "price_3m": 157.7145233154297,
     "price_6m": 137.9602508544922,
@@ -47899,7 +47890,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 0,
     "quadrant_info": {
@@ -47926,9 +47917,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "rate_shock_up"
-    ],
+    "overrides_applied": [],
     "timing_signal": {
       "score": 52.3,
       "signal": "NEUTRAL",
@@ -47955,7 +47944,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -47964,7 +47953,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -48000,10 +47989,8 @@
       },
       "final_score": 65,
       "raw_brain_score": 65.2,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "rate_shock_up"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 65,
@@ -48011,9 +47998,9 @@
         "status": "hypothesis",
         "note": "자기 산식 가설 — 사전등록 검정 미통과 (검증 틀 v2 §7-3 승인 대기)"
       },
-      "grade": "WATCH",
-      "grade_label": "관망",
-      "grade_confidence": "soft",
+      "grade": "BUY",
+      "grade_label": "매수",
+      "grade_confidence": "firm",
       "data_coverage": 0.58,
       "fact_score": {
         "score": 67,
@@ -48266,7 +48253,7 @@
         "score": 61,
         "components": {
           "news_sentiment": 70,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -48276,7 +48263,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -48349,17 +48336,17 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 41.7,
-        "max_pct": 3,
-        "rationale": "Kelly 41.7% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 41.7% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "ExxonMobil: 브레인 65점 (팩트 67 / 심리 61 / VCI +6) | 팩트 최강 graham_value(80) / 최약 quant_volatility(59) | V5: Graham가치↑80 | CANSLIM↑70 | US 미수집: 옵션플로우 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "ExxonMobil: 브레인 65점 (팩트 67 / 심리 61 / VCI +6) | 팩트 최강 graham_value(80) / 최약 quant_volatility(59) | V5: Graham가치↑80 | CANSLIM↑70 | US 미수집: 옵션플로우 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
-    "recommendation": "WATCH",
+    "recommendation": "BUY",
     "ai_verdict": "멀티팩터 53점 (관망) — 관찰 필요",
     "confidence": 53,
     "risk_flags": [],
@@ -48369,35 +48356,29 @@
     "detected_risk_keywords": [],
     "analyst_view": "WATCH",
     "display_verdict": {
-      "final": "WATCH",
-      "base_grade": "WATCH",
+      "final": "BUY",
+      "base_grade": "BUY",
       "gates": [],
       "analyst_view": "WATCH",
       "aligned": false,
       "owner": "brain",
-      "validation": "가설 — 자체 산식, 사전등록 검정 미통과 (검증 틀 v2 §7-3 승인 대기)",
-      "trigger_condition": {
-        "type": "ma20_reclaim",
-        "ma20": 158,
-        "price": 154,
-        "message": "MA20(158) 회복 시 관심 승격"
-      }
+      "validation": "가설 — 자체 산식, 사전등록 검정 미통과 (검증 틀 v2 §7-3 승인 대기)"
     },
     "current_price": 154.30999755859375,
     "rec_price": 154.30999755859375,
     "trade_plan": {
-      "rec": "WATCH",
+      "rec": "BUY",
       "entry_zone": {
         "low": 147,
         "high": 154,
-        "trigger": "진입 대기",
-        "active": false
+        "trigger": "BUY + BB하단~MA20 + RSI 42≤50 — 진입 가능",
+        "active": true
       },
-      "position_pct": 3.1,
+      "position_pct": null,
       "position_pct_range": {
-        "min": 0,
-        "max": 5,
-        "note": "관망 우선 — 진입 시 시범 비중"
+        "min": 5,
+        "max": 15,
+        "note": "단일 종목 한도 — portfolio 보고 수동 결정"
       },
       "exit_target": {
         "price": 164,
@@ -48432,8 +48413,8 @@
         "risk_per_share": 9.31
       },
       "transition_triggers": {
-        "current_verdict": "WATCH",
-        "current_action": "관망 — BUY 강등 시 부분 축소",
+        "current_verdict": "BUY",
+        "current_action": "보유 유지 / 신규 진입 검토",
         "rules": [
           "BUY → WATCH 강등 시: 50% 축소 권고",
           "→ AVOID 강등 시: 전량 청산 권고",
@@ -49236,14 +49217,14 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 66.3,
-      "prediction_std": 13.7,
+      "up_probability": 66.5,
+      "prediction_std": 13.6,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7067,
+      "conformal_q_hat": 0.7034,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
@@ -49260,10 +49241,10 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 50.0,
-          "val_accuracy": 43.8,
+          "wf_accuracy": 49.7,
+          "val_accuracy": 45.2,
           "wf_folds": 7,
-          "weight": 0.5
+          "weight": 0.4971
         },
         "catboost": {
           "architecture": "gbdt",
@@ -49289,11 +49270,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 40.837,
-        "macd_hist": 34.6911,
-        "vol_ratio": 29.7657,
-        "ma5_ratio": 19.9598,
-        "ma20_ratio": 19.0274
+        "volatility_20d": 37.837,
+        "macd_hist": 35.3577,
+        "vol_ratio": 31.4323,
+        "rsi14": 21.2711,
+        "ma5_ratio": 19.9598
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -49313,13 +49294,13 @@
       "color": "#888",
       "reasons": [
         "이동평균 역배열 — 하락 추세",
-        "AI 상승확률 66.3% — 강한 매수 신호"
+        "AI 상승확률 66.5% — 강한 매수 신호"
       ]
     },
     "low_52w": 98.78687286376953,
     "price_1m": 149.49000549316406,
     "price_3m": 138.58755493164062,
-    "price_6m": 133.0112762451172,
+    "price_6m": 133.01129150390625,
     "fscore_deltas": {
       "n_delta_computed": 0,
       "data_source": "no_snapshots"
@@ -49453,7 +49434,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 4,
     "quadrant_info": {
@@ -49480,9 +49461,7 @@
       "quadrant_source": "fred.gdp_growth",
       "growth_input_note": "fred.gdp_growth = RECPROUSM156N(침체확률) 의 선형변환 2.5−0.08×rp. GDP 실측이 아니다"
     },
-    "overrides_applied": [
-      "rate_shock_up"
-    ],
+    "overrides_applied": [],
     "timing_signal": {
       "score": 46.0,
       "signal": "WEAK",
@@ -49509,7 +49488,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -49518,7 +49497,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -49554,10 +49533,8 @@
       },
       "final_score": 73,
       "raw_brain_score": 73.1,
-      "grade": "WATCH",
-      "grade_caps_applied": [
-        "rate_shock_up"
-      ]
+      "grade": "BUY",
+      "grade_caps_applied": []
     },
     "verity_brain": {
       "brain_score": 73,
@@ -49565,8 +49542,8 @@
         "status": "hypothesis",
         "note": "자기 산식 가설 — 사전등록 검정 미통과 (검증 틀 v2 §7-3 승인 대기)"
       },
-      "grade": "WATCH",
-      "grade_label": "관망",
+      "grade": "BUY",
+      "grade_label": "매수",
       "grade_confidence": "soft",
       "data_coverage": 0.682,
       "fact_score": {
@@ -49574,7 +49551,7 @@
         "components": {
           "multi_factor": 54.0,
           "consensus": 55.0,
-          "prediction": 66.3,
+          "prediction": 66.5,
           "backtest": 58.3,
           "timing": 54.0,
           "commodity_margin": 56.5,
@@ -49819,7 +49796,7 @@
         "score": 52,
         "components": {
           "news_sentiment": 54,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -49829,7 +49806,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -49915,15 +49892,15 @@
       },
       "red_flag_penalty": 0,
       "position_guide": {
-        "recommended_pct": 3,
+        "recommended_pct": 7,
         "kelly_raw_pct": 55.0,
-        "max_pct": 3,
-        "rationale": "Kelly 55.0% → WATCH 상한 3% 적용",
+        "max_pct": 7,
+        "rationale": "Kelly 55.0% → BUY 상한 7% 적용",
         "is_executor": false,
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "EOG: 브레인 73점 (팩트 75 / 심리 52 / VCI +26) | 팩트 최강 graham_value(97) / 최약 quant_volatility(59) | V5: Graham가치↑97 | CANSLIM↑73 | VCI: 팩트 좋은데 심리 과도 비관 → 역발상 매수 | US 미수집: 옵션플로우 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "EOG: 브레인 73점 (팩트 75 / 심리 52 / VCI +26) | 팩트 최강 graham_value(97) / 최약 quant_volatility(59) | V5: Graham가치↑97 | CANSLIM↑73 | VCI: 팩트 좋은데 심리 과도 비관 → 역발상 매수 | US 미수집: 옵션플로우 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 54점 (관망) — 관찰 필요",
@@ -49936,8 +49913,10 @@
     "analyst_view": "WATCH",
     "display_verdict": {
       "final": "WATCH",
-      "base_grade": "WATCH",
-      "gates": [],
+      "base_grade": "BUY",
+      "gates": [
+        "soft_boundary"
+      ],
       "analyst_view": "WATCH",
       "aligned": false,
       "owner": "brain",
@@ -50037,9 +50016,9 @@
     "market_cap": 182800793600,
     "high_52w": 146.40730393275243,
     "drop_from_high_pct": -24.57,
-    "per": 10.76,
+    "per": 10.55,
     "pbr": 0.96,
-    "eps": 10.26,
+    "eps": 10.47,
     "div_yield": 2.43,
     "fundamental_missing_fields": [
       "debt_ratio"
@@ -50778,32 +50757,31 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 72.5,
-      "prediction_std": 6.3,
+      "up_probability": 74.0,
+      "prediction_std": 8.3,
       "confidence_interval": [
-        0.0,
+        1.8,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.726,
-      "conformal_width_pct": 100.0,
+      "conformal_q_hat": 0.7223,
+      "conformal_width_pct": 98.2,
       "prediction_set": [
-        0,
         1
       ],
-      "model_accuracy": 51.1,
+      "model_accuracy": 50.9,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 52.6,
+          "wf_accuracy": 51.4,
           "val_accuracy": 35.6,
           "wf_folds": 7,
-          "weight": 0.5257
+          "weight": 0.5143
         },
         "lightgbm": {
           "architecture": "gbdt",
           "wf_accuracy": 52.9,
-          "val_accuracy": 34.2,
+          "val_accuracy": 37.0,
           "wf_folds": 7,
           "weight": 0.5286
         },
@@ -50831,11 +50809,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "macd_hist": 31.7776,
-        "volatility_20d": 27.7898,
-        "return_5d": 25.5543,
-        "vol_ratio": 22.7022,
-        "ma20_ratio": 18.7727
+        "macd_hist": 29.4442,
+        "volatility_20d": 27.1234,
+        "return_5d": 25.5548,
+        "vol_ratio": 21.3694,
+        "volume_price_trend": 20.3781
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -50855,7 +50833,7 @@
       "color": "#888",
       "reasons": [
         "이동평균 역배열 — 하락 추세",
-        "AI 상승확률 72.5% — 강한 매수 신호"
+        "AI 상승확률 74.0% — 강한 매수 신호"
       ]
     },
     "low_52w": 103.90138244628906,
@@ -50988,7 +50966,7 @@
         "debt_ratio_pct": 173.2,
         "note": "부채비율 173% — 평균 이상"
       },
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "quadrant_info": {
       "quadrant": "growth_up_inflation_up",
@@ -51041,7 +51019,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -51050,7 +51028,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -51104,7 +51082,7 @@
         "components": {
           "multi_factor": 50.0,
           "consensus": 56.0,
-          "prediction": 72.5,
+          "prediction": 74.0,
           "backtest": 58.7,
           "timing": 54.0,
           "commodity_margin": 50.0,
@@ -51352,7 +51330,7 @@
         "score": 52,
         "components": {
           "news_sentiment": 50,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -51362,7 +51340,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -51444,14 +51422,14 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Citigroup Inc.: 브레인 55점 (팩트 63 / 심리 52 / VCI +11) | 팩트 최강 graham_value(92) / 최약 quant_quality(40) | V5: Graham가치↑92 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 하향조정: FCF $-74,152M (음수) | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Citigroup Inc.: 브레인 55점 (팩트 63 / 심리 52 / VCI +11) | 팩트 최강 graham_value(92) / 최약 quant_quality(40) | V5: Graham가치↑92 | VCI: 팩트 우위 — 시장이 아직 미반영 | US 미수집: 옵션플로우 | 하향조정: FCF $-74,152M (음수) | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 50점 (관망) — 관찰 필요",
     "confidence": 50,
     "risk_flags": [],
     "company_tagline": "",
-    "gold_insight": "PER 10.76배 저평가",
+    "gold_insight": "PER 10.55배 저평가",
     "silver_insight": "내부자 순매도 (MSPR -26.9) | 애널리스트 강력 매수 (25/30)",
     "detected_risk_keywords": [],
     "analyst_view": "WATCH",
@@ -52292,27 +52270,27 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 36.8,
-      "prediction_std": 20.3,
+      "up_probability": 35.7,
+      "prediction_std": 21.3,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7388,
+      "conformal_q_hat": 0.7356,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 50.1,
+      "model_accuracy": 49.9,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 50.0,
-          "val_accuracy": 41.1,
+          "wf_accuracy": 49.4,
+          "val_accuracy": 38.4,
           "wf_folds": 7,
-          "weight": 0.5
+          "weight": 0.4943
         },
         "lightgbm": {
           "architecture": "gbdt",
@@ -52345,11 +52323,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 34.0989,
-        "drawdown_20d": 28.9816,
-        "macd_hist": 27.0712,
-        "rsi14": 21.4722,
-        "return_5d": 20.524
+        "volatility_20d": 34.0976,
+        "drawdown_20d": 28.9831,
+        "macd_hist": 27.0684,
+        "rsi14": 21.4709,
+        "return_5d": 20.5229
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -52369,10 +52347,10 @@
       "color": "#888",
       "reasons": [
         "MACD 상승반전 신호",
-        "AI 상승확률 36.8%"
+        "AI 상승확률 35.7%"
       ]
     },
-    "low_52w": 151.7799835205078,
+    "low_52w": 151.77996826171875,
     "price_1m": 174.97999572753906,
     "price_3m": 198.9683837890625,
     "price_6m": 223.43199157714844,
@@ -52500,7 +52478,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "quadrant_info": {
       "quadrant": "growth_up_inflation_up",
@@ -52553,7 +52531,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -52562,7 +52540,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -52616,7 +52594,7 @@
         "components": {
           "multi_factor": 50.0,
           "consensus": 52.0,
-          "prediction": 36.8,
+          "prediction": 35.7,
           "backtest": 50.6,
           "timing": 53.0,
           "commodity_margin": 50.0,
@@ -52864,7 +52842,7 @@
         "score": 57,
         "components": {
           "news_sentiment": 62,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -52874,7 +52852,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -52955,7 +52933,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Morgan Stanley: 브레인 52점 (팩트 50 / 심리 57 / VCI -7) | 팩트 최강 graham_value(72) / 최약 quant_volatility(33) | V5: Graham가치↑72 | US 미수집: 옵션플로우 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Morgan Stanley: 브레인 52점 (팩트 50 / 심리 57 / VCI -7) | 팩트 최강 graham_value(72) / 최약 quant_volatility(33) | V5: Graham가치↑72 | US 미수집: 옵션플로우 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 50점 (관망) — 관찰 필요",
@@ -54018,7 +53996,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -54072,7 +54050,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -54081,7 +54059,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -54380,7 +54358,7 @@
         "score": 56,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -54390,7 +54368,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -54471,7 +54449,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Cummins Inc.: 브레인 57점 (팩트 58 / 심리 56 / VCI +2) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(33) | US 미수집: 옵션플로우 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Cummins Inc.: 브레인 57점 (팩트 58 / 심리 56 / VCI +2) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(33) | US 미수집: 옵션플로우 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 54점 (관망) — 관찰 필요",
@@ -55465,7 +55443,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 0,
     "quadrant_info": {
@@ -55519,7 +55497,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -55528,7 +55506,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -55828,7 +55806,7 @@
         "score": 54,
         "components": {
           "news_sentiment": 55,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -55838,7 +55816,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -55919,7 +55897,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Space Exploration Technologies Corp.: 브레인 45점 (팩트 41 / 심리 54 / VCI -13) | 팩트 최강 canslim_growth(55) / 최약 quant_volatility(30) | VCI: 심리 과열 — 팩트 대비 고평가 주의 | US 미수집: 옵션플로우 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Space Exploration Technologies Corp.: 브레인 45점 (팩트 41 / 심리 54 / VCI -13) | 팩트 최강 canslim_growth(55) / 최약 quant_volatility(30) | VCI: 심리 과열 — 팩트 대비 고평가 주의 | US 미수집: 옵션플로우 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 52점 (관망) — 관찰 필요",
@@ -56883,7 +56861,7 @@
         "이동평균 정배열 — 상승 추세"
       ]
     },
-    "low_52w": 599.3485717773438,
+    "low_52w": 599.3486328125,
     "price_1m": 922.4000244140625,
     "price_3m": 803.0816040039062,
     "price_6m": 616.6807250976562,
@@ -57024,7 +57002,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 5,
     "quadrant_info": {
@@ -57078,7 +57056,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -57087,7 +57065,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -57386,7 +57364,7 @@
         "score": 58,
         "components": {
           "news_sentiment": 65,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -57396,7 +57374,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -57486,7 +57464,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "REGN: 브레인 58점 (팩트 65 / 심리 58 / VCI +7) | 팩트 최강 canslim_growth(70) / 최약 graham_value(60) | 퀀트: 모멘텀↑80 | V5: CANSLIM↑70 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -41.46 (대량 매도) | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "REGN: 브레인 58점 (팩트 65 / 심리 58 / VCI +7) | 팩트 최강 canslim_growth(70) / 최약 graham_value(60) | 퀀트: 모멘텀↑80 | V5: CANSLIM↑70 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -41.46 (대량 매도) | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 58점 (관망) — 관찰 필요",
@@ -58319,20 +58297,20 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 61.6,
-      "prediction_std": 6.6,
+      "up_probability": 62.1,
+      "prediction_std": 6.1,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.6301,
+      "conformal_q_hat": 0.6302,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 51.2,
+      "model_accuracy": 50.9,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -58343,10 +58321,10 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 52.3,
+          "wf_accuracy": 50.9,
           "val_accuracy": 54.8,
           "wf_folds": 7,
-          "weight": 0.5229
+          "weight": 0.5086
         },
         "catboost": {
           "architecture": "gbdt",
@@ -58358,7 +58336,7 @@
         "mlp": {
           "architecture": "neural_net",
           "wf_accuracy": 50.6,
-          "val_accuracy": 49.3,
+          "val_accuracy": 41.1,
           "wf_folds": 7,
           "weight": 0.5057
         },
@@ -58395,7 +58373,7 @@
       "label": "매수 고려",
       "color": "#86EFAC",
       "reasons": [
-        "AI 상승확률 61.6%"
+        "AI 상승확률 62.1%"
       ]
     },
     "low_52w": 470.0482482910156,
@@ -58529,7 +58507,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 8,
     "quadrant_info": {
@@ -58583,7 +58561,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -58592,7 +58570,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -58646,7 +58624,7 @@
         "components": {
           "multi_factor": 55.0,
           "consensus": 56.0,
-          "prediction": 61.6,
+          "prediction": 62.1,
           "backtest": 71.4,
           "timing": 55.0,
           "commodity_margin": 50.0,
@@ -58892,7 +58870,7 @@
         "score": 55,
         "components": {
           "news_sentiment": 56,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -58902,7 +58880,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -58983,7 +58961,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Mastercard: 브레인 55점 (팩트 55 / 심리 55 / VCI +0) | 팩트 최강 quant_volatility(70) / 최약 graham_value(44) | 퀀트: 모멘텀↑79 | US 미수집: 옵션플로우 | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Mastercard: 브레인 55점 (팩트 55 / 심리 55 / VCI +0) | 팩트 최강 quant_volatility(70) / 최약 graham_value(44) | 퀀트: 모멘텀↑79 | US 미수집: 옵션플로우 | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "WATCH",
     "ai_verdict": "멀티팩터 55점 (관망) — 관찰 필요",
@@ -60079,7 +60057,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -60133,7 +60111,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -60142,7 +60120,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -60441,7 +60419,7 @@
         "score": 56,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -60451,7 +60429,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -60541,7 +60519,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "ABNB: 브레인 54점 (팩트 60 / 심리 56 / VCI +4) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(50) | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -46.72 (대량 매도) | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "ABNB: 브레인 54점 (팩트 60 / 심리 56 / VCI +4) | 팩트 최강 quant_quality(70) / 최약 quant_volatility(50) | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -46.72 (대량 매도) | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 53점 (관망) — 관찰 필요",
@@ -61386,13 +61364,13 @@
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.8391,
+      "conformal_q_hat": 0.839,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 61.4,
+      "model_accuracy": 61.3,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -61403,10 +61381,10 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 62.3,
+          "wf_accuracy": 62.0,
           "val_accuracy": 38.4,
           "wf_folds": 7,
-          "weight": 0.6229
+          "weight": 0.62
         },
         "catboost": {
           "architecture": "gbdt",
@@ -61600,7 +61578,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T01:19:32+09:00"
+      "updated_at": "2026-12-21T02:18:03+09:00"
     },
     "us_fscore": 7,
     "quadrant_info": {
@@ -61654,7 +61632,7 @@
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 4.99,
-        "us_10y_percentile": 78.4,
+        "us_10y_percentile": 78.5,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -61663,7 +61641,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 222,
+          "window_actual": 223,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -61962,7 +61940,7 @@
         "score": 53,
         "components": {
           "news_sentiment": 53,
-          "x_sentiment": 44,
+          "x_sentiment": 38,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -61972,7 +61950,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 56.0,
+          "macro_headlines": 58.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -62062,7 +62040,7 @@
         "executor": "vams.execute_buy (profile.max_per_stock 기반)",
         "scope": "참고 상한 — 헌법 position_sizing.max_position_pct[grade] · 집행 크기 아님"
       },
-      "reasoning": "Western Digital Corporation: 브레인 51점 (팩트 57 / 심리 53 / VCI +4) | 팩트 최강 graham_value(79) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓21 | 고변동↓15 | V5: Graham가치↑79 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -69.44 (대량 매도) | 매크로 단기 금리 급등 충격: US 2Y 4.81% 전일 대비 +10.0bp — rate shock (KOSPI 외인 매도 1차 신호)"
+      "reasoning": "Western Digital Corporation: 브레인 51점 (팩트 57 / 심리 53 / VCI +4) | 팩트 최강 graham_value(79) / 최약 quant_volatility(15) | 퀀트: 모멘텀↓21 | 고변동↓15 | V5: Graham가치↑79 | US 미수집: 옵션플로우 | 하향조정: 내부자 MSPR -69.44 (대량 매도) | 매크로 사이클 과열: Market Horizon: 과열 (Euphoria) CAPE P98 — 과열 (Euphoria) · 12M 침체확률 17% · CAPE 98%ile · 12M median -5%. 신규 매수 보수적, 차익 실현 고려"
     },
     "recommendation": "CAUTION",
     "ai_verdict": "멀티팩터 49점 (관망) — 관찰 필요",
