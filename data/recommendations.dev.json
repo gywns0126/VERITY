@@ -498,19 +498,20 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 77.1,
-      "prediction_std": 16.3,
+      "up_probability": 76.1,
+      "prediction_std": 15.2,
       "confidence_interval": [
-        0.8,
+        0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7631,
-      "conformal_width_pct": 99.2,
+      "conformal_q_hat": 0.772,
+      "conformal_width_pct": 100.0,
       "prediction_set": [
+        0,
         1
       ],
-      "model_accuracy": 52.5,
+      "model_accuracy": 52.9,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -521,10 +522,10 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 51.7,
+          "wf_accuracy": 53.7,
           "val_accuracy": 32.9,
           "wf_folds": 6,
-          "weight": 0.5167
+          "weight": 0.5367
         },
         "catboost": {
           "architecture": "gbdt",
@@ -550,11 +551,11 @@
       },
       "confidence_level": "medium",
       "top_features": {
-        "volatility_20d": 30.1869,
-        "bb_position": 23.8904,
-        "vol_ratio": 23.3979,
-        "macd_hist": 22.6844,
-        "rsi14": 20.3902
+        "volatility_20d": 31.293,
+        "bb_position": 26.8847,
+        "macd_hist": 23.4489,
+        "vol_ratio": 23.1271,
+        "rsi14": 22.1166
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -575,14 +576,14 @@
       "reasons": [
         "MACD 상승반전 신호",
         "이동평균 역배열 — 하락 추세",
-        "AI 상승확률 77.1% — 강한 매수 신호",
+        "AI 상승확률 76.1% — 강한 매수 신호",
         "외국인·기관 강한 순매도"
       ]
     },
     "low_52w": 103654.0,
     "price_1m": 183100.0,
     "price_3m": 248197.21875,
-    "price_6m": 355930.21875,
+    "price_6m": 355930.1875,
     "fscore_deltas": {
       "delta_roa": 7.16,
       "c5_delta_leverage_negative": false,
@@ -734,7 +735,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -795,7 +796,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1344.02,
+        "usdkrw": 1344.36,
         "cape_pct": 98.0,
         "us_10y": 4.99,
         "us_10y_percentile": 78.5,
@@ -861,7 +862,7 @@
         "components": {
           "multi_factor": 50.0,
           "consensus": 30.0,
-          "prediction": 77.1,
+          "prediction": 76.1,
           "backtest": 67.5,
           "timing": 54.0,
           "commodity_margin": 51.1,
@@ -1106,17 +1107,17 @@
         "score": 49,
         "components": {
           "news_sentiment": 54,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 52,
-          "fx_sentiment": 44.15,
+          "fx_sentiment": 43.7,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 30.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -2039,7 +2040,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -2100,7 +2101,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1344.02,
+        "usdkrw": 1344.36,
         "cape_pct": 98.0,
         "us_10y": 4.99,
         "us_10y_percentile": 78.5,
@@ -2411,17 +2412,17 @@
         "score": 55,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 55,
-          "fx_sentiment": 44.15,
+          "fx_sentiment": 43.7,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -3091,20 +3092,20 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 49.0,
-      "prediction_std": 10.5,
+      "up_probability": 46.8,
+      "prediction_std": 11.2,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7733,
+      "conformal_q_hat": 0.7759,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 45.3,
+      "model_accuracy": 45.5,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -3115,17 +3116,17 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 45.7,
-          "val_accuracy": 50.0,
+          "wf_accuracy": 46.0,
+          "val_accuracy": 48.6,
           "wf_folds": 6,
-          "weight": 0.4567
+          "weight": 0.46
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 45.7,
+          "wf_accuracy": 46.3,
           "val_accuracy": 41.4,
           "wf_folds": 6,
-          "weight": 0.4567
+          "weight": 0.4633
         },
         "mlp": {
           "architecture": "neural_net",
@@ -3144,11 +3145,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 38.123,
-        "macd_hist": 31.178,
-        "volume_price_trend": 27.1889,
-        "return_1d": 23.2857,
-        "rsi7": 21.6782
+        "volatility_20d": 36.7897,
+        "macd_hist": 31.8446,
+        "volume_price_trend": 28.5222,
+        "rsi7": 25.3448,
+        "return_1d": 20.2857
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -3314,7 +3315,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -3375,7 +3376,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1344.02,
+        "usdkrw": 1344.36,
         "cape_pct": 98.0,
         "us_10y": 4.99,
         "us_10y_percentile": 78.5,
@@ -3441,7 +3442,7 @@
         "components": {
           "multi_factor": 50.0,
           "consensus": 49.0,
-          "prediction": 49.0,
+          "prediction": 46.8,
           "backtest": 40.7,
           "timing": 53.0,
           "commodity_margin": 50.8,
@@ -3686,17 +3687,17 @@
         "score": 52,
         "components": {
           "news_sentiment": 53,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 52,
-          "fx_sentiment": 44.15,
+          "fx_sentiment": 43.7,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -4344,41 +4345,41 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 48.0,
-      "prediction_std": 19.1,
+      "up_probability": 49.8,
+      "prediction_std": 16.7,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.8355,
+      "conformal_q_hat": 0.8325,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 49.5,
+      "model_accuracy": 49.7,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.0,
+          "wf_accuracy": 49.7,
           "val_accuracy": 42.9,
           "wf_folds": 6,
-          "weight": 0.49
+          "weight": 0.4967
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 51.0,
-          "val_accuracy": 45.7,
+          "wf_accuracy": 49.7,
+          "val_accuracy": 44.3,
           "wf_folds": 6,
-          "weight": 0.51
+          "weight": 0.4967
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.7,
+          "wf_accuracy": 51.3,
           "val_accuracy": 48.6,
           "wf_folds": 6,
-          "weight": 0.4967
+          "weight": 0.5133
         },
         "mlp": {
           "architecture": "neural_net",
@@ -4397,11 +4398,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 45.0874,
-        "volume_price_trend": 25.5538,
-        "return_1d": 23.0057,
-        "bb_position": 20.349,
-        "vol_ratio": 18.9158
+        "volatility_20d": 42.754,
+        "return_1d": 25.339,
+        "volume_price_trend": 22.8872,
+        "vol_ratio": 19.2491,
+        "bb_position": 19.0157
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -4581,7 +4582,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -4642,7 +4643,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1344.02,
+        "usdkrw": 1344.36,
         "cape_pct": 98.0,
         "us_10y": 4.99,
         "us_10y_percentile": 78.5,
@@ -4708,7 +4709,7 @@
         "components": {
           "multi_factor": 54.0,
           "consensus": 55.0,
-          "prediction": 48.0,
+          "prediction": 49.8,
           "backtest": 55.3,
           "timing": 59.0,
           "commodity_margin": 45.7,
@@ -4953,17 +4954,17 @@
         "score": 55,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 55,
-          "fx_sentiment": 44.15,
+          "fx_sentiment": 43.7,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -5628,41 +5629,41 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 54.9,
-      "prediction_std": 9.8,
+      "up_probability": 55.1,
+      "prediction_std": 8.8,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.8093,
+      "conformal_q_hat": 0.808,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 46.9,
+      "model_accuracy": 47.7,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 50.7,
+          "wf_accuracy": 51.0,
           "val_accuracy": 51.4,
           "wf_folds": 6,
-          "weight": 0.5067
+          "weight": 0.51
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 48.3,
+          "wf_accuracy": 50.3,
           "val_accuracy": 45.7,
           "wf_folds": 6,
-          "weight": 0.4833
+          "weight": 0.5033
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 46.0,
+          "wf_accuracy": 47.7,
           "val_accuracy": 50.0,
           "wf_folds": 6,
-          "weight": 0.46
+          "weight": 0.4767
         },
         "mlp": {
           "architecture": "neural_net",
@@ -5681,11 +5682,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "macd_hist": 36.0746,
-        "return_5d": 30.4982,
-        "rsi14": 22.7607,
-        "volatility_20d": 21.4123,
-        "return_1d": 18.4906
+        "macd_hist": 36.0332,
+        "return_5d": 30.3632,
+        "rsi14": 22.9179,
+        "volatility_20d": 21.005,
+        "return_1d": 20.3813
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -5699,12 +5700,13 @@
       "test_samples": 70
     },
     "timing": {
-      "timing_score": 58,
+      "timing_score": 63,
       "action": "BUY",
       "label": "매수 고려",
       "color": "#86EFAC",
       "reasons": [
-        "MACD 상승반전 신호"
+        "MACD 상승반전 신호",
+        "AI 상승확률 55.1%"
       ]
     },
     "low_52w": 51256.7578125,
@@ -5859,7 +5861,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -5920,7 +5922,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1344.02,
+        "usdkrw": 1344.36,
         "cape_pct": 98.0,
         "us_10y": 4.99,
         "us_10y_percentile": 78.5,
@@ -5986,9 +5988,9 @@
         "components": {
           "multi_factor": 56.0,
           "consensus": 57.0,
-          "prediction": 54.9,
+          "prediction": 55.1,
           "backtest": 37.6,
-          "timing": 58.0,
+          "timing": 63.0,
           "commodity_margin": 50.0,
           "export_trade": 58.0,
           "moat_quality": 65.0,
@@ -6231,17 +6233,17 @@
         "score": 55,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 55,
-          "fx_sentiment": 44.15,
+          "fx_sentiment": 43.7,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -7145,7 +7147,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -7206,7 +7208,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1344.02,
+        "usdkrw": 1344.36,
         "cape_pct": 98.0,
         "us_10y": 4.99,
         "us_10y_percentile": 78.5,
@@ -7517,17 +7519,17 @@
         "score": 54,
         "components": {
           "news_sentiment": 57,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 54,
-          "fx_sentiment": 44.15,
+          "fx_sentiment": 43.7,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -8419,7 +8421,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -8480,7 +8482,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1344.02,
+        "usdkrw": 1344.36,
         "cape_pct": 98.0,
         "us_10y": 4.99,
         "us_10y_percentile": 78.5,
@@ -8792,17 +8794,17 @@
         "score": 53,
         "components": {
           "news_sentiment": 55,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 53,
-          "fx_sentiment": 44.15,
+          "fx_sentiment": 43.7,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -9452,19 +9454,19 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 79.3,
+      "up_probability": 79.4,
       "prediction_std": 14.8,
       "confidence_interval": [
-        4.9,
+        5.2,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7448,
-      "conformal_width_pct": 95.1,
+      "conformal_q_hat": 0.7417,
+      "conformal_width_pct": 94.8,
       "prediction_set": [
         1
       ],
-      "model_accuracy": 51.5,
+      "model_accuracy": 51.4,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -9475,10 +9477,10 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 53.3,
-          "val_accuracy": 30.0,
+          "wf_accuracy": 53.0,
+          "val_accuracy": 28.6,
           "wf_folds": 6,
-          "weight": 0.5333
+          "weight": 0.53
         },
         "catboost": {
           "architecture": "gbdt",
@@ -9504,11 +9506,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 34.9412,
-        "macd_hist": 26.108,
-        "volume_price_trend": 24.3002,
-        "vol_ratio": 19.2602,
-        "ma5_ratio": 18.3439
+        "volatility_20d": 34.2746,
+        "macd_hist": 30.108,
+        "vol_ratio": 22.2602,
+        "volume_price_trend": 19.9669,
+        "ma20_ratio": 19.4947
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -9529,7 +9531,7 @@
       "reasons": [
         "MACD 상승반전 신호",
         "이동평균 역배열 — 하락 추세",
-        "AI 상승확률 79.3% — 강한 매수 신호"
+        "AI 상승확률 79.4% — 강한 매수 신호"
       ]
     },
     "low_52w": 86400.0,
@@ -9686,7 +9688,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -9747,7 +9749,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1344.02,
+        "usdkrw": 1344.36,
         "cape_pct": 98.0,
         "us_10y": 4.99,
         "us_10y_percentile": 78.5,
@@ -9813,7 +9815,7 @@
         "components": {
           "multi_factor": 57.0,
           "consensus": 50.0,
-          "prediction": 79.3,
+          "prediction": 79.4,
           "backtest": 28.7,
           "timing": 62.0,
           "commodity_margin": 46.3,
@@ -10058,17 +10060,17 @@
         "score": 55,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 55,
-          "fx_sentiment": 44.15,
+          "fx_sentiment": 43.7,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -10723,20 +10725,20 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 74.4,
-      "prediction_std": 19.3,
+      "up_probability": 72.7,
+      "prediction_std": 17.5,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7973,
+      "conformal_q_hat": 0.7969,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 48.1,
+      "model_accuracy": 47.9,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -10747,17 +10749,17 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 44.7,
-          "val_accuracy": 35.7,
+          "wf_accuracy": 44.3,
+          "val_accuracy": 34.3,
           "wf_folds": 6,
-          "weight": 0.4467
+          "weight": 0.4433
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 46.3,
+          "wf_accuracy": 46.0,
           "val_accuracy": 34.3,
           "wf_folds": 6,
-          "weight": 0.4633
+          "weight": 0.46
         },
         "mlp": {
           "architecture": "neural_net",
@@ -10776,11 +10778,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 33.6935,
-        "macd_hist": 33.2386,
-        "rsi14": 24.7384,
-        "return_1d": 24.0812,
-        "ma20_ratio": 21.185
+        "macd_hist": 31.5719,
+        "volatility_20d": 31.0269,
+        "rsi14": 23.405,
+        "ma20_ratio": 21.185,
+        "volume_price_trend": 19.8383
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -10801,7 +10803,7 @@
       "reasons": [
         "MACD 골든크로스 — 상승전환",
         "MACD 상승반전 신호",
-        "AI 상승확률 74.4% — 강한 매수 신호",
+        "AI 상승확률 72.7% — 강한 매수 신호",
         "외국인·기관 강한 순매수"
       ]
     },
@@ -10963,7 +10965,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -11032,7 +11034,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1344.02,
+        "usdkrw": 1344.36,
         "cape_pct": 98.0,
         "us_10y": 4.99,
         "us_10y_percentile": 78.5,
@@ -11098,7 +11100,7 @@
         "components": {
           "multi_factor": 63.0,
           "consensus": 74.0,
-          "prediction": 74.4,
+          "prediction": 72.7,
           "backtest": 73.0,
           "timing": 88.0,
           "commodity_margin": 63.0,
@@ -11343,17 +11345,17 @@
         "score": 53,
         "components": {
           "news_sentiment": 55,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 53,
-          "fx_sentiment": 44.15,
+          "fx_sentiment": 43.7,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -12024,41 +12026,41 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 48.6,
-      "prediction_std": 6.7,
+      "up_probability": 46.4,
+      "prediction_std": 9.3,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7914,
+      "conformal_q_hat": 0.773,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 51.8,
+      "model_accuracy": 51.6,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
           "wf_accuracy": 51.7,
-          "val_accuracy": 45.7,
+          "val_accuracy": 47.1,
           "wf_folds": 6,
           "weight": 0.5167
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.0,
-          "val_accuracy": 45.7,
+          "wf_accuracy": 48.3,
+          "val_accuracy": 41.4,
           "wf_folds": 6,
-          "weight": 0.49
+          "weight": 0.4833
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 50.0,
+          "wf_accuracy": 49.7,
           "val_accuracy": 42.9,
           "wf_folds": 6,
-          "weight": 0.5
+          "weight": 0.4967
         },
         "mlp": {
           "architecture": "neural_net",
@@ -12077,11 +12079,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 38.8645,
-        "macd_hist": 23.8821,
-        "rsi14": 23.6227,
-        "return_5d": 21.2812,
-        "drawdown_20d": 21.2634
+        "volatility_20d": 41.5298,
+        "macd_hist": 28.8799,
+        "rsi14": 22.9567,
+        "return_5d": 20.2798,
+        "vol_ratio": 19.7842
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -12103,7 +12105,7 @@
         "MACD 상승반전 신호"
       ]
     },
-    "low_52w": 77456.5078125,
+    "low_52w": 77456.5,
     "price_1m": 87900.0,
     "price_3m": 111800.0,
     "price_6m": 108977.2421875,
@@ -12255,7 +12257,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -12316,7 +12318,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1344.02,
+        "usdkrw": 1344.36,
         "cape_pct": 98.0,
         "us_10y": 4.99,
         "us_10y_percentile": 78.5,
@@ -12382,7 +12384,7 @@
         "components": {
           "multi_factor": 56.0,
           "consensus": 50.0,
-          "prediction": 48.6,
+          "prediction": 46.4,
           "backtest": 63.1,
           "timing": 58.0,
           "commodity_margin": 40.5,
@@ -12627,17 +12629,17 @@
         "score": 61,
         "components": {
           "news_sentiment": 71,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 61,
-          "fx_sentiment": 44.15,
+          "fx_sentiment": 43.7,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -13816,7 +13818,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 7,
     "quadrant_info": {
@@ -14178,7 +14180,7 @@
         "score": 53,
         "components": {
           "news_sentiment": 56,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -14188,7 +14190,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -15327,7 +15329,7 @@
       "credit": {
         "debt_ratio_pct": 16.9
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -15689,7 +15691,7 @@
         "score": 55,
         "components": {
           "news_sentiment": 57,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -15699,7 +15701,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -16836,7 +16838,7 @@
       "credit": {
         "debt_ratio_pct": 51.8
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "quadrant_info": {
       "quadrant": "growth_up_inflation_up",
@@ -17199,7 +17201,7 @@
         "score": 52,
         "components": {
           "news_sentiment": 51,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -17209,7 +17211,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -18117,14 +18119,14 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 80.3,
+      "up_probability": 80.4,
       "prediction_std": 14.6,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.8379,
+      "conformal_q_hat": 0.838,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
@@ -18141,17 +18143,17 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 54.0,
+          "wf_accuracy": 54.6,
           "val_accuracy": 57.5,
           "wf_folds": 7,
-          "weight": 0.54
+          "weight": 0.5457
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 54.3,
+          "wf_accuracy": 53.4,
           "val_accuracy": 52.1,
           "wf_folds": 7,
-          "weight": 0.5429
+          "weight": 0.5343
         },
         "mlp": {
           "architecture": "neural_net",
@@ -18196,7 +18198,7 @@
         "RSI 76.06 과매수 — 차익실현 고려",
         "MACD 상승반전 신호",
         "이동평균 정배열 — 상승 추세",
-        "AI 상승확률 80.3% — 강한 매수 신호"
+        "AI 상승확률 80.4% — 강한 매수 신호"
       ]
     },
     "low_52w": 72.402099609375,
@@ -18344,7 +18346,7 @@
       "credit": {
         "debt_ratio_pct": 58.7
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 7,
     "quadrant_info": {
@@ -18461,7 +18463,7 @@
         "components": {
           "multi_factor": 50.0,
           "consensus": 51.0,
-          "prediction": 80.3,
+          "prediction": 80.4,
           "backtest": 75.1,
           "timing": 59.0,
           "commodity_margin": 56.5,
@@ -18706,7 +18708,7 @@
         "score": 57,
         "components": {
           "news_sentiment": 62,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -18716,7 +18718,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -19656,41 +19658,41 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 46.8,
-      "prediction_std": 4.9,
+      "up_probability": 49.3,
+      "prediction_std": 6.6,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7377,
+      "conformal_q_hat": 0.7364,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 47.7,
+      "model_accuracy": 48.1,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.7,
-          "val_accuracy": 43.8,
+          "wf_accuracy": 49.4,
+          "val_accuracy": 41.1,
           "wf_folds": 7,
-          "weight": 0.4971
+          "weight": 0.4943
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 48.9,
-          "val_accuracy": 39.7,
+          "wf_accuracy": 51.7,
+          "val_accuracy": 42.5,
           "wf_folds": 7,
-          "weight": 0.4886
+          "weight": 0.5171
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 48.6,
-          "val_accuracy": 41.1,
+          "wf_accuracy": 48.3,
+          "val_accuracy": 39.7,
           "wf_folds": 7,
-          "weight": 0.4857
+          "weight": 0.4829
         },
         "mlp": {
           "architecture": "neural_net",
@@ -19709,11 +19711,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 43.8409,
-        "macd_hist": 24.6504,
-        "ma20_ratio": 19.2757,
-        "bb_position": 19.0202,
-        "return_1d": 18.2135
+        "volatility_20d": 46.071,
+        "macd_hist": 22.1578,
+        "ma20_ratio": 18.5995,
+        "volume_price_trend": 18.3344,
+        "bb_position": 17.9622
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -19877,7 +19879,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -19994,7 +19996,7 @@
         "components": {
           "multi_factor": 61.0,
           "consensus": 66.0,
-          "prediction": 46.8,
+          "prediction": 49.3,
           "backtest": 71.2,
           "timing": 55.0,
           "commodity_margin": 50.0,
@@ -20239,7 +20241,7 @@
         "score": 54,
         "components": {
           "news_sentiment": 55,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -20249,7 +20251,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -21299,7 +21301,7 @@
     "low_52w": 262.57000732421875,
     "price_1m": 272.4498291015625,
     "price_3m": 350.8893127441406,
-    "price_6m": 345.6410217285156,
+    "price_6m": 345.6409912109375,
     "fscore_deltas": {
       "n_delta_computed": 0,
       "data_source": "no_snapshots"
@@ -21436,7 +21438,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 5,
     "quadrant_info": {
@@ -21798,7 +21800,7 @@
         "score": 53,
         "components": {
           "news_sentiment": 53,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -21808,7 +21810,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -22915,7 +22917,7 @@
       "credit": {
         "debt_ratio_pct": 40.8
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -23277,7 +23279,7 @@
         "score": 48,
         "components": {
           "news_sentiment": 45,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -23287,7 +23289,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -24269,7 +24271,7 @@
         "수급 우호적"
       ]
     },
-    "low_52w": 200.0780792236328,
+    "low_52w": 200.07806396484375,
     "price_1m": 265.814453125,
     "price_3m": 267.8542785644531,
     "price_6m": 236.72616577148438,
@@ -24408,7 +24410,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 4,
     "quadrant_info": {
@@ -24770,7 +24772,7 @@
         "score": 55,
         "components": {
           "news_sentiment": 57,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -24780,7 +24782,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -25742,34 +25744,34 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 57.6,
-      "prediction_std": 6.8,
+      "up_probability": 57.5,
+      "prediction_std": 6.7,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.6517,
+      "conformal_q_hat": 0.6521,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 47.5,
+      "model_accuracy": 47.4,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 47.7,
-          "val_accuracy": 54.8,
+          "wf_accuracy": 48.3,
+          "val_accuracy": 53.4,
           "wf_folds": 7,
-          "weight": 0.4771
+          "weight": 0.4829
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.4,
+          "wf_accuracy": 48.3,
           "val_accuracy": 57.5,
           "wf_folds": 7,
-          "weight": 0.4943
+          "weight": 0.4829
         },
         "catboost": {
           "architecture": "gbdt",
@@ -25795,10 +25797,10 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 34.1501,
-        "macd_hist": 26.8513,
-        "drawdown_20d": 25.922,
-        "ma5_ratio": 21.2431,
+        "volatility_20d": 34.1507,
+        "macd_hist": 26.8512,
+        "drawdown_20d": 25.9217,
+        "ma5_ratio": 21.2438,
         "return_5d": 19.8935
       },
       "method": "ensemble_5m_3arch",
@@ -25820,7 +25822,7 @@
       "reasons": [
         "RSI 64.96 고평가 접근",
         "MACD 상승반전 신호",
-        "AI 상승확률 57.6%"
+        "AI 상승확률 57.5%"
       ]
     },
     "low_52w": 524.4180908203125,
@@ -25965,7 +25967,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 4,
     "quadrant_info": {
@@ -26082,7 +26084,7 @@
         "components": {
           "multi_factor": 51.0,
           "consensus": 51.0,
-          "prediction": 57.6,
+          "prediction": 57.5,
           "backtest": 60.7,
           "timing": 58.0,
           "commodity_margin": 50.0,
@@ -26327,7 +26329,7 @@
         "score": 54,
         "components": {
           "news_sentiment": 54,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -26337,7 +26339,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -27276,20 +27278,20 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 33.2,
-      "prediction_std": 9.6,
+      "up_probability": 32.2,
+      "prediction_std": 10.0,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7821,
+      "conformal_q_hat": 0.7838,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 48.9,
+      "model_accuracy": 48.5,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -27300,17 +27302,17 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.1,
+          "wf_accuracy": 48.6,
           "val_accuracy": 43.8,
           "wf_folds": 7,
-          "weight": 0.4914
+          "weight": 0.4857
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 52.9,
-          "val_accuracy": 39.7,
+          "wf_accuracy": 51.1,
+          "val_accuracy": 42.5,
           "wf_folds": 7,
-          "weight": 0.5286
+          "weight": 0.5114
         },
         "mlp": {
           "architecture": "neural_net",
@@ -27329,11 +27331,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 35.0857,
-        "macd_hist": 32.8097,
-        "rsi14": 29.7205,
-        "vol_ratio": 22.7573,
-        "return_1d": 20.3271
+        "volatility_20d": 34.8839,
+        "macd_hist": 33.0607,
+        "rsi14": 29.9524,
+        "vol_ratio": 22.9232,
+        "return_1d": 20.2773
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -27353,7 +27355,7 @@
       "color": "#FCA5A5",
       "reasons": [
         "이동평균 역배열 — 하락 추세",
-        "AI 상승확률 33.2% — 강한 하락 신호"
+        "AI 상승확률 32.2% — 강한 하락 신호"
       ]
     },
     "low_52w": 351.488037109375,
@@ -27496,7 +27498,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -27613,7 +27615,7 @@
         "components": {
           "multi_factor": 54.0,
           "consensus": 51.0,
-          "prediction": 33.2,
+          "prediction": 32.2,
           "backtest": 48.2,
           "timing": 34.0,
           "commodity_margin": 68.4,
@@ -27858,7 +27860,7 @@
         "score": 57,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -27868,7 +27870,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -28988,7 +28990,7 @@
       "credit": {
         "debt_ratio_pct": 54.3
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 7,
     "quadrant_info": {
@@ -29350,7 +29352,7 @@
         "score": 55,
         "components": {
           "news_sentiment": 58,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -29360,7 +29362,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -30550,7 +30552,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -30912,7 +30914,7 @@
         "score": 56,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -30922,7 +30924,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -31942,7 +31944,7 @@
         "수급 비우호적"
       ]
     },
-    "low_52w": 122.26539611816406,
+    "low_52w": 122.265380859375,
     "price_1m": 161.11534118652344,
     "price_3m": 197.1751251220703,
     "price_6m": 201.90390014648438,
@@ -32082,7 +32084,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 5,
     "quadrant_info": {
@@ -32445,7 +32447,7 @@
         "score": 45,
         "components": {
           "news_sentiment": 38,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -32455,7 +32457,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -33610,7 +33612,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 2,
     "quadrant_info": {
@@ -33972,7 +33974,7 @@
         "score": 52,
         "components": {
           "news_sentiment": 53,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -33982,7 +33984,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -34908,26 +34910,26 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 69.8,
-      "prediction_std": 17.3,
+      "up_probability": 69.7,
+      "prediction_std": 17.4,
       "confidence_interval": [
         1.9,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.6799,
+      "conformal_q_hat": 0.6781,
       "conformal_width_pct": 98.1,
       "prediction_set": [
         1
       ],
-      "model_accuracy": 49.0,
+      "model_accuracy": 49.2,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 48.0,
+          "wf_accuracy": 48.9,
           "val_accuracy": 35.6,
           "wf_folds": 7,
-          "weight": 0.48
+          "weight": 0.4886
         },
         "lightgbm": {
           "architecture": "gbdt",
@@ -34938,10 +34940,10 @@
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 46.6,
-          "val_accuracy": 35.6,
+          "wf_accuracy": 46.9,
+          "val_accuracy": 38.4,
           "wf_folds": 7,
-          "weight": 0.4657
+          "weight": 0.4686
         },
         "mlp": {
           "architecture": "neural_net",
@@ -34960,11 +34962,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 30.8074,
-        "volume_price_trend": 27.2483,
-        "macd_hist": 23.0139,
-        "vol_ratio": 22.7989,
-        "rsi14": 21.1652
+        "volatility_20d": 30.6531,
+        "volume_price_trend": 27.5626,
+        "macd_hist": 23.7739,
+        "vol_ratio": 22.7416,
+        "rsi14": 20.83
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -34985,11 +34987,11 @@
       "reasons": [
         "MACD 상승반전 신호",
         "이동평균 역배열 — 하락 추세",
-        "AI 상승확률 69.8% — 강한 매수 신호",
+        "AI 상승확률 69.7% — 강한 매수 신호",
         "외국인·기관 강한 순매수"
       ]
     },
-    "low_52w": 254.3330841064453,
+    "low_52w": 254.33306884765625,
     "price_1m": 328.3629455566406,
     "price_3m": 370.5608825683594,
     "price_6m": 404.1398010253906,
@@ -35124,7 +35126,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "quadrant_info": {
       "quadrant": "growth_up_inflation_up",
@@ -35240,7 +35242,7 @@
         "components": {
           "multi_factor": 57.0,
           "consensus": 71.0,
-          "prediction": 69.8,
+          "prediction": 69.7,
           "backtest": 72.5,
           "timing": 70.0,
           "commodity_margin": 50.0,
@@ -35486,7 +35488,7 @@
         "score": 54,
         "components": {
           "news_sentiment": 54,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -35496,7 +35498,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -37116,7 +37118,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -37177,7 +37179,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1344.02,
+        "usdkrw": 1344.36,
         "cape_pct": 98.0,
         "us_10y": 4.99,
         "us_10y_percentile": 78.5,
@@ -37491,17 +37493,17 @@
         "score": 54,
         "components": {
           "news_sentiment": 57,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 54,
-          "fx_sentiment": 44.15,
+          "fx_sentiment": 43.7,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -38803,7 +38805,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -38864,7 +38866,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1344.02,
+        "usdkrw": 1344.36,
         "cape_pct": 98.0,
         "us_10y": 4.99,
         "us_10y_percentile": 78.5,
@@ -39178,17 +39180,17 @@
         "score": 49,
         "components": {
           "news_sentiment": 48,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 49,
-          "fx_sentiment": 44.15,
+          "fx_sentiment": 43.7,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -40679,7 +40681,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -40740,7 +40742,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1344.02,
+        "usdkrw": 1344.36,
         "cape_pct": 98.0,
         "us_10y": 4.99,
         "us_10y_percentile": 78.5,
@@ -41054,17 +41056,17 @@
         "score": 54,
         "components": {
           "news_sentiment": 58,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 54,
-          "fx_sentiment": 44.15,
+          "fx_sentiment": 43.7,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -41982,7 +41984,7 @@
         "수급 우호적"
       ]
     },
-    "low_52w": 24.774633407592773,
+    "low_52w": 24.77463150024414,
     "price_1m": 42.994544982910156,
     "price_3m": 56.738624572753906,
     "price_6m": 31.76102638244629,
@@ -42123,7 +42125,7 @@
       "credit": {
         "debt_ratio_pct": 81.4
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 1,
     "quadrant_info": {
@@ -42485,7 +42487,7 @@
         "score": 54,
         "components": {
           "news_sentiment": 58,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -42495,7 +42497,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -43147,41 +43149,41 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 69.5,
-      "prediction_std": 10.0,
+      "up_probability": 69.0,
+      "prediction_std": 9.1,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7769,
+      "conformal_q_hat": 0.781,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 48.2,
+      "model_accuracy": 47.7,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 46.3,
+          "wf_accuracy": 45.0,
           "val_accuracy": 32.9,
           "wf_folds": 6,
-          "weight": 0.4633
+          "weight": 0.45
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 47.0,
-          "val_accuracy": 38.6,
+          "wf_accuracy": 46.3,
+          "val_accuracy": 34.3,
           "wf_folds": 6,
-          "weight": 0.47
+          "weight": 0.4633
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 50.0,
+          "wf_accuracy": 49.3,
           "val_accuracy": 30.0,
           "wf_folds": 6,
-          "weight": 0.5
+          "weight": 0.4933
         },
         "mlp": {
           "architecture": "neural_net",
@@ -43200,11 +43202,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 56.5389,
-        "drawdown_20d": 26.1524,
-        "volume_price_trend": 23.7183,
-        "vol_ratio": 20.3076,
-        "rsi14": 18.4534
+        "volatility_20d": 54.54,
+        "drawdown_20d": 22.1537,
+        "volume_price_trend": 22.0531,
+        "vol_ratio": 21.6399,
+        "rsi7": 17.7335
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -43224,7 +43226,7 @@
       "color": "#86EFAC",
       "reasons": [
         "MACD 상승반전 신호",
-        "AI 상승확률 69.5% — 강한 매수 신호"
+        "AI 상승확률 69.0% — 강한 매수 신호"
       ]
     },
     "low_52w": 87091.828125,
@@ -46382,7 +46384,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -46443,7 +46445,7 @@
       "yield_penalty": 0.0,
       "inputs": {
         "pbr": 1.0,
-        "usdkrw": 1344.02,
+        "usdkrw": 1344.36,
         "cape_pct": 98.0,
         "us_10y": 4.99,
         "us_10y_percentile": 78.5,
@@ -46509,7 +46511,7 @@
         "components": {
           "multi_factor": 50.0,
           "consensus": 55.0,
-          "prediction": 69.5,
+          "prediction": 69.0,
           "backtest": 67.0,
           "timing": 68.0,
           "commodity_margin": 31.0,
@@ -46757,17 +46759,17 @@
         "score": 55,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
           "market_fear_greed": 40.0,
           "social_sentiment": 55,
-          "fx_sentiment": 44.15,
+          "fx_sentiment": 43.7,
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 41.15,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -47890,7 +47892,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 0,
     "quadrant_info": {
@@ -48253,7 +48255,7 @@
         "score": 61,
         "components": {
           "news_sentiment": 70,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -48263,7 +48265,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -49217,39 +49219,39 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 66.5,
-      "prediction_std": 13.6,
+      "up_probability": 65.5,
+      "prediction_std": 13.8,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7034,
+      "conformal_q_hat": 0.7064,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 47.1,
+      "model_accuracy": 47.4,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 47.1,
+          "wf_accuracy": 48.0,
           "val_accuracy": 54.8,
           "wf_folds": 7,
-          "weight": 0.4714
+          "weight": 0.48
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.7,
+          "wf_accuracy": 50.3,
           "val_accuracy": 45.2,
           "wf_folds": 7,
-          "weight": 0.4971
+          "weight": 0.5029
         },
         "catboost": {
           "architecture": "gbdt",
           "wf_accuracy": 48.9,
-          "val_accuracy": 42.5,
+          "val_accuracy": 39.7,
           "wf_folds": 7,
           "weight": 0.4886
         },
@@ -49270,11 +49272,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 37.837,
-        "macd_hist": 35.3577,
-        "vol_ratio": 31.4323,
-        "rsi14": 21.2711,
-        "ma5_ratio": 19.9598
+        "volatility_20d": 37.5176,
+        "macd_hist": 35.3537,
+        "vol_ratio": 31.5121,
+        "rsi14": 21.3136,
+        "ma5_ratio": 19.8789
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -49294,10 +49296,10 @@
       "color": "#888",
       "reasons": [
         "이동평균 역배열 — 하락 추세",
-        "AI 상승확률 66.5% — 강한 매수 신호"
+        "AI 상승확률 65.5% — 강한 매수 신호"
       ]
     },
-    "low_52w": 98.78687286376953,
+    "low_52w": 98.786865234375,
     "price_1m": 149.49000549316406,
     "price_3m": 138.58755493164062,
     "price_6m": 133.01129150390625,
@@ -49434,7 +49436,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 4,
     "quadrant_info": {
@@ -49551,7 +49553,7 @@
         "components": {
           "multi_factor": 54.0,
           "consensus": 55.0,
-          "prediction": 66.5,
+          "prediction": 65.5,
           "backtest": 58.3,
           "timing": 54.0,
           "commodity_margin": 56.5,
@@ -49796,7 +49798,7 @@
         "score": 52,
         "components": {
           "news_sentiment": 54,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -49806,7 +49808,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -50016,9 +50018,9 @@
     "market_cap": 182800793600,
     "high_52w": 146.40730393275243,
     "drop_from_high_pct": -24.57,
-    "per": 10.55,
+    "per": 10.76,
     "pbr": 0.96,
-    "eps": 10.47,
+    "eps": 10.26,
     "div_yield": 2.43,
     "fundamental_missing_fields": [
       "debt_ratio"
@@ -50757,33 +50759,34 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 74.0,
-      "prediction_std": 8.3,
+      "up_probability": 72.4,
+      "prediction_std": 6.3,
       "confidence_interval": [
-        1.8,
+        0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7223,
-      "conformal_width_pct": 98.2,
+      "conformal_q_hat": 0.7259,
+      "conformal_width_pct": 100.0,
       "prediction_set": [
+        0,
         1
       ],
-      "model_accuracy": 50.9,
+      "model_accuracy": 51.0,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 51.4,
+          "wf_accuracy": 52.6,
           "val_accuracy": 35.6,
           "wf_folds": 7,
-          "weight": 0.5143
+          "weight": 0.5257
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 52.9,
-          "val_accuracy": 37.0,
+          "wf_accuracy": 52.6,
+          "val_accuracy": 34.2,
           "wf_folds": 7,
-          "weight": 0.5286
+          "weight": 0.5257
         },
         "catboost": {
           "architecture": "gbdt",
@@ -50809,11 +50812,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "macd_hist": 29.4442,
-        "volatility_20d": 27.1234,
-        "return_5d": 25.5548,
-        "vol_ratio": 21.3694,
-        "volume_price_trend": 20.3781
+        "macd_hist": 31.7776,
+        "volatility_20d": 27.7898,
+        "return_5d": 25.5543,
+        "vol_ratio": 22.7022,
+        "ma20_ratio": 18.7727
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -50833,7 +50836,7 @@
       "color": "#888",
       "reasons": [
         "이동평균 역배열 — 하락 추세",
-        "AI 상승확률 74.0% — 강한 매수 신호"
+        "AI 상승확률 72.4% — 강한 매수 신호"
       ]
     },
     "low_52w": 103.90138244628906,
@@ -50966,7 +50969,7 @@
         "debt_ratio_pct": 173.2,
         "note": "부채비율 173% — 평균 이상"
       },
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "quadrant_info": {
       "quadrant": "growth_up_inflation_up",
@@ -51082,7 +51085,7 @@
         "components": {
           "multi_factor": 50.0,
           "consensus": 56.0,
-          "prediction": 74.0,
+          "prediction": 72.4,
           "backtest": 58.7,
           "timing": 54.0,
           "commodity_margin": 50.0,
@@ -51330,7 +51333,7 @@
         "score": 52,
         "components": {
           "news_sentiment": 50,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -51340,7 +51343,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -51429,7 +51432,7 @@
     "confidence": 50,
     "risk_flags": [],
     "company_tagline": "",
-    "gold_insight": "PER 10.55배 저평가",
+    "gold_insight": "PER 10.76배 저평가",
     "silver_insight": "내부자 순매도 (MSPR -26.9) | 애널리스트 강력 매수 (25/30)",
     "detected_risk_keywords": [],
     "analyst_view": "WATCH",
@@ -51494,7 +51497,7 @@
     "volume": 13043000,
     "trading_value": 2193963117,
     "market_cap": 262919618560,
-    "high_52w": 229.5804881083261,
+    "high_52w": 229.5805036141398,
     "drop_from_high_pct": -26.73,
     "per": 13.34,
     "pbr": 2.45,
@@ -52350,7 +52353,7 @@
         "AI 상승확률 35.7%"
       ]
     },
-    "low_52w": 151.77996826171875,
+    "low_52w": 151.7799835205078,
     "price_1m": 174.97999572753906,
     "price_3m": 198.9683837890625,
     "price_6m": 223.43199157714844,
@@ -52478,7 +52481,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "quadrant_info": {
       "quadrant": "growth_up_inflation_up",
@@ -52842,7 +52845,7 @@
         "score": 57,
         "components": {
           "news_sentiment": 62,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -52852,7 +52855,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -53996,7 +53999,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -54358,7 +54361,7 @@
         "score": 56,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -54368,7 +54371,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -55443,7 +55446,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 0,
     "quadrant_info": {
@@ -55806,7 +55809,7 @@
         "score": 54,
         "components": {
           "news_sentiment": 55,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -55816,7 +55819,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -57002,7 +57005,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 5,
     "quadrant_info": {
@@ -57364,7 +57367,7 @@
         "score": 58,
         "components": {
           "news_sentiment": 65,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -57374,7 +57377,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -58304,13 +58307,13 @@
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.6302,
+      "conformal_q_hat": 0.6308,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 50.9,
+      "model_accuracy": 51.2,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -58321,10 +58324,10 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 50.9,
+          "wf_accuracy": 52.3,
           "val_accuracy": 54.8,
           "wf_folds": 7,
-          "weight": 0.5086
+          "weight": 0.5229
         },
         "catboost": {
           "architecture": "gbdt",
@@ -58379,7 +58382,7 @@
     "low_52w": 470.0482482910156,
     "price_1m": 626.5,
     "price_3m": 555.048583984375,
-    "price_6m": 486.51568603515625,
+    "price_6m": 486.5156555175781,
     "fscore_deltas": {
       "n_delta_computed": 0,
       "data_source": "no_snapshots"
@@ -58507,7 +58510,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 8,
     "quadrant_info": {
@@ -58870,7 +58873,7 @@
         "score": 55,
         "components": {
           "news_sentiment": 56,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -58880,7 +58883,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -60057,7 +60060,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -60419,7 +60422,7 @@
         "score": 56,
         "components": {
           "news_sentiment": 60,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -60429,7 +60432,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
@@ -60591,7 +60594,7 @@
     "volume": 13131600,
     "trading_value": 4794347240,
     "market_cap": 136665423872,
-    "high_52w": 799.188947460872,
+    "high_52w": 799.1890128833173,
     "drop_from_high_pct": -54.32,
     "per": 13.37,
     "pbr": 14.61,
@@ -61364,13 +61367,13 @@
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.839,
+      "conformal_q_hat": 0.8391,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 61.3,
+      "model_accuracy": 61.4,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -61381,10 +61384,10 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 62.0,
+          "wf_accuracy": 62.3,
           "val_accuracy": 38.4,
           "wf_folds": 7,
-          "weight": 0.62
+          "weight": 0.6229
         },
         "catboost": {
           "architecture": "gbdt",
@@ -61437,7 +61440,7 @@
         "AI 상승확률 60.7%"
       ]
     },
-    "low_52w": 171.9961395263672,
+    "low_52w": 171.99615478515625,
     "price_1m": 296.62249755859375,
     "price_3m": 464.35345458984375,
     "price_6m": 670.1788940429688,
@@ -61578,7 +61581,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-21T02:18:03+09:00"
+      "updated_at": "2026-12-21T03:19:24+09:00"
     },
     "us_fscore": 7,
     "quadrant_info": {
@@ -61940,7 +61943,7 @@
         "score": 53,
         "components": {
           "news_sentiment": 53,
-          "x_sentiment": 38,
+          "x_sentiment": 36,
           "market_mood": 65,
           "consensus_opinion": 50.0,
           "crypto_macro": 39,
@@ -61950,7 +61953,7 @@
           "commodity_sentiment": 58.0,
           "global_index_decoupling": 50.0,
           "geopolitical_score": 50.0,
-          "macro_headlines": 58.0,
+          "macro_headlines": 56.0,
           "market_horizon_link": 25
         },
         "retail_cap_applied": false,
