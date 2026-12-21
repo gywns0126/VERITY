@@ -2,11 +2,11 @@
   "schema_version": 1,
   "producer": "RSSScout",
   "clock_kind": "source_query_attempt",
-  "started_at": "2026-12-19T08:33:01.468834+09:00",
-  "finished_at": "2026-12-19T08:33:01.908522+09:00",
-  "run_id": "50410722144",
+  "started_at": "2026-12-21T09:03:00.796162+09:00",
+  "finished_at": "2026-12-21T09:03:01.135083+09:00",
+  "run_id": "50697928764",
   "run_attempt": "1",
-  "input_commit": "4de52df6d580794dc3d7cea9fc552ca39c1c5ee7",
+  "input_commit": "c55854c48265a15b8d51666ac20c5f54285ab1e9",
   "scope": {
     "kind": "configured_rss_feed_query",
     "expected_feeds": 3,
@@ -14,49 +14,49 @@
     "asset_scope": "filtered incremental headlines; retained rows not revalidated"
   },
   "outcome": "complete",
-  "new_rows": 0,
+  "new_rows": 1,
   "feeds": [
     {
       "source": "SEC 공식 발표",
       "url": "https://www.sec.gov/news/pressreleases.rss",
-      "started_at": "2026-12-19T08:33:01.541499+09:00",
+      "started_at": "2026-12-21T09:03:00.864085+09:00",
       "outcome": "success",
       "entries": 25,
       "usable_entries": 25,
       "entries_without_source_date": 0,
       "http_status": 200,
-      "finished_at": "2026-12-19T08:33:01.720383+09:00"
+      "finished_at": "2026-12-21T09:03:00.953246+09:00"
     },
     {
       "source": "CNBC",
       "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-      "started_at": "2026-12-19T08:33:01.720695+09:00",
+      "started_at": "2026-12-21T09:03:00.953504+09:00",
       "outcome": "success",
       "entries": 30,
       "usable_entries": 30,
       "entries_without_source_date": 0,
       "http_status": 200,
-      "finished_at": "2026-12-19T08:33:01.848018+09:00"
+      "finished_at": "2026-12-21T09:03:01.049876+09:00"
     },
     {
       "source": "Fed 공식 발표",
       "url": "https://www.federalreserve.gov/feeds/press_all.xml",
-      "started_at": "2026-12-19T08:33:01.848211+09:00",
+      "started_at": "2026-12-21T09:03:01.050080+09:00",
       "outcome": "success",
       "entries": 20,
       "usable_entries": 20,
       "entries_without_source_date": 0,
       "http_status": 200,
-      "finished_at": "2026-12-19T08:33:01.904118+09:00",
+      "finished_at": "2026-12-21T09:03:01.119381+09:00",
       "warning_type": "CharacterEncodingOverride"
     }
   ],
   "new_rows_scope": "selected before retention limit; not a full-file refresh",
   "asset": {
     "path": "data/news_flash.json",
-    "disposition": "unchanged_no_new_rows",
+    "disposition": "atomically_replaced",
     "status": "bound",
-    "sha256": "2fd1388fa22746659ed9fbb26244df2dc147586a9901da2fe7716436de53a6d5",
+    "sha256": "3fe40f7b9e686796fedc6ecc23bfb9822fc74618f87720719bed73d2b6316f81",
     "rows": 200
   },
   "source_freshness_verified": false,
