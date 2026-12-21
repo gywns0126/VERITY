@@ -48,9 +48,9 @@
     "price_as_of": "2026-10-21T09:06:45+09:00",
     "market_clock_state": "regular_session_clock_holiday_unverified"
    },
-   "entry_missing_reason": "market_closed",
-   "entry_missing_last_session": "2026-12-18",
-   "entry_missing_sessions": 8
+   "entry_missing_reason": "analysis_row_missing",
+   "entry_missing_last_session": "2026-12-21",
+   "entry_missing_sessions": 9
   },
   {
    "side": "buy",
@@ -95,9 +95,9 @@
     "price_as_of": "2026-10-21T09:06:45+09:00",
     "market_clock_state": "regular_session_clock_holiday_unverified"
    },
-   "entry_missing_reason": "market_closed",
-   "entry_missing_last_session": "2026-12-18",
-   "entry_missing_sessions": 14
+   "entry_missing_reason": "analysis_row_missing",
+   "entry_missing_last_session": "2026-12-21",
+   "entry_missing_sessions": 15
   }
  ],
  "target_tickers": [
@@ -226,10 +226,10 @@
    "market_clock_state": "regular_session_clock_holiday_unverified"
   }
  },
- "last_date": "2026-12-18",
- "last_price_fingerprint": "c68356b8b0e2fa0f4c6f5ffd9d697b040d0f4aa35e47af090846f8a54d0a1469",
- "market_sessions": 46,
- "sessions_since_rebalance": 16,
+ "last_date": "2026-12-21",
+ "last_price_fingerprint": "c28d08a4177c1f0866967ed3d82adfefe2f8bb41c3632c3037bc116cb6fd162f",
+ "market_sessions": 47,
+ "sessions_since_rebalance": 17,
  "last_rebalance_date": "2026-10-21",
  "trades": 0,
  "realized_pnl": 0.0,
@@ -648,6 +648,15 @@
    "cost_paid": 0.0,
    "benchmark_date": "20261203",
    "benchmark_close": 5518.27
+  },
+  {
+   "date": "2026-12-21",
+   "equity": 10000000.0,
+   "positions_n": 0,
+   "trades_total": 0,
+   "cost_paid": 0.0,
+   "benchmark_date": "20261203",
+   "benchmark_close": 5518.27
   }
  ],
  "benchmark_start": {
@@ -662,25 +671,30 @@
   "last_date": "2026-09-02",
   "trades": 0
  },
- "target_exposure": 0.5,
+ "target_exposure": 0.0683,
  "price_snapshot": {
   "source": "portfolio.recommendations.current_price",
-  "as_of": "2026-12-21T07:10:09+09:00",
+  "as_of": "2026-12-21T18:14:02+09:00",
   "holiday_calendar": "krx_calendar",
   "fill_evidence_version": "v1-kis-regular-observation-20261130",
-  "market_clock_state": "preopen_clock"
+  "market_clock_state": "after_close_clock",
+  "active_live_quotes_n": 0,
+  "session_date": "2026-12-21",
+  "session_evidence": "dated_collector_bar_after_close"
  },
  "last_denominator": {
-  "kr_candidate_n": 11,
-  "eligible_n": 0,
-  "signal_eligible_n": 0,
-  "selected_n": 0,
+  "kr_candidate_n": 33,
+  "eligible_n": 16,
+  "signal_eligible_n": 18,
+  "selected_n": 10,
   "target_capacity_n": 10,
-  "slot_budget_krw": 0,
+  "slot_budget_krw": 68300,
   "whole_share_only": true,
-  "not_selected_by_rank_n": 0,
+  "not_selected_by_rank_n": 6,
   "rejected": {
-   "analysis_session_unverified": 11
+   "liquidity": 11,
+   "grade_below_watch": 4,
+   "one_share_above_slot": 2
   }
  },
  "selection_slot_krw": 270333,
@@ -688,9 +702,9 @@
   "candidate_pool_rank_not_full_kr_universe",
   "e2_next_run_fill",
   "e3_1m_proxy",
+  "entry_data_unavailable",
   "fill_live_quote_20260826",
-  "market_clock_not_executable",
-  "waiting_new_market_snapshot"
+  "target_temporarily_ineligible"
  ],
  "benchmark_latest": {
   "date": "20261203",
@@ -699,8 +713,8 @@
   "freshness": "T+1 EOD"
  },
  "_trail_commit": {
-  "offset": 13979,
-  "prefix_sha256": "77e27443e935d707e7b0c736f510776e75b4dac570adce8be03d0b7f30d05952",
-  "jsonl": "{\"type\": \"entry_observation_missing\", \"date\": \"2026-12-18\", \"ticker\": \"005930\", \"reason\": \"analysis_row_missing\", \"missing_sessions\": 8, \"fill_evidence_version\": \"v1-kis-regular-observation-20261130\", \"ts\": \"2026-12-18T10:22:37+09:00\", \"paper_commit_version\": 1}\n{\"type\": \"entry_observation_missing\", \"date\": \"2026-12-18\", \"ticker\": \"017670\", \"reason\": \"analysis_row_missing\", \"missing_sessions\": 14, \"fill_evidence_version\": \"v1-kis-regular-observation-20261130\", \"ts\": \"2026-12-18T10:22:37+09:00\", \"paper_commit_version\": 1}\n"
+  "offset": 14506,
+  "prefix_sha256": "bbb73b6dbdcece64a84e7f6e9020dab894fda3db6345554a5f9e942d02a62338",
+  "jsonl": "{\"type\": \"entry_observation_missing\", \"date\": \"2026-12-21\", \"ticker\": \"005930\", \"reason\": \"analysis_row_missing\", \"missing_sessions\": 9, \"fill_evidence_version\": \"v1-kis-regular-observation-20261130\", \"ts\": \"2026-12-21T18:24:00+09:00\", \"paper_commit_version\": 1}\n{\"type\": \"entry_observation_missing\", \"date\": \"2026-12-21\", \"ticker\": \"017670\", \"reason\": \"analysis_row_missing\", \"missing_sessions\": 15, \"fill_evidence_version\": \"v1-kis-regular-observation-20261130\", \"ts\": \"2026-12-21T18:24:00+09:00\", \"paper_commit_version\": 1}\n"
  }
 }

@@ -155777,7 +155777,7 @@
     "_note": "표시 전용 · 산식 불변 — 이미 산출된 작용값의 집계 (오퍼레이터)"
   },
   "exec_paper": {
-    "as_of": "2026-12-21T07:19:45+09:00",
+    "as_of": "2026-12-21T18:24:00+09:00",
     "status": "RUNNING",
     "version": "v1-ranked-forward-20260901",
     "formula_version": "brain-current/fact-v1.1-20260823",
@@ -155920,61 +155920,66 @@
     ],
     "target_holdings": 3,
     "target_capacity": 10,
-    "target_exposure_pct": 50.0,
+    "target_exposure_pct": 6.83,
     "actual_exposure_pct": 0.0,
     "pending": 2,
     "pending_entry_observations": [
       {
         "ticker": "005930",
-        "missing_sessions": 8,
-        "last_session": "2026-12-18",
-        "reason": "market_closed"
+        "missing_sessions": 9,
+        "last_session": "2026-12-21",
+        "reason": "analysis_row_missing"
       },
       {
         "ticker": "017670",
-        "missing_sessions": 14,
-        "last_session": "2026-12-18",
-        "reason": "market_closed"
+        "missing_sessions": 15,
+        "last_session": "2026-12-21",
+        "reason": "analysis_row_missing"
       }
     ],
     "trades_total": 0,
     "realized_pnl": 0,
     "cost_paid": 0.0,
     "entered_today": 0,
-    "market_sessions": 46,
+    "market_sessions": 47,
     "rebalance": {
       "interval_sessions": 20,
-      "sessions_since": 16,
-      "sessions_remaining": 4,
+      "sessions_since": 17,
+      "sessions_remaining": 3,
       "last_date": "2026-10-21"
     },
     "denominator": {
-      "kr_candidate_n": 11,
-      "eligible_n": 0,
-      "signal_eligible_n": 0,
-      "selected_n": 0,
+      "kr_candidate_n": 33,
+      "eligible_n": 16,
+      "signal_eligible_n": 18,
+      "selected_n": 10,
       "target_capacity_n": 10,
-      "slot_budget_krw": 0,
+      "slot_budget_krw": 68300,
       "whole_share_only": true,
-      "not_selected_by_rank_n": 0,
+      "not_selected_by_rank_n": 6,
       "rejected": {
-        "analysis_session_unverified": 11
+        "liquidity": 11,
+        "grade_below_watch": 4,
+        "one_share_above_slot": 2
       }
     },
     "price_snapshot": {
       "source": "portfolio.recommendations.current_price",
-      "as_of": "2026-12-21T07:10:09+09:00",
+      "as_of": "2026-12-21T18:14:02+09:00",
       "holiday_calendar": "krx_calendar",
       "fill_evidence_version": "v1-kis-regular-observation-20261130",
-      "market_clock_state": "preopen_clock"
+      "market_clock_state": "after_close_clock",
+      "active_live_quotes_n": 0,
+      "session_date": "2026-12-21",
+      "session_evidence": "dated_collector_bar_after_close"
     },
     "flags": [
       "candidate_pool_rank_not_full_kr_universe",
       "e2_next_run_fill",
       "e3_1m_proxy",
+      "entry_data_unavailable",
       "fill_live_quote_20260826",
-      "market_clock_not_executable",
-      "waiting_new_market_snapshot"
+      "target_temporarily_ineligible"
     ],
     "_meta": {
       "score_system": {
@@ -155992,9 +155997,9 @@
       "min_detectable": {
         "status": "computed",
         "unit": "daily excess return pct",
-        "n": 45,
-        "sigma_pct": 3.4105,
-        "effect_pct": 1.5252,
+        "n": 46,
+        "sigma_pct": 3.3729,
+        "effect_pct": 1.4919,
         "t_target": 3.0
       },
       "evidence_class": "forward_execution",
