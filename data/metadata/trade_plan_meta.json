@@ -1,60 +1,60 @@
 {
   "version": "v0",
-  "computed_at": "2026-12-22T15:15:11.719290+00:00",
+  "computed_at": "2026-12-22T18:15:38.401336+00:00",
   "status": "active",
   "sample_size": {
     "total": 143,
-    "open": 26,
-    "closed": 117,
-    "with_h5": 121,
-    "with_h14": 103,
-    "with_h30": 84,
+    "open": 25,
+    "closed": 118,
+    "with_h5": 123,
+    "with_h14": 104,
+    "with_h30": 85,
     "min_for_decompose": 30
   },
   "horizon_summary": {
     "h5": {
       "horizon_days": 5,
-      "n": 121,
-      "hit_rate_pct": 48.76,
+      "n": 123,
+      "hit_rate_pct": 48.78,
       "median_return_pct": 0.0,
-      "mean_return_pct": -0.74,
-      "ic": 0.153
+      "mean_return_pct": -0.93,
+      "ic": 0.164
     },
     "h14": {
       "horizon_days": 14,
-      "n": 103,
-      "hit_rate_pct": 55.34,
-      "median_return_pct": 1.85,
-      "mean_return_pct": -0.71,
-      "ic": 0.089
+      "n": 104,
+      "hit_rate_pct": 54.81,
+      "median_return_pct": 1.47,
+      "mean_return_pct": -1.04,
+      "ic": 0.106
     },
     "h30": {
       "horizon_days": 30,
-      "n": 84,
-      "hit_rate_pct": 50.0,
-      "median_return_pct": 0.04,
-      "mean_return_pct": -3.48,
-      "ic": 0.132
+      "n": 85,
+      "hit_rate_pct": 49.41,
+      "median_return_pct": -0.14,
+      "mean_return_pct": -3.85,
+      "ic": 0.153
     }
   },
   "feature_decomposition": {
     "rsi": {
-      "n": 103,
+      "n": 104,
       "boundaries": [
-        37.58,
+        38.25,
         44.29,
         45.52
       ],
       "quartile_mean_return_pct": [
         {
           "q": 0,
-          "n": 26,
-          "mean_return_pct": 0.17
+          "n": 27,
+          "mean_return_pct": 0.16
         },
         {
           "q": 1,
           "n": 26,
-          "mean_return_pct": 1.81
+          "mean_return_pct": 0.48
         },
         {
           "q": 2,
@@ -69,7 +69,7 @@
       ]
     },
     "macd_hist": {
-      "n": 103,
+      "n": 104,
       "boundaries": [
         -287.41,
         -0.82,
@@ -78,8 +78,8 @@
       "quartile_mean_return_pct": [
         {
           "q": 0,
-          "n": 26,
-          "mean_return_pct": -7.17
+          "n": 27,
+          "mean_return_pct": -8.19
         },
         {
           "q": 1,
@@ -99,37 +99,37 @@
       ]
     },
     "vol_ratio": {
-      "n": 103,
+      "n": 104,
       "boundaries": [
-        0.65,
-        0.91,
+        0.66,
+        0.93,
         1.21
       ],
       "quartile_mean_return_pct": [
         {
           "q": 0,
-          "n": 26,
-          "mean_return_pct": -5.6
+          "n": 27,
+          "mean_return_pct": -4.87
         },
         {
           "q": 1,
           "n": 26,
-          "mean_return_pct": 2.66
+          "mean_return_pct": 2.65
         },
         {
           "q": 2,
-          "n": 27,
-          "mean_return_pct": 0.68
+          "n": 26,
+          "mean_return_pct": 0.18
         },
         {
           "q": 3,
-          "n": 24,
-          "mean_return_pct": -0.63
+          "n": 25,
+          "mean_return_pct": -1.99
         }
       ]
     },
     "foreign_5d_sum": {
-      "n": 103,
+      "n": 104,
       "boundaries": [
         -581.0,
         0.0,
@@ -138,8 +138,8 @@
       "quartile_mean_return_pct": [
         {
           "q": 0,
-          "n": 26,
-          "mean_return_pct": -2.42
+          "n": 27,
+          "mean_return_pct": -3.61
         },
         {
           "q": 1,
@@ -159,7 +159,7 @@
       ]
     },
     "technical_score": {
-      "n": 103,
+      "n": 104,
       "boundaries": [
         42.0,
         45.0,
@@ -178,8 +178,8 @@
         },
         {
           "q": 2,
-          "n": 26,
-          "mean_return_pct": 2.08
+          "n": 27,
+          "mean_return_pct": 0.72
         },
         {
           "q": 3,
@@ -219,7 +219,7 @@
       ]
     },
     "flow_score": {
-      "n": 103,
+      "n": 104,
       "boundaries": [
         50.0,
         50.0,
@@ -228,8 +228,8 @@
       "quartile_mean_return_pct": [
         {
           "q": 0,
-          "n": 67,
-          "mean_return_pct": 1.42
+          "n": 68,
+          "mean_return_pct": 0.89
         },
         {
           "q": 1,
@@ -251,9 +251,9 @@
   },
   "sector_breakdown": {
     "Industrials": {
-      "n": 12,
-      "hit_rate_pct": 50.0,
-      "median_return_pct": 1.59
+      "n": 13,
+      "hit_rate_pct": 46.15,
+      "median_return_pct": -0.07
     },
     "Communication Services": {
       "n": 15,
@@ -296,7 +296,7 @@
     }
   },
   "verdict_strength": {
-    "n": 103,
+    "n": 104,
     "multi_score_boundaries": [
       51.0,
       54.0,
@@ -305,8 +305,8 @@
     "quartile_mean_return_pct": [
       {
         "q": 0,
-        "n": 26,
-        "mean_return_pct": 0.1
+        "n": 27,
+        "mean_return_pct": -1.19
       },
       {
         "q": 1,
@@ -339,9 +339,9 @@
         "median_return_pct": 6.15
       },
       "60d_plus": {
-        "n": 71,
-        "hit_rate_pct": 49.3,
-        "median_return_pct": -0.07
+        "n": 72,
+        "hit_rate_pct": 48.61,
+        "median_return_pct": -0.17
       }
     }
   },
