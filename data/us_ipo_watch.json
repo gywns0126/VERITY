@@ -1,30 +1,129 @@
 {
  "_meta": {
-  "generated_at": "2026-12-21T21:07:57+09:00",
+  "generated_at": "2026-12-22T20:37:44+09:00",
   "lookback_days": 45,
   "sessions_scanned": 29,
   "sessions_missed": [
    "2026-11-11(HTTPError)"
   ],
   "counts": {
-   "filings": 718,
-   "companies": 207,
+   "filings": 705,
+   "companies": 202,
    "by_stage": {
-    "신청": 88,
-    "정정(심사중)": 88,
-    "가격확정": 17,
+    "신청": 85,
+    "정정(심사중)": 87,
+    "가격확정": 16,
     "거래소등록": 14
    },
    "spac_likely": 18,
-   "has_ticker_now": 166,
-   "priced_secondary_excluded": 17,
-   "foreign_issuer": 57,
+   "has_ticker_now": 162,
+   "priced_secondary_excluded": 16,
+   "foreign_issuer": 56,
    "priced_parse_ok": 1
   },
   "source": "SEC EDGAR daily-index form.YYYYMMDD.idx (무료·인증 0)",
   "basis": "상장 전 파이프라인 관측. 단계 = 신청(S-1/F-1) → 정정 → 가격확정(424B4) → 거래소등록(8-A12B/CERT). 🚨 424B4 는 계보(S-1/F-1)가 있을 때만 가격확정으로 인정한다 — 선반 인출·채권 발행이 같은 폼을 쓴다. 🚨 2차 발행 배제는 **시점 기준**이다 — pre_existing_reporter=true(등록 이전에 이미 10-K/10-Q 를 내던 회사)면 IPO 가 아니다. '지금 티커 보유' 로 거르면 방금 상장한 진짜 IPO 가 전부 탈락한다(2026-08-17 자가 오류). SPAC 표시는 회사명 휴리스틱이지 공시 본문 판정이 아니다. watch list = 후보 신호(가설 N=0), 추천 아님 (RULE 7)."
  },
  "items": [
+  {
+   "cik": "2160342",
+   "name": "Fairmount Biotech Opportunities Corp.",
+   "forms": {
+    "424B4": 1,
+    "8-A12B": 1,
+    "CERT": 1,
+    "S-1/A": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261202",
+   "last_filed": "20261221",
+   "lineage": true,
+   "stage": 4,
+   "stage_ko": "거래소등록",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": true,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2160342&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "6770",
+    "sic_desc": "Blank Checks",
+    "is_blank_check": true,
+    "ticker": "FFM",
+    "region": "WEST CONSHOHOCKEN, PA",
+    "state_of_inc": "DE"
+   },
+   "pre_existing_reporter": false,
+   "pricing": {
+    "parse_ok": false,
+    "reason": "주식수 문구 없음",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/2160342/000110465926139253/tm2629554-9_424b4.htm"
+   }
+  },
+  {
+   "cik": "2140589",
+   "name": "Laris Growth Acquisition Corp.",
+   "forms": {
+    "424B4": 1,
+    "8-A12B": 1,
+    "CERT": 1,
+    "S-1/A": 2
+   },
+   "first_filed": "20261211",
+   "last_filed": "20261221",
+   "lineage": true,
+   "stage": 4,
+   "stage_ko": "거래소등록",
+   "amend_count": 2,
+   "is_foreign_issuer": false,
+   "is_spac_likely": true,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2140589&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "6770",
+    "sic_desc": "Blank Checks",
+    "is_blank_check": true,
+    "ticker": "LARS",
+    "region": "GRAND CAYMAN",
+    "state_of_inc": "E9"
+   },
+   "pre_existing_reporter": false,
+   "pricing": {
+    "parse_ok": false,
+    "reason": "주식수 문구 없음",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/2140589/000121390026131176/ea0294724-07.htm"
+   }
+  },
+  {
+   "cik": "2145371",
+   "name": "Quantum Space, Inc.",
+   "forms": {
+    "S-1": 1,
+    "8-A12B": 1,
+    "CERT": 2
+   },
+   "first_filed": "20261123",
+   "last_filed": "20261221",
+   "lineage": true,
+   "stage": 4,
+   "stage_ko": "거래소등록",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2145371&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "3760",
+    "sic_desc": "Guided Missiles & Space Vehicles & Parts",
+    "is_blank_check": false,
+    "ticker": "QSPC",
+    "region": "ROCKVILLE, MD",
+    "state_of_inc": "DE"
+   }
+  },
   {
    "cik": "1973276",
    "name": "LIS Technologies Inc",
@@ -61,63 +160,6 @@
     "gross_usd": 18600000,
     "source_url": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
     "note": "424B4 본문 자체 파싱(🧮) — 인수인 초과배정 미반영. 확정치는 원문 확인."
-   }
-  },
-  {
-   "cik": "2160342",
-   "name": "Fairmount Biotech Opportunities Corp.",
-   "forms": {
-    "8-A12B": 1,
-    "CERT": 1,
-    "S-1/A": 1,
-    "S-1": 1
-   },
-   "first_filed": "20261202",
-   "last_filed": "20261217",
-   "lineage": true,
-   "stage": 4,
-   "stage_ko": "거래소등록",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": true,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2160342&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "6770",
-    "sic_desc": "Blank Checks",
-    "is_blank_check": true,
-    "ticker": "FFM",
-    "region": "WEST CONSHOHOCKEN, PA",
-    "state_of_inc": "DE"
-   }
-  },
-  {
-   "cik": "2140589",
-   "name": "Laris Growth Acquisition Corp.",
-   "forms": {
-    "8-A12B": 1,
-    "CERT": 1,
-    "S-1/A": 2
-   },
-   "first_filed": "20261211",
-   "last_filed": "20261217",
-   "lineage": true,
-   "stage": 4,
-   "stage_ko": "거래소등록",
-   "amend_count": 2,
-   "is_foreign_issuer": false,
-   "is_spac_likely": true,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2140589&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "6770",
-    "sic_desc": "Blank Checks",
-    "is_blank_check": true,
-    "ticker": "LARS",
-    "region": "GRAND CAYMAN",
-    "state_of_inc": "E9"
    }
   },
   {
@@ -415,14 +457,14 @@
     "424B4": 1,
     "8-A12B": 1,
     "CERT": 1,
-    "F-1/A": 2
+    "F-1/A": 1
    },
-   "first_filed": "20261106",
+   "first_filed": "20261112",
    "last_filed": "20261116",
    "lineage": true,
    "stage": 4,
    "stage_ko": "거래소등록",
-   "amend_count": 2,
+   "amend_count": 1,
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": true,
@@ -441,33 +483,6 @@
     "parse_ok": false,
     "reason": "주식수 문구 없음",
     "source_url": "https://www.sec.gov/Archives/edgar/data/1907709/000114036126043938/ny20076472x18_424b4.htm"
-   }
-  },
-  {
-   "cik": "2141583",
-   "name": "Rezera Inc.",
-   "forms": {
-    "S-1/A": 1,
-    "8-A12B": 1
-   },
-   "first_filed": "20261106",
-   "last_filed": "20261109",
-   "lineage": true,
-   "stage": 4,
-   "stage_ko": "거래소등록",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2141583&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "2834",
-    "sic_desc": "Pharmaceutical Preparations",
-    "is_blank_check": false,
-    "ticker": "RZRA",
-    "region": "BOSTON, MA",
-    "state_of_inc": "DE"
    }
   },
   {
@@ -590,14 +605,14 @@
    "forms": {
     "F-1": 1,
     "424B4": 1,
-    "F-1/A": 2
+    "F-1/A": 1
    },
-   "first_filed": "20261106",
+   "first_filed": "20261120",
    "last_filed": "20261215",
    "lineage": true,
    "stage": 3,
    "stage_ko": "가격확정",
-   "amend_count": 2,
+   "amend_count": 1,
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": true,
@@ -930,32 +945,135 @@
    "pre_existing_reporter": true
   },
   {
-   "cik": "2023153",
-   "name": "HomesToLife Ltd",
+   "cik": "1795851",
+   "name": "Stewards, Inc.",
    "forms": {
-    "424B4": 1,
-    "F-1/A": 1
+    "S-1": 2,
+    "S-1/A": 1
    },
-   "first_filed": "20261106",
-   "last_filed": "20261113",
+   "first_filed": "20261127",
+   "last_filed": "20261221",
    "lineage": true,
-   "stage": 3,
-   "stage_ko": "가격확정",
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
    "amend_count": 1,
-   "is_foreign_issuer": true,
+   "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2023153&type=S-1&dateb=&owner=include&count=20",
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1795851&type=S-1&dateb=&owner=include&count=20",
    "profile": {
     "available": true,
-    "sic": "5712",
-    "sic_desc": "Retail-Furniture Stores",
+    "sic": "6153",
+    "sic_desc": "Short-Term Business Credit Institutions",
     "is_blank_check": false,
-    "ticker": "HTLM",
-    "region": "SINGAPORE",
-    "state_of_inc": null
+    "ticker": "SWRD",
+    "region": "LAUDERHILL, FL",
+    "state_of_inc": "NV"
+   }
+  },
+  {
+   "cik": "2055301",
+   "name": "Aura Consolidated Group, Inc.",
+   "forms": {
+    "S-1/A": 1
    },
-   "pre_existing_reporter": true
+   "first_filed": "20261221",
+   "last_filed": "20261221",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2055301&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "7372",
+    "sic_desc": "Services-Prepackaged Software",
+    "is_blank_check": false,
+    "ticker": null,
+    "region": "BOSTON, MA",
+    "state_of_inc": "DE"
+   }
+  },
+  {
+   "cik": "2142699",
+   "name": "FuturePeak Acquisition Corp",
+   "forms": {
+    "S-1/A": 1
+   },
+   "first_filed": "20261221",
+   "last_filed": "20261221",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": true,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2142699&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "6770",
+    "sic_desc": "Blank Checks",
+    "is_blank_check": true,
+    "ticker": "FTPK",
+    "region": "NEW YORK, NY",
+    "state_of_inc": "E9"
+   }
+  },
+  {
+   "cik": "2150122",
+   "name": "Talyxor Corp",
+   "forms": {
+    "S-1/A": 1
+   },
+   "first_filed": "20261221",
+   "last_filed": "20261221",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2150122&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "7371",
+    "sic_desc": "Services-Computer Programming Services",
+    "is_blank_check": false,
+    "ticker": null,
+    "region": "SHERIDAN, WY",
+    "state_of_inc": "WY"
+   }
+  },
+  {
+   "cik": "1976923",
+   "name": "YOUNEEQAI TECHNICAL SERVICES, INC.",
+   "forms": {
+    "S-1/A": 1
+   },
+   "first_filed": "20261221",
+   "last_filed": "20261221",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1976923&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "7371",
+    "sic_desc": "Services-Computer Programming Services",
+    "is_blank_check": false,
+    "ticker": "YQAI",
+    "region": "LAKEWOOD, CO",
+    "state_of_inc": "NV"
+   }
   },
   {
    "cik": "1643918",
@@ -1383,14 +1501,14 @@
    "cik": "1880995",
    "name": "Alopexx, Inc.",
    "forms": {
-    "S-1/A": 3
+    "S-1/A": 2
    },
-   "first_filed": "20261106",
+   "first_filed": "20261124",
    "last_filed": "20261215",
    "lineage": true,
    "stage": 2,
    "stage_ko": "정정(심사중)",
-   "amend_count": 3,
+   "amend_count": 2,
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
@@ -1489,10 +1607,9 @@
    "cik": "2144445",
    "name": "UC Automotive Holdings Inc.",
    "forms": {
-    "F-1/A": 1,
-    "F-1": 1
+    "F-1/A": 1
    },
-   "first_filed": "20261106",
+   "first_filed": "20261214",
    "last_filed": "20261214",
    "lineage": true,
    "stage": 2,
@@ -1631,16 +1748,7 @@
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2070237&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "7370",
-    "sic_desc": "Services-Computer Programming, Data Processing, Etc.",
-    "is_blank_check": false,
-    "ticker": "SOUD",
-    "region": "BEIJING",
-    "state_of_inc": "E9"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2070237&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2070087",
@@ -1657,16 +1765,7 @@
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2070087&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "4953",
-    "sic_desc": "Refuse Systems",
-    "is_blank_check": false,
-    "ticker": "KOEI",
-    "region": "KONAN, MINATO-KU",
-    "state_of_inc": "M0"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2070087&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2024258",
@@ -1684,16 +1783,7 @@
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2024258&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "3823",
-    "sic_desc": "Industrial Instruments For Measurement, Display, and Control",
-    "is_blank_check": false,
-    "ticker": "POAS",
-    "region": "SINGAPORE",
-    "state_of_inc": "U0"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2024258&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2078532",
@@ -1710,16 +1800,7 @@
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2078532&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "7310",
-    "sic_desc": "Services-Advertising",
-    "is_blank_check": false,
-    "ticker": null,
-    "region": "HONG KONG",
-    "state_of_inc": "E9"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2078532&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2161470",
@@ -1755,24 +1836,6 @@
    "is_spac_likely": false,
    "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2135148&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "1795851",
-   "name": "Stewards, Inc.",
-   "forms": {
-    "S-1/A": 1,
-    "S-1": 1
-   },
-   "first_filed": "20261127",
-   "last_filed": "20261209",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1795851&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2143673",
@@ -1847,10 +1910,9 @@
    "cik": "2136246",
    "name": "BEHNEH Ltd",
    "forms": {
-    "F-1/A": 1,
-    "F-1": 1
+    "F-1/A": 1
    },
-   "first_filed": "20261106",
+   "first_filed": "20261204",
    "last_filed": "20261204",
    "lineage": true,
    "stage": 2,
@@ -2487,14 +2549,14 @@
    "cik": "2071166",
    "name": "LORENZO DEVELOPMENTS INC.",
    "forms": {
-    "F-1/A": 2
+    "F-1/A": 1
    },
-   "first_filed": "20261106",
+   "first_filed": "20261112",
    "last_filed": "20261112",
    "lineage": true,
    "stage": 2,
    "stage_ko": "정정(심사중)",
-   "amend_count": 2,
+   "amend_count": 1,
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": false,
@@ -2637,107 +2699,55 @@
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1828253&type=S-1&dateb=&owner=include&count=20"
   },
   {
-   "cik": "2113733",
-   "name": "Bogd FT Ltd",
+   "cik": "2141583",
+   "name": "Rezera Inc.",
    "forms": {
-    "F-1/A": 1
+    "S-1/A": 1
    },
-   "first_filed": "20261106",
-   "last_filed": "20261106",
+   "first_filed": "20261109",
+   "last_filed": "20261109",
    "lineage": true,
    "stage": 2,
    "stage_ko": "정정(심사중)",
    "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2141583&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "2005295",
+   "name": "BluGlass Ltd",
+   "forms": {
+    "F-1": 1
+   },
+   "first_filed": "20261221",
+   "last_filed": "20261221",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2005295&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "1949478",
+   "name": "DAVIS COMMODITIES Ltd",
+   "forms": {
+    "F-1": 1
+   },
+   "first_filed": "20261221",
+   "last_filed": "20261221",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2113733&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "2152644",
-   "name": "Hometown Financial Group, Inc./MD",
-   "forms": {
-    "S-1/A": 1
-   },
-   "first_filed": "20261106",
-   "last_filed": "20261106",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2152644&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "2152813",
-   "name": "MFB Bancorp, Inc.",
-   "forms": {
-    "S-1/A": 1
-   },
-   "first_filed": "20261106",
-   "last_filed": "20261106",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2152813&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "1779977",
-   "name": "SeeQC, Inc.",
-   "forms": {
-    "S-1/A": 1
-   },
-   "first_filed": "20261106",
-   "last_filed": "20261106",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1779977&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "1698506",
-   "name": "Simwon America Corp.",
-   "forms": {
-    "S-1/A": 1
-   },
-   "first_filed": "20261106",
-   "last_filed": "20261106",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1698506&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "777917",
-   "name": "PRUCO LIFE INSURANCE CO",
-   "forms": {
-    "S-1": 2,
-    "S-1/A": 1
-   },
-   "first_filed": "20260120",
-   "last_filed": "20260511",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=777917&type=S-1&dateb=&owner=include&count=20"
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1949478&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1871923",
@@ -2855,7 +2865,7 @@
    "amend_count": 0,
    "is_foreign_issuer": false,
    "is_spac_likely": false,
-   "has_ticker_now": false,
+   "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1569744&type=S-1&dateb=&owner=include&count=20"
   },
   {
@@ -4149,91 +4159,6 @@
    "is_spac_likely": false,
    "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1975940&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "1916331",
-   "name": "Neo-Concept International Group Holdings Ltd",
-   "forms": {
-    "F-1": 1
-   },
-   "first_filed": "20261106",
-   "last_filed": "20261106",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": true,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1916331&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "2114402",
-   "name": "AParadise III Acquisition Corp.",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261106",
-   "last_filed": "20261106",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": true,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2114402&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "2010788",
-   "name": "EXOZYMES INC.",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261106",
-   "last_filed": "20261106",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2010788&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "2156369",
-   "name": "Hifortune Holdings Inc",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261106",
-   "last_filed": "20261106",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2156369&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "910739",
-   "name": "LINCOLN BENEFIT LIFE CO",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20211210",
-   "last_filed": "20211210",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=910739&type=S-1&dateb=&owner=include&count=20"
   }
  ]
 }
