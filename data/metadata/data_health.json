@@ -1,11 +1,10 @@
 {
  "_meta": {
-  "generated_at": "2026-12-22T17:13:38.365948+09:00",
+  "generated_at": "2026-12-22T18:14:02.222159+09:00",
   "source": "data_health_builder — 데이터 무결 신호 집계(판정·수정 0)"
  },
- "status": "red",
+ "status": "amber",
  "reasons": [
-  "P0 stale 1건",
   "연간 재무 수집 실패 5/78칸",
   "연간 재무 미해결 수집 오류 5칸",
   "연간 재무 원천 기간 공란 1칸",
@@ -14,19 +13,19 @@
  ],
  "evidence": {
   "publish_verify": {
-   "generated_at": "2026-12-22T17:13:38.287702+09:00",
+   "generated_at": "2026-12-22T18:14:02.145630+09:00",
    "max_age_h": 3,
    "age_h": 0.0,
    "status": "fresh"
   },
   "coverage": {
-   "generated_at": "2026-12-22T02:06:50.186155+09:00",
+   "generated_at": "2026-12-22T16:56:45.982947+09:00",
    "max_age_h": 96,
-   "age_h": 15.113,
+   "age_h": 1.288,
    "status": "fresh"
   },
   "freshness": {
-   "generated_at": "2026-12-22T17:13:31.584995+09:00",
+   "generated_at": "2026-12-22T18:13:55.041222+09:00",
    "max_age_h": 3,
    "age_h": 0.002,
    "status": "fresh"
@@ -34,7 +33,7 @@
   "annual_backfill": {
    "generated_at": "2026-12-21T20:33:07.543862+00:00",
    "max_age_h": 48,
-   "age_h": 11.675,
+   "age_h": 12.682,
    "status": "fresh"
   }
  },
@@ -43,21 +42,21 @@
   "recent": []
  },
  "publish_verify": {
-  "generated_at": "2026-12-22T17:13:38.287702+09:00",
+  "generated_at": "2026-12-22T18:14:02.145630+09:00",
   "ok": true,
   "failed": 0,
   "checked": 4,
-  "max_cdn_age_s": 336864,
+  "max_cdn_age_s": 159000,
   "files": [
    {
     "file": "stock_report_public.json",
     "ok": true,
     "pct": {
-     "PER": 61.2,
+     "PER": 61.3,
      "PBR": 95.5
     },
-    "total": 2573,
-    "cdn_age_s": 51255,
+    "total": 2574,
+    "cdn_age_s": 2401,
     "error": null
    },
    {
@@ -68,7 +67,7 @@
      "PBR": 76.4
     },
     "total": 5260,
-    "cdn_age_s": 336864,
+    "cdn_age_s": 159000,
     "error": null
    },
    {
@@ -79,7 +78,7 @@
      "PBR": 74.1
     },
     "total": 3985,
-    "cdn_age_s": 47946,
+    "cdn_age_s": 7202,
     "error": null
    },
    {
@@ -93,31 +92,31 @@
   ]
  },
  "coverage": {
-  "generated_at": "2026-12-22T02:06:50.186155+09:00",
-  "kr_total": 2573,
+  "generated_at": "2026-12-22T16:56:45.982947+09:00",
+  "kr_total": 2574,
   "us_total": 5260,
   "core_fill_pct": {
    "fields.facts.PBR": 95.5,
-   "fields.facts.PER": 61.2,
+   "fields.facts.PER": 61.3,
    "us_fields.facts.PBR": 76.4,
    "us_fields.facts.PER": 47.5
   },
   "last_run_blocked": false,
   "last_run_fails": 0,
   "last_run_warns": 0,
-  "last_run_at": "2026-12-22T02:06:50.263500+09:00"
+  "last_run_at": "2026-12-22T16:56:46.068917+09:00"
  },
  "freshness": {
-  "generated_at": "2026-12-22T17:13:31.584995+09:00",
+  "generated_at": "2026-12-22T18:13:55.041222+09:00",
   "summary": {
-   "fresh": 53,
-   "stale": 7,
+   "fresh": 54,
+   "stale": 6,
    "closed": 3,
    "discontinued": 3,
    "unmeasured": 1,
    "p0": {
     "total": 8,
-    "fresh": 4,
+    "fresh": 5,
     "closed": 3,
     "active": 5,
     "unmeasured": 0
@@ -149,7 +148,7 @@
   "producer_evidence": {
    "news_flash": {
     "status": "bound_query_complete",
-    "completed_at": "2026-12-22T17:03:12.200876+09:00",
+    "completed_at": "2026-12-22T18:03:16.896849+09:00",
     "clock_kind": "source_query_attempt",
     "asset_binding": "verified_sha256",
     "source_freshness_verified": false,
@@ -196,13 +195,7 @@
     "quality_reason": "source_access_stop"
    }
   },
-  "stale_p0": [
-   {
-    "id": "macro_snapshot",
-    "label": "매크로 스냅샷",
-    "age_min": 10.4
-   }
-  ],
+  "stale_p0": [],
   "stale_other": [
    "kr_close_latest",
    "kr_index_daily",
@@ -215,37 +208,37 @@
    {
     "id": "kr_close_latest",
     "last_ts": "2026-12-04T00:00:00+09:00",
-    "age_eff_min": 18313.5,
+    "age_eff_min": 18373.9,
     "max_age_min": 4320
    },
    {
     "id": "kr_index_daily",
     "last_ts": "2026-12-04T00:00:00+09:00",
-    "age_eff_min": 18313.5,
+    "age_eff_min": 18373.9,
     "max_age_min": 4320
    },
    {
     "id": "broker_guide",
     "last_ts": "2026-11-01T16:37:22.931169+09:00",
-    "age_eff_min": 73476.1,
+    "age_eff_min": 73536.5,
     "max_age_min": 50400
    },
    {
     "id": "equity_research",
     "last_ts": "2026-11-23T10:14:19+09:00",
-    "age_eff_min": 42179.2,
+    "age_eff_min": 42239.6,
     "max_age_min": 12960
    },
    {
     "id": "hot_stock",
     "last_ts": "2026-12-04T00:00:00+09:00",
-    "age_eff_min": 18313.5,
+    "age_eff_min": 18373.9,
     "max_age_min": 4320
    },
    {
     "id": "kr_chart_daily",
     "last_ts": "2026-12-04T00:00:00+09:00",
-    "age_eff_min": 18313.5,
+    "age_eff_min": 18373.9,
     "max_age_min": 4320
    }
   ]
