@@ -105,7 +105,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 54796,
+   "size_bytes": 54379,
    "producers": [
     "api/builders/candidates_diff_builder.py",
     ".github/workflows/universe_scan.yml"
@@ -183,9 +183,9 @@
    "contract": null,
    "size_bytes": 2262,
    "producers": [
-    "api/intelligence/decision_journal.py",
+    "api/builders/kr_valuation_panel.py",
     "api/collectors/us_chart_history.py",
-    "api/builders/kr_valuation_panel.py"
+    "api/intelligence/decision_journal.py"
    ]
   },
   {
@@ -252,10 +252,10 @@
    "publish": true,
    "sla": "ai_synthesis:P0",
    "contract": null,
-   "size_bytes": 1255739,
+   "size_bytes": 1255629,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/builders/ai_synthesis_builder.py",
+    "api/intelligence/ticker_facts.py",
     "vercel-api/api/operator_core/ticker_facts.py"
    ]
   },
@@ -276,7 +276,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 2463393,
+   "size_bytes": 2478148,
    "producers": [
     "api/notifications/telegram.py"
    ]
@@ -364,10 +364,10 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 16063,
+   "size_bytes": 7705,
    "producers": [
-    "api/intelligence/backtest_archive.py",
-    "api/observability/cross_link_layer.py"
+    "api/observability/cross_link_layer.py",
+    "api/intelligence/backtest_archive.py"
    ]
   },
   {
@@ -376,7 +376,7 @@
    "publish": true,
    "sla": "bonds_etfs:P1",
    "contract": null,
-   "size_bytes": 7886,
+   "size_bytes": 7748,
    "producers": [
     "api/run_bond_etf.py",
     "api/observability/measurement_audit.py",
@@ -392,8 +392,8 @@
    "size_bytes": 2669,
    "producers": [
     "api/main.py",
-    "api/intelligence/ticker_facts.py",
-    "api/analyzers/gemini_analyst.py"
+    "api/analyzers/gemini_analyst.py",
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -426,11 +426,11 @@
    "publish": true,
    "sla": "calendar_public:P2",
    "contract": null,
-   "size_bytes": 63533,
+   "size_bytes": 66069,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/builders/calendar_public_builder.py",
-    "vercel-api/api/operator_core/ticker_facts.py"
+    "api/intelligence/ticker_facts.py",
+    "vercel-api/api/portfolio_core/portfolio_engine.py"
    ]
   },
   {
@@ -441,8 +441,8 @@
    "contract": null,
    "size_bytes": 7682153,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/builders/stock_report_public_builder.py",
+    "api/intelligence/ticker_facts.py",
     "scripts/kr_company_facts_backfill.py"
    ]
   },
@@ -454,9 +454,9 @@
    "contract": null,
    "size_bytes": 3150,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/builders/commodity_exposure_public_builder.py",
-    "vercel-api/api/operator_core/ticker_facts.py"
+    "api/intelligence/ticker_facts.py",
+    "vercel-api/api/portfolio_core/portfolio_market_context.py"
    ]
   },
   {
@@ -465,11 +465,11 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 26478,
+   "size_bytes": 26079,
    "producers": [
     "api/main.py",
-    "api/intelligence/ticker_facts.py",
-    "api/collectors/CommodityScout.py"
+    "api/collectors/CommodityScout.py",
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -520,11 +520,11 @@
    "publish": true,
    "sla": "crypto:P0",
    "contract": null,
-   "size_bytes": 10297,
+   "size_bytes": 10461,
    "producers": [
-    "api/collectors/crypto_regime_history.py",
     "api/builders/crypto_collect_builder.py",
-    "api/builders/crypto_regime_synthesis.py"
+    "api/builders/crypto_regime_synthesis.py",
+    "api/collectors/crypto_regime_history.py"
    ]
   },
   {
@@ -559,7 +559,7 @@
    "publish": true,
    "sla": "crypto:P0",
    "contract": null,
-   "size_bytes": 83530,
+   "size_bytes": 83751,
    "producers": [
     "api/builders/crypto_collect_builder.py"
    ]
@@ -570,11 +570,11 @@
    "publish": true,
    "sla": "crypto:P0",
    "contract": null,
-   "size_bytes": 1263,
+   "size_bytes": 1264,
    "producers": [
-    "api/collectors/crypto_exogenous_history.py",
     "api/builders/crypto_collect_builder.py",
-    "api/builders/crypto_regime_synthesis.py"
+    "api/builders/crypto_regime_synthesis.py",
+    "api/collectors/crypto_exogenous_history.py"
    ]
   },
   {
@@ -583,7 +583,7 @@
    "publish": true,
    "sla": "crypto:P0",
    "contract": null,
-   "size_bytes": 17122,
+   "size_bytes": 17290,
    "producers": [
     "api/builders/crypto_collect_builder.py"
    ]
@@ -594,7 +594,7 @@
    "publish": true,
    "sla": "crypto:P0",
    "contract": null,
-   "size_bytes": 961,
+   "size_bytes": 958,
    "producers": [
     "api/builders/crypto_collect_builder.py",
     "api/builders/crypto_regime_synthesis.py"
@@ -606,7 +606,7 @@
    "publish": true,
    "sla": "crypto:P0",
    "contract": null,
-   "size_bytes": 900,
+   "size_bytes": 898,
    "producers": [
     "api/builders/crypto_collect_builder.py",
     "api/builders/crypto_regime_synthesis.py"
@@ -618,7 +618,7 @@
    "publish": true,
    "sla": "crypto:P0",
    "contract": null,
-   "size_bytes": 15513,
+   "size_bytes": 15514,
    "producers": [
     "api/builders/crypto_regime_synthesis.py"
    ]
@@ -629,7 +629,7 @@
    "publish": false,
    "sla": "crypto:P0",
    "contract": null,
-   "size_bytes": 299209,
+   "size_bytes": 299301,
    "producers": [
     "api/collectors/crypto_regime_history.py"
    ]
@@ -640,11 +640,11 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 17887,
+   "size_bytes": 17985,
    "producers": [
+    "api/builders/crypto_regime_synthesis.py",
     "api/collectors/crypto_exogenous_history.py",
-    "api/collectors/crypto_regime_history.py",
-    "api/builders/crypto_regime_synthesis.py"
+    "api/collectors/crypto_regime_history.py"
    ]
   },
   {
@@ -653,11 +653,11 @@
    "publish": true,
    "sla": "crypto:P0",
    "contract": null,
-   "size_bytes": 2651,
+   "size_bytes": 2654,
    "producers": [
-    "api/collectors/crypto_regime_history.py",
     "api/builders/crypto_collect_builder.py",
-    "api/builders/crypto_regime_synthesis.py"
+    "api/builders/crypto_regime_synthesis.py",
+    "api/collectors/crypto_regime_history.py"
    ]
   },
   {
@@ -678,7 +678,7 @@
    "publish": true,
    "sla": "crypto:P0",
    "contract": null,
-   "size_bytes": 45128,
+   "size_bytes": 45143,
    "producers": [
     "api/builders/crypto_collect_builder.py",
     "api/builders/crypto_regime_synthesis.py"
@@ -701,7 +701,7 @@
    "publish": true,
    "sla": "daily_briefing:P1",
    "contract": null,
-   "size_bytes": 9470,
+   "size_bytes": 8060,
    "producers": [
     "api/builders/daily_briefing_builder.py",
     "vercel-api/content_public.py"
@@ -713,7 +713,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 385134,
+   "size_bytes": 386878,
    "producers": [
     "api/builders/daily_briefing_builder.py"
    ]
@@ -726,9 +726,9 @@
    "contract": null,
    "size_bytes": 1289648,
    "producers": [
-    "api/intelligence/ticker_facts.py",
+    "api/analyzers/dart_report_analyzer.py",
     "api/collectors/DartScout.py",
-    "api/analyzers/dart_report_analyzer.py"
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -739,9 +739,9 @@
    "contract": null,
    "size_bytes": 9092543,
    "producers": [
-    "api/intelligence/ticker_facts.py",
+    "api/builders/stock_report_public_builder.py",
     "api/analyzers/dart_business_overview.py",
-    "api/builders/stock_report_public_builder.py"
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -750,11 +750,11 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 10261445,
+   "size_bytes": 10343740,
    "producers": [
     "api/main.py",
-    "api/intelligence/dart_importance_observer.py",
-    "api/collectors/nps_holdings.py"
+    "api/builders/disclosure_forensics_builder.py",
+    "api/builders/public_disclosure_feed_builder.py"
    ]
   },
   {
@@ -766,8 +766,8 @@
    "size_bytes": 67389688,
    "producers": [
     "api/builders/disclosure_forensics_builder.py",
-    "api/builders/stock_report_public_builder.py",
-    "api/builders/event_study_builder.py"
+    "api/builders/event_study_builder.py",
+    "api/builders/stock_report_public_builder.py"
    ]
   },
   {
@@ -787,11 +787,11 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 754496,
+   "size_bytes": 755436,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/analyzers/dart_cb_bw.py",
-    "api/builders/stock_report_public_builder.py"
+    "api/builders/kr_forensics_public_builder.py",
+    "api/builders/stock_report_public_builder.py",
+    "api/analyzers/dart_cb_bw.py"
    ]
   },
   {
@@ -802,9 +802,9 @@
    "contract": null,
    "size_bytes": 2237110,
    "producers": [
+    "scripts/collect/dart_cb_bw_detail.py",
     "scripts/audit/dilution_insider_l2.py",
-    "scripts/audit/dilution_overhang_panel.py",
-    "scripts/collect/dart_cb_bw_detail.py"
+    "scripts/audit/dilution_overhang_panel.py"
    ]
   },
   {
@@ -815,9 +815,9 @@
    "contract": null,
    "size_bytes": 3409878,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/utils/dart_private_evidence.py",
-    "api/observability/data_pipeline_health.py"
+    "api/builders/dart_batch_builder.py",
+    "api/builders/stock_report_public_builder.py",
+    "api/builders/kr_lynch_class_builder.py"
    ]
   },
   {
@@ -828,8 +828,8 @@
    "contract": null,
    "size_bytes": 1487948,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/analyzers/dart_kam.py",
+    "api/intelligence/ticker_facts.py",
     "vercel-api/api/operator_core/ticker_facts.py"
    ]
   },
@@ -839,11 +839,11 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 5015740,
+   "size_bytes": 5019084,
    "producers": [
-    "api/quant/backtest/kr_safety_score_full.py",
-    "api/intelligence/ticker_facts.py",
-    "api/builders/stock_report_public_builder.py"
+    "api/builders/stock_report_public_builder.py",
+    "api/builders/kr_lynch_class_builder.py",
+    "api/quant/backtest/kr_safety_score_full.py"
    ]
   },
   {
@@ -852,7 +852,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 25723,
+   "size_bytes": 25743,
    "producers": [
     "scripts/dart_kr_fin_backfill.py"
    ]
@@ -863,7 +863,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 376831,
+   "size_bytes": 377671,
    "producers": [
     "api/builders/data_health_builder.py",
     "scripts/dart_kr_fin_backfill.py"
@@ -877,9 +877,9 @@
    "contract": null,
    "size_bytes": 754851,
    "producers": [
-    "api/intelligence/ticker_facts.py",
+    "api/builders/kr_forensics_public_builder.py",
     "api/analyzers/dart_litigation.py",
-    "api/builders/kr_forensics_public_builder.py"
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -890,9 +890,9 @@
    "contract": null,
    "size_bytes": 11460409,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/builders/entrance_map_builder.py",
-    "api/builders/us_quarterly_public_builder.py"
+    "api/builders/dart_quarterly_public_builder.py",
+    "api/builders/us_quarterly_public_builder.py",
+    "api/builders/coverage_report_builder.py"
    ]
   },
   {
@@ -904,8 +904,8 @@
    "size_bytes": 77189818,
    "producers": [
     "api/main.py",
-    "api/quant/backtest/kr_fundamental.py",
-    "api/utils/fscore_delta.py"
+    "api/builders/dart_batch_builder.py",
+    "api/builders/dart_quarterly_public_builder.py"
    ]
   },
   {
@@ -916,9 +916,9 @@
    "contract": null,
    "size_bytes": 791559,
    "producers": [
-    "api/intelligence/ticker_facts.py",
+    "api/builders/kr_forensics_public_builder.py",
     "api/analyzers/dart_related_party.py",
-    "api/builders/kr_forensics_public_builder.py"
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -927,10 +927,10 @@
    "publish": true,
    "sla": "disclosure_forensics:P1",
    "contract": null,
-   "size_bytes": 9295234,
+   "size_bytes": 9308492,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/observability/data_pipeline_health.py",
+    "api/builders/us_smallcap_corner_filters_builder.py",
+    "api/builders/us_disclosure_forensics_builder.py",
     "api/builders/disclosure_forensics_builder.py"
    ]
   },
@@ -940,11 +940,11 @@
    "publish": false,
    "sla": "dividends_kr:P2",
    "contract": null,
-   "size_bytes": 899398,
+   "size_bytes": 899530,
    "producers": [
     "api/main.py",
-    "api/intelligence/ticker_facts.py",
-    "api/vams/engine.py"
+    "api/builders/calendar_public_builder.py",
+    "api/builders/kr_lynch_class_builder.py"
    ]
   },
   {
@@ -953,7 +953,7 @@
    "publish": false,
    "sla": "dividends_kr_ksd:P2",
    "contract": null,
-   "size_bytes": 5535407,
+   "size_bytes": 5535493,
    "producers": [
     "api/collectors/dividend_ksd.py"
    ]
@@ -986,11 +986,11 @@
    "publish": true,
    "sla": "etf_flow:P1",
    "contract": null,
-   "size_bytes": 1744410,
+   "size_bytes": 1745146,
    "producers": [
     "api/run_bond_etf.py",
-    "api/intelligence/ticker_facts.py",
-    "api/collectors/krx_openapi.py"
+    "api/builders/crypto_collect_builder.py",
+    "api/builders/crypto_regime_synthesis.py"
    ]
   },
   {
@@ -1001,9 +1001,9 @@
    "contract": null,
    "size_bytes": 24633560,
    "producers": [
-    "api/intelligence/ticker_facts.py",
+    "api/builders/us_event_study_builder.py",
     "api/builders/event_study_builder.py",
-    "api/builders/us_event_study_builder.py"
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -1034,7 +1034,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 15798,
+   "size_bytes": 16047,
    "producers": [
     "api/main.py",
     "api/execution/paper_track.py",
@@ -1047,7 +1047,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 14506,
+   "size_bytes": 15033,
    "producers": [
     "api/main.py",
     "api/execution/paper_track.py"
@@ -1059,11 +1059,11 @@
    "publish": false,
    "sla": "factor_ic_history:P1",
    "contract": null,
-   "size_bytes": 1869225,
+   "size_bytes": 1875394,
    "producers": [
-    "api/quant/alpha/alpha_scanner.py",
     "api/observability/crowding_observations.py",
-    "api/observability/validation_summary.py"
+    "api/observability/validation_summary.py",
+    "api/observability/trail_integrity.py"
    ]
   },
   {
@@ -1072,7 +1072,7 @@
    "publish": true,
    "sla": "freshness_board:P2",
    "contract": null,
-   "size_bytes": 20446,
+   "size_bytes": 20449,
    "producers": [
     "api/builders/data_health_builder.py",
     "api/builders/freshness_board_builder.py"
@@ -1097,7 +1097,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 1434120,
+   "size_bytes": 1438732,
    "producers": [
     "api/intelligence/fscore_shadow.py"
    ]
@@ -1108,7 +1108,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 5474603,
+   "size_bytes": 5499426,
    "producers": [
     "api/intelligence/fscore_shadow.py"
    ]
@@ -1130,10 +1130,10 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 556173,
+   "size_bytes": 707195,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/collectors/group_structure.py",
+    "api/intelligence/ticker_facts.py",
     "vercel-api/api/operator_core/ticker_facts.py"
    ]
   },
@@ -1154,9 +1154,9 @@
    "contract": null,
    "size_bytes": 155801,
    "producers": [
-    "api/quant/backtest/kr_dividend_total_return.py",
-    "api/quant/backtest/kr_safety_score_full.py",
-    "api/quant/alpha/alpha_scanner.py"
+    "api/builders/data_health_builder.py",
+    "api/builders/daily_briefing_builder.py",
+    "api/builders/coverage_report_builder.py"
    ]
   },
   {
@@ -1167,9 +1167,9 @@
    "contract": null,
    "size_bytes": 822,
    "producers": [
-    "api/intelligence/ticker_facts.py",
+    "api/builders/daily_briefing_builder.py",
     "api/collectors/fsc_daily_prices.py",
-    "api/builders/daily_briefing_builder.py"
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -1178,7 +1178,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 10602,
+   "size_bytes": 10601,
    "producers": []
   },
   {
@@ -1189,8 +1189,8 @@
    "contract": null,
    "size_bytes": 269530,
    "producers": [
-    "api/intelligence/macro_industry_align.py",
-    "api/builders/industry_themes_pulse_builder.py"
+    "api/builders/industry_themes_pulse_builder.py",
+    "api/intelligence/macro_industry_align.py"
    ]
   },
   {
@@ -1201,9 +1201,9 @@
    "contract": null,
    "size_bytes": 1265,
    "producers": [
+    "scripts/system_map.py",
     "scripts/cockpit_aggregate.py",
-    "scripts/infra_status_monitor.py",
-    "scripts/system_map.py"
+    "scripts/infra_status_monitor.py"
    ]
   },
   {
@@ -1212,11 +1212,11 @@
    "publish": true,
    "sla": "insider_trades:P1",
    "contract": null,
-   "size_bytes": 6020949,
+   "size_bytes": 6019775,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/observability/data_pipeline_health.py",
-    "api/builders/entrance_map_builder.py"
+    "api/builders/insider_trades_public_builder.py",
+    "api/builders/daily_briefing_builder.py",
+    "api/builders/coverage_report_builder.py"
    ]
   },
   {
@@ -1236,11 +1236,11 @@
    "publish": true,
    "sla": "ipo_watch:P2",
    "contract": null,
-   "size_bytes": 26706,
+   "size_bytes": 24421,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/collectors/ipo_scout.py",
-    "api/collectors/us_ipo_scout.py"
+    "api/builders/calendar_public_builder.py",
+    "api/collectors/us_ipo_scout.py",
+    "api/collectors/ipo_scout.py"
    ]
   },
   {
@@ -1249,10 +1249,10 @@
    "publish": true,
    "sla": null,
    "contract": null,
-   "size_bytes": 3747716,
+   "size_bytes": 3609434,
    "producers": [
-    "api/builders/stock_report_public_builder.py",
     "api/builders/stock_change_public_builder.py",
+    "api/builders/stock_report_public_builder.py",
     "scripts/refresh_kr_business_overview_public.py"
    ]
   },
@@ -1277,9 +1277,9 @@
    "contract": null,
    "size_bytes": 121363,
    "producers": [
-    "api/intelligence/decision_journal.py",
-    "api/intelligence/ticker_facts.py",
-    "api/collectors/fsc_daily_prices.py"
+    "api/builders/urgent_alerts_builder.py",
+    "api/collectors/fsc_daily_prices.py",
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -1290,8 +1290,8 @@
    "contract": null,
    "size_bytes": 81875,
    "producers": [
-    "api/collectors/kr_corp_domains.py",
-    "api/builders/logo_map_builder.py"
+    "api/builders/logo_map_builder.py",
+    "api/collectors/kr_corp_domains.py"
    ]
   },
   {
@@ -1303,8 +1303,8 @@
    "size_bytes": 154434,
    "producers": [
     "api/quant/backtest/kr_fundamental.py",
-    "api/collectors/kr_universe_pit.py",
-    "api/collectors/kr_chart_delisted.py"
+    "api/collectors/kr_chart_delisted.py",
+    "api/collectors/kr_universe_pit.py"
    ]
   },
   {
@@ -1313,10 +1313,10 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 707997,
+   "size_bytes": 708961,
    "producers": [
-    "api/collectors/kr_earnings_calendar.py",
-    "api/builders/stock_report_public_builder.py"
+    "api/builders/stock_report_public_builder.py",
+    "api/collectors/kr_earnings_calendar.py"
    ]
   },
   {
@@ -1327,8 +1327,8 @@
    "contract": null,
    "size_bytes": 422771,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/builders/stock_report_public_builder.py",
+    "api/intelligence/ticker_facts.py",
     "scripts/kr_earnings_pattern_backfill.py"
    ]
   },
@@ -1340,9 +1340,9 @@
    "contract": null,
    "size_bytes": 50041,
    "producers": [
-    "api/builders/kr_prior_fy_close_builder.py",
     "api/builders/dart_batch_builder.py",
-    "api/builders/dart_quarterly_public_builder.py"
+    "api/builders/dart_quarterly_public_builder.py",
+    "api/builders/kr_prior_fy_close_builder.py"
    ]
   },
   {
@@ -1351,11 +1351,11 @@
    "publish": true,
    "sla": "kr_forensics_public:P1",
    "contract": null,
-   "size_bytes": 949627,
+   "size_bytes": 950437,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/builders/kr_forensics_public_builder.py",
-    "api/builders/stock_change_public_builder.py"
+    "api/builders/stock_change_public_builder.py",
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -1366,9 +1366,9 @@
    "contract": null,
    "size_bytes": 465187,
    "producers": [
-    "api/collectors/krx_openapi.py",
-    "api/collectors/fsc_index_prices.py",
-    "api/execution/paper_track.py"
+    "api/execution/paper_track.py",
+    "api/builders/krx_mktcap_snapshot.py",
+    "api/builders/daily_briefing_builder.py"
    ]
   },
   {
@@ -1380,8 +1380,8 @@
    "size_bytes": 180598,
    "producers": [
     "api/main.py",
-    "api/quant/backtest/kr_fundamental.py",
-    "api/intelligence/ticker_facts.py"
+    "api/builders/smallcap_corner_builder.py",
+    "api/builders/stock_report_public_builder.py"
    ]
   },
   {
@@ -1390,11 +1390,11 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 716215,
+   "size_bytes": 716217,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/builders/stock_report_public_builder.py",
-    "api/builders/kr_lynch_class_builder.py"
+    "api/builders/kr_lynch_class_builder.py",
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -1403,10 +1403,10 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 1403807,
+   "size_bytes": 1404088,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/builders/stock_report_public_builder.py",
+    "api/intelligence/ticker_facts.py",
     "scripts/kr_company_facts_backfill.py"
    ]
   },
@@ -1429,8 +1429,8 @@
    "contract": null,
    "size_bytes": 839502,
    "producers": [
-    "api/builders/stock_report_public_builder.py",
-    "api/builders/ownership_backfill_builder.py"
+    "api/builders/ownership_backfill_builder.py",
+    "api/builders/stock_report_public_builder.py"
    ]
   },
   {
@@ -1452,9 +1452,9 @@
    "contract": null,
    "size_bytes": 200078,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/builders/commodity_exposure_public_builder.py",
-    "api/builders/sector_overview_builder.py"
+    "api/builders/perspective_maps_builder.py",
+    "api/builders/sector_overview_builder.py",
+    "api/builders/stock_report_public_builder.py"
    ]
   },
   {
@@ -1466,8 +1466,8 @@
    "size_bytes": 128579,
    "producers": [
     "api/main.py",
-    "api/intelligence/ticker_facts.py",
-    "api/collectors/nps_holdings.py"
+    "api/builders/calendar_public_builder.py",
+    "api/builders/stock_report_public_builder.py"
    ]
   },
   {
@@ -1490,8 +1490,8 @@
    "contract": null,
    "size_bytes": 224537,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/collectors/nps_employment.py",
+    "api/builders/kr_flow_spike_observer.py",
+    "api/builders/krx_mktcap_snapshot.py",
     "api/builders/sector_overview_builder.py"
    ]
   },
@@ -1503,8 +1503,8 @@
    "contract": null,
    "size_bytes": 1296,
    "producers": [
-    "scripts/cron_health_monitor.py",
     "scripts/local_lake_heartbeat.py",
+    "scripts/cron_health_monitor.py",
     "scripts/kr/offsite_trail_backup.py"
    ]
   },
@@ -1547,11 +1547,11 @@
    "publish": true,
    "sla": "macro_snapshot:P0",
    "contract": null,
-   "size_bytes": 299351,
+   "size_bytes": 300407,
    "producers": [
-    "api/observability/data_pipeline_health.py",
+    "api/builders/daily_briefing_builder.py",
     "api/builders/macro_collect_builder.py",
-    "api/builders/daily_briefing_builder.py"
+    "api/observability/data_pipeline_health.py"
    ]
   },
   {
@@ -1560,7 +1560,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 107499,
+   "size_bytes": 107757,
    "producers": [
     "api/intelligence/macro_themes_brief.py"
    ]
@@ -1583,11 +1583,11 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 72223,
+   "size_bytes": 71773,
    "producers": [
-    "scripts/audit/build_data_manifest.py",
-    "scripts/recovery/verify_universe_gap_backfill.py",
-    "scripts/recovery/universe_gap_backfill.py"
+    "scripts/member-map/capture-contract-facts.py",
+    "scripts/member-map/capture-annual-customer-tables.py",
+    "scripts/member-map/capture-sec-relationships.py"
    ]
   },
   {
@@ -1598,9 +1598,9 @@
    "contract": null,
    "size_bytes": 96674,
    "producers": [
-    "api/intelligence/macro_industry_align.py",
-    "api/intelligence/ticker_facts.py",
-    "api/intelligence/value_guards.py"
+    "api/builders/dart_meta_backfill_builder.py",
+    "api/collectors/SpecialScout.py",
+    "api/collectors/nps_diagnostics.py"
    ]
   },
   {
@@ -1609,11 +1609,11 @@
    "publish": true,
    "sla": "market_warnings:P2",
    "contract": null,
-   "size_bytes": 500,
+   "size_bytes": 407,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/observability/data_pipeline_health.py",
-    "api/builders/market_warnings_public_builder.py"
+    "api/builders/market_warnings_public_builder.py",
+    "api/builders/daily_briefing_builder.py",
+    "api/observability/data_pipeline_health.py"
    ]
   },
   {
@@ -1622,7 +1622,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 7542,
+   "size_bytes": 7113,
    "producers": [
     "api/observability/measurement_audit.py"
    ]
@@ -1644,7 +1644,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 4852,
+   "size_bytes": 4937,
    "producers": [
     "scripts/member-map/capture-annual-customer-tables.py"
    ]
@@ -1655,7 +1655,7 @@
    "publish": true,
    "sla": null,
    "contract": null,
-   "size_bytes": 6373881,
+   "size_bytes": 6394400,
    "producers": [
     "scripts/member-map/build-public-source-filter.cjs",
     "scripts/member-map/capture-contract-facts.py"
@@ -1746,11 +1746,11 @@
    "publish": true,
    "sla": null,
    "contract": null,
-   "size_bytes": 3683875,
+   "size_bytes": 3742702,
    "producers": [
     "api/observability/data_health.py",
-    "scripts/self_assets_weekly.py",
-    "scripts/cockpit_aggregate.py"
+    "scripts/cockpit_aggregate.py",
+    "scripts/self_assets_weekly.py"
    ]
   },
   {
@@ -1759,10 +1759,10 @@
    "publish": true,
    "sla": null,
    "contract": null,
-   "size_bytes": 5835,
+   "size_bytes": 5840,
    "producers": [
-    "api/observability/data_health.py",
     "api/builders/data_health_builder.py",
+    "api/observability/data_health.py",
     "scripts/cockpit_aggregate.py"
    ]
   },
@@ -1772,10 +1772,10 @@
    "publish": true,
    "sla": null,
    "contract": null,
-   "size_bytes": 6761,
+   "size_bytes": 6746,
    "producers": [
-    "api/observability/data_pipeline_health.py",
     "api/observability/data_health.py",
+    "api/observability/data_pipeline_health.py",
     "scripts/cockpit_aggregate.py"
    ]
   },
@@ -1796,7 +1796,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 166460,
+   "size_bytes": 167399,
    "producers": [
     "api/observability/validation_summary.py"
    ]
@@ -1807,7 +1807,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 11256,
+   "size_bytes": 584,
    "producers": [
     "api/builders/multibagger_picks_builder.py",
     "scripts/upload_operator_data_to_supabase.py",
@@ -1820,11 +1820,11 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 46723,
+   "size_bytes": 1236,
    "producers": [
-    "api/intelligence/multibagger_watch.py",
     "api/builders/multibagger_operator_builder.py",
-    "api/builders/multibagger_picks_builder.py"
+    "api/builders/multibagger_picks_builder.py",
+    "api/intelligence/multibagger_watch.py"
    ]
   },
   {
@@ -1833,7 +1833,7 @@
    "publish": true,
    "sla": null,
    "contract": null,
-   "size_bytes": 88085,
+   "size_bytes": 47158,
    "producers": [
     "api/builders/nest_briefing_index_builder.py"
    ]
@@ -1844,7 +1844,7 @@
    "publish": false,
    "sla": "new_listings:P2",
    "contract": null,
-   "size_bytes": 959,
+   "size_bytes": 958,
    "producers": [
     "api/main.py",
     "api/collectors/krx_ipo_collector.py"
@@ -1858,9 +1858,9 @@
    "contract": null,
    "size_bytes": 59905,
    "producers": [
-    "api/intelligence/tail_risk_digest.py",
+    "api/builders/nest_briefing_index_builder.py",
     "api/collectors/RSSScout.py",
-    "api/builders/nest_briefing_index_builder.py"
+    "api/intelligence/tail_risk_digest.py"
    ]
   },
   {
@@ -1883,9 +1883,9 @@
    "contract": null,
    "size_bytes": 309263,
    "producers": [
-    "api/intelligence/ticker_facts.py",
+    "api/builders/stock_change_public_builder.py",
     "api/collectors/nps_employment.py",
-    "api/builders/stock_change_public_builder.py"
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -1896,8 +1896,8 @@
    "contract": null,
    "size_bytes": 2573098,
    "producers": [
-    "api/collectors/nps_employment.py",
-    "api/builders/stock_change_public_builder.py"
+    "api/builders/stock_change_public_builder.py",
+    "api/collectors/nps_employment.py"
    ]
   },
   {
@@ -1930,8 +1930,8 @@
    "contract": null,
    "size_bytes": 182980,
    "producers": [
-    "api/collectors/nps_history.py",
-    "api/collectors/nps_holdings.py"
+    "api/collectors/nps_holdings.py",
+    "api/collectors/nps_history.py"
    ]
   },
   {
@@ -1962,7 +1962,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 116220,
+   "size_bytes": 118876,
    "producers": [
     "api/collectors/nps_history.py"
    ]
@@ -1973,11 +1973,11 @@
    "publish": true,
    "sla": null,
    "contract": null,
-   "size_bytes": 632247,
+   "size_bytes": 636832,
    "producers": [
-    "api/intelligence/ticker_facts.py",
+    "api/collectors/nps_holdings.py",
     "api/collectors/nps_history.py",
-    "api/collectors/nps_holdings.py"
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -2008,7 +2008,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 443231,
+   "size_bytes": 447120,
    "producers": [
     "api/intelligence/observation_scoring.py"
    ]
@@ -2030,10 +2030,10 @@
    "publish": true,
    "sla": "perspective_maps:P2",
    "contract": null,
-   "size_bytes": 63748,
+   "size_bytes": 63714,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/builders/perspective_maps_builder.py",
+    "api/intelligence/ticker_facts.py",
     "vercel-api/api/operator_core/ticker_facts.py"
    ]
   },
@@ -2074,7 +2074,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 3353912,
+   "size_bytes": 3036226,
    "producers": [
     "api/main.py",
     "api/vams/engine.py",
@@ -2087,11 +2087,11 @@
    "publish": true,
    "sla": "portfolio:P2",
    "contract": null,
-   "size_bytes": 4921536,
+   "size_bytes": 3200421,
    "producers": [
-    "api/main.py",
     "api/run_bond_etf.py",
-    "api/quant/fomo_score.py"
+    "api/main.py",
+    "api/execution/paper_track.py"
    ]
   },
   {
@@ -2100,7 +2100,7 @@
    "publish": true,
    "sla": null,
    "contract": null,
-   "size_bytes": 611082,
+   "size_bytes": 611182,
    "producers": [
     "api/builders/stock_change_public_builder.py"
    ]
@@ -2111,11 +2111,11 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 186572,
+   "size_bytes": 187516,
    "producers": [
-    "api/intelligence/regime_prediction.py",
-    "api/intelligence/prediction_scoring.py",
-    "api/observability/validation_summary.py"
+    "api/observability/validation_summary.py",
+    "api/observability/trail_integrity.py",
+    "api/intelligence/prediction_scoring.py"
    ]
   },
   {
@@ -2124,10 +2124,10 @@
    "publish": true,
    "sla": "price_pulse:P0",
    "contract": null,
-   "size_bytes": 1735,
+   "size_bytes": 4099,
    "producers": [
-    "api/cron/price_pulse.py",
     "api/execution/paper_track.py",
+    "api/cron/price_pulse.py",
     "scripts/system_map.py"
    ]
   },
@@ -2137,11 +2137,11 @@
    "publish": true,
    "sla": "public_disclosure_feed:P1",
    "contract": null,
-   "size_bytes": 863910,
+   "size_bytes": 874946,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/observability/data_pipeline_health.py",
-    "api/collectors/member_map_live_refresh.py"
+    "api/builders/public_disclosure_feed_builder.py",
+    "api/builders/calendar_public_builder.py",
+    "api/builders/us_disclosure_feed_builder.py"
    ]
   },
   {
@@ -2152,9 +2152,9 @@
    "contract": null,
    "size_bytes": 386269,
    "producers": [
-    "api/intelligence/tail_risk_digest.py",
-    "api/collectors/RSSScout.py",
-    "api/collectors/SpecialScout.py"
+    "api/analyzers/dart_report_analyzer.py",
+    "api/collectors/SpecialScout.py",
+    "api/collectors/DartScout.py"
    ]
   },
   {
@@ -2163,7 +2163,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 2000896,
+   "size_bytes": 2456816,
    "producers": []
   },
   {
@@ -2172,11 +2172,11 @@
    "publish": true,
    "sla": "recommendations:P2",
    "contract": null,
-   "size_bytes": 3550352,
+   "size_bytes": 1906776,
    "producers": [
     "api/main.py",
-    "api/intelligence/decision_journal.py",
-    "api/intelligence/ticker_facts.py"
+    "api/builders/market_warnings_public_builder.py",
+    "api/builders/macro_multiplier_trail_builder.py"
    ]
   },
   {
@@ -2185,7 +2185,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 152400,
+   "size_bytes": 153505,
    "producers": [
     "api/intelligence/regime_prediction.py"
    ]
@@ -2209,9 +2209,9 @@
    "contract": null,
    "size_bytes": 228702,
    "producers": [
-    "api/intelligence/sec_8k_change_detector.py",
+    "api/builders/us_disclosure_forensics_builder.py",
     "api/collectors/company_structure_us_refresh.py",
-    "api/builders/us_disclosure_forensics_builder.py"
+    "api/intelligence/sec_8k_change_detector.py"
    ]
   },
   {
@@ -2220,10 +2220,10 @@
    "publish": true,
    "sla": "sector_overview:P2",
    "contract": null,
-   "size_bytes": 7476,
+   "size_bytes": 7457,
    "producers": [
-    "api/builders/entrance_map_builder.py",
-    "api/builders/sector_overview_builder.py"
+    "api/builders/sector_overview_builder.py",
+    "api/builders/entrance_map_builder.py"
    ]
   },
   {
@@ -2232,11 +2232,11 @@
    "publish": true,
    "sla": "securities_lending:P2",
    "contract": null,
-   "size_bytes": 391507,
+   "size_bytes": 390827,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/collectors/securities_lending.py",
-    "api/builders/entrance_map_builder.py"
+    "api/builders/coverage_report_builder.py",
+    "api/builders/entrance_map_builder.py",
+    "api/collectors/securities_lending.py"
    ]
   },
   {
@@ -2245,7 +2245,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 26364,
+   "size_bytes": 27302,
    "producers": [
     "scripts/self_assets_weekly.py"
    ]
@@ -2267,7 +2267,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 2735695,
+   "size_bytes": 2760901,
    "producers": [
     "api/observability/short_sale_trail.py"
    ]
@@ -2280,9 +2280,9 @@
    "contract": null,
    "size_bytes": 526338,
    "producers": [
-    "api/builders/smallcap_corner_filters_builder.py",
+    "api/builders/us_smallcap_corner_filters_builder.py",
     "api/builders/us_disclosure_forensics_builder.py",
-    "api/builders/us_smallcap_corner_filters_builder.py"
+    "api/builders/smallcap_corner_filters_builder.py"
    ]
   },
   {
@@ -2293,9 +2293,9 @@
    "contract": null,
    "size_bytes": 504517,
    "producers": [
-    "api/intelligence/ticker_facts.py",
+    "api/builders/us_smallcap_corner_filters_builder.py",
     "api/builders/smallcap_corner_filters_builder.py",
-    "api/builders/us_smallcap_corner_filters_builder.py"
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -2304,11 +2304,11 @@
    "publish": true,
    "sla": "stock_flow_5d:P1",
    "contract": null,
-   "size_bytes": 1112527,
+   "size_bytes": 1113021,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/observability/data_pipeline_health.py",
-    "api/collectors/fsc_daily_prices.py"
+    "api/builders/kr_flow_spike_observer.py",
+    "api/builders/daily_briefing_builder.py",
+    "api/builders/coverage_report_builder.py"
    ]
   },
   {
@@ -2317,11 +2317,11 @@
    "publish": true,
    "sla": "stock_report_public:P0",
    "contract": null,
-   "size_bytes": 23751598,
+   "size_bytes": 23803577,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/observability/data_pipeline_health.py",
-    "api/collectors/nps_employment.py"
+    "api/builders/logo_map_builder.py",
+    "api/builders/ownership_backfill_builder.py",
+    "api/builders/perspective_maps_builder.py"
    ]
   },
   {
@@ -2332,8 +2332,8 @@
    "contract": null,
    "size_bytes": 7583,
    "producers": [
-    "api/intelligence/operator_context.py",
-    "api/intelligence/strategy_evolver.py"
+    "api/intelligence/strategy_evolver.py",
+    "api/intelligence/operator_context.py"
    ]
   },
   {
@@ -2342,10 +2342,10 @@
    "publish": true,
    "sla": "supply_demand:P2",
    "contract": null,
-   "size_bytes": 2614,
+   "size_bytes": 6158,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/builders/supply_demand_public_builder.py",
+    "api/intelligence/ticker_facts.py",
     "vercel-api/api/stock_slice.py"
    ]
   },
@@ -2355,7 +2355,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 3886,
+   "size_bytes": 4297,
    "producers": [
     "api/main.py",
     "scripts/cockpit_aggregate.py",
@@ -2379,7 +2379,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 1541080,
+   "size_bytes": 1542293,
    "producers": [
     "api/notifications/telegram.py",
     "scripts/cockpit_aggregate.py"
@@ -2391,7 +2391,7 @@
    "publish": false,
    "sla": "trade_analysis:P2",
    "contract": null,
-   "size_bytes": 11556,
+   "size_bytes": 11552,
    "producers": [
     "api/workflows/export_trade_pipeline.py"
    ]
@@ -2402,11 +2402,11 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 91564,
+   "size_bytes": 91063,
    "producers": [
     "api/main.py",
-    "api/intelligence/equity_research_brief.py",
-    "api/intelligence/sec_8k_change_detector.py"
+    "api/builders/universe_scan_builder.py",
+    "api/builders/candidates_diff_builder.py"
    ]
   },
   {
@@ -2415,11 +2415,11 @@
    "publish": true,
    "sla": "universe_search:P1",
    "contract": null,
-   "size_bytes": 2303081,
+   "size_bytes": 2302994,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/collectors/us_naver_code.py",
-    "api/collectors/member_map_refresh_store.py"
+    "api/builders/us_smart_money_13f_public_builder.py",
+    "api/builders/logo_map_builder.py",
+    "api/builders/krx_mktcap_snapshot.py"
    ]
   },
   {
@@ -2430,8 +2430,8 @@
    "contract": null,
    "size_bytes": 276806,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/builders/krx_mktcap_snapshot.py",
+    "api/intelligence/ticker_facts.py",
     "vercel-api/api/operator_core/ticker_facts.py"
    ]
   },
@@ -2441,10 +2441,10 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 11840705,
+   "size_bytes": 11946325,
    "producers": [
-    "api/collectors/upbit_orderbook_slippage.py",
-    "api/builders/crypto_collect_builder.py"
+    "api/builders/crypto_collect_builder.py",
+    "api/collectors/upbit_orderbook_slippage.py"
    ]
   },
   {
@@ -2453,7 +2453,7 @@
    "publish": true,
    "sla": null,
    "contract": null,
-   "size_bytes": 4822,
+   "size_bytes": 4702,
    "producers": [
     "api/builders/urgent_alerts_builder.py"
    ]
@@ -2466,8 +2466,8 @@
    "contract": null,
    "size_bytes": 31389680,
    "producers": [
-    "api/builders/event_study_builder.py",
     "api/builders/us_event_study_builder.py",
+    "api/builders/event_study_builder.py",
     "scripts/rebuild_local_lake_artifacts.py"
    ]
   },
@@ -2510,10 +2510,10 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 12139,
+   "size_bytes": 12526,
    "producers": [
-    "api/collectors/us_demand_chain.py",
-    "api/analyzers/gemini_analyst.py"
+    "api/analyzers/gemini_analyst.py",
+    "api/collectors/us_demand_chain.py"
    ]
   },
   {
@@ -2533,11 +2533,11 @@
    "publish": true,
    "sla": "us_disclosure_feed:P2",
    "contract": null,
-   "size_bytes": 11771968,
+   "size_bytes": 11716825,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/collectors/member_map_live_refresh.py",
-    "api/builders/us_disclosure_feed_builder.py"
+    "api/builders/us_financials_incremental.py",
+    "api/builders/us_disclosure_forensics_builder.py",
+    "api/builders/us_stock_report_public_builder.py"
    ]
   },
   {
@@ -2546,11 +2546,11 @@
    "publish": true,
    "sla": "us_disclosure_forensics:P2",
    "contract": null,
-   "size_bytes": 10003894,
+   "size_bytes": 9968220,
    "producers": [
-    "api/intelligence/ticker_facts.py",
+    "api/builders/us_smallcap_corner_filters_builder.py",
     "api/builders/us_disclosure_forensics_builder.py",
-    "api/builders/us_smallcap_corner_filters_builder.py"
+    "api/builders/us_smallcap_corner_builder.py"
    ]
   },
   {
@@ -2561,9 +2561,9 @@
    "contract": null,
    "size_bytes": 834631,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/builders/us_financials_incremental.py",
-    "api/builders/us_stock_report_public_builder.py"
+    "api/builders/us_stock_report_public_builder.py",
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -2594,11 +2594,11 @@
    "publish": true,
    "sla": "us_etf:P2",
    "contract": null,
-   "size_bytes": 1811448,
+   "size_bytes": 1811380,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/collectors/us_naver_code.py",
-    "api/builders/krx_mktcap_snapshot.py"
+    "api/builders/krx_mktcap_snapshot.py",
+    "api/builders/us_etf_public_builder.py",
+    "api/collectors/us_naver_code.py"
    ]
   },
   {
@@ -2607,7 +2607,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 5670907,
+   "size_bytes": 5671255,
    "producers": [
     "api/builders/us_etf_public_builder.py"
    ]
@@ -2620,9 +2620,9 @@
    "contract": null,
    "size_bytes": 422959,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/builders/us_smart_money_13f_public_builder.py",
-    "api/builders/us_etf_public_builder.py"
+    "api/builders/us_etf_public_builder.py",
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -2633,8 +2633,8 @@
    "contract": null,
    "size_bytes": 22967086,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/builders/us_stock_report_public_builder.py",
+    "api/intelligence/ticker_facts.py",
     "vercel-api/api/operator_core/ticker_facts.py"
    ]
   },
@@ -2657,8 +2657,8 @@
    "contract": null,
    "size_bytes": 4869652,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/builders/us_form144_public_builder.py",
+    "api/intelligence/ticker_facts.py",
     "scripts/audit/us_forensics_coverage.py"
    ]
   },
@@ -2679,10 +2679,10 @@
    "publish": true,
    "sla": "us_insider_trades:P1",
    "contract": null,
-   "size_bytes": 3896557,
+   "size_bytes": 3883779,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/observability/data_pipeline_health.py",
+    "api/builders/coverage_report_builder.py",
+    "api/builders/us_insider_trades_public_builder.py",
     "api/builders/entrance_map_builder.py"
    ]
   },
@@ -2704,7 +2704,7 @@
    "publish": true,
    "sla": null,
    "contract": null,
-   "size_bytes": 116121,
+   "size_bytes": 113581,
    "producers": [
     "api/collectors/us_ipo_scout.py"
    ]
@@ -2715,11 +2715,11 @@
    "publish": true,
    "sla": "us_major_holdings:P2",
    "contract": null,
-   "size_bytes": 8287854,
+   "size_bytes": 8338902,
    "producers": [
-    "api/intelligence/us_filing_probe.py",
-    "api/intelligence/ticker_facts.py",
-    "api/builders/us_stock_report_public_builder.py"
+    "api/builders/us_stock_report_public_builder.py",
+    "api/builders/us_major_holdings_public_builder.py",
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -2743,9 +2743,9 @@
    "contract": null,
    "size_bytes": 1916,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/builders/us_stock_report_public_builder.py",
-    "api/builders/us_smallcap_corner_builder.py"
+    "api/builders/us_smallcap_corner_builder.py",
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -2767,9 +2767,9 @@
    "contract": null,
    "size_bytes": 1012026,
    "producers": [
-    "api/intelligence/ticker_facts.py",
+    "api/builders/us_form144_public_builder.py",
     "api/collectors/us_options_snapshot.py",
-    "api/builders/us_form144_public_builder.py"
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -2791,9 +2791,9 @@
    "contract": null,
    "size_bytes": 22634751,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/builders/us_quarterly_public_builder.py",
-    "api/builders/us_financials_incremental.py"
+    "api/builders/us_financials_incremental.py",
+    "api/builders/dart_quarterly_public_builder.py",
+    "api/builders/us_quarterly_public_builder.py"
    ]
   },
   {
@@ -2804,9 +2804,9 @@
    "contract": null,
    "size_bytes": 1100,
    "producers": [
-    "api/intelligence/ticker_facts.py",
+    "api/builders/cross_sector_peer.py",
     "api/collectors/us_sector.py",
-    "api/builders/cross_sector_peer.py"
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -2815,10 +2815,10 @@
    "publish": true,
    "sla": "us_short_interest:P2",
    "contract": null,
-   "size_bytes": 979181,
+   "size_bytes": 979448,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/builders/us_short_interest_public_builder.py",
+    "api/intelligence/ticker_facts.py",
     "scripts/audit/us_forensics_coverage.py"
    ]
   },
@@ -2828,7 +2828,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 1063359,
+   "size_bytes": 1063371,
    "producers": [
     "api/builders/us_short_interest_public_builder.py"
    ]
@@ -2841,8 +2841,8 @@
    "contract": null,
    "size_bytes": 994600,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/collectors/us_short_pressure.py",
+    "api/intelligence/ticker_facts.py",
     "scripts/watch/lockup_window_watch.py"
    ]
   },
@@ -2866,8 +2866,8 @@
    "contract": null,
    "size_bytes": 1007108,
    "producers": [
-    "api/builders/us_disclosure_forensics_builder.py",
     "api/builders/us_smallcap_corner_filters_builder.py",
+    "api/builders/us_disclosure_forensics_builder.py",
     "api/builders/us_smallcap_corner_builder.py"
    ]
   },
@@ -2879,8 +2879,8 @@
    "contract": null,
    "size_bytes": 886955,
    "producers": [
-    "api/intelligence/ticker_facts.py",
     "api/builders/us_smallcap_corner_filters_builder.py",
+    "api/intelligence/ticker_facts.py",
     "vercel-api/api/operator_core/ticker_facts.py"
    ]
   },
@@ -2893,8 +2893,8 @@
    "size_bytes": 897977,
    "producers": [
     "api/main.py",
-    "api/intelligence/ticker_facts.py",
-    "api/builders/us_smart_money_13f_public_builder.py"
+    "api/builders/us_smart_money_13f_public_builder.py",
+    "api/intelligence/ticker_facts.py"
    ]
   },
   {
@@ -2905,9 +2905,9 @@
    "contract": null,
    "size_bytes": 186805,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/collectors/us_stock_names_ko.py",
-    "api/builders/krx_mktcap_snapshot.py"
+    "api/builders/us_stock_report_public_builder.py",
+    "api/builders/krx_mktcap_snapshot.py",
+    "api/collectors/us_stock_names_ko.py"
    ]
   },
   {
@@ -2918,9 +2918,9 @@
    "contract": null,
    "size_bytes": 36805763,
    "producers": [
-    "api/intelligence/ticker_facts.py",
-    "api/observability/data_pipeline_health.py",
-    "api/collectors/nps_holdings.py"
+    "api/builders/perspective_maps_builder.py",
+    "api/builders/us_stock_report_public_builder.py",
+    "api/builders/ai_synthesis_builder.py"
    ]
   },
   {
@@ -2931,9 +2931,9 @@
    "contract": null,
    "size_bytes": 26689800,
    "producers": [
-    "api/collectors/nps_holdings.py",
+    "api/builders/us_stock_report_public_builder.py",
     "api/builders/krx_mktcap_snapshot.py",
-    "api/builders/us_stock_report_public_builder.py"
+    "api/builders/coverage_report_builder.py"
    ]
   },
   {
@@ -2944,9 +2944,9 @@
    "contract": null,
    "size_bytes": 437411,
    "producers": [
-    "api/collectors/us_chart_history.py",
-    "api/collectors/sec_companyfacts_bulk.py",
-    "api/collectors/us_stock_names_ko.py"
+    "api/builders/us_disclosure_forensics_builder.py",
+    "api/builders/logo_map_builder.py",
+    "api/builders/us_financials_builder.py"
    ]
   },
   {
@@ -2957,9 +2957,9 @@
    "contract": null,
    "size_bytes": 48143,
    "producers": [
-    "api/collectors/us_chart_history.py",
-    "api/collectors/sec_companyfacts_bulk.py",
-    "api/builders/us_insider_trades_public_builder.py"
+    "api/builders/us_financials_builder.py",
+    "api/builders/us_insider_trades_public_builder.py",
+    "api/collectors/sec_companyfacts_bulk.py"
    ]
   },
   {
@@ -2982,8 +2982,8 @@
    "contract": null,
    "size_bytes": 2043,
    "producers": [
-    "api/observability/validation_summary.py",
-    "api/builders/entrance_map_builder.py"
+    "api/builders/entrance_map_builder.py",
+    "api/observability/validation_summary.py"
    ]
   },
   {
@@ -2992,7 +2992,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 364517,
+   "size_bytes": 367523,
    "producers": [
     "api/intelligence/value_guards.py"
    ]
@@ -3003,7 +3003,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 13623,
+   "size_bytes": 5725,
    "producers": [
     "api/intelligence/ticker_facts.py",
     "api/intelligence/backtest_archive.py",
@@ -3027,9 +3027,9 @@
    "contract": null,
    "size_bytes": 82087,
    "producers": [
-    "api/intelligence/operator_context.py",
-    "api/intelligence/strategy_evolver.py",
-    "api/notifications/telegram_bot.py"
+    "api/observability/explainability.py",
+    "api/analyzers/yieldcurveanalyzer.py",
+    "api/analyzers/gemini_analyst.py"
    ]
   },
   {
@@ -3038,7 +3038,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 151177,
+   "size_bytes": 168677,
    "producers": [
     "api/reports/pdf_generator.py"
    ]
@@ -3049,7 +3049,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 69897,
+   "size_bytes": 69883,
    "producers": []
   },
   {
@@ -3058,7 +3058,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 68889,
+   "size_bytes": 68585,
    "producers": []
   },
   {
@@ -3067,7 +3067,7 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 69644,
+   "size_bytes": 70021,
    "producers": [
     "api/reports/pdf_generator.py"
    ]
@@ -3087,10 +3087,10 @@
    "publish": false,
    "sla": null,
    "contract": null,
-   "size_bytes": 864351,
+   "size_bytes": 870768,
    "producers": [
-    "api/observability/data_pipeline_health.py",
     "api/observability/trail_integrity.py",
+    "api/observability/data_pipeline_health.py",
     "api/analyzers/wide_scan.py"
    ]
   }
