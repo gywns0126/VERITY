@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-23T11:32:58+09:00",
+ "as_of": "2026-12-23T17:27:11+09:00",
  "version": "measurement_audit_v4",
  "status": "FAIL",
  "failing": [
@@ -90,7 +90,7 @@
    "fallback_covered": [
     {
      "key": "close",
-     "coverage": "32/32",
+     "coverage": "70/70",
      "via": [
       "current_price",
       "price"
@@ -101,7 +101,7 @@
     },
     {
      "key": "operating_income",
-     "coverage": "27/32",
+     "coverage": "46/70",
      "via": [
       "revenue + operating_margin",
       "sec_financials.operating_income"
@@ -112,7 +112,7 @@
     },
     {
      "key": "prev_year",
-     "coverage": "32/32",
+     "coverage": "70/70",
      "via": [
       "fscore_deltas"
      ],
@@ -122,7 +122,7 @@
     },
     {
      "key": "sub_sector",
-     "coverage": "32/32",
+     "coverage": "70/70",
      "via": [
       "industry"
      ],
@@ -132,7 +132,7 @@
     },
     {
      "key": "total_debt",
-     "coverage": "16/32",
+     "coverage": "34/70",
      "via": [
       "sec_financials.total_debt",
       "total_assets + debt_ratio"
@@ -146,7 +146,7 @@
     {
      "key": "sec_risk_flags",
      "source": "portfolio.sec_risk_scan.ok",
-     "events_scanned": 24,
+     "events_scanned": 26,
      "detail": "수집·후보 매칭 정상 수행, 현재 후보와 일치한 위험 이벤트 0건",
      "modules": [
       "red_flags.py"
@@ -208,7 +208,7 @@
    "ok": false,
    "rules_defined": 24,
    "rules_fired": 15,
-   "stock_days": 12567,
+   "stock_days": 12585,
    "never_fired": [
     {
      "rule": "공매도 시장 상위 10 종목 (KIS)",
@@ -284,8 +284,8 @@
     }
    },
    "gate_pct_coverage": {
-    "with_pct": 20,
-    "scored": 20,
+    "with_pct": 32,
+    "scored": 32,
     "ok": true
    },
    "dead_guards": [],
