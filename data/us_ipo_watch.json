@@ -1,30 +1,58 @@
 {
  "_meta": {
-  "generated_at": "2026-12-22T20:37:44+09:00",
+  "generated_at": "2026-12-23T20:50:54+09:00",
   "lookback_days": 45,
-  "sessions_scanned": 29,
+  "sessions_scanned": 30,
   "sessions_missed": [
    "2026-11-11(HTTPError)"
   ],
   "counts": {
-   "filings": 705,
-   "companies": 202,
+   "filings": 720,
+   "companies": 208,
    "by_stage": {
-    "신청": 85,
-    "정정(심사중)": 87,
+    "신청": 86,
+    "정정(심사중)": 91,
     "가격확정": 16,
-    "거래소등록": 14
+    "거래소등록": 15
    },
    "spac_likely": 18,
-   "has_ticker_now": 162,
+   "has_ticker_now": 166,
    "priced_secondary_excluded": 16,
-   "foreign_issuer": 56,
+   "foreign_issuer": 57,
    "priced_parse_ok": 1
   },
   "source": "SEC EDGAR daily-index form.YYYYMMDD.idx (무료·인증 0)",
   "basis": "상장 전 파이프라인 관측. 단계 = 신청(S-1/F-1) → 정정 → 가격확정(424B4) → 거래소등록(8-A12B/CERT). 🚨 424B4 는 계보(S-1/F-1)가 있을 때만 가격확정으로 인정한다 — 선반 인출·채권 발행이 같은 폼을 쓴다. 🚨 2차 발행 배제는 **시점 기준**이다 — pre_existing_reporter=true(등록 이전에 이미 10-K/10-Q 를 내던 회사)면 IPO 가 아니다. '지금 티커 보유' 로 거르면 방금 상장한 진짜 IPO 가 전부 탈락한다(2026-08-17 자가 오류). SPAC 표시는 회사명 휴리스틱이지 공시 본문 판정이 아니다. watch list = 후보 신호(가설 N=0), 추천 아님 (RULE 7)."
  },
  "items": [
+  {
+   "cik": "2140859",
+   "name": "Talawar Tx Inc.",
+   "forms": {
+    "S-1": 1,
+    "8-A12B": 1,
+    "CERT": 1
+   },
+   "first_filed": "20261208",
+   "last_filed": "20261222",
+   "lineage": true,
+   "stage": 4,
+   "stage_ko": "거래소등록",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2140859&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "2836",
+    "sic_desc": "Biological Products, (No Diagnostic Substances)",
+    "is_blank_check": false,
+    "ticker": "TLWR",
+    "region": "WALTHAM, MA",
+    "state_of_inc": "DE"
+   }
+  },
   {
    "cik": "2160342",
    "name": "Fairmount Biotech Opportunities Corp.",
@@ -945,6 +973,140 @@
    "pre_existing_reporter": true
   },
   {
+   "cik": "2097702",
+   "name": "GOWell Energy Technology",
+   "forms": {
+    "F-1/A": 1,
+    "F-1": 1
+   },
+   "first_filed": "20261210",
+   "last_filed": "20261222",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2097702&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "3533",
+    "sic_desc": "Oil & Gas Field Machinery & Equipment",
+    "is_blank_check": false,
+    "ticker": "GOW",
+    "region": "SINGAPORE",
+    "state_of_inc": "E9"
+   }
+  },
+  {
+   "cik": "1563568",
+   "name": "AZIO AI HOLDINGS, INC.",
+   "forms": {
+    "S-1/A": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261130",
+   "last_filed": "20261222",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1563568&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "3714",
+    "sic_desc": "Motor Vehicle Parts & Accessories",
+    "is_blank_check": false,
+    "ticker": "AZIO",
+    "region": "HOUSTON, TX",
+    "state_of_inc": "DE"
+   }
+  },
+  {
+   "cik": "2108686",
+   "name": "CloudDepots Holdings Inc.",
+   "forms": {
+    "S-1/A": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261113",
+   "last_filed": "20261222",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2108686&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "4700",
+    "sic_desc": "Transportation Services",
+    "is_blank_check": false,
+    "ticker": null,
+    "region": "LAS VEGAS, NV",
+    "state_of_inc": "NV"
+   }
+  },
+  {
+   "cik": "2016221",
+   "name": "Everli Global Holdings Inc.",
+   "forms": {
+    "S-1/A": 1,
+    "S-1": 1
+   },
+   "first_filed": "20261214",
+   "last_filed": "20261222",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 1,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2016221&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "7389",
+    "sic_desc": "Services-Business Services, NEC",
+    "is_blank_check": false,
+    "ticker": "EVRL",
+    "region": "NEW YORK, NY",
+    "state_of_inc": "E9"
+   }
+  },
+  {
+   "cik": "2143673",
+   "name": "Uranium Royalty Corp.",
+   "forms": {
+    "S-1/A": 2
+   },
+   "first_filed": "20261209",
+   "last_filed": "20261222",
+   "lineage": true,
+   "stage": 2,
+   "stage_ko": "정정(심사중)",
+   "amend_count": 2,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2143673&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "1090",
+    "sic_desc": "Miscellaneous Metal Ores",
+    "is_blank_check": false,
+    "ticker": "UROY",
+    "region": "LAKEWOOD, CO",
+    "state_of_inc": "DE"
+   }
+  },
+  {
    "cik": "1795851",
    "name": "Stewards, Inc.",
    "forms": {
@@ -1592,16 +1754,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1490171&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "3842",
-    "sic_desc": "Orthopedic, Prosthetic & Surgical Appliances & Supplies",
-    "is_blank_check": false,
-    "ticker": "EARS",
-    "region": "MENLO PARK, CA",
-    "state_of_inc": "DE"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1490171&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2144445",
@@ -1618,16 +1771,7 @@
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2144445&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "5500",
-    "sic_desc": "Retail-Auto Dealers & Gasoline Stations",
-    "is_blank_check": false,
-    "ticker": null,
-    "region": "RICHMOND",
-    "state_of_inc": "A1"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2144445&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1895249",
@@ -1644,16 +1788,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1895249&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "1700",
-    "sic_desc": "Construction - Special Trade Contractors",
-    "is_blank_check": false,
-    "ticker": "CNTM",
-    "region": "MARLBOROUGH, MA",
-    "state_of_inc": "DE"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1895249&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2158764",
@@ -1670,16 +1805,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2158764&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "7371",
-    "sic_desc": "Services-Computer Programming Services",
-    "is_blank_check": false,
-    "ticker": null,
-    "region": "SHERIDAN, WY",
-    "state_of_inc": "WY"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2158764&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2049977",
@@ -1696,16 +1822,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2049977&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "2834",
-    "sic_desc": "Pharmaceutical Preparations",
-    "is_blank_check": false,
-    "ticker": null,
-    "region": "PARAMUS, NJ",
-    "state_of_inc": "DE"
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2049977&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2045151",
@@ -1722,16 +1839,7 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2045151&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "5600",
-    "sic_desc": "Retail-Apparel & Accessory Stores",
-    "is_blank_check": false,
-    "ticker": null,
-    "region": "NEW YORK, NY",
-    "state_of_inc": null
-   }
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2045151&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2070237",
@@ -1836,23 +1944,6 @@
    "is_spac_likely": false,
    "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2135148&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "2143673",
-   "name": "Uranium Royalty Corp.",
-   "forms": {
-    "S-1/A": 1
-   },
-   "first_filed": "20261209",
-   "last_filed": "20261209",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2143673&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2092291",
@@ -2716,6 +2807,91 @@
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2141583&type=S-1&dateb=&owner=include&count=20"
   },
   {
+   "cik": "1898722",
+   "name": "Modern Mining Technology Corp.",
+   "forms": {
+    "F-1": 1
+   },
+   "first_filed": "20261222",
+   "last_filed": "20261222",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": true,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1898722&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "2165147",
+   "name": "Beauty Star Inc.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261222",
+   "last_filed": "20261222",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2165147&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "1553788",
+   "name": "Endovia Health Sciences, Inc.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261222",
+   "last_filed": "20261222",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1553788&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "2102713",
+   "name": "NTH CYCLE HOLDINGS, INC.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261222",
+   "last_filed": "20261222",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": true,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2102713&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
+   "cik": "2171217",
+   "name": "YIJIA HOLDINGS INC.",
+   "forms": {
+    "S-1": 1
+   },
+   "first_filed": "20261222",
+   "last_filed": "20261222",
+   "lineage": true,
+   "stage": 1,
+   "stage_ko": "신청",
+   "amend_count": 0,
+   "is_foreign_issuer": false,
+   "is_spac_likely": false,
+   "has_ticker_now": false,
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2171217&type=S-1&dateb=&owner=include&count=20"
+  },
+  {
    "cik": "2005295",
    "name": "BluGlass Ltd",
    "forms": {
@@ -2971,23 +3147,6 @@
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2108275&type=S-1&dateb=&owner=include&count=20"
   },
   {
-   "cik": "2016221",
-   "name": "Everli Global Holdings Inc.",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261214",
-   "last_filed": "20261214",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2016221&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
    "cik": "2152849",
    "name": "Game Foundry Ai Inc",
    "forms": {
@@ -3105,23 +3264,6 @@
    "is_spac_likely": false,
    "has_ticker_now": false,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2057930&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "2097702",
-   "name": "GOWell Energy Technology",
-   "forms": {
-    "F-1": 1
-   },
-   "first_filed": "20261210",
-   "last_filed": "20261210",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": true,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2097702&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1544227",
@@ -3428,23 +3570,6 @@
    "is_spac_likely": false,
    "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2033264&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "1563568",
-   "name": "AZIO AI HOLDINGS, INC.",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261130",
-   "last_filed": "20261130",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1563568&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2098430",
@@ -4057,23 +4182,6 @@
    "is_spac_likely": false,
    "has_ticker_now": true,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1967822&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "2108686",
-   "name": "CloudDepots Holdings Inc.",
-   "forms": {
-    "S-1": 1
-   },
-   "first_filed": "20261113",
-   "last_filed": "20261113",
-   "lineage": true,
-   "stage": 1,
-   "stage_ko": "신청",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": false,
-   "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2108686&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "1854963",
