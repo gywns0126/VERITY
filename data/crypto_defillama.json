@@ -1,119 +1,530 @@
 {
   "ok": true,
   "source": "DefiLlama (defillama.com)",
-  "protocols": [],
-  "chains": [
+  "protocols": [
     {
-      "name": "Ethereum",
-      "tvl": 32563045636.153778
+      "name": "Tether",
+      "category": "Stablecoin Issuer",
+      "chains": [
+        "Off Chain"
+      ],
+      "fees_24h": 16945387.0,
+      "fees_7d": 100996288.0,
+      "revenue_24h": 16945387.0,
+      "tvl": 0.0
     },
     {
-      "name": "Base",
-      "tvl": 4055885752.8019476
+      "name": "Circle USDC",
+      "category": "Stablecoin Issuer",
+      "chains": [
+        "Ethereum",
+        "Off Chain"
+      ],
+      "fees_24h": 6952177.0,
+      "fees_7d": 41423982.0,
+      "revenue_24h": 6952177.0,
+      "tvl": 0.0
     },
     {
-      "name": "Solana",
-      "tvl": 4039627112.179287
+      "name": "Hyperliquid Perps",
+      "category": "Derivatives",
+      "chains": [
+        "Hyperliquid L1"
+      ],
+      "fees_24h": 4108783.0,
+      "fees_7d": 18241430.0,
+      "revenue_24h": 3149363.0,
+      "tvl": 0.0
+    },
+    {
+      "name": "Polymarket US",
+      "category": "Prediction Market",
+      "chains": [
+        "Off Chain"
+      ],
+      "fees_24h": 3017887.0,
+      "fees_7d": 24626139.0,
+      "revenue_24h": 0.0,
+      "tvl": 0.0
+    },
+    {
+      "name": "PumpSwap",
+      "category": "Dexs",
+      "chains": [
+        "Solana"
+      ],
+      "fees_24h": 1283952.0,
+      "fees_7d": 6972329.0,
+      "revenue_24h": 186066.0,
+      "tvl": 210030997.13057628
+    },
+    {
+      "name": "Fragment",
+      "category": "NFT Marketplace",
+      "chains": [
+        "TON"
+      ],
+      "fees_24h": 1180309.0,
+      "fees_7d": 7032321.0,
+      "revenue_24h": -60069.0,
+      "tvl": 0.0
+    },
+    {
+      "name": "Lido Liquid Staking",
+      "category": "Liquid Staking",
+      "chains": [
+        "Ethereum"
+      ],
+      "fees_24h": 1024340.0,
+      "fees_7d": 10294984.0,
+      "revenue_24h": 61112.0,
+      "tvl": 14737101871.416292
+    },
+    {
+      "name": "pump.fun",
+      "category": "Launchpad",
+      "chains": [
+        "Solana"
+      ],
+      "fees_24h": 1000217.0,
+      "fees_7d": 5942705.0,
+      "revenue_24h": 757383.0,
+      "tvl": 0.0
+    },
+    {
+      "name": "Sky Lending",
+      "category": "CDP",
+      "chains": [
+        "Ethereum"
+      ],
+      "fees_24h": 922003.0,
+      "fees_7d": 5582445.0,
+      "revenue_24h": 519470.0,
+      "tvl": 4326082756.291451
+    },
+    {
+      "name": "Hyper Foundation HYPE Staking",
+      "category": "Staking Pool",
+      "chains": [
+        "Hyperliquid L1"
+      ],
+      "fees_24h": 858336.0,
+      "fees_7d": 5043605.0,
+      "revenue_24h": 25750.0,
+      "tvl": 0.0
+    },
+    {
+      "name": "Aave V3",
+      "category": "Lending",
+      "chains": [
+        "Polygon",
+        "Fantom",
+        "Arbitrum",
+        "Avalanche",
+        "OP Mainnet",
+        "Ethereum",
+        "Metis",
+        "Base",
+        "Gnosis",
+        "BSC",
+        "Scroll",
+        "ZKsync Era",
+        "Linea",
+        "Celo",
+        "Sonic",
+        "Soneium",
+        "Plasma",
+        "Mantle",
+        "MegaETH",
+        "X Layer",
+        "Monad"
+      ],
+      "fees_24h": 848195.0,
+      "fees_7d": 5854651.0,
+      "revenue_24h": 122677.0,
+      "tvl": 12519788509.707218
     },
     {
       "name": "Tron",
-      "tvl": 3966249831.714825
+      "category": "Chain",
+      "chains": [
+        "Tron"
+      ],
+      "fees_24h": 724662.0,
+      "fees_7d": 3598421.0,
+      "revenue_24h": 724662.0,
+      "tvl": 0.0
+    },
+    {
+      "name": "Uniswap V4",
+      "category": "Dexs",
+      "chains": [
+        "Ethereum",
+        "Unichain",
+        "OP Mainnet",
+        "Base",
+        "Arbitrum",
+        "Polygon",
+        "Blast",
+        "Zora",
+        "World Chain",
+        "Ink",
+        "Soneium",
+        "Avalanche",
+        "BSC",
+        "Monad",
+        "X Layer",
+        "MegaETH",
+        "Robinhood Chain",
+        "Celo",
+        "Tempo",
+        "Arc",
+        "Elysium"
+      ],
+      "fees_24h": 716980.0,
+      "fees_7d": 4495862.0,
+      "revenue_24h": 17245.0,
+      "tvl": 891917714.8015863
+    },
+    {
+      "name": "Uniswap V3",
+      "category": "Dexs",
+      "chains": [
+        "Ethereum",
+        "Arbitrum",
+        "OP Mainnet",
+        "Polygon",
+        "Celo",
+        "BSC",
+        "ZKsync Era",
+        "Sei",
+        "Taiko",
+        "Scroll",
+        "Rootstock",
+        "Filecoin",
+        "Boba",
+        "Moonbeam",
+        "Manta",
+        "Mantle",
+        "Linea",
+        "Avalanche",
+        "Base",
+        "Polygon zkEVM",
+        "Blast",
+        "Gnosis",
+        "BOB",
+        "Lisk",
+        "Corn",
+        "Unichain",
+        "Hemi",
+        "Saga",
+        "LightLink",
+        "GOAT",
+        "XDC",
+        "Lens",
+        "Telos",
+        "World Chain",
+        "Nibiru",
+        "Plasma",
+        "Monad",
+        "Etherlink",
+        "Sonic",
+        "Zora",
+        "X Layer",
+        "Robinhood Chain",
+        "Ink",
+        "Tempo",
+        "0G",
+        "Arc",
+        "Redbelly",
+        "Elysium"
+      ],
+      "fees_24h": 665121.0,
+      "fees_7d": 4427868.0,
+      "revenue_24h": 130029.0,
+      "tvl": 1102244957.6217022
+    },
+    {
+      "name": "Paxos Stablecoin Issuer",
+      "category": "Stablecoin Issuer",
+      "chains": [
+        "Off Chain"
+      ],
+      "fees_24h": 610574.0,
+      "fees_7d": 3637653.0,
+      "revenue_24h": 303243.0,
+      "tvl": 0.0
+    },
+    {
+      "name": "Polymarket International",
+      "category": "Prediction Market",
+      "chains": [
+        "Polygon"
+      ],
+      "fees_24h": 585779.0,
+      "fees_7d": 6073823.0,
+      "revenue_24h": 324790.0,
+      "tvl": 291581422.5292406
+    },
+    {
+      "name": "Flap sh",
+      "category": "Launchpad",
+      "chains": [
+        "BSC",
+        "X Layer",
+        "Monad",
+        "Robinhood Chain",
+        "Base"
+      ],
+      "fees_24h": 510130.0,
+      "fees_7d": 3737960.0,
+      "revenue_24h": 140945.0,
+      "tvl": 3037080.5271368916
+    },
+    {
+      "name": "Morpho Blue",
+      "category": "Lending",
+      "chains": [
+        "Ethereum",
+        "Base",
+        "Arbitrum",
+        "OP Mainnet",
+        "Polygon",
+        "Fraxtal",
+        "Scroll",
+        "World Chain",
+        "Ink",
+        "Unichain",
+        "Hemi",
+        "Sonic",
+        "Corn",
+        "Mode",
+        "Hyperliquid L1",
+        "Soneium",
+        "Zircuit",
+        "Katana",
+        "Monad",
+        "Stable",
+        "Celo",
+        "Plume Mainnet",
+        "Abstract",
+        "Flare",
+        "Citrea",
+        "Etherlink",
+        "Tempo",
+        "Robinhood Chain",
+        "Morph",
+        "Pharos",
+        "Arc",
+        "X Layer"
+      ],
+      "fees_24h": 503557.0,
+      "fees_7d": 3680284.0,
+      "revenue_24h": 0.0,
+      "tvl": 8574110456.589572
+    },
+    {
+      "name": "JustLend sTRX",
+      "category": "Liquid Staking",
+      "chains": [
+        "Tron"
+      ],
+      "fees_24h": 443161.0,
+      "fees_7d": 2685800.0,
+      "revenue_24h": 88630.0,
+      "tvl": 2820847376.98414
+    },
+    {
+      "name": "Grayscale",
+      "category": "RWA",
+      "chains": [
+        "Off Chain",
+        "Ethereum"
+      ],
+      "fees_24h": 440402.0,
+      "fees_7d": 2140249.0,
+      "revenue_24h": 330470.0,
+      "tvl": 0.0
+    },
+    {
+      "name": "Collector Crypt",
+      "category": "Physical TCG",
+      "chains": [
+        "Solana",
+        "Base",
+        "Robinhood Chain",
+        "Arbitrum"
+      ],
+      "fees_24h": 427632.0,
+      "fees_7d": 3284679.0,
+      "revenue_24h": 427632.0,
+      "tvl": 0.0
+    },
+    {
+      "name": "Binance staked ETH",
+      "category": "Liquid Staking",
+      "chains": [
+        "BSC",
+        "Ethereum"
+      ],
+      "fees_24h": 381857.0,
+      "fees_7d": 2956501.0,
+      "revenue_24h": 28639.0,
+      "tvl": 5957659724.528633
+    },
+    {
+      "name": "Spiko",
+      "category": "RWA",
+      "chains": [
+        "Polygon",
+        "Ethereum",
+        "Arbitrum",
+        "Base",
+        "Starknet",
+        "Stellar",
+        "Etherlink",
+        "Solana"
+      ],
+      "fees_24h": 351397.0,
+      "fees_7d": 2112081.0,
+      "revenue_24h": 26783.0,
+      "tvl": 0.0
+    },
+    {
+      "name": "Solana",
+      "category": "Chain",
+      "chains": [
+        "Solana"
+      ],
+      "fees_24h": 345060.0,
+      "fees_7d": 1781175.0,
+      "revenue_24h": 25007.0,
+      "tvl": 0.0
+    },
+    {
+      "name": "trade[XYZ]",
+      "category": "Interface",
+      "chains": [
+        "Hyperliquid L1"
+      ],
+      "fees_24h": 343039.0,
+      "fees_7d": 1710814.0,
+      "revenue_24h": 108352.0,
+      "tvl": 0.0
+    }
+  ],
+  "chains": [
+    {
+      "name": "Ethereum",
+      "tvl": 32592504775.75196
+    },
+    {
+      "name": "Base",
+      "tvl": 4056089446.882656
+    },
+    {
+      "name": "Solana",
+      "tvl": 4041838134.6133823
+    },
+    {
+      "name": "Tron",
+      "tvl": 3972658854.677034
     },
     {
       "name": "BSC",
-      "tvl": 3616990028.291006
+      "tvl": 3617197054.936382
     },
     {
       "name": "Hyperliquid L1",
-      "tvl": 2331446640.988329
+      "tvl": 2318594375.3026876
     },
     {
       "name": "Arbitrum",
-      "tvl": 1083950390.640637
+      "tvl": 1084370529.2944336
     },
     {
       "name": "Robinhood Chain",
-      "tvl": 983974044.7386122
+      "tvl": 983917036.652719
     },
     {
       "name": "Monad",
-      "tvl": 632699102.8998228
+      "tvl": 632623414.1585786
     },
     {
       "name": "Polygon",
-      "tvl": 592278246.6626458
+      "tvl": 590171160.1326716
     },
     {
       "name": "Arc",
-      "tvl": 573048827.8678732
+      "tvl": 572631416.8083872
     },
     {
       "name": "Anubis",
-      "tvl": 455216540.98750836
+      "tvl": 455216803.54438287
     },
     {
       "name": "Bitcoin",
-      "tvl": 434524223.0939854
+      "tvl": 434837838.9051272
     },
     {
       "name": "Avalanche",
-      "tvl": 414766979.3498836
+      "tvl": 414977746.6346582
     },
     {
       "name": "Stable",
-      "tvl": 397039739.419969
+      "tvl": 397039002.0597765
     },
     {
       "name": "OP Mainnet",
-      "tvl": 382500764.2705811
+      "tvl": 383120726.35172206
     },
     {
       "name": "Sui",
-      "tvl": 347711487.4060412
+      "tvl": 349061361.7718509
     },
     {
       "name": "Plasma",
-      "tvl": 343453691.6062666
+      "tvl": 343393874.67124134
     },
     {
       "name": "X Layer",
-      "tvl": 266375884.3689802
+      "tvl": 266801976.07777262
     },
     {
       "name": "Provenance",
-      "tvl": 199289949.24366423
+      "tvl": 200121734.10836288
     },
     {
       "name": "Stellar",
-      "tvl": 179425371.52278548
+      "tvl": 179442769.5011292
     },
     {
       "name": "Ink",
-      "tvl": 150376725.7842473
+      "tvl": 150420813.33707842
     },
     {
       "name": "Near",
-      "tvl": 104925919.8419417
+      "tvl": 105028670.40881929
     },
     {
       "name": "Pharos",
-      "tvl": 100276696.28351496
+      "tvl": 100269214.74330059
     },
     {
       "name": "Flare",
-      "tvl": 97211945.71014898
+      "tvl": 97220693.67526975
     }
   ],
   "counts": {
-    "fee_protocols_total": 0,
+    "fee_protocols_total": 3532,
     "revenue_protocols_total": 3134,
     "chains_total": 426,
     "tvl_map_size": 9340
   },
-  "collected_at": "2026-12-24T09:33:47+09:00",
+  "collected_at": "2026-12-24T10:03:21+09:00",
   "schema_version": "v0",
   "diagnostics": {
-    "protocols": 0,
+    "protocols": 25,
     "used_prev_snapshot": false
   }
 }
