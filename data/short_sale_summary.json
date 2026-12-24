@@ -1,7 +1,7 @@
 {
- "as_of": "2026-12-25T00:48:52+09:00",
+ "as_of": "2026-12-25T07:25:56+09:00",
  "version": "short_sale_trail_v0",
- "n_observations": 12743,
+ "n_observations": 12798,
  "window_start": null,
  "thresholds_observed": {
   "kr_auto_avoid": 15.0,
@@ -21,11 +21,11 @@
     "_note": "mean/median = 종목 단위(의사복제 제거). 관측 단위는 참고값."
    },
    "fwd_60d": {
-    "n_tickers": 33,
-    "n_observations": 125,
-    "mean": -14.32,
-    "median": -12.62,
-    "mean_by_observation": -18.41,
+    "n_tickers": 48,
+    "n_observations": 161,
+    "mean": -13.56,
+    "median": -13.26,
+    "mean_by_observation": -17.93,
     "_note": "mean/median = 종목 단위(의사복제 제거). 관측 단위는 참고값."
    }
   },
@@ -41,10 +41,10 @@
     "_note": "mean/median = 종목 단위(의사복제 제거). 관측 단위는 참고값."
    },
    "fwd_60d": {
-    "n_tickers": 61,
-    "n_observations": 361,
-    "mean": -11.71,
-    "median": -14.73,
+    "n_tickers": 83,
+    "n_observations": 450,
+    "mean": -10.42,
+    "median": -11.37,
     "mean_by_observation": -11.96,
     "_note": "mean/median = 종목 단위(의사복제 제거). 관측 단위는 참고값."
    }
@@ -61,31 +61,31 @@
     "_note": "mean/median = 종목 단위(의사복제 제거). 관측 단위는 참고값."
    },
    "fwd_60d": {
-    "n_tickers": 79,
-    "n_observations": 495,
-    "mean": -11.46,
-    "median": -13.01,
-    "mean_by_observation": -9.97,
+    "n_tickers": 161,
+    "n_observations": 788,
+    "mean": -11.0,
+    "median": -14.7,
+    "mean_by_observation": -8.43,
     "_note": "mean/median = 종목 단위(의사복제 제거). 관측 단위는 참고값."
    }
   },
   "missing": {
-   "n_observations": 2973,
+   "n_observations": 2987,
    "n_tickers": 478,
    "fwd_20d": {
-    "n_tickers": 294,
-    "n_observations": 2160,
-    "mean": -1.94,
-    "median": -4.96,
-    "mean_by_observation": 2.03,
+    "n_tickers": 419,
+    "n_observations": 2665,
+    "mean": 2.64,
+    "median": -1.49,
+    "mean_by_observation": 3.55,
     "_note": "mean/median = 종목 단위(의사복제 제거). 관측 단위는 참고값."
    },
    "fwd_60d": {
-    "n_tickers": 136,
-    "n_observations": 1345,
-    "mean": -9.71,
-    "median": -11.43,
-    "mean_by_observation": -3.98,
+    "n_tickers": 185,
+    "n_observations": 1571,
+    "mean": -9.93,
+    "median": -11.22,
+    "mean_by_observation": -5.22,
     "_note": "mean/median = 종목 단위(의사복제 제거). 관측 단위는 참고값."
    }
   }
@@ -132,7 +132,7 @@
    }
   },
   "clean": {
-   "n_observations": 4380,
+   "n_observations": 4401,
    "n_tickers": 691,
    "fwd_20d": {
     "n_tickers": 0,
@@ -152,7 +152,7 @@
    }
   },
   "missing": {
-   "n_observations": 3220,
+   "n_observations": 3240,
    "n_tickers": 471,
    "fwd_20d": {
     "n_tickers": 0,
@@ -175,8 +175,8 @@
  "labels": [
   "예비 결과 — auto_avoid 종목 N=56 < 100",
   "🚨 auto_avoid 종목이 clean 보다 높다 (-2.56% vs -6.21%, 종목 N=56) — 규칙이 수익을 깎고 있을 가능성. 임계 조정이 아니라 지표 교체(등록 §4-나) 검토",
-  "US 지표 결측 3220건 — clean 과 분리 집계됨(무혐의 통과 아님)",
-  "KR 지표 결측 2973건 — 수집 이전 기간 포함. clean 과 분리 집계"
+  "US 지표 결측 3240건 — clean 과 분리 집계됨(무혐의 통과 아님)",
+  "KR 지표 결측 2987건 — 수집 이전 기간 포함. clean 과 분리 집계"
  ],
  "brain_input": false,
  "note": "공매도 규칙 사후 수익률 관측 — 임계·강도 재판단의 판정 근거. 점수·집행 입력 0. KR=거래량 비중(흐름) / US=숏인터레스트(포지션) 로 측정 대상이 다르므로 시장 간 수치를 비교하지 말 것. 수익률은 KR 전용(US 일봉 레이크 미도달)."
