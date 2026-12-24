@@ -190,7 +190,14 @@ def main(argv=None):
                           "reason": "health_state_unavailable", "error_type": type(exc).__name__}))
         return 1
     print(json.dumps(report, ensure_ascii=False, allow_nan=False))
-    return 1 if report["severity"] in {"FAIL", "UNKNOWN"} else 0
+    if report["severity"] not in {"FAIL", "UNKNOWN"}:
+        return 0
+    if report.get("alert_outcome") == "already_sent":
+        # This slot and status already failed one run and reached the operator.
+        print("::warning title=US financial delivery still failing::"
+              f"slot={report['slot']} status={report['status']} already alerted")
+        return 0
+    return 1
 
 
 if __name__ == "__main__":

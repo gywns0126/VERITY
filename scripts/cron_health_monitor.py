@@ -1482,6 +1482,36 @@ def _has_critical_signal(report: Dict[str, Any]) -> bool:
     return False
 
 
+def _is_repeat_of_escalated_incident(report: Dict[str, Any]) -> bool:
+    """같은 장애를 오늘(KST) 이미 텔레그램과 실패 종료로 알렸으면 True.
+
+    새 장애·변경·전송 실패 재시도는 항상 False 다. 날짜가 바뀌면 다시 False 가 되어,
+    낫지 않은 장애는 매일 한 번 이상 실패로 남는다. 기록을 못 읽어도 False(실패 유지).
+    비 P0 는 첫 회가 exit 0 이므로 이전 기록 2건이 있어야 이미 실패로 알린 것이다.
+    """
+    if report.get("alert_event") != "unchanged" \
+            or report.get("alert_notification_status") != "already_sent":
+        return False
+    today = str(report.get("checked_at") or "")[:10]
+    fingerprint = report.get("alert_incident_fingerprint")
+    needed = 1 if _has_critical_signal(report) else 2
+    try:
+        with open(_alert_history_path(), "r", encoding="utf-8") as f:
+            rows = [json.loads(line) for line in f if line.strip()]
+    except (OSError, json.JSONDecodeError):
+        return False
+    if not rows or rows[-1].get("ts_kst") != report.get("checked_at"):
+        return False  # 이번 결과가 저장되지 않았다 — 기록을 근거로 조용히 넘기지 않는다.
+    repeats = 0
+    for row in reversed(rows[:-1]):
+        if not today or str(row.get("ts_kst") or "")[:10] != today \
+                or row.get("severity") != "FAIL" \
+                or row.get("alert_incident_fingerprint") != fingerprint:
+            break
+        repeats += 1
+    return repeats >= needed
+
+
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--hours", type=int, default=24, help="lookback window 시간")
@@ -1528,7 +1558,13 @@ def main() -> int:
     #   - FAIL 단발 (직전 PASS/WARNING) → exit 0 + Telegram only (email noise 차단)
     # WHY: 49 fail/일 GH email noise → ~80% 감소 + Telegram 으로 모든 결함 전달 유지.
     # DATA: 5/26 KST 49건 fail email + AUP filter 부담 (대량 동일 발신자).
+    # 2026-12-25: 이미 알린 같은 장애의 당일 재확인은 exit 0 + 경고 주석. 매시간 같은
+    #   장애로 실패 메일이 나가던 것(12/17~24 183회)만 줄이고, 감지·기록·전환 알림은 그대로다.
     if report["severity"] != "FAIL":
+        return 0
+    if _is_repeat_of_escalated_incident(report):
+        print("::warning title=cron health FAIL 지속::이미 알린 장애가 아직 해소되지 않았습니다. "
+              "상세는 위 '발견' 목록과 cron_health.jsonl 을 확인하세요.")
         return 0
     if _has_critical_signal(report):
         sys.stderr.write("[cron_health] P0 critical — exit 1 (workflow 빨강 즉시)\n")
