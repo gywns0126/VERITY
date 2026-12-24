@@ -15,7 +15,7 @@
 #   1. env: GITHUB_TOKEN (PR comment) / TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID — 기존 등록
 #   2. push trigger: branches=[main] 으로 한정 (PR branch 무관, RULE 2 무관 — .github/ 외 변경 X)
 #   3. concurrency: rule7-audit 신설, 형제 없음
-#   4. timeout: 10분
+#   4. timeout: 10분 (2026-12-24 Checkout 을 blob 없이 받도록 바꿔 여유 확보 — 제한 시간은 그대로)
 #   5. secret: 기존 3개 reuse
 #   6. pip: requirements.txt
 #   7. cron-match: KST 09:15 (UTC 00:15) — 정각 X, gh short cron silent skip 회피
@@ -56,6 +56,23 @@ jobs:
           # 분기 lookback 시점 commit ≥ 600+ (일평균 10+ × 60일). fetch-depth
           # 정수 박은 부분 박지 X = false OK count=0. 0 = 전체 history fetch.
           fetch-depth: 0
+          # 🚨 2026-12-24 — 이력의 파일 내용(blob)은 받지 않는다. 되돌리지 말 것.
+          #   실측(12/15~12/24 14회): Checkout 373~599초 · pip 39~80초 · 감사 본체 0~3초.
+          #   저장소 pack 이 약 12GB 라 전체 이력을 내용까지 받으면 Checkout 만으로 10분 제한에 닿는다.
+          #   14회 중 8회 취소(Checkout 4 · 이어진 pip 4) → 매일 도는 감사가 절반 넘게 돌지 못했다.
+          #   감사가 쓰는 git 명령은 log · rev-list · show --name-only 뿐이라 커밋과 트리만 있으면 된다.
+          #   tree:0 으로 더 줄이지 말 것 — show --name-only 가 트리를 뒤늦게 받다가 10초 제한에 걸리면
+          #   변경 파일 목록이 빈 값이 되고, 산식 변경 커밋이 조용히 통과한다.
+          filter: blob:none
+          # 작업 트리에는 감사가 읽고 쓰는 파일만 꺼낸다. cone 모드는 data/ 바로 아래 큰 파일까지 꺼내므로 끈다.
+          # 스크립트가 새 파일을 읽게 되면 여기에 경로를 추가한다.
+          sparse-checkout: |
+            /scripts/pre_registration_audit.py
+            /data/metadata/cockpit_state.json
+            /data/metadata/pre_registration_audit.jsonl
+            /data/metadata/rule7_retroactive_trail.jsonl
+            /requirements.txt
+          sparse-checkout-cone-mode: false
 
       - name: Setup Python
         uses: actions/setup-python@v5
