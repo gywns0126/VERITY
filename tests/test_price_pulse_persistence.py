@@ -83,6 +83,28 @@ def test_remote_price_or_newer_date_lock_fails_closed(repos, path, value):
     assert state(producer) == before
 
 
+@pytest.mark.parametrize("start,persists", [("event_sha", False), ("branch_tip", True)])
+def test_queued_run_persists_only_when_started_from_branch_tip(repos, tmp_path, start, persists):
+    remote, writer, _ = repos
+    event_sha = git(remote, "rev-parse", "main").decode().strip()
+    earlier = b'{"generation":"earlier run"}\n'
+    write(writer, PRICE, earlier)
+    commit(writer, "earlier run finished while this one was queued", [PRICE])
+    git(writer, "push", "origin", "main")
+    queued = tmp_path / "queued"
+    git(tmp_path, "clone", "-b", "main", remote.as_uri(), str(queued))
+    if start == "event_sha":
+        git(queued, "reset", "--hard", event_sha)
+    write(queued, PRICE, PREPARED)
+    commit(queued, "queued run", [PRICE])
+    if persists:
+        pulse.persist(queued, "main", retry_delay=0)
+    else:
+        with pytest.raises(RuntimeError, match="Remote price_pulse generation changed"):
+            pulse.persist(queued, "main", retry_delay=0)
+    assert git(remote, "show", f"main:{PRICE}") == (PREPARED if persists else earlier)
+
+
 @pytest.mark.parametrize("repos", ["new", "missing"], indirect=True)
 def test_optional_date_lock_initial_absence(repos, request):
     remote, _, producer = repos
@@ -157,6 +179,9 @@ def test_workflow_recovery_precedes_transport_and_failed_persist_blocks_publish(
     assert persist["timeout-minutes"] == 3
     assert doc["jobs"]["pulse"]["timeout-minutes"] == 12
     assert doc["concurrency"] == {"group": "verity-pulse", "cancel-in-progress": False}
+    checkout = next(s for s in steps if s.get("uses") == "actions/checkout@v4")
+    # A queued run must start from the branch tip, not the SHA of its queued event.
+    assert checkout["with"]["ref"] == "${{ github.ref_name }}"
     assert "git add data/price_pulse.json\n" in prepare["run"]
     assert "git add data/.kis_issued_date.txt 2>/dev/null || true" in prepare["run"]
     assert not any(term in prepare["run"] + persist["run"] for term in

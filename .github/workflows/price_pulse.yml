@@ -50,6 +50,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          # 대기열에서 기다린 실행도 잠금을 얻은 뒤의 최신 브랜치에서 시작한다.
+          # ref 를 비우면 이벤트 시점 SHA 를 받아, 기다리는 동안 앞 실행이 저장한
+          # price_pulse 를 모른 채 저장 단계에서 충돌한다(2026-12-17~24 251건).
+          ref: ${{ github.ref_name }}
           # 전체 히스토리 clone 이 41초였다. price_pulse 커밋만 13,140건이라 누적이 크다.
           # Prepared commit의 부모를 읽고 원격 HEAD만 제한해서 가져온다.
           # dart_catalyst_pulse 선례와 동일 값.
