@@ -1,73 +1,73 @@
 {
   "system_health": {
-    "status": "error",
-    "checked_at": "2026-12-25T01:11:06+09:00",
+    "status": "ok",
+    "checked_at": "2026-12-24T23:27:20+09:00",
     "version": "v8.2.0",
-    "elapsed_ms": 17975,
+    "elapsed_ms": 13573,
     "api_health": {
       "dart": {
         "status": "ok",
-        "latency_ms": 995,
+        "latency_ms": 1027,
         "detail": "정상",
         "attempts": 1
       },
       "fred": {
         "status": "ok",
-        "latency_ms": 404,
+        "latency_ms": 259,
         "detail": "정상",
         "attempts": 1
       },
       "telegram": {
         "status": "ok",
-        "latency_ms": 510,
+        "latency_ms": 1467,
         "detail": "@verity_stock_bot",
         "attempts": 1
       },
       "kipris": {
         "status": "ok",
-        "latency_ms": 587,
+        "latency_ms": 905,
         "detail": "정상",
         "attempts": 1
       },
       "public_data": {
-        "status": "error",
-        "latency_ms": 17026,
-        "detail": "타임아웃 (2회 시도)",
+        "status": "ok",
+        "latency_ms": 1424,
+        "detail": "정상",
         "attempts": 1
       },
       "reports_signed_url": {
         "status": "ok",
-        "latency_ms": 1115,
+        "latency_ms": 1768,
         "detail": "signed URL + fetch 정상",
         "attempts": 1
       },
       "krx_open_api": {
         "status": "ok",
-        "latency_ms": 17754,
+        "latency_ms": 12935,
         "detail": "ok 18/18, 권한없음 0, 오류 0, 빈데이터 0 (basDd=20261223)",
         "attempts": 1
       },
       "ecos": {
         "status": "ok",
-        "latency_ms": 737,
+        "latency_ms": 783,
         "detail": "정상",
         "attempts": 1
       },
       "finnhub": {
         "status": "ok",
-        "latency_ms": 340,
+        "latency_ms": 89,
         "detail": "정상",
         "attempts": 1
       },
       "polygon": {
         "status": "ok",
-        "latency_ms": 207,
+        "latency_ms": 65,
         "detail": "정상",
         "attempts": 1
       },
       "sec_edgar": {
         "status": "ok",
-        "latency_ms": 223,
+        "latency_ms": 63,
         "detail": "정상",
         "attempts": 1
       },
@@ -85,53 +85,57 @@
       }
     },
     "github_worker": {
-      "status": "unknown",
-      "detail": "GitHub API HTTP 403"
+      "status": "running",
+      "conclusion": "in_progress",
+      "workflow": "Cockpit Aggregate (5분 cron)",
+      "started_at": "2026-12-24T14:25:06Z",
+      "url": "https://github.com/gywns0126/VERITY/actions/runs/51604217969",
+      "detail": "Cockpit Aggregate (5분 cron): in_progress"
     },
     "data_recency": {
       "status": "ok",
-      "updated_at": "2026-12-24T23:27:35+09:00",
+      "updated_at": "2026-12-24T23:03:24+09:00",
       "files": {
         "portfolio": {
           "status": "fresh",
-          "last_updated": "2026-12-25 01:09",
+          "last_updated": "2026-12-24 23:25",
           "age_hours": 0.03,
           "threshold_hours": 24
         },
         "trade_analysis": {
           "status": "fresh",
-          "last_updated": "2026-12-25 01:09",
+          "last_updated": "2026-12-24 23:25",
           "age_hours": 0.03,
           "threshold_hours": 48
         },
         "raw_data": {
           "status": "fresh",
-          "last_updated": "2026-12-25 01:09",
+          "last_updated": "2026-12-24 23:25",
           "age_hours": 0.03,
           "threshold_hours": 8760
         },
         "history": {
           "status": "event_based",
-          "last_updated": "2026-12-25 01:09",
+          "last_updated": "2026-12-24 23:25",
           "age_hours": 0.03,
           "threshold_hours": null
         },
         "universe_candidates": {
           "status": "fresh",
-          "last_updated": "2026-12-25 01:09",
+          "last_updated": "2026-12-24 23:25",
           "age_hours": 0.03,
           "threshold_hours": 26
         },
         "dart_fundamentals_kr": {
           "status": "fresh",
-          "last_updated": "2026-12-25 01:09",
+          "last_updated": "2026-12-24 23:25",
           "age_hours": 0.03,
           "threshold_hours": 192
         },
         "macro_snapshot": {
           "status": "fresh",
-          "last_updated": "2026-12-25 01:09",
-          "age_hours": 0.03,
+          "last_updated": "2026-12-24 23:27",
+          "age_hours": 0.01,
           "threshold_hours": 1
         }
       }
@@ -139,15 +143,16 @@
     "version_sync": {
       "local_version": "v8.2.0",
       "status": "ok",
-      "local_sha": "fbc2279"
+      "remote_sha": "10c5198",
+      "remote_message": "🎯 cockpit 2026-12-24T23:22",
+      "remote_date": "2026-12-24T14:22:51Z",
+      "local_sha": "10c5198"
     },
-    "errors": [
-      "관세청 무역 API 오류 — 타임아웃 (2회 시도)"
-    ],
+    "errors": [],
     "warnings": [],
-    "overall_status": "error"
+    "overall_status": "ok"
   },
-  "updated_at": "2026-12-25T01:11:21+09:00",
+  "updated_at": "2026-12-25T01:33:37+09:00",
   "schema_version": "1.0",
   "source": "main.py save_portfolio (C3 split)"
 }
