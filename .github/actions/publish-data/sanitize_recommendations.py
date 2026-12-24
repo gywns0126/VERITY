@@ -128,8 +128,15 @@ _NESTED_STRIP = {
     "dart_business_analysis": frozenset(("business_health_score",)),
     "technical": frozenset(("technical_score",)),
     "flow": frozenset(("flow_score",)),
-    "dart_related_party": frozenset(("related_party_risk_score",)),
-    "dart_litigation": frozenset(("litigation_risk_score",)),
+    # 2026-12-12 (4차, PM 승인 "의심 문장 지우기") — LLM 이 쓴 판단 문장과 위험 수준 표시.
+    #   실측(발행본 63건 중 dart_related_party 27건): tunneling_flags 내용 있는 종목 22 · 문장 64 ·
+    #   그중 의심·편취·가능성 류 낱말 23 / summary 27문장 중 26 이 같은 낱말 포함 / severity high 6.
+    #   실명 회사에 붙은 미검증 의심 문장이 무인증 공개였다. major_transactions(사실 92문장, 판단 낱말 0)는 남긴다.
+    #   dart_litigation 은 severity 표시만 뺀다(소송·우발부채·제재 목록과 summary 는 사실 서술).
+    #   화면이 읽는 사실 목록은 별도 파일 kr_forensics_public.json 이며 이 필드들이 처음부터 없다.
+    "dart_related_party": frozenset(("related_party_risk_score", "tunneling_flags",
+                                     "severity", "summary")),
+    "dart_litigation": frozenset(("litigation_risk_score", "severity")),
 }
 
 

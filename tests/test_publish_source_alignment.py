@@ -26,8 +26,11 @@ def record():
             "technical": {"rsi": 51.4, "technical_score": 66},
             "flow": {"foreign_net": -10, "flow_score": 50},
             "sentiment": {"score": 50, "headline_count": 0, "detail": {"private": 1}},
-            "dart_related_party": {"related_party_risk_score": 85, "bsns_year": "2025"},
-            "dart_litigation": {"litigation_risk_score": 15, "bsns_year": "2025"},
+            "dart_related_party": {"related_party_risk_score": 85, "bsns_year": "2025", "severity": "high",
+                                   "tunneling_flags": ["fixture 의심 문장"], "summary": "fixture 요약",
+                                   "major_transactions": ["fixture 거래 사실"]},
+            "dart_litigation": {"litigation_risk_score": 15, "bsns_year": "2025", "severity": "low",
+                                "summary": "fixture 소송 요약"},
             "pbr": 1.0, "pbr_normalized_neutral": True,
             "source_alignment": {"status": "partial", "fields": {"private_definition": {}}},
             "analysis_change": {"changes": {"grade": {"before": "WATCH", "after": "BUY"}}},
@@ -47,8 +50,10 @@ def assert_public_record(rec):
                    # 3차 — 중첩 자체 점수는 그 키만 빠진다.
                    "technical": {"rsi": 51.4}, "flow": {"foreign_net": -10},
                    "sentiment": {"headline_count": 0},
-                   "dart_related_party": {"bsns_year": "2025"},
-                   "dart_litigation": {"bsns_year": "2025"},
+                   # 4차 — LLM 의심 문장·요약·위험 수준 표시는 빠지고 거래 사실은 남는다.
+                   "dart_related_party": {"bsns_year": "2025",
+                                          "major_transactions": ["fixture 거래 사실"]},
+                   "dart_litigation": {"bsns_year": "2025", "summary": "fixture 소송 요약"},
                    # pbr 자리값 표시는 남긴다 — 지우면 1.0 이 실제 값처럼 보인다.
                    "pbr": 1.0, "pbr_normalized_neutral": True,
                    "sec_financials": {"revenue": 1000, "roe": 5}}
@@ -146,6 +151,12 @@ def test_real_publication_copy_carries_no_verdict_labels(tmp_path):
         before = [rec["ticker"] for rec in records if isinstance(rec.get(parent), dict)]
         after = [rec["ticker"] for rec in public if isinstance(rec.get(parent), dict)]
         assert before == after, f"{parent} 부모 dict 가 사라졌다"
+    for parent, key in (("dart_related_party", "tunneling_flags"), ("dart_related_party", "severity"),
+                        ("dart_related_party", "summary"), ("dart_litigation", "severity")):
+        assert not any(key in (rec.get(parent) or {}) for rec in public), f"{parent}.{key}"
+    # 거래 사실 목록은 그대로 남는다.
+    assert ([(rec["ticker"], (rec.get("dart_related_party") or {}).get("major_transactions")) for rec in public]
+            == [(rec["ticker"], (rec.get("dart_related_party") or {}).get("major_transactions")) for rec in records])
     # pbr 자리값 표시는 공개본에 남아야 한다.
     assert ([rec["ticker"] for rec in public if rec.get("pbr_normalized_neutral")]
             == [rec["ticker"] for rec in records if rec.get("pbr_normalized_neutral")])
