@@ -215,6 +215,18 @@ def test_cli_exit_policy(monkeypatch, capsys, status, severity, code):
     assert fake.call_args.kwargs["notify"] is True
 
 
+@pytest.mark.parametrize("outcome,code", [("sent", 1), ("failed", 1), ("pending", 1),
+                                          ("not_requested", 1), ("already_sent", 0)])
+def test_cli_fails_until_incident_was_delivered(monkeypatch, capsys, outcome, code):
+    fake = Mock(return_value={"slot": m._iso(SLOT), "status": "attempt_limit",
+                              "severity": "FAIL", "alert_outcome": outcome})
+    monkeypatch.setattr(m, "monitor", fake)
+    assert m.main(["--notify"]) == code
+    output = capsys.readouterr().out
+    assert '"severity": "FAIL"' in output  # The incident itself is never relabelled.
+    assert ("::warning" in output) is (outcome == "already_sent")
+
+
 def test_cli_state_failure_is_unknown_and_sanitized(monkeypatch, capsys):
     monkeypatch.setattr(m, "monitor", Mock(side_effect=OSError("secret-path")))
     assert m.main([]) == 1

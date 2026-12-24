@@ -40,8 +40,9 @@ except Exception:  # 단독 실행 폴백
     _DATA = os.path.join(
         os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data")
 
-BASE_URL = ("https://apis.data.go.kr/1160100/service/"
-            "GetStockSecuritiesInfoService/getStockPriceInfo")
+# 2026-12-07 이후 구 주소(/service/…, 접미사 없음)는 폐기 응답(코드 12)이다. V3 = 같은 필드·같은 키.
+BASE_URL = ("https://apis.data.go.kr/1160100/"
+            "GetStockSecuritiesInfoService_V3/getStockPriceInfo_V3")
 DELIST_PATH = os.path.join(_DATA, "kr_delisting.json")
 OUT_DIR = os.path.join(_DATA, "kr_chart_delisted")
 META_PATH = os.path.join(_DATA, "kr_chart_delisted_meta.json")

@@ -8,9 +8,11 @@ kr_chart_daily.yml 최근 30 run 중 7 실패가 전부 `<urlopen error timed ou
 from __future__ import annotations
 
 import importlib.util
+import io
 import json
 import os
 import sys
+import urllib.error
 
 import pytest
 
@@ -107,3 +109,36 @@ def test_retry_budget_is_bounded(mod):
     # 슬롯 timeout 10분 안에 들어와야 한다 — 재시도 대기 총합 상한 검증.
     assert mod._NET_RETRIES == 3
     assert sum(mod._NET_BACKOFF) <= 60
+
+
+def _http_error(code, body):
+    return urllib.error.HTTPError("https://example.invalid/?serviceKey=" + "k" * 64, code, "x", {},
+                                  io.BytesIO(body.encode("utf-8")))
+
+
+_RETIRED = json.dumps({"OpenAPI_ServiceResponse": {"cmmMsgHeader": {
+    "errMsg": "NO_OPENAPI_SERVICE_ERROR", "returnAuthMsg": "폐기", "returnReasonCode": "12"}}})
+
+
+def test_client_rejection_reports_gateway_reason_once_without_key(monkeypatch, mod, capsys):
+    calls = _patch_urlopen(monkeypatch, mod, [_http_error(400, _RETIRED)])
+    assert mod._call({"numOfRows": 1, "pageNo": 1}) is None
+    assert calls["n"] == 1
+    err = capsys.readouterr().err
+    assert "HTTP 400 12 NO_OPENAPI_SERVICE_ERROR" in err
+    assert "k" * 64 not in err
+
+
+def test_server_error_is_still_retried(monkeypatch, mod):
+    calls = _patch_urlopen(monkeypatch, mod, [_http_error(503, "busy"), _OK_BODY])
+    assert mod._call({"numOfRows": 1, "pageNo": 1}) is not None
+    assert calls["n"] == 2
+
+
+def test_every_fsc_price_collector_uses_current_endpoint():
+    # 같은 원천을 쓰는 수집기 4개 중 하나만 옛 주소로 남는 회귀를 막는다.
+    for name in ("fsc_daily_prices", "fsc_index_prices", "kr_universe_pit", "kr_chart_delisted"):
+        with open(os.path.join(_REPO_ROOT, "api", "collectors", f"{name}.py"), encoding="utf-8") as f:
+            source = f.read()
+        assert "1160100/service/" not in source, name
+        assert "_V3/" in source, name
