@@ -39,14 +39,16 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
+# 2026-12-07 이후 구 주소(/service/…, 접미사 없음)는 폐기 응답(코드 12)이다. V3 = 같은 필드·같은 키.
 BASE_URL = (
-    "https://apis.data.go.kr/1160100/service/"
-    "GetStockSecuritiesInfoService/getStockPriceInfo"
+    "https://apis.data.go.kr/1160100/"
+    "GetStockSecuritiesInfoService_V3/getStockPriceInfo_V3"
 )
 _REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_DIR = os.path.join(_REPO_ROOT, "data", "kr_chart_daily")
@@ -83,6 +85,16 @@ def _api_key() -> str:
     return key
 
 
+def _gateway_reason(error: urllib.error.HTTPError) -> str:
+    """오류 본문에서 고정 필드(코드·메시지)만 뽑는다. 본문 전체·URL(인증키 포함)은 남기지 않는다."""
+    try:
+        doc = json.loads(error.read(4096).decode("utf-8", "replace"))
+        header = doc["OpenAPI_ServiceResponse"]["cmmMsgHeader"]
+        return f"{header.get('returnReasonCode')} {header.get('errMsg')}"
+    except Exception:  # 본문 형식이 달라도 HTTP 코드는 호출부가 남긴다
+        return "사유 미상"
+
+
 def _call(params: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     """단일 호출 → response.body dict. 게이트웨이/키 에러 = 로깅 후 None."""
     key = _api_key()
@@ -100,6 +112,13 @@ def _call(params: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             with urllib.request.urlopen(req, timeout=_REQ_TIMEOUT) as r:
                 body = r.read().decode("utf-8", "replace")
             break
+        except urllib.error.HTTPError as e:
+            # 게이트웨이가 준 사유(폐기·미신청·한도)를 남긴다 — 상태 코드만으로는 구분되지 않는다.
+            reason = _gateway_reason(e)
+            if e.code < 500 or attempt == _NET_RETRIES - 1:
+                print(f"[fsc_daily_prices] 호출 거부 {params}: HTTP {e.code} {reason}", file=sys.stderr)
+                return None
+            time.sleep(_NET_BACKOFF[min(attempt, len(_NET_BACKOFF) - 1)])
         except Exception as e:  # 연결 계층만 재시도 — 응답 에러는 아래에서 별도 처리
             if attempt < _NET_RETRIES - 1:
                 delay = _NET_BACKOFF[min(attempt, len(_NET_BACKOFF) - 1)]
@@ -145,7 +164,7 @@ def fetch_day(bas_dt: str) -> Optional[List[Dict[str, Any]]]:
     return items
 
 
-_MAX_GAP_DAYS = 10  # 갭 채움 상한 (하루 1콜). 이보다 벌어지면 --mode backfill 영역
+_MAX_GAP_DAYS = 30  # 갭 채움 상한 (하루 1콜). 2026-12 주소 폐기로 14거래일이 비어 10→30
 
 
 def _candidate_days(cur: str, latest: str, max_days: int = _MAX_GAP_DAYS) -> List[str]:

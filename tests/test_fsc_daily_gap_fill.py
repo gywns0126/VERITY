@@ -65,8 +65,8 @@ def test_gap_capped_to_recent_days():
 
 
 def test_default_cap_is_bounded():
-    assert fsc._MAX_GAP_DAYS == 10
-    assert len(fsc._candidate_days("20250101", "20260807")) == 10
+    assert fsc._MAX_GAP_DAYS == 30
+    assert len(fsc._candidate_days("20250101", "20260807")) == 30
 
 
 # ── run_daily: 구멍이 실제로 메워지는가 ──
@@ -265,3 +265,10 @@ def test_index_total_failure_saves_nothing(monkeypatch):
     monkeypatch.setattr(fsc_idx, "latest_available_date", lambda: "20260806")
     assert fsc_idx.run_daily() is False
     assert saved == {}
+
+
+def test_december_outage_gap_fits_under_cap():
+    # 2026-12-03 이후 주소 폐기로 멈춘 구간. 상한 10일이면 앞 거래일이 영구히 빠졌다.
+    for mod in (fsc, fsc_idx):
+        days = mod._candidate_days("20261203", "20261231")
+        assert days[0] == "20261204" and days[-1] == "20261231"
