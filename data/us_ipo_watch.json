@@ -1,24 +1,25 @@
 {
  "_meta": {
-  "generated_at": "2026-12-24T20:47:25+09:00",
+  "generated_at": "2026-12-25T20:59:11+09:00",
   "lookback_days": 45,
-  "sessions_scanned": 31,
+  "sessions_scanned": 30,
   "sessions_missed": [
+   "2026-12-24(HTTPError)",
    "2026-11-11(HTTPError)"
   ],
   "counts": {
-   "filings": 752,
-   "companies": 224,
+   "filings": 731,
+   "companies": 221,
    "by_stage": {
     "신청": 89,
-    "정정(심사중)": 103,
+    "정정(심사중)": 102,
     "가격확정": 17,
-    "거래소등록": 15
+    "거래소등록": 13
    },
    "spac_likely": 18,
-   "has_ticker_now": 177,
+   "has_ticker_now": 174,
    "priced_secondary_excluded": 17,
-   "foreign_issuer": 61,
+   "foreign_issuer": 59,
    "priced_parse_ok": 1
   },
   "source": "SEC EDGAR daily-index form.YYYYMMDD.idx (무료·인증 0)",
@@ -373,41 +374,6 @@
    "pre_existing_reporter": true
   },
   {
-   "cik": "2137779",
-   "name": "Research Alliance Corp V",
-   "forms": {
-    "424B4": 1,
-    "8-A12B": 1,
-    "CERT": 1,
-    "S-1": 1
-   },
-   "first_filed": "20261109",
-   "last_filed": "20261202",
-   "lineage": true,
-   "stage": 4,
-   "stage_ko": "거래소등록",
-   "amend_count": 0,
-   "is_foreign_issuer": false,
-   "is_spac_likely": true,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2137779&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "6770",
-    "sic_desc": "Blank Checks",
-    "is_blank_check": true,
-    "ticker": "RACV",
-    "region": "NEW YORK, NY",
-    "state_of_inc": "E9"
-   },
-   "pre_existing_reporter": false,
-   "pricing": {
-    "parse_ok": false,
-    "reason": "주식수 문구 없음",
-    "source_url": "https://www.sec.gov/Archives/edgar/data/2137779/000119312526485374/d154414d424b4.htm"
-   }
-  },
-  {
    "cik": "2130357",
    "name": "Anthropic, PBC",
    "forms": {
@@ -441,41 +407,6 @@
     "parse_ok": false,
     "reason": "주식수 문구 없음",
     "source_url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
-   }
-  },
-  {
-   "cik": "2145089",
-   "name": "WINDWARD BIO GROUP AG",
-   "forms": {
-    "424B4": 1,
-    "CERT": 1,
-    "8-A12B": 1,
-    "F-1/A": 1
-   },
-   "first_filed": "20261109",
-   "last_filed": "20261116",
-   "lineage": true,
-   "stage": 4,
-   "stage_ko": "거래소등록",
-   "amend_count": 1,
-   "is_foreign_issuer": true,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2145089&type=S-1&dateb=&owner=include&count=20",
-   "profile": {
-    "available": true,
-    "sic": "2836",
-    "sic_desc": "Biological Products, (No Diagnostic Substances)",
-    "is_blank_check": false,
-    "ticker": "WWB",
-    "region": "4052 BASEL",
-    "state_of_inc": "V8"
-   },
-   "pre_existing_reporter": false,
-   "pricing": {
-    "parse_ok": false,
-    "reason": "주식수 문구 없음",
-    "source_url": "https://www.sec.gov/Archives/edgar/data/2145089/000119312526461203/d111653d424b4.htm"
    }
   },
   {
@@ -1374,14 +1305,14 @@
    "cik": "2141583",
    "name": "Rezera Inc.",
    "forms": {
-    "S-1/A": 2
+    "S-1/A": 1
    },
-   "first_filed": "20261109",
+   "first_filed": "20261223",
    "last_filed": "20261223",
    "lineage": true,
    "stage": 2,
    "stage_ko": "정정(심사중)",
-   "amend_count": 2,
+   "amend_count": 1,
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
@@ -1752,18 +1683,26 @@
    "stage_ko": "정정(심사중)",
    "amend_count": 2,
    "is_foreign_issuer": false,
-   "is_spac_likely": false,
+   "is_spac_likely": true,
    "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2045931&type=S-1&dateb=&owner=include&count=20"
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2045931&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "6770",
+    "sic_desc": "Blank Checks",
+    "is_blank_check": true,
+    "ticker": "AHJK",
+    "region": "HANGZHOU CITY, F4",
+    "state_of_inc": "E9"
+   }
   },
   {
    "cik": "1938570",
    "name": "Blue Laser Fusion, Inc.",
    "forms": {
-    "S-1/A": 1,
-    "S-1": 1
+    "S-1/A": 1
    },
-   "first_filed": "20261109",
+   "first_filed": "20261218",
    "last_filed": "20261218",
    "lineage": true,
    "stage": 2,
@@ -1772,7 +1711,16 @@
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": false,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1938570&type=S-1&dateb=&owner=include&count=20"
+   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1938570&type=S-1&dateb=&owner=include&count=20",
+   "profile": {
+    "available": true,
+    "sic": "8731",
+    "sic_desc": "Services-Commercial Physical & Biological Research",
+    "is_blank_check": false,
+    "ticker": null,
+    "region": "GOLETA, CA",
+    "state_of_inc": "DE"
+   }
   },
   {
    "cik": "2131613",
@@ -1933,10 +1881,9 @@
    "cik": "2127714",
    "name": "ZA Acquisition Corp. I",
    "forms": {
-    "S-1/A": 1,
-    "S-1": 1
+    "S-1/A": 1
    },
-   "first_filed": "20261109",
+   "first_filed": "20261216",
    "last_filed": "20261216",
    "lineage": true,
    "stage": 2,
@@ -2038,14 +1985,14 @@
    "cik": "1895249",
    "name": "ConnectM Technology Solutions, Inc.",
    "forms": {
-    "S-1/A": 3
+    "S-1/A": 2
    },
-   "first_filed": "20261109",
+   "first_filed": "20261120",
    "last_filed": "20261214",
    "lineage": true,
    "stage": 2,
    "stage_ko": "정정(심사중)",
-   "amend_count": 3,
+   "amend_count": 2,
    "is_foreign_issuer": false,
    "is_spac_likely": false,
    "has_ticker_now": true,
@@ -2539,14 +2486,14 @@
    "cik": "2123920",
    "name": "Focus Media Network Ltd",
    "forms": {
-    "F-1/A": 2
+    "F-1/A": 1
    },
-   "first_filed": "20261109",
+   "first_filed": "20261124",
    "last_filed": "20261124",
    "lineage": true,
    "stage": 2,
    "stage_ko": "정정(심사중)",
-   "amend_count": 2,
+   "amend_count": 1,
    "is_foreign_issuer": true,
    "is_spac_likely": false,
    "has_ticker_now": true,
@@ -3015,23 +2962,6 @@
    "is_spac_likely": false,
    "has_ticker_now": false,
    "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2113640&type=S-1&dateb=&owner=include&count=20"
-  },
-  {
-   "cik": "1828253",
-   "name": "Evaxion A/S",
-   "forms": {
-    "F-1/A": 1
-   },
-   "first_filed": "20261109",
-   "last_filed": "20261109",
-   "lineage": true,
-   "stage": 2,
-   "stage_ko": "정정(심사중)",
-   "amend_count": 1,
-   "is_foreign_issuer": true,
-   "is_spac_likely": false,
-   "has_ticker_now": true,
-   "edgar_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1828253&type=S-1&dateb=&owner=include&count=20"
   },
   {
    "cik": "2110730",
