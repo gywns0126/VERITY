@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T06:50:50+09:00",
+  "updated_at": "2026-12-25T10:53:41+09:00",
   "mom_alert_threshold_pct": 10.0,
   "commodity_mom_alerts": [],
   "high_correlation": [
@@ -7,56 +7,56 @@
       "ticker": "INTC",
       "name": "Intel",
       "commodity": "SMH",
-      "correlation_60d": 0.8584,
+      "correlation_60d": 0.8562,
       "regime": "동반 상승"
     },
     {
       "ticker": "WDC",
       "name": "Western Digital Corporation",
       "commodity": "SMH",
-      "correlation_60d": 0.8329,
+      "correlation_60d": 0.8328,
       "regime": "동반 상승"
     },
     {
       "ticker": "SMCI",
       "name": "Super Micro Computer",
       "commodity": "SMH",
-      "correlation_60d": 0.8008,
+      "correlation_60d": 0.8017,
       "regime": "동반 상승"
     },
     {
       "ticker": "QCOM",
       "name": "Qualcomm",
       "commodity": "SMH",
-      "correlation_60d": 0.7977,
-      "regime": "비용 압박"
+      "correlation_60d": 0.7979,
+      "regime": "동반 상승"
     },
     {
       "ticker": "CSCO",
       "name": "Cisco",
       "commodity": "SMH",
-      "correlation_60d": 0.7259,
+      "correlation_60d": 0.7274,
       "regime": "동반 상승"
     },
     {
       "ticker": "XOM",
       "name": "ExxonMobil",
       "commodity": "BZ=F",
-      "correlation_60d": 0.684,
+      "correlation_60d": 0.6951,
       "regime": "중립"
     },
     {
       "ticker": "EOG",
       "name": "EOG",
       "commodity": "CL=F",
-      "correlation_60d": 0.6673,
+      "correlation_60d": 0.6585,
       "regime": "중립"
     },
     {
       "ticker": "CMI",
       "name": "Cummins Inc.",
       "commodity": "HG=F",
-      "correlation_60d": 0.5767,
+      "correlation_60d": 0.5729,
       "regime": "동반 상승"
     }
   ],
@@ -70,7 +70,7 @@
       "primary": {
         "commodity_ticker": "SMH",
         "correlation_60d": null,
-        "commodity_20d_pct": 6.48,
+        "commodity_20d_pct": 6.12,
         "stock_20d_pct": 14.04,
         "spread_regime": "동반 상승",
         "safety_adjustment": 10,
@@ -81,7 +81,7 @@
           "windows": 0,
           "avg_stock_when_commodity_shock_pct": null
         },
-        "vs_prior_month_avg_pct": -3.64
+        "vs_prior_month_avg_pct": -2.99
       }
     },
     "028260": {
@@ -250,7 +250,7 @@
       "primary": {
         "commodity_ticker": "SMH",
         "correlation_60d": null,
-        "commodity_20d_pct": 6.48,
+        "commodity_20d_pct": 6.12,
         "stock_20d_pct": 2.8,
         "spread_regime": "동반 상승",
         "safety_adjustment": 10,
@@ -261,7 +261,7 @@
           "windows": 0,
           "avg_stock_when_commodity_shock_pct": null
         },
-        "vs_prior_month_avg_pct": -3.64
+        "vs_prior_month_avg_pct": -2.99
       }
     },
     "041510": {
@@ -294,9 +294,9 @@
       ],
       "primary": {
         "commodity_ticker": "BZ=F",
-        "correlation_60d": 0.684,
+        "correlation_60d": 0.6951,
         "commodity_20d_pct": -6.75,
-        "stock_20d_pct": 1.32,
+        "stock_20d_pct": 0.6,
         "spread_regime": "중립",
         "safety_adjustment": 0,
         "pricing_power": 54.8,
@@ -317,9 +317,9 @@
       ],
       "primary": {
         "commodity_ticker": "SMH",
-        "correlation_60d": -0.0955,
-        "commodity_20d_pct": 6.48,
-        "stock_20d_pct": -10.11,
+        "correlation_60d": -0.0898,
+        "commodity_20d_pct": 6.12,
+        "stock_20d_pct": -11.64,
         "spread_regime": "최악의 상황",
         "safety_adjustment": -50,
         "pricing_power": 77.5,
@@ -329,7 +329,7 @@
           "windows": 20,
           "avg_stock_when_commodity_shock_pct": -9.46
         },
-        "vs_prior_month_avg_pct": -3.64
+        "vs_prior_month_avg_pct": -2.99
       }
     },
     "AMZN": {
@@ -340,9 +340,9 @@
       ],
       "primary": {
         "commodity_ticker": "HG=F",
-        "correlation_60d": 0.362,
+        "correlation_60d": 0.3667,
         "commodity_20d_pct": 3.39,
-        "stock_20d_pct": 12.18,
+        "stock_20d_pct": 8.3,
         "spread_regime": "동반 상승",
         "safety_adjustment": 10,
         "pricing_power": 55.2,
@@ -362,11 +362,11 @@
       ],
       "primary": {
         "commodity_ticker": "CL=F",
-        "correlation_60d": -0.0677,
+        "correlation_60d": -0.068,
         "commodity_20d_pct": -3.29,
-        "stock_20d_pct": -1.93,
-        "spread_regime": "중립",
-        "safety_adjustment": 0,
+        "stock_20d_pct": -4.03,
+        "spread_regime": "동반 약세",
+        "safety_adjustment": -5,
         "pricing_power": 22.8,
         "raw_material_volatility_score": 100.0,
         "margin_safety_score": 23.65,
@@ -385,9 +385,9 @@
       ],
       "primary": {
         "commodity_ticker": "SMH",
-        "correlation_60d": 0.7259,
-        "commodity_20d_pct": 6.48,
-        "stock_20d_pct": 41.43,
+        "correlation_60d": 0.7274,
+        "commodity_20d_pct": 6.12,
+        "stock_20d_pct": 39.47,
         "spread_regime": "동반 상승",
         "safety_adjustment": 10,
         "pricing_power": 77.5,
@@ -397,7 +397,7 @@
           "windows": 20,
           "avg_stock_when_commodity_shock_pct": 6.04
         },
-        "vs_prior_month_avg_pct": -3.64
+        "vs_prior_month_avg_pct": -2.99
       }
     },
     "DIS": {
@@ -407,9 +407,9 @@
       ],
       "primary": {
         "commodity_ticker": "CL=F",
-        "correlation_60d": -0.3282,
+        "correlation_60d": -0.3312,
         "commodity_20d_pct": -3.29,
-        "stock_20d_pct": 9.34,
+        "stock_20d_pct": 11.0,
         "spread_regime": "마진 스프레드 확대",
         "safety_adjustment": 25,
         "pricing_power": 64.0,
@@ -429,9 +429,9 @@
       ],
       "primary": {
         "commodity_ticker": "CL=F",
-        "correlation_60d": -0.0739,
+        "correlation_60d": -0.0695,
         "commodity_20d_pct": -3.29,
-        "stock_20d_pct": 7.34,
+        "stock_20d_pct": 3.8,
         "spread_regime": "마진 스프레드 확대",
         "safety_adjustment": 25,
         "pricing_power": 77.5,
@@ -452,9 +452,9 @@
       ],
       "primary": {
         "commodity_ticker": "SMH",
-        "correlation_60d": 0.8584,
-        "commodity_20d_pct": 6.48,
-        "stock_20d_pct": 4.77,
+        "correlation_60d": 0.8562,
+        "commodity_20d_pct": 6.12,
+        "stock_20d_pct": 5.84,
         "spread_regime": "동반 상승",
         "safety_adjustment": 10,
         "pricing_power": 48.2,
@@ -464,7 +464,7 @@
           "windows": 20,
           "avg_stock_when_commodity_shock_pct": 19.87
         },
-        "vs_prior_month_avg_pct": -3.64
+        "vs_prior_month_avg_pct": -2.99
       }
     },
     "JNJ": {
@@ -474,9 +474,9 @@
       ],
       "primary": {
         "commodity_ticker": "CL=F",
-        "correlation_60d": -0.1218,
+        "correlation_60d": -0.1255,
         "commodity_20d_pct": -3.29,
-        "stock_20d_pct": -5.91,
+        "stock_20d_pct": -7.34,
         "spread_regime": "동반 약세",
         "safety_adjustment": -5,
         "pricing_power": 77.5,
@@ -496,9 +496,9 @@
       ],
       "primary": {
         "commodity_ticker": "CL=F",
-        "correlation_60d": -0.2021,
+        "correlation_60d": -0.206,
         "commodity_20d_pct": -3.29,
-        "stock_20d_pct": 20.92,
+        "stock_20d_pct": 23.9,
         "spread_regime": "마진 스프레드 확대",
         "safety_adjustment": 25,
         "pricing_power": 77.5,
@@ -519,19 +519,19 @@
       ],
       "primary": {
         "commodity_ticker": "LIT",
-        "correlation_60d": 0.4203,
-        "commodity_20d_pct": 4.84,
-        "stock_20d_pct": -4.76,
+        "correlation_60d": 0.4238,
+        "commodity_20d_pct": 3.82,
+        "stock_20d_pct": -7.24,
         "spread_regime": "비용 압박",
         "safety_adjustment": -20,
         "pricing_power": 77.5,
-        "raw_material_volatility_score": 68.7,
-        "margin_safety_score": 69.03,
+        "raw_material_volatility_score": 69.1,
+        "margin_safety_score": 68.87,
         "shock_analysis": {
           "windows": 0,
           "avg_stock_when_commodity_shock_pct": null
         },
-        "vs_prior_month_avg_pct": -3.75
+        "vs_prior_month_avg_pct": -3.19
       }
     },
     "NFLX": {
@@ -541,9 +541,9 @@
       ],
       "primary": {
         "commodity_ticker": "CL=F",
-        "correlation_60d": -0.1297,
+        "correlation_60d": -0.132,
         "commodity_20d_pct": -3.29,
-        "stock_20d_pct": 10.4,
+        "stock_20d_pct": 9.99,
         "spread_regime": "마진 스프레드 확대",
         "safety_adjustment": 25,
         "pricing_power": 77.5,
@@ -564,9 +564,9 @@
       ],
       "primary": {
         "commodity_ticker": "ZC=F",
-        "correlation_60d": 0.0386,
+        "correlation_60d": 0.1232,
         "commodity_20d_pct": 1.36,
-        "stock_20d_pct": 1.88,
+        "stock_20d_pct": 1.54,
         "spread_regime": "중립",
         "safety_adjustment": 0,
         "pricing_power": 77.5,
@@ -587,11 +587,11 @@
       ],
       "primary": {
         "commodity_ticker": "SMH",
-        "correlation_60d": 0.7977,
-        "commodity_20d_pct": 6.48,
-        "stock_20d_pct": -1.71,
-        "spread_regime": "비용 압박",
-        "safety_adjustment": -20,
+        "correlation_60d": 0.7979,
+        "commodity_20d_pct": 6.12,
+        "stock_20d_pct": 0.09,
+        "spread_regime": "동반 상승",
+        "safety_adjustment": 10,
         "pricing_power": 74.5,
         "raw_material_volatility_score": 100.0,
         "margin_safety_score": 54.7,
@@ -599,7 +599,7 @@
           "windows": 20,
           "avg_stock_when_commodity_shock_pct": 5.02
         },
-        "vs_prior_month_avg_pct": -3.64
+        "vs_prior_month_avg_pct": -2.99
       }
     },
     "SMCI": {
@@ -610,9 +610,9 @@
       ],
       "primary": {
         "commodity_ticker": "SMH",
-        "correlation_60d": 0.8008,
-        "commodity_20d_pct": 6.48,
-        "stock_20d_pct": 18.75,
+        "correlation_60d": 0.8017,
+        "commodity_20d_pct": 6.12,
+        "stock_20d_pct": 21.13,
         "spread_regime": "동반 상승",
         "safety_adjustment": 10,
         "pricing_power": 43.2,
@@ -622,7 +622,7 @@
           "windows": 20,
           "avg_stock_when_commodity_shock_pct": 13.65
         },
-        "vs_prior_month_avg_pct": -3.64
+        "vs_prior_month_avg_pct": -2.99
       }
     },
     "018880": {
@@ -701,9 +701,9 @@
       ],
       "primary": {
         "commodity_ticker": "CL=F",
-        "correlation_60d": -0.188,
+        "correlation_60d": -0.1904,
         "commodity_20d_pct": -3.29,
-        "stock_20d_pct": -4.38,
+        "stock_20d_pct": -4.65,
         "spread_regime": "동반 약세",
         "safety_adjustment": -5,
         "pricing_power": 26.8,
@@ -725,7 +725,7 @@
       "primary": {
         "commodity_ticker": "SMH",
         "correlation_60d": null,
-        "commodity_20d_pct": 6.48,
+        "commodity_20d_pct": 6.12,
         "stock_20d_pct": 31.51,
         "spread_regime": "동반 상승",
         "safety_adjustment": 10,
@@ -736,7 +736,7 @@
           "windows": 0,
           "avg_stock_when_commodity_shock_pct": null
         },
-        "vs_prior_month_avg_pct": -3.64
+        "vs_prior_month_avg_pct": -2.99
       }
     },
     "EOG": {
@@ -747,9 +747,9 @@
       ],
       "primary": {
         "commodity_ticker": "CL=F",
-        "correlation_60d": 0.6673,
+        "correlation_60d": 0.6585,
         "commodity_20d_pct": -3.29,
-        "stock_20d_pct": -0.4,
+        "stock_20d_pct": -0.15,
         "spread_regime": "중립",
         "safety_adjustment": 0,
         "pricing_power": 77.5,
@@ -769,9 +769,9 @@
       ],
       "primary": {
         "commodity_ticker": "CL=F",
-        "correlation_60d": -0.1558,
+        "correlation_60d": -0.1581,
         "commodity_20d_pct": -3.29,
-        "stock_20d_pct": -0.98,
+        "stock_20d_pct": -2.08,
         "spread_regime": "중립",
         "safety_adjustment": 0,
         "pricing_power": 77.5,
@@ -791,9 +791,9 @@
       ],
       "primary": {
         "commodity_ticker": "CL=F",
-        "correlation_60d": -0.3171,
+        "correlation_60d": -0.3216,
         "commodity_20d_pct": -3.29,
-        "stock_20d_pct": 0.66,
+        "stock_20d_pct": -0.63,
         "spread_regime": "중립",
         "safety_adjustment": 0,
         "pricing_power": 77.5,
@@ -814,9 +814,9 @@
       ],
       "primary": {
         "commodity_ticker": "HG=F",
-        "correlation_60d": 0.5767,
+        "correlation_60d": 0.5729,
         "commodity_20d_pct": 3.39,
-        "stock_20d_pct": 8.51,
+        "stock_20d_pct": 9.03,
         "spread_regime": "동반 상승",
         "safety_adjustment": 10,
         "pricing_power": 52.0,
@@ -837,9 +837,9 @@
       ],
       "primary": {
         "commodity_ticker": "HG=F",
-        "correlation_60d": 0.4411,
+        "correlation_60d": 0.4477,
         "commodity_20d_pct": 3.39,
-        "stock_20d_pct": 21.74,
+        "stock_20d_pct": 23.13,
         "spread_regime": "동반 상승",
         "safety_adjustment": 10,
         "pricing_power": 27.0,
@@ -859,9 +859,9 @@
       ],
       "primary": {
         "commodity_ticker": "CL=F",
-        "correlation_60d": 0.0659,
+        "correlation_60d": 0.0672,
         "commodity_20d_pct": -3.29,
-        "stock_20d_pct": 6.89,
+        "stock_20d_pct": 5.7,
         "spread_regime": "마진 스프레드 확대",
         "safety_adjustment": 25,
         "pricing_power": 77.5,
@@ -881,9 +881,9 @@
       ],
       "primary": {
         "commodity_ticker": "CL=F",
-        "correlation_60d": -0.1995,
+        "correlation_60d": -0.2074,
         "commodity_20d_pct": -3.29,
-        "stock_20d_pct": 3.87,
+        "stock_20d_pct": 4.01,
         "spread_regime": "마진 스프레드 확대",
         "safety_adjustment": 25,
         "pricing_power": 77.5,
@@ -903,20 +903,20 @@
         "HG=F"
       ],
       "primary": {
-        "commodity_ticker": "CL=F",
-        "correlation_60d": -0.171,
-        "commodity_20d_pct": -3.29,
-        "stock_20d_pct": 7.24,
-        "spread_regime": "마진 스프레드 확대",
-        "safety_adjustment": 25,
+        "commodity_ticker": "HG=F",
+        "correlation_60d": 0.1714,
+        "commodity_20d_pct": 3.39,
+        "stock_20d_pct": 5.89,
+        "spread_regime": "동반 상승",
+        "safety_adjustment": 10,
         "pricing_power": 77.5,
-        "raw_material_volatility_score": 100.0,
-        "margin_safety_score": 56.5,
+        "raw_material_volatility_score": 65.2,
+        "margin_safety_score": 70.44,
         "shock_analysis": {
-          "windows": 17,
-          "avg_stock_when_commodity_shock_pct": 6.02
+          "windows": 0,
+          "avg_stock_when_commodity_shock_pct": null
         },
-        "vs_prior_month_avg_pct": -6.56
+        "vs_prior_month_avg_pct": -7.27
       }
     },
     "WDC": {
@@ -927,9 +927,9 @@
       ],
       "primary": {
         "commodity_ticker": "SMH",
-        "correlation_60d": 0.8329,
-        "commodity_20d_pct": 6.48,
-        "stock_20d_pct": 32.12,
+        "correlation_60d": 0.8328,
+        "commodity_20d_pct": 6.12,
+        "stock_20d_pct": 32.44,
         "spread_regime": "동반 상승",
         "safety_adjustment": 10,
         "pricing_power": 77.5,
@@ -939,7 +939,7 @@
           "windows": 20,
           "avg_stock_when_commodity_shock_pct": 5.77
         },
-        "vs_prior_month_avg_pct": -3.64
+        "vs_prior_month_avg_pct": -2.99
       }
     }
   },
