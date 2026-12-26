@@ -61,6 +61,10 @@ def _load(path: str, default):
         return default
 
 
+# 금융위 시세·지수 공공데이터 = 제4유형(2026-10-28~, 제3자 제공·재배포 금지). 시세 계약 전에는 켜지 않는다.
+KR_MARKET_DATA_PUBLIC = False
+
+
 def _source_day(value: Any, today: datetime) -> str:
     """Validate a supplied US market date; collection time cannot replace it."""
     raw = str(value or "").strip()
@@ -297,6 +301,9 @@ def _sec_market_recap(names: Dict[str, str], now: datetime | None = None) -> Dic
     """
     now = now or datetime.now(KST)
     us_item = _us_market_item(now)
+    if not KR_MARKET_DATA_PUBLIC:
+        return {"title": "직전 거래일 시장", "items": [us_item] if us_item else [],
+                "note": "미국 지수 = macro_snapshot 수집값 · 지수별 기준일·수집시각 별도"}
     idx_doc = _load(INDEX_PATH, {})
     indices = idx_doc.get("indices") or {}
     anchor = str((idx_doc.get("_meta") or {}).get("as_of") or "")
