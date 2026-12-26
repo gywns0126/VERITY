@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import sys
 import time
 from dataclasses import dataclass, field
@@ -1308,21 +1309,66 @@ class KISBroker:
             raise RuntimeError(f"KIS credit-balance 실패: {data.get('msg1', data)}")
         return data.get("output", [])
 
-    def get_program_trade(self, ticker: str) -> List[Dict[str, Any]]:
-        """종목별 프로그램매매 추이 (일별)."""
+    def get_program_trade(self, ticker: str, *, end_date: str = "") -> List[Dict[str, Any]]:
+        """종목별 프로그램매매 추이 (일별).
+
+        KIS 공식 예제(open-trading-api program_trade_by_stock_daily) 대조: 요청은 FID_INPUT_DATE_1
+        하나, 일별 행은 `output`, 순매수 수량은 `whol_smtn_ntby_qty`. 종전 `output1`·`ntby_qty`
+        읽기는 빈 목록 또는 0 대입으로 끝나 Brain 가점이 조용히 꺼져 있었다.
+        """
         data = self._get(
             "/uapi/domestic-stock/v1/quotations/program-trade-by-stock-daily",
             "FHPPG04650201",
             {
                 "FID_COND_MRKT_DIV_CODE": "J",
                 "FID_INPUT_ISCD": ticker,
-                "FID_INPUT_DATE_1": "",
-                "FID_INPUT_DATE_2": "",
+                "FID_INPUT_DATE_1": end_date,
             },
         )
         if data.get("rt_cd") != "0":
             raise RuntimeError(f"KIS program-trade 실패: {data.get('msg1', data)}")
-        return data.get("output1", [])
+        rows = data.get("output")
+        if not isinstance(rows, list):
+            raise ValueError("KIS program-trade: missing daily output")
+        return rows
+
+    @staticmethod
+    def program_net_by_day(rows: List[Dict[str, Any]], *, sessions=None) -> Dict[str, int]:
+        """KRX 일별 전체 프로그램 순매수 주수. 결측을 0주로 변환하지 않는다."""
+        daily = {}
+        for row in rows:
+            if not isinstance(row, dict):
+                raise ValueError("KIS program-trade: invalid daily row")
+            day = row.get("stck_bsop_date")
+            if not isinstance(day, str) or not re.fullmatch(r"[0-9]{8}", day):
+                raise ValueError("KIS program-trade: invalid session")
+            datetime.strptime(day, "%Y%m%d")
+            if sessions is not None and day not in sessions:
+                continue
+            if day in daily:
+                raise ValueError("KIS program-trade: duplicate session")
+            value = str(row.get("whol_smtn_ntby_qty", "")).strip()
+            if not re.fullmatch(r"[+-]?[0-9]+", value):
+                raise ValueError("KIS program-trade: missing or invalid net shares")
+            daily[day] = int(value)
+        return daily
+
+    @staticmethod
+    def _completed_program_sessions(now: datetime) -> List[str]:
+        """최근 완료된 KRX 3거래일(최신순). 휴장일 자료가 해당 연도를 덮지 못하면 추정하지 않는다."""
+        from api.utils import market_calendar
+
+        # 시간외 단일가(~18:00)까지 끝난 뒤만 당일을 완료로 본다. 장중/장전 행은 집계에서 제외.
+        end = now.date() if now.hour >= 20 else now.date() - timedelta(days=1)
+        start = end - timedelta(days=21)
+        holiday_years = {d.year for d in market_calendar._load_holidays("KR")}
+        if not {start.year, end.year} <= holiday_years:
+            raise ValueError("KIS program-trade: KRX holiday calendar does not cover the window")
+        days = [end - timedelta(days=i) for i in range((end - start).days + 1)]
+        completed = [d for d in days if market_calendar.is_trading_day(d, "KR")][:3]
+        if len(completed) != 3:
+            raise ValueError("KIS program-trade: KRX sessions unavailable")
+        return [day.strftime("%Y%m%d") for day in completed]
 
     # ──────────────────────────────────────────────
     # Brain용 통합 스냅샷 빌더
@@ -1453,11 +1499,14 @@ class KISBroker:
         try:
             pgm = self.get_program_trade(ticker)
             if pgm:
-                recent = pgm[:3]
-                net_buys = [int(r.get("ntby_qty", 0) or 0) for r in recent]
+                recent = self._completed_program_sessions(datetime.now(KST))
+                daily = self.program_net_by_day(pgm, sessions=recent)
+                if len(daily) != 3:
+                    raise ValueError("KIS program-trade: incomplete or stale three-session window")
                 result["program_trade"] = {
-                    "net_buy_3d": sum(net_buys),
-                    "latest_net_buy": net_buys[0] if net_buys else 0,
+                    "net_buy_3d": sum(daily[day] for day in recent),
+                    "latest_net_buy": daily[recent[0]],
+                    "sessions": recent,
                     "source": "kis",
                 }
             else:
