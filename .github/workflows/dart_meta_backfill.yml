@@ -14,6 +14,12 @@
 #   - 점검 회피 (02-06 KST) — KST 07:00 cron = UTC 22:00
 #   - 마감 폭주 (3/25-4/5, 8/10-20) = code 안에서 quota 50% 축소
 #   - dart_batch (일요일 22 KST) 와 시간 분리 + concurrency group 공유 (DART quota 공유)
+#
+# 🚨 2026-12-27 날짜 스윕 추가 — 백필이 끝난 회사를 다시 받지 않아 목록이 2026-05 말에서 멈춰 있었다
+#   (매일 success, 합계 1,418,561건 그대로). 백필 뒤에 하루 단위 스윕이 워터마크부터 어제까지 이어 받는다.
+#   - 밀린 구간을 받는 며칠은 run 이 최대 약 60분(스윕 시간 한도). 그 뒤 평시는 1~3분.
+#   - 스윕이 API 오류·7일 넘는 0건을 만나면 exit 1 (조용한 0건 성공 금지). 한도로 멈춘 것은 실패가 아니다.
+#   - 새 secret·의존성·트리거 없음. 커밋 경로는 그대로 data/dart_kr_cache/_meta/ 하나.
 
 name: DART Meta Backfill (KOSPI/KOSDAQ 2015-current)
 
@@ -66,6 +72,8 @@ jobs:
         run: python -m api.builders.dart_meta_backfill_builder --max-calls 15000
 
       - name: Commit data/dart_kr_cache/_meta/
+        # always(): 스윕이 exit 1 로 끝나도 그 전까지 받은 날짜는 올린다 (builder 도 중간 commit 을 한다).
+        if: always()
         run: |
           git config user.name "AI Stock Bot"
           git config user.email "gywns0126@gmail.com"
