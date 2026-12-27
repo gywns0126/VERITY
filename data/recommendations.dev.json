@@ -769,7 +769,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -822,18 +822,18 @@
     "raw_brain_score": 53.3,
     "brain_score_pre_macro": 53,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 1.0,
         "usdkrw": 1332.78,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -842,7 +842,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -1803,20 +1803,20 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 66.2,
-      "prediction_std": 32.7,
+      "up_probability": 65.5,
+      "prediction_std": 31.5,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7898,
+      "conformal_q_hat": 0.7908,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 47.3,
+      "model_accuracy": 48.0,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -1827,10 +1827,10 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 46.3,
-          "val_accuracy": 34.3,
+          "wf_accuracy": 49.7,
+          "val_accuracy": 38.6,
           "wf_folds": 6,
-          "weight": 0.4633
+          "weight": 0.4967
         },
         "catboost": {
           "architecture": "gbdt",
@@ -1856,11 +1856,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 54.3809,
-        "volume_price_trend": 25.3737,
-        "vol_ratio": 23.2941,
-        "drawdown_20d": 22.3109,
-        "rsi14": 18.9632
+        "volatility_20d": 55.7148,
+        "volume_price_trend": 27.3719,
+        "vol_ratio": 25.2931,
+        "rsi14": 20.297,
+        "drawdown_20d": 19.3118
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -1881,10 +1881,10 @@
       "reasons": [
         "RSI 66.37 고평가 접근",
         "MACD 상승반전 신호",
-        "AI 상승확률 66.2% — 강한 매수 신호"
+        "AI 상승확률 65.5% — 강한 매수 신호"
       ]
     },
-    "low_52w": 87091.8203125,
+    "low_52w": 87091.828125,
     "price_1m": 135200.0,
     "price_3m": 209000.0,
     "price_6m": 203937.265625,
@@ -5048,7 +5048,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -5101,18 +5101,18 @@
     "raw_brain_score": 54.4,
     "brain_score_pre_macro": 54,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 1.0,
         "usdkrw": 1332.78,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -5121,7 +5121,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -5175,7 +5175,7 @@
         "components": {
           "multi_factor": 50.0,
           "consensus": 49.0,
-          "prediction": 66.2,
+          "prediction": 65.5,
           "backtest": 68.8,
           "timing": 63.0,
           "commodity_margin": 29.4,
@@ -7320,7 +7320,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -7373,18 +7373,18 @@
     "raw_brain_score": 51.0,
     "brain_score_pre_macro": 51,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 1.0,
         "usdkrw": 1332.78,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -7393,7 +7393,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -9062,7 +9062,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -9115,18 +9115,18 @@
     "raw_brain_score": 58.6,
     "brain_score_pre_macro": 59,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 1.0,
         "usdkrw": 1332.78,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -9135,7 +9135,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -10462,7 +10462,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -10515,18 +10515,18 @@
     "raw_brain_score": 59.4,
     "brain_score_pre_macro": 59,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 1.0,
         "usdkrw": 1332.78,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -10535,7 +10535,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -11982,7 +11982,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -12035,18 +12035,18 @@
     "raw_brain_score": 58.6,
     "brain_score_pre_macro": 59,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 1.0,
         "usdkrw": 1332.78,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -12055,7 +12055,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -13918,7 +13918,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -13971,18 +13971,18 @@
     "raw_brain_score": 49.6,
     "brain_score_pre_macro": 50,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 1.0,
         "usdkrw": 1332.78,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -13991,7 +13991,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -15217,7 +15217,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -15270,18 +15270,18 @@
     "raw_brain_score": 56.5,
     "brain_score_pre_macro": 56,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 1.0,
         "usdkrw": 1332.78,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -15290,7 +15290,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -18664,7 +18664,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -18717,18 +18717,18 @@
     "raw_brain_score": 60.5,
     "brain_score_pre_macro": 60,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 1.0,
         "usdkrw": 1332.78,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -18737,7 +18737,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -19727,40 +19727,40 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 83.1,
-      "prediction_std": 9.9,
+      "up_probability": 82.8,
+      "prediction_std": 9.6,
       "confidence_interval": [
-        7.9,
+        8.5,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7519,
-      "conformal_width_pct": 92.1,
+      "conformal_q_hat": 0.7433,
+      "conformal_width_pct": 91.5,
       "prediction_set": [
         1
       ],
-      "model_accuracy": 53.5,
+      "model_accuracy": 52.8,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.0,
+          "wf_accuracy": 48.3,
           "val_accuracy": 47.1,
           "wf_folds": 6,
-          "weight": 0.49
+          "weight": 0.4833
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.3,
-          "val_accuracy": 50.0,
+          "wf_accuracy": 48.7,
+          "val_accuracy": 45.7,
           "wf_folds": 6,
-          "weight": 0.4933
+          "weight": 0.4867
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 54.3,
+          "wf_accuracy": 52.3,
           "val_accuracy": 50.0,
           "wf_folds": 6,
-          "weight": 0.5433
+          "weight": 0.5233
         },
         "mlp": {
           "architecture": "neural_net",
@@ -19779,10 +19779,10 @@
       },
       "confidence_level": "medium",
       "top_features": {
-        "volatility_20d": 41.309,
-        "macd_hist": 27.2291,
-        "return_5d": 22.0714,
-        "volume_price_trend": 20.5502,
+        "volatility_20d": 40.6423,
+        "macd_hist": 28.2291,
+        "drawdown_20d": 21.9374,
+        "volume_price_trend": 21.5502,
         "vol_ratio": 19.6416
       },
       "method": "ensemble_5m_3arch",
@@ -19805,10 +19805,10 @@
         "RSI 63.89 고평가 접근",
         "MACD 상승반전 신호",
         "이동평균 정배열 — 상승 추세",
-        "AI 상승확률 83.1% — 강한 매수 신호"
+        "AI 상승확률 82.8% — 강한 매수 신호"
       ]
     },
-    "low_52w": 77456.5078125,
+    "low_52w": 77456.5,
     "price_1m": 90900.0,
     "price_3m": 111900.0,
     "price_6m": 98367.0859375,
@@ -20778,7 +20778,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -20831,18 +20831,18 @@
     "raw_brain_score": 53.3,
     "brain_score_pre_macro": 53,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 1.0,
         "usdkrw": 1332.78,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -20851,7 +20851,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -20905,7 +20905,7 @@
         "components": {
           "multi_factor": 55.0,
           "consensus": 49.0,
-          "prediction": 83.1,
+          "prediction": 82.8,
           "backtest": 65.5,
           "timing": 69.0,
           "commodity_margin": 40.2,
@@ -22198,7 +22198,7 @@
         "외국인·기관 강한 순매수"
       ]
     },
-    "low_52w": 254.33306884765625,
+    "low_52w": 254.3330841064453,
     "price_1m": 343.9723205566406,
     "price_3m": 375.40960693359375,
     "price_6m": 414.5778503417969,
@@ -22337,7 +22337,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "quadrant_info": {
       "quadrant": "growth_up_inflation_up",
@@ -22379,18 +22379,18 @@
     "raw_brain_score": 65.4,
     "brain_score_pre_macro": 65,
     "macro_multiplier": {
-      "multiplier": 0.862,
-      "total_penalty": 0.138,
+      "multiplier": 0.861,
+      "total_penalty": 0.139,
       "valuation_penalty": 0.01,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 3.2,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -22399,7 +22399,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -23879,7 +23879,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 7,
     "quadrant_info": {
@@ -23922,18 +23922,18 @@
     "raw_brain_score": 47.6,
     "brain_score_pre_macro": 48,
     "macro_multiplier": {
-      "multiplier": 0.722,
-      "total_penalty": 0.278,
+      "multiplier": 0.721,
+      "total_penalty": 0.279,
       "valuation_penalty": 0.15,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 6.66,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -23942,7 +23942,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -25398,7 +25398,7 @@
       "credit": {
         "debt_ratio_pct": 16.9
       },
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -25441,18 +25441,18 @@
     "raw_brain_score": 56.1,
     "brain_score_pre_macro": 56,
     "macro_multiplier": {
-      "multiplier": 0.78,
-      "total_penalty": 0.22,
+      "multiplier": 0.779,
+      "total_penalty": 0.221,
       "valuation_penalty": 0.091,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 4.83,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -25461,7 +25461,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -26887,7 +26887,7 @@
       "credit": {
         "debt_ratio_pct": 51.8
       },
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "quadrant_info": {
       "quadrant": "growth_up_inflation_up",
@@ -26929,18 +26929,18 @@
     "raw_brain_score": 32.5,
     "brain_score_pre_macro": 32,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 1.93,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -26949,7 +26949,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -28134,20 +28134,20 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 39.6,
-      "prediction_std": 13.7,
+      "up_probability": 38.8,
+      "prediction_std": 14.2,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7488,
+      "conformal_q_hat": 0.7527,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 49.0,
+      "model_accuracy": 49.1,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -28158,17 +28158,17 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 49.1,
-          "val_accuracy": 41.1,
+          "wf_accuracy": 50.0,
+          "val_accuracy": 43.8,
           "wf_folds": 7,
-          "weight": 0.4914
+          "weight": 0.5
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 50.3,
-          "val_accuracy": 41.1,
+          "wf_accuracy": 49.7,
+          "val_accuracy": 45.2,
           "wf_folds": 7,
-          "weight": 0.5029
+          "weight": 0.4971
         },
         "mlp": {
           "architecture": "neural_net",
@@ -28187,11 +28187,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 42.0975,
-        "macd_hist": 28.6956,
-        "ma20_ratio": 23.256,
-        "return_1d": 19.0488,
-        "return_5d": 18.1766
+        "volatility_20d": 43.2221,
+        "macd_hist": 31.4031,
+        "ma20_ratio": 22.4469,
+        "rsi14": 19.1429,
+        "volume_price_trend": 19.0288
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -28213,11 +28213,11 @@
         "RSI 72.1 과매수 — 차익실현 고려",
         "MACD 상승반전 신호",
         "이동평균 정배열 — 상승 추세",
-        "AI 상승확률 39.6%",
+        "AI 상승확률 38.8%",
         "수급 우호적"
       ]
     },
-    "low_52w": 91.01017761230469,
+    "low_52w": 91.01018524169922,
     "price_1m": 124.63175964355469,
     "price_3m": 104.77601623535156,
     "price_6m": 97.12545013427734,
@@ -28362,7 +28362,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -28405,18 +28405,18 @@
     "raw_brain_score": 64.0,
     "brain_score_pre_macro": 64,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 2.12,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -28425,7 +28425,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -28479,7 +28479,7 @@
         "components": {
           "multi_factor": 57.0,
           "consensus": 66.0,
-          "prediction": 39.6,
+          "prediction": 38.8,
           "backtest": 75.4,
           "timing": 48.0,
           "commodity_margin": 50.0,
@@ -29725,15 +29725,15 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 52.9,
+          "wf_accuracy": 53.1,
           "val_accuracy": 43.8,
           "wf_folds": 7,
-          "weight": 0.5286
+          "weight": 0.5314
         },
         "catboost": {
           "architecture": "gbdt",
           "wf_accuracy": 53.7,
-          "val_accuracy": 43.8,
+          "val_accuracy": 45.2,
           "wf_folds": 7,
           "weight": 0.5371
         },
@@ -29919,7 +29919,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 5,
     "quadrant_info": {
@@ -29962,18 +29962,18 @@
     "raw_brain_score": 58.0,
     "brain_score_pre_macro": 58,
     "macro_multiplier": {
-      "multiplier": 0.749,
-      "total_penalty": 0.251,
+      "multiplier": 0.748,
+      "total_penalty": 0.252,
       "valuation_penalty": 0.123,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 5.46,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -29982,7 +29982,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -31402,7 +31402,7 @@
       "credit": {
         "debt_ratio_pct": 40.8
       },
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -31445,18 +31445,18 @@
     "raw_brain_score": 39.7,
     "brain_score_pre_macro": 40,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 2.64,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -31465,7 +31465,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -32670,14 +32670,14 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 44.0,
-      "prediction_std": 12.6,
+      "up_probability": 43.8,
+      "prediction_std": 12.7,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.8002,
+      "conformal_q_hat": 0.8075,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
@@ -32695,7 +32695,7 @@
         "lightgbm": {
           "architecture": "gbdt",
           "wf_accuracy": 49.7,
-          "val_accuracy": 43.8,
+          "val_accuracy": 47.9,
           "wf_folds": 7,
           "weight": 0.4971
         },
@@ -32723,11 +32723,11 @@
       },
       "confidence_level": "medium",
       "top_features": {
-        "volatility_20d": 48.224,
-        "macd_hist": 31.4275,
-        "vol_ratio": 23.2618,
-        "ma5_ratio": 20.0286,
-        "rsi14": 18.0331
+        "volatility_20d": 49.224,
+        "macd_hist": 30.4275,
+        "vol_ratio": 20.5951,
+        "ma5_ratio": 19.0286,
+        "ma20_ratio": 18.1277
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -32747,11 +32747,11 @@
       "color": "#FCA5A5",
       "reasons": [
         "이동평균 역배열 — 하락 추세",
-        "AI 상승확률 44.0%",
+        "AI 상승확률 43.8%",
         "수급 우호적"
       ]
     },
-    "low_52w": 200.07806396484375,
+    "low_52w": 200.0780487060547,
     "price_1m": 273.94000244140625,
     "price_3m": 270.6005859375,
     "price_6m": 255.96485900878906,
@@ -32890,7 +32890,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 4,
     "quadrant_info": {
@@ -32933,18 +32933,18 @@
     "raw_brain_score": 56.3,
     "brain_score_pre_macro": 56,
     "macro_multiplier": {
-      "multiplier": 0.722,
-      "total_penalty": 0.278,
+      "multiplier": 0.721,
+      "total_penalty": 0.279,
       "valuation_penalty": 0.15,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 7.61,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -32953,7 +32953,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -33007,7 +33007,7 @@
         "components": {
           "multi_factor": 51.0,
           "consensus": 62.0,
-          "prediction": 44.0,
+          "prediction": 43.8,
           "backtest": 35.5,
           "timing": 43.0,
           "commodity_margin": 50.0,
@@ -34225,26 +34225,26 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 67.2,
-      "prediction_std": 11.2,
+      "up_probability": 68.8,
+      "prediction_std": 9.6,
       "confidence_interval": [
-        2.7,
+        4.7,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.6448,
-      "conformal_width_pct": 97.3,
+      "conformal_q_hat": 0.6401,
+      "conformal_width_pct": 95.3,
       "prediction_set": [
         1
       ],
-      "model_accuracy": 49.9,
+      "model_accuracy": 49.4,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 51.4,
+          "wf_accuracy": 50.9,
           "val_accuracy": 58.9,
           "wf_folds": 7,
-          "weight": 0.5143
+          "weight": 0.5086
         },
         "lightgbm": {
           "architecture": "gbdt",
@@ -34255,10 +34255,10 @@
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 51.7,
-          "val_accuracy": 57.5,
+          "wf_accuracy": 49.7,
+          "val_accuracy": 68.5,
           "wf_folds": 7,
-          "weight": 0.5171
+          "weight": 0.4971
         },
         "mlp": {
           "architecture": "neural_net",
@@ -34277,11 +34277,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 33.8795,
-        "macd_hist": 28.3989,
-        "drawdown_20d": 27.9356,
-        "return_5d": 23.1617,
-        "volume_price_trend": 20.1265
+        "volatility_20d": 34.634,
+        "drawdown_20d": 27.9609,
+        "macd_hist": 27.4808,
+        "return_5d": 22.8507,
+        "volume_price_trend": 20.0335
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -34303,10 +34303,10 @@
         "RSI 68.75 고평가 접근",
         "MACD 상승반전 신호",
         "이동평균 정배열 — 상승 추세",
-        "AI 상승확률 67.2% — 강한 매수 신호"
+        "AI 상승확률 68.8% — 강한 매수 신호"
       ]
     },
-    "low_52w": 524.4180908203125,
+    "low_52w": 524.4181518554688,
     "price_1m": 609.4241333007812,
     "price_3m": 715.0733642578125,
     "price_6m": 561.7269287109375,
@@ -34450,7 +34450,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 4,
     "quadrant_info": {
@@ -34493,18 +34493,18 @@
     "raw_brain_score": 57.3,
     "brain_score_pre_macro": 57,
     "macro_multiplier": {
-      "multiplier": 0.722,
-      "total_penalty": 0.278,
+      "multiplier": 0.721,
+      "total_penalty": 0.279,
       "valuation_penalty": 0.15,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 6.91,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -34513,7 +34513,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -34567,7 +34567,7 @@
         "components": {
           "multi_factor": 49.0,
           "consensus": 51.0,
-          "prediction": 67.2,
+          "prediction": 68.8,
           "backtest": 64.1,
           "timing": 69.0,
           "commodity_margin": 50.0,
@@ -35758,41 +35758,41 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 52.1,
-      "prediction_std": 11.7,
+      "up_probability": 53.1,
+      "prediction_std": 10.2,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.8305,
+      "conformal_q_hat": 0.8284,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 46.9,
+      "model_accuracy": 47.0,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 50.3,
+          "wf_accuracy": 50.6,
           "val_accuracy": 50.7,
           "wf_folds": 7,
-          "weight": 0.5029
+          "weight": 0.5057
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 47.4,
+          "wf_accuracy": 48.3,
           "val_accuracy": 54.8,
           "wf_folds": 7,
-          "weight": 0.4743
+          "weight": 0.4829
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 50.0,
+          "wf_accuracy": 49.4,
           "val_accuracy": 39.7,
           "wf_folds": 7,
-          "weight": 0.5
+          "weight": 0.4943
         },
         "mlp": {
           "architecture": "neural_net",
@@ -35811,11 +35811,11 @@
       },
       "confidence_level": "low",
       "top_features": {
-        "macd_hist": 36.8444,
-        "volatility_20d": 35.0432,
-        "return_1d": 24.9048,
-        "rsi14": 22.1329,
-        "drawdown_20d": 19.6267
+        "volatility_20d": 36.3766,
+        "macd_hist": 35.1777,
+        "rsi14": 24.4663,
+        "return_1d": 24.2381,
+        "vol_ratio": 18.5149
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -35841,7 +35841,7 @@
     "low_52w": 351.488037109375,
     "price_1m": 489.92999267578125,
     "price_3m": 508.23822021484375,
-    "price_6m": 367.1681823730469,
+    "price_6m": 367.168212890625,
     "fscore_deltas": {
       "n_delta_computed": 0,
       "data_source": "no_snapshots"
@@ -35978,7 +35978,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -36021,18 +36021,18 @@
     "raw_brain_score": 53.4,
     "brain_score_pre_macro": 53,
     "macro_multiplier": {
-      "multiplier": 0.722,
-      "total_penalty": 0.278,
+      "multiplier": 0.721,
+      "total_penalty": 0.279,
       "valuation_penalty": 0.15,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 7.37,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -36041,7 +36041,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -36095,7 +36095,7 @@
         "components": {
           "multi_factor": 52.0,
           "consensus": 51.0,
-          "prediction": 52.1,
+          "prediction": 53.1,
           "backtest": 52.4,
           "timing": 70.0,
           "commodity_margin": 69.0,
@@ -37480,7 +37480,7 @@
       "credit": {
         "debt_ratio_pct": 54.3
       },
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 7,
     "quadrant_info": {
@@ -37523,18 +37523,18 @@
     "raw_brain_score": 60.3,
     "brain_score_pre_macro": 60,
     "macro_multiplier": {
-      "multiplier": 0.722,
-      "total_penalty": 0.278,
+      "multiplier": 0.721,
+      "total_penalty": 0.279,
       "valuation_penalty": 0.15,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 9.2,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -37543,7 +37543,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -38833,7 +38833,7 @@
         "수급 비우호적"
       ]
     },
-    "low_52w": 122.26538848876953,
+    "low_52w": 122.265380859375,
     "price_1m": 167.7286376953125,
     "price_3m": 186.4447021484375,
     "price_6m": 186.6619415283203,
@@ -38972,7 +38972,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 5,
     "quadrant_info": {
@@ -39015,18 +39015,18 @@
     "raw_brain_score": 46.1,
     "brain_score_pre_macro": 46,
     "macro_multiplier": {
-      "multiplier": 0.732,
-      "total_penalty": 0.269,
+      "multiplier": 0.73,
+      "total_penalty": 0.27,
       "valuation_penalty": 0.14,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 5.81,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -39035,7 +39035,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -40504,7 +40504,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 2,
     "quadrant_info": {
@@ -40547,18 +40547,18 @@
     "raw_brain_score": 53.2,
     "brain_score_pre_macro": 53,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 1.54,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -40567,7 +40567,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -41771,7 +41771,7 @@
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.8385,
+      "conformal_q_hat": 0.8386,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
@@ -41795,10 +41795,10 @@
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 57.4,
-          "val_accuracy": 56.2,
+          "wf_accuracy": 57.1,
+          "val_accuracy": 49.3,
           "wf_folds": 7,
-          "weight": 0.5743
+          "weight": 0.5714
         },
         "mlp": {
           "architecture": "neural_net",
@@ -41817,11 +41817,11 @@
       },
       "confidence_level": "medium",
       "top_features": {
-        "volatility_20d": 46.0286,
-        "macd_hist": 34.9809,
-        "rsi14": 25.2643,
-        "vol_ratio": 19.8032,
-        "volume_price_trend": 19.2284
+        "volatility_20d": 46.0431,
+        "macd_hist": 35.0199,
+        "rsi14": 25.7261,
+        "vol_ratio": 19.8568,
+        "volume_price_trend": 19.0561
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -41843,7 +41843,7 @@
         "MACD 상승반전 신호"
       ]
     },
-    "low_52w": 115.43115997314453,
+    "low_52w": 115.43115234375,
     "price_1m": 158.0800018310547,
     "price_3m": 161.5006103515625,
     "price_6m": 134.33673095703125,
@@ -41969,7 +41969,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 0,
     "quadrant_info": {
@@ -42012,18 +42012,18 @@
     "raw_brain_score": 62.3,
     "brain_score_pre_macro": 62,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 2.46,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -42032,7 +42032,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -43962,7 +43962,7 @@
       "credit": {
         "ig_spread_pp": 0.69
       },
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "value_guards": {
       "version": "f2f3_v0",
@@ -44015,18 +44015,18 @@
     "raw_brain_score": 51.6,
     "brain_score_pre_macro": 52,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 1.0,
         "usdkrw": 1332.78,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "KRW"
       },
       "version": "v1_2026_08_06",
@@ -44035,7 +44035,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -45429,7 +45429,7 @@
       "credit": {
         "debt_ratio_pct": 81.4
       },
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 1,
     "quadrant_info": {
@@ -45472,18 +45472,18 @@
     "raw_brain_score": 64.6,
     "brain_score_pre_macro": 65,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 0.96,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -45492,7 +45492,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -46828,7 +46828,7 @@
     "low_52w": 99.38774871826172,
     "price_1m": 148.30999755859375,
     "price_3m": 139.6901397705078,
-    "price_6m": 130.08285522460938,
+    "price_6m": 130.08287048339844,
     "fscore_deltas": {
       "n_delta_computed": 0,
       "data_source": "no_snapshots"
@@ -46960,7 +46960,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 4,
     "quadrant_info": {
@@ -47003,18 +47003,18 @@
     "raw_brain_score": 67.3,
     "brain_score_pre_macro": 67,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 2.32,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -47023,7 +47023,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -48266,7 +48266,7 @@
         "AI 상승확률 70.9% — 강한 매수 신호"
       ]
     },
-    "low_52w": 103.9013900756836,
+    "low_52w": 103.90138244628906,
     "price_1m": 113.33000183105469,
     "price_3m": 130.59263610839844,
     "price_6m": 140.9947052001953,
@@ -48400,7 +48400,7 @@
         "debt_ratio_pct": 173.2,
         "note": "부채비율 173% — 평균 이상"
       },
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "quadrant_info": {
       "quadrant": "growth_up_inflation_up",
@@ -48442,18 +48442,18 @@
     "raw_brain_score": 59.1,
     "brain_score_pre_macro": 59,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 0.97,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -48462,7 +48462,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -49777,7 +49777,7 @@
         "AI 상승확률 75.3% — 강한 매수 신호"
       ]
     },
-    "low_52w": 151.7799835205078,
+    "low_52w": 151.77996826171875,
     "price_1m": 167.5500030517578,
     "price_3m": 192.4679718017578,
     "price_6m": 209.28646850585938,
@@ -49905,7 +49905,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "quadrant_info": {
       "quadrant": "growth_up_inflation_up",
@@ -49947,18 +49947,18 @@
     "raw_brain_score": 56.2,
     "brain_score_pre_macro": 56,
     "macro_multiplier": {
-      "multiplier": 0.872,
-      "total_penalty": 0.128,
+      "multiplier": 0.871,
+      "total_penalty": 0.129,
       "valuation_penalty": 0.0,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 2.46,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -49967,7 +49967,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -51205,19 +51205,19 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 77.2,
-      "prediction_std": 5.7,
+      "up_probability": 77.1,
+      "prediction_std": 7.9,
       "confidence_interval": [
-        6.4,
+        5.4,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.7086,
-      "conformal_width_pct": 93.6,
+      "conformal_q_hat": 0.717,
+      "conformal_width_pct": 94.6,
       "prediction_set": [
         1
       ],
-      "model_accuracy": 52.1,
+      "model_accuracy": 51.9,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -51228,17 +51228,17 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 54.0,
-          "val_accuracy": 43.8,
+          "wf_accuracy": 54.3,
+          "val_accuracy": 45.2,
           "wf_folds": 7,
-          "weight": 0.54
+          "weight": 0.5429
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 54.0,
+          "wf_accuracy": 52.9,
           "val_accuracy": 46.6,
           "wf_folds": 7,
-          "weight": 0.54
+          "weight": 0.5286
         },
         "mlp": {
           "architecture": "neural_net",
@@ -51255,13 +51255,13 @@
           "weight": 0.4914
         }
       },
-      "confidence_level": "medium",
+      "confidence_level": "low",
       "top_features": {
-        "volatility_20d": 37.895,
-        "macd_hist": 25.7547,
-        "rsi14": 24.1488,
-        "vol_ratio": 23.416,
-        "ma20_ratio": 20.8754
+        "volatility_20d": 34.2243,
+        "macd_hist": 27.6407,
+        "rsi14": 25.0674,
+        "vol_ratio": 22.2967,
+        "ma20_ratio": 20.7671
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -51281,14 +51281,14 @@
       "color": "#22C55E",
       "reasons": [
         "MACD 상승반전 신호",
-        "AI 상승확률 77.2% — 강한 매수 신호",
+        "AI 상승확률 77.1% — 강한 매수 신호",
         "수급 우호적"
       ]
     },
     "low_52w": 403.6099853515625,
     "price_1m": 420.7200012207031,
     "price_3m": 515.1351928710938,
-    "price_6m": 684.9308471679688,
+    "price_6m": 684.9307861328125,
     "fscore_deltas": {
       "n_delta_computed": 0,
       "data_source": "no_snapshots"
@@ -51423,7 +51423,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -51466,18 +51466,18 @@
     "raw_brain_score": 59.5,
     "brain_score_pre_macro": 60,
     "macro_multiplier": {
-      "multiplier": 0.787,
-      "total_penalty": 0.213,
+      "multiplier": 0.786,
+      "total_penalty": 0.214,
       "valuation_penalty": 0.085,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 4.69,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -51486,7 +51486,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -51540,7 +51540,7 @@
         "components": {
           "multi_factor": 51.0,
           "consensus": 63.0,
-          "prediction": 77.2,
+          "prediction": 77.1,
           "backtest": 41.3,
           "timing": 72.0,
           "commodity_margin": 55.4,
@@ -52876,7 +52876,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 0,
     "quadrant_info": {
@@ -52919,18 +52919,18 @@
     "raw_brain_score": 48.7,
     "brain_score_pre_macro": 49,
     "macro_multiplier": {
-      "multiplier": 0.722,
-      "total_penalty": 0.278,
+      "multiplier": 0.721,
+      "total_penalty": 0.279,
       "valuation_penalty": 0.15,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 11.92,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -52939,7 +52939,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -54151,14 +54151,14 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 41.5,
-      "prediction_std": 7.3,
+      "up_probability": 40.4,
+      "prediction_std": 6.7,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.8203,
+      "conformal_q_hat": 0.8165,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
@@ -54175,10 +54175,10 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 52.3,
-          "val_accuracy": 57.5,
+          "wf_accuracy": 52.6,
+          "val_accuracy": 58.9,
           "wf_folds": 7,
-          "weight": 0.5229
+          "weight": 0.5257
         },
         "catboost": {
           "architecture": "gbdt",
@@ -54204,11 +54204,11 @@
       },
       "confidence_level": "medium",
       "top_features": {
-        "volatility_20d": 50.3292,
-        "ma5_ratio": 23.4516,
-        "drawdown_20d": 21.5741,
-        "volume_price_trend": 20.0564,
-        "return_1d": 17.9377
+        "volatility_20d": 51.9958,
+        "ma5_ratio": 23.1183,
+        "drawdown_20d": 22.5741,
+        "volume_price_trend": 22.3897,
+        "vol_ratio": 18.5747
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -54229,10 +54229,10 @@
       "reasons": [
         "RSI 66.53 고평가 접근",
         "이동평균 정배열 — 상승 추세",
-        "AI 상승확률 41.5%"
+        "AI 상승확률 40.4%"
       ]
     },
-    "low_52w": 599.3485717773438,
+    "low_52w": 599.3486328125,
     "price_1m": 981.8699951171875,
     "price_3m": 751.4841918945312,
     "price_6m": 630.4306640625,
@@ -54376,7 +54376,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 5,
     "quadrant_info": {
@@ -54419,18 +54419,18 @@
     "raw_brain_score": 61.1,
     "brain_score_pre_macro": 61,
     "macro_multiplier": {
-      "multiplier": 0.865,
-      "total_penalty": 0.135,
+      "multiplier": 0.864,
+      "total_penalty": 0.136,
       "valuation_penalty": 0.007,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 3.14,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -54439,7 +54439,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -54493,7 +54493,7 @@
         "components": {
           "multi_factor": 55.0,
           "consensus": 56.0,
-          "prediction": 41.5,
+          "prediction": 40.4,
           "backtest": 72.9,
           "timing": 46.0,
           "commodity_margin": 50.0,
@@ -55722,7 +55722,7 @@
         94.2
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.6548,
+      "conformal_q_hat": 0.655,
       "conformal_width_pct": 94.2,
       "prediction_set": [
         0
@@ -55738,17 +55738,17 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 53.1,
+          "wf_accuracy": 53.4,
           "val_accuracy": 47.9,
           "wf_folds": 7,
-          "weight": 0.5314
+          "weight": 0.5343
         },
         "catboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 52.0,
+          "wf_accuracy": 51.7,
           "val_accuracy": 52.1,
           "wf_folds": 7,
-          "weight": 0.52
+          "weight": 0.5171
         },
         "mlp": {
           "architecture": "neural_net",
@@ -55800,7 +55800,7 @@
     "low_52w": 470.0482482910156,
     "price_1m": 659.969970703125,
     "price_3m": 567.3998413085938,
-    "price_6m": 508.0169982910156,
+    "price_6m": 508.0169677734375,
     "fscore_deltas": {
       "n_delta_computed": 0,
       "data_source": "no_snapshots"
@@ -55932,7 +55932,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 8,
     "quadrant_info": {
@@ -55975,18 +55975,18 @@
     "raw_brain_score": 56.7,
     "brain_score_pre_macro": 57,
     "macro_multiplier": {
-      "multiplier": 0.722,
-      "total_penalty": 0.278,
+      "multiplier": 0.721,
+      "total_penalty": 0.279,
       "valuation_penalty": 0.15,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 88.53,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -55995,7 +55995,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -57165,14 +57165,14 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 61.4,
+      "up_probability": 61.5,
       "prediction_std": 19.2,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.8251,
+      "conformal_q_hat": 0.8294,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
@@ -57182,10 +57182,10 @@
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
-          "wf_accuracy": 52.6,
+          "wf_accuracy": 52.3,
           "val_accuracy": 63.0,
           "wf_folds": 7,
-          "weight": 0.5257
+          "weight": 0.5229
         },
         "lightgbm": {
           "architecture": "gbdt",
@@ -57218,11 +57218,11 @@
       },
       "confidence_level": "medium",
       "top_features": {
-        "volatility_20d": 34.1787,
-        "bb_position": 27.5129,
-        "volume_price_trend": 25.3058,
-        "vol_ratio": 22.7286,
-        "macd_hist": 22.4009
+        "volatility_20d": 34.1788,
+        "bb_position": 27.5126,
+        "volume_price_trend": 25.3059,
+        "vol_ratio": 22.729,
+        "macd_hist": 22.4014
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -57244,13 +57244,13 @@
         "RSI 76.48 과매수 — 차익실현 고려",
         "MACD 상승반전 신호",
         "이동평균 정배열 — 상승 추세",
-        "AI 상승확률 61.4%"
+        "AI 상승확률 61.5%"
       ]
     },
     "low_52w": 72.402099609375,
     "price_1m": 94.19999694824219,
     "price_3m": 106.32779693603516,
-    "price_6m": 116.80850219726562,
+    "price_6m": 116.8084945678711,
     "fscore_deltas": {
       "n_delta_computed": 0,
       "data_source": "no_snapshots"
@@ -57391,7 +57391,7 @@
       "credit": {
         "debt_ratio_pct": 58.7
       },
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 7,
     "quadrant_info": {
@@ -57434,18 +57434,18 @@
     "raw_brain_score": 53.1,
     "brain_score_pre_macro": 53,
     "macro_multiplier": {
-      "multiplier": 0.722,
-      "total_penalty": 0.278,
+      "multiplier": 0.721,
+      "total_penalty": 0.279,
       "valuation_penalty": 0.15,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 10.16,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -57454,7 +57454,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -57508,7 +57508,7 @@
         "components": {
           "multi_factor": 51.0,
           "consensus": 51.0,
-          "prediction": 61.4,
+          "prediction": 61.5,
           "backtest": 77.8,
           "timing": 54.0,
           "commodity_margin": 56.5,
@@ -58916,7 +58916,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 6,
     "quadrant_info": {
@@ -58959,18 +58959,18 @@
     "raw_brain_score": 53.9,
     "brain_score_pre_macro": 54,
     "macro_multiplier": {
-      "multiplier": 0.722,
-      "total_penalty": 0.278,
+      "multiplier": 0.721,
+      "total_penalty": 0.279,
       "valuation_penalty": 0.15,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 11.68,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -58979,7 +58979,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -60211,20 +60211,20 @@
       "score_bonus": 0
     },
     "prediction": {
-      "up_probability": 71.6,
-      "prediction_std": 9.5,
+      "up_probability": 72.7,
+      "prediction_std": 11.0,
       "confidence_interval": [
         0.0,
         100.0
       ],
       "conformal_coverage": 90,
-      "conformal_q_hat": 0.8716,
+      "conformal_q_hat": 0.8713,
       "conformal_width_pct": 100.0,
       "prediction_set": [
         0,
         1
       ],
-      "model_accuracy": 60.9,
+      "model_accuracy": 61.0,
       "individual_models": {
         "xgboost": {
           "architecture": "gbdt",
@@ -60235,10 +60235,10 @@
         },
         "lightgbm": {
           "architecture": "gbdt",
-          "wf_accuracy": 61.7,
-          "val_accuracy": 43.8,
+          "wf_accuracy": 62.6,
+          "val_accuracy": 46.6,
           "wf_folds": 7,
-          "weight": 0.6171
+          "weight": 0.6257
         },
         "catboost": {
           "architecture": "gbdt",
@@ -60264,11 +60264,11 @@
       },
       "confidence_level": "medium",
       "top_features": {
-        "volatility_20d": 54.7745,
-        "vol_ratio": 24.3199,
-        "return_1d": 24.2448,
+        "volatility_20d": 53.1078,
+        "macd_hist": 25.6037,
+        "ma20_ratio": 23.8632,
         "drawdown_20d": 23.8193,
-        "ma20_ratio": 23.5298
+        "vol_ratio": 22.6532
       },
       "method": "ensemble_5m_3arch",
       "architectures": [
@@ -60288,13 +60288,13 @@
       "color": "#86EFAC",
       "reasons": [
         "MACD 상승반전 신호",
-        "AI 상승확률 71.6% — 강한 매수 신호"
+        "AI 상승확률 72.7% — 강한 매수 신호"
       ]
     },
-    "low_52w": 171.9961395263672,
+    "low_52w": 171.99615478515625,
     "price_1m": 272.305419921875,
     "price_3m": 452.989501953125,
-    "price_6m": 651.3250122070312,
+    "price_6m": 651.324951171875,
     "fscore_deltas": {
       "n_delta_computed": 0,
       "data_source": "no_snapshots"
@@ -60432,7 +60432,7 @@
         "risk_flag": false
       },
       "credit": {},
-      "updated_at": "2026-12-28T01:17:15+09:00"
+      "updated_at": "2026-12-28T02:16:38+09:00"
     },
     "us_fscore": 7,
     "quadrant_info": {
@@ -60475,18 +60475,18 @@
     "raw_brain_score": 54.5,
     "brain_score_pre_macro": 54,
     "macro_multiplier": {
-      "multiplier": 0.722,
-      "total_penalty": 0.278,
+      "multiplier": 0.721,
+      "total_penalty": 0.279,
       "valuation_penalty": 0.15,
       "currency_penalty": 0.0,
       "cape_penalty": 0.1,
-      "yield_penalty": 0.028,
+      "yield_penalty": 0.029,
       "inputs": {
         "pbr": 14.39,
         "usdkrw": null,
         "cape_pct": 98.0,
         "us_10y": 5.02,
-        "us_10y_percentile": 82.8,
+        "us_10y_percentile": 82.9,
         "currency": "USD"
       },
       "version": "v1_2026_08_06",
@@ -60495,7 +60495,7 @@
         "yield": {
           "method": "rolling_snapshot_percentile",
           "window_requested": 252,
-          "window_actual": 227,
+          "window_actual": 228,
           "min_sample": 60,
           "source": "data/history/YYYY-MM-DD.json · macro.us_10y|fred.dgs10",
           "note": "창이 요청치보다 짧으면 백분위는 그 짧은 구간 안에서의 순위다. 사전 고정 사양(White 2000) — 변경은 사전등록 필요"
@@ -60549,7 +60549,7 @@
         "components": {
           "multi_factor": 48.0,
           "consensus": 53.0,
-          "prediction": 71.6,
+          "prediction": 72.7,
           "backtest": 69.7,
           "timing": 68.0,
           "commodity_margin": 56.5,
