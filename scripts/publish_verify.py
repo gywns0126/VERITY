@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import os
@@ -62,8 +63,18 @@ def _fetch(url: str, timeout: int = 45):
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if url == _DATA_REPO_API and token:
         req.add_unredirected_header("Authorization", f"Bearer {token}")
+    if url.startswith(BLOB_HOST + "/"):
+        req.add_header("Accept-Encoding", "gzip")  # 전송량 과금 — 원문 87MB, 압축 약 10MB
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read(), r.headers.get("age")
+        raw = r.read()
+        return (gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw), r.headers.get("age")
+
+
+def _head(url: str, timeout: int = 20):
+    """본문 없이 (ETag, CDN age) 만 조회한다."""
+    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "verity-publish-verify"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return (r.headers.get("etag") or "").removeprefix("W/") or None, r.headers.get("age")
 
 
 # ── 섹션 커버리지 (2026-08-08) ─────────────────────────────────────────
@@ -216,6 +227,41 @@ def verify_one(fname: str, cfg: dict) -> dict:
     return res
 
 
+# 2026-12-28 — 매시간 대형 리포트 3개를 두 번씩 받던 것이 Vercel Blob 전송 요금의 큰 몫이었다.
+#   ETag 가 직전 통과본과 같으면 내용도 같으므로 본문을 받지 않고 그 판정을 이어 쓴다.
+#   실패 판정은 이어 쓰지 않으며, 같은 내용이라도 하루에 한 번은 실물을 다시 받는다.
+_REUSE_MAX_H = 24.0
+
+
+def _previous_results() -> dict:
+    try:
+        with open(OUT, "r", encoding="utf-8") as f:
+            return {r["file"]: r for r in json.load(f)["results"]}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+def verify_or_reuse(fname: str, cfg: dict, previous) -> dict:
+    try:
+        etag, age = _head(f"{BLOB_HOST}/{fname}")
+    except Exception:  # noqa: BLE001 — 확인 불가 = 실물 검증으로 넘어간다
+        etag, age = None, None
+    now = datetime.now(timezone.utc)
+    if etag and isinstance(previous, dict) and previous.get("ok") is True and previous.get("etag") == etag:
+        try:
+            verified = datetime.fromisoformat(previous["content_verified_at"])
+            if 0 <= (now - verified).total_seconds() < _REUSE_MAX_H * 3600:
+                return {**previous, "cdn_age_s": int(age) if age is not None else None, "reused": True}
+        except (KeyError, TypeError, ValueError):
+            pass
+    res = verify_one(fname, cfg)
+    if res.get("ok") and etag:
+        # ETag 는 내려받기 전에 읽었다. 그 사이 새 본이 올라오면 다음 시각에 값이 달라 다시 받는다.
+        res["etag"] = etag
+        res["content_verified_at"] = now.isoformat()
+    return res
+
+
 # 🚨 2026-08-16 신설 — 배달 '내용' 이 아니라 배달 '시각' 을 본다.
 #   사고: VERITY_DATA_PAT 만료로 VERITY-data push 가 23시간 멈췄는데
 #   publish_verify 는 그 내내 ok=true 였다. 이 스크립트가 Blob 만 보고,
@@ -254,7 +300,8 @@ def verify_publish_recency() -> dict:
 
 
 def main() -> None:
-    results = [verify_one(f, c) for f, c in GUARD.items()]
+    previous = _previous_results()
+    results = [verify_or_reuse(f, c, previous.get(f)) for f, c in GUARD.items()]
     results.append(verify_publish_recency())
     bad = [r for r in results if not r.get("ok")]
     doc = {

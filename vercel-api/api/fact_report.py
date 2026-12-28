@@ -5,6 +5,7 @@ The legacy ai_report entrypoint delegates here. Never call an LLM from this path
 """
 from __future__ import annotations
 
+import gzip
 import json
 import os
 import re
@@ -86,9 +87,13 @@ def _fetch(name: str) -> Any:
              'fetched_at': datetime.now(timezone.utc).isoformat()}
         _CACHE[name] = (time.time(), d)
         return d
-    req = urllib.request.Request(BLOB + name, headers={"User-Agent": "AlphaNest fact-report"})
+    req = urllib.request.Request(BLOB + name, headers={"User-Agent": "AlphaNest fact-report",
+                                                       "Accept-Encoding": "gzip"})
     with urllib.request.urlopen(req, timeout=20) as r:
-        d = json.loads(r.read().decode("utf-8", "replace"))
+        raw = r.read()
+    if raw[:2] == b"\x1f\x8b":
+        raw = gzip.decompress(raw)
+    d = json.loads(raw.decode("utf-8", "replace"))
     _CACHE[name] = (time.time(), d)
     return d
 
