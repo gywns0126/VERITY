@@ -65,7 +65,7 @@ PUBLIC_LABELS = {
     "crypto": ("크립토 시세·파생", "30분 목표"),
     "etf_flow": ("ETF 자금 흐름", "거래일 1회"),
     "macro_snapshot": ("매크로 스냅샷", "1~2시간 주기"),
-    "news_flash": ("뉴스 플래시", "평일 15~30분"),
+    "news_flash": ("뉴스 플래시", "평일 1시간"),
     "price_pulse": ("실시간 가격 펄스", "장중 1분"),
     "ai_synthesis": ("AI 종합 브리핑", "매일 1회"),
     "stock_report_public": ("KR 종목 리포트", "매일 1회"),

@@ -7,11 +7,11 @@ Vercel Cron → GitHub Actions repository_dispatch (시각별 multi-event)
 시각별 발화 events:
   - price_pulse        — 매 5분 (2026-05-13 매분 → 5분 완화, commit 부피 1/5)
   - daily_realtime     — 매 30분 (5/12 hotfix, ~9m run, brain 분석)
-  - macro_collect      — 매 30분 24/7 (2026-07-01, GH schedule silent-skip 회피, daily_realtime 패턴)
+  - macro_collect      — 매시 :00 24/7 (2026-12-30 30분 → 1시간)
   - daily_analysis_quick — 매시 :07 (시간당 1회 quick 분석)
   - reports_v2         — UTC 13:07 매일 (1일 1회 reports)
   - hourly_pulse       — 한국장 4슬롯 + 미장 3슬롯 (DST 자동, 2026-05-12 · 17:00 장후 제거 2026-07-17)
-  - cockpit_aggregate  — 매 5분
+  - cockpit_aggregate  — 매시 :15 (2026-12-30 5분 → 1시간, :20 은 누락 보정)
   - cron_health_monitor — 매시 :10
   - dart_kr_fin_backfill — UTC 20:30 (KST 05:30), 자동 cap 3000
   - ownership_backfill — UTC 19:40 (KST 04:40), bounded corporate sources
@@ -148,7 +148,7 @@ def _resolve_events(now_utc: datetime) -> list[str]:
         if kr_pre or kr_session or us_session:
             events.append("daily_realtime")
 
-    # macro_collect — 매 30분 24/7 (글로벌 매크로/환율/금리, freshness_sla schedule="always").
+    # macro_collect — 매시 24/7 (글로벌 매크로/환율/금리, freshness_sla schedule="always").
     # 2026-07-01: GH schedule '*/30' silent-skip 으로 macro 신선도 8h 갭 → schedule 폐기·dispatch 단일통로
     #   (daily_realtime 패턴). 미장/FX 는 야간(KST)에도 움직이므로 세션 게이트 없이 항상.
     # 🚨 2026-08-22 — `== 0` 에서 `< 5` 로 넓혔다. **자기 계측 실험이다.**
@@ -160,8 +160,10 @@ def _resolve_events(now_utc: datetime) -> list[str]:
     #   🚨 보정 슬롯(5/35)과 겹치지 않는다(`< 5` 이므로). 겹쳐도 `_ran_recently` 가 막는다.
     #   🚨 종전에 내가 "창 확대는 효과 0" 이라 단정했는데 그 근거가 **순환**이었다 —
     #      발화한 run 의 분 분포로 발화 못 한 호출을 추론했다. 그래서 실험으로 되돌린다.
-    if minute % 30 < 5:
+    # 2026-12-30 PM 결정: macro 는 1시간마다. main 저장 커밋을 줄여 KIS 락 push 경합을 낮춘다.
+    if minute < 5:
         events.append("macro_collect")
+    if minute % 30 < 5:
         # crypto_collect — 매 30분 24/7 (크립토 시세·파생, freshness_sla schedule="always", SLA 90분).
         # 2026-07-12: GH schedule '5,35' silent-skip 으로 최대 3~4h 갭 → dispatch 단일통로 이전(macro 패턴).
         events.append("crypto_collect")
@@ -170,10 +172,11 @@ def _resolve_events(now_utc: datetime) -> list[str]:
     # 2026-07-12: GH schedule silent-skip 실측(뉴스 15분→실제 1~2.75h · 공시 30분→실제 3~4h > SLA)
     #   → Vercel dispatch 30분 이전(crypto/macro 패턴). 원 수집 창 보존:
     #   뉴스 = 평일 UTC 0-23(KR+US·저녁) · 공시 = 평일 UTC 0-9(KR 장중~마감 KST 09-18).
-    if minute % 30 == 0 and is_weekday:
+    #   2026-12-30 PM 결정: 뉴스는 1시간마다(정각). 공시는 30분 그대로.
+    if minute == 0 and is_weekday:
         events.append("rss_scout")
-        if hour <= 9:
-            events.append("dart_catalyst_pulse")
+    if minute % 30 == 0 and is_weekday and hour <= 9:
+        events.append("dart_catalyst_pulse")
 
     # daily_analysis quick — 매시 :07, KR 장외 (UTC 8-15 평일) OR 저녁 (UTC 16-22 Sun-Thu)
     if minute == 7:
@@ -208,8 +211,12 @@ def _resolve_events(now_utc: datetime) -> list[str]:
 
     # Preserve the existing consumers' order; reuse the deployed clock.
     # Slot start is consumed by the workflow's serialized duplicate guard.
-    slot = now_utc.replace(minute=minute - minute % 5, second=0, microsecond=0)
-    events.append(("cockpit_aggregate", {"schedule_slot": slot.isoformat()}))
+    # 2026-12-30 PM 결정: 5분 → 1시간. main 저장 커밋의 46%가 이 작업이었다.
+    # 이 작업의 publish 가 macro/crypto 산출물도 Blob 에 올리므로 정각 수집이 끝난 :15 에 둔다.
+    # :20 호출은 :15 누락 보정이다. 같은 slot 이라 정상일 때는 워크플로 중복 가드가 건너뛴다.
+    if 15 <= minute < 25:
+        events.append(("cockpit_aggregate", {"schedule_slot":
+                       now_utc.replace(minute=15, second=0, microsecond=0).isoformat()}))
     if 10 <= minute < 15:
         events.append(("cron_health_monitor", {"schedule_slot":
                        now_utc.replace(minute=10, second=0, microsecond=0).isoformat()}))
@@ -279,7 +286,7 @@ def _is_hourly_pulse_slot(now_utc: datetime) -> bool:
 # 정규 슬롯이 이미 돌았으면 건너뛴다. 정상일 때 추가 런 0, 누락일 때만 메운다.
 _BACKUP_SLOTS: dict[int, list[tuple[str, str]]] = {
     5: [("macro_collect", "macro_collect.yml"), ("crypto_collect", "crypto_collect.yml")],
-    35: [("macro_collect", "macro_collect.yml"), ("crypto_collect", "crypto_collect.yml")],
+    35: [("crypto_collect", "crypto_collect.yml")],   # macro 는 정각 1회라 :05 만 보정
 }
 # 정규↔보정 간격 5분 + 여유. 정규 슬롯 간격이 30분이라 20분이면 앞 슬롯만 본다.
 _BACKUP_WINDOW_MIN = 20

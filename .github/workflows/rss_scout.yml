@@ -1,11 +1,11 @@
-# VERITY RSS 스카우트 — 장중 15분 간격 / 장외 30분 간격
+# VERITY RSS 스카우트 — 평일 1시간 간격 (2026-12-30, 이전 30분)
 # KST = UTC+9 → 장 09:00~15:30 ≈ UTC 00:00~06:30 (월~금)
 # 비용 최적화: 장중 5분→15분, 장외 10분→30분 (월 ~3,900회 → ~900회)
 name: RSS Scout
 
 on:
   # 2026-07-12: GH schedule(15/30분) silent-skip 으로 실제 간격 1~2.75h > SLA 90분(news_flash P0)
-  #   → Vercel Cron dispatch 단일통로 이전(crypto/macro 패턴). dispatch_pulse 가 평일 UTC 0-23 매 30분
+  #   → Vercel Cron dispatch 단일통로 이전(crypto/macro 패턴). dispatch_pulse 가 평일 UTC 0-23 매시 정각
   #   rss_scout event repository_dispatch (원 수집 창 = 평일 전시간 보존, KR+US·저녁 뉴스).
   repository_dispatch:
     types: [rss_scout]
