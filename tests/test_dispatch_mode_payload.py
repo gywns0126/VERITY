@@ -177,9 +177,10 @@ def test_cron_fallback_string_matches_actual_schedule():
 
 def test_backup_slot_fires_at_5_and_35():
     m = _dp()
-    for minute in (5, 35):
+    # 2026-12-30: macro 는 1시간 주기라 :05 에서만 보정한다.
+    for minute, expected in ((5, ["macro_collect", "crypto_collect"]), (35, ["crypto_collect"])):
         got = m._resolve_backup_events(datetime(2026, 8, 20, 13, minute, tzinfo=timezone.utc))
-        assert [e for e, _ in got] == ["macro_collect", "crypto_collect"], (minute, got)
+        assert [e for e, _ in got] == expected, (minute, got)
         assert all(w.endswith(".yml") for _, w in got), got
 
 

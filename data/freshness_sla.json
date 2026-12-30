@@ -60,16 +60,16 @@
    "max_age_minutes": 360,
    "owner": "ci",
    "schedule": "always",
-   "cadence": "macro_collect.yml (repository_dispatch — vercel dispatch_pulse 30분 발화, gh schedule 아님). 실측 median 100분·max 306분 (manifest 30분 주장 정정 2026-07-01). max_age=360 = 정상최대갭+버퍼",
+   "cadence": "macro_collect.yml (repository_dispatch — vercel dispatch_pulse 1시간 발화, gh schedule 아님). 실측 median 100분·max 306분 (manifest 30분 주장 정정 2026-07-01). max_age=360 = 정상최대갭+버퍼",
    "criticality": "P0"
   },
   {
    "id": "news_flash",
    "file": "news_flash.json",
-   "max_age_minutes": 90,
+   "max_age_minutes": 150,
    "owner": "ci",
    "schedule": "market_hours",
-   "cadence": "평일 15~30분 rss_scout.yml",
+   "cadence": "평일 1시간 rss_scout.yml",
    "criticality": "P0"
   },
   {
