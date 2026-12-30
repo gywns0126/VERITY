@@ -50,7 +50,9 @@
     "price_as_of": "2026-12-28T16:11:31+09:00",
     "market_clock_state": "after_close_clock"
    },
-   "entry_missing_reason": "market_closed"
+   "entry_missing_reason": "analysis_row_missing",
+   "entry_missing_last_session": "2026-12-30",
+   "entry_missing_sessions": 1
   },
   {
    "side": "buy",
@@ -97,8 +99,8 @@
     "market_clock_state": "after_close_clock"
    },
    "entry_missing_reason": "analysis_row_missing",
-   "entry_missing_last_session": "2026-12-29",
-   "entry_missing_sessions": 1
+   "entry_missing_last_session": "2026-12-30",
+   "entry_missing_sessions": 2
   }
  ],
  "target_tickers": [
@@ -509,10 +511,10 @@
    "market_clock_state": "after_close_clock"
   }
  },
- "last_date": "2026-12-29",
- "last_price_fingerprint": "cb04b03996a7966e1f5cf7b654f00fb8e202250ec802227dbdccb15a28d0fcea",
- "market_sessions": 51,
- "sessions_since_rebalance": 1,
+ "last_date": "2026-12-30",
+ "last_price_fingerprint": "d1928ad96398cabb132447315a9445cd870ecd60206d10b00425ffb975ff0f0b",
+ "market_sessions": 52,
+ "sessions_since_rebalance": 2,
  "last_rebalance_date": "2026-12-28",
  "trades": 0,
  "realized_pnl": 0.0,
@@ -976,6 +978,15 @@
    "cost_paid": 0.0,
    "benchmark_date": "20261224",
    "benchmark_close": 5246.43
+  },
+  {
+   "date": "2026-12-30",
+   "equity": 10000000.0,
+   "positions_n": 0,
+   "trades_total": 0,
+   "cost_paid": 0.0,
+   "benchmark_date": "20261228",
+   "benchmark_close": 5139.09
   }
  ],
  "benchmark_start": {
@@ -990,27 +1001,28 @@
   "last_date": "2026-09-02",
   "trades": 0
  },
- "target_exposure": 0.041,
+ "target_exposure": 0.0838,
  "price_snapshot": {
   "source": "portfolio.recommendations.current_price",
-  "as_of": "2026-12-30T06:37:12+09:00",
+  "as_of": "2026-12-30T11:09:59+09:00",
   "holiday_calendar": "krx_calendar",
   "fill_evidence_version": "v1-kis-regular-observation-20261130",
-  "market_clock_state": "preopen_clock"
+  "market_clock_state": "regular_session_clock",
+  "active_live_quotes_n": 2,
+  "session_date": "2026-12-30",
+  "session_evidence": "verified_kis_regular_observation"
  },
  "last_denominator": {
-  "kr_candidate_n": 34,
-  "eligible_n": 11,
-  "signal_eligible_n": 15,
-  "selected_n": 10,
+  "kr_candidate_n": 14,
+  "eligible_n": 0,
+  "signal_eligible_n": 0,
+  "selected_n": 0,
   "target_capacity_n": 10,
-  "slot_budget_krw": 41000,
+  "slot_budget_krw": 0,
   "whole_share_only": true,
-  "not_selected_by_rank_n": 1,
+  "not_selected_by_rank_n": 0,
   "rejected": {
-   "liquidity": 8,
-   "grade_below_watch": 11,
-   "one_share_above_slot": 4
+   "analysis_session_unverified": 14
   }
  },
  "selection_slot_krw": 500000,
@@ -1018,9 +1030,9 @@
   "candidate_pool_rank_not_full_kr_universe",
   "e2_next_run_fill",
   "e3_1m_proxy",
+  "entry_data_unavailable",
   "fill_live_quote_20260826",
-  "market_clock_not_executable",
-  "waiting_new_market_snapshot"
+  "target_temporarily_ineligible"
  ],
  "benchmark_latest": {
   "date": "20261228",
@@ -1029,8 +1041,8 @@
   "freshness": "T+1 EOD"
  },
  "_trail_commit": {
-  "offset": 19513,
-  "prefix_sha256": "4c8e3fd668b578e38a004c5e9d597a8518933561d4107b6453b77d196fc83260",
-  "jsonl": "{\"type\": \"entry_observation_missing\", \"date\": \"2026-12-29\", \"ticker\": \"080580\", \"reason\": \"analysis_row_missing\", \"missing_sessions\": 1, \"fill_evidence_version\": \"v1-kis-regular-observation-20261130\", \"ts\": \"2026-12-29T16:47:57+09:00\", \"paper_commit_version\": 1}\n"
+  "offset": 19776,
+  "prefix_sha256": "9409a88079eee10dc0e9782a6ee9af3ea90cdabb4aa0f71562a580518e40a9a9",
+  "jsonl": "{\"type\": \"entry_observation_missing\", \"date\": \"2026-12-30\", \"ticker\": \"029460\", \"reason\": \"analysis_row_missing\", \"missing_sessions\": 1, \"fill_evidence_version\": \"v1-kis-regular-observation-20261130\", \"ts\": \"2026-12-30T11:38:38+09:00\", \"paper_commit_version\": 1}\n{\"type\": \"entry_observation_missing\", \"date\": \"2026-12-30\", \"ticker\": \"080580\", \"reason\": \"analysis_row_missing\", \"missing_sessions\": 2, \"fill_evidence_version\": \"v1-kis-regular-observation-20261130\", \"ts\": \"2026-12-30T11:38:38+09:00\", \"paper_commit_version\": 1}\n"
  }
 }
