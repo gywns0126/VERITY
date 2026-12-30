@@ -50,7 +50,7 @@
     "price_as_of": "2026-12-28T16:11:31+09:00",
     "market_clock_state": "after_close_clock"
    },
-   "entry_missing_reason": "analysis_row_missing",
+   "entry_missing_reason": "market_closed",
    "entry_missing_last_session": "2026-12-30",
    "entry_missing_sessions": 1
   },
@@ -98,7 +98,7 @@
     "price_as_of": "2026-12-28T16:11:31+09:00",
     "market_clock_state": "after_close_clock"
    },
-   "entry_missing_reason": "analysis_row_missing",
+   "entry_missing_reason": "market_closed",
    "entry_missing_last_session": "2026-12-30",
    "entry_missing_sessions": 2
   }
@@ -1004,13 +1004,13 @@
  "target_exposure": 0.0838,
  "price_snapshot": {
   "source": "portfolio.recommendations.current_price",
-  "as_of": "2026-12-30T11:09:59+09:00",
+  "as_of": "2026-12-30T16:11:12+09:00",
   "holiday_calendar": "krx_calendar",
   "fill_evidence_version": "v1-kis-regular-observation-20261130",
-  "market_clock_state": "regular_session_clock",
-  "active_live_quotes_n": 2,
+  "market_clock_state": "after_close_clock",
+  "active_live_quotes_n": 0,
   "session_date": "2026-12-30",
-  "session_evidence": "verified_kis_regular_observation"
+  "session_evidence": "dated_collector_bar_after_close"
  },
  "last_denominator": {
   "kr_candidate_n": 14,
@@ -1030,9 +1030,9 @@
   "candidate_pool_rank_not_full_kr_universe",
   "e2_next_run_fill",
   "e3_1m_proxy",
-  "entry_data_unavailable",
+  "execution_waiting_regular_session",
   "fill_live_quote_20260826",
-  "target_temporarily_ineligible"
+  "same_session_entry_retry"
  ],
  "benchmark_latest": {
   "date": "20261228",
