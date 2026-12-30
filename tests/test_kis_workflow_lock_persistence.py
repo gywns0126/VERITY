@@ -261,6 +261,55 @@ def test_divergent_lock_push_fails_and_preserves_remote(repos, role):
     assert git(remote, "show", f"main:{OPERATOR_LOCK}") == REMOTE_MARKER
 
 
+def _competing_commit(other):
+    return (
+        "unset $(git rev-parse --local-env-vars)\n"
+        f"cd '{other}'\n"
+        "git pull -q --rebase origin main\n"
+        "git commit -q --allow-empty -m 'fixture competing commit'\n"
+        "git push -q origin main\n"
+    )
+
+
+def _executable(path, body):
+    path.write_text("#!/bin/sh\nset -e\n" + body)
+    path.chmod(0o755)
+
+
+@pytest.mark.parametrize("role", ["primary", "backup"])
+def test_commits_landing_while_waiting_do_not_block_the_lock(repos, tmp_path, role):
+    """2026-12-29: a wait between rebase and push let every retry go stale."""
+    primary, backup, remote, git, env = repos
+    issuer, other = (primary, backup) if role == "primary" else (backup, primary)
+    assert _step(issuer, role, "issue", env).returncode == 0
+    git(other, "commit", "--allow-empty", "-m", "fixture first competitor")
+    git(other, "push", "origin", "main")
+    _executable(tmp_path / "bin/sleep", _competing_commit(other))
+    result = _step(issuer, role, "persist", env, **_issue_outputs(issuer))
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert git(remote, "show", f"main:{OPERATOR_LOCK}") == NEW_MARKER
+
+
+@pytest.mark.parametrize("role", ["primary", "backup"])
+@pytest.mark.parametrize(("collisions", "saved"), [(7, True), (8, False)])
+def test_lock_push_retries_are_bounded(repos, tmp_path, role, collisions, saved):
+    primary, backup, remote, git, env = repos
+    issuer, other = (primary, backup) if role == "primary" else (backup, primary)
+    assert _step(issuer, role, "issue", env).returncode == 0
+    _executable(tmp_path / "bin/sleep", "exit 0\n")
+    attempts = tmp_path / "attempts"
+    # The competitor lands after this push has read the remote tip.
+    _executable(issuer / ".git/hooks/pre-push", (
+        f"echo x >> '{attempts}'\n"
+        f"[ $(wc -l < '{attempts}') -le {collisions} ] || exit 0\n"
+        + _competing_commit(other)
+    ))
+    result = _step(issuer, role, "persist", env, **_issue_outputs(issuer))
+    assert len(attempts.read_text().splitlines()) == 8
+    assert (result.returncode == 0) == saved, result.stdout + result.stderr
+    assert git(remote, "show", f"main:{OPERATOR_LOCK}") == (NEW_MARKER if saved else ROOT_MARKER)
+
+
 def test_analysis_remains_an_independent_read_only_consumer():
     primary = _workflow("kis_token_refresh")
     backup = _workflow("daily_realtime")
