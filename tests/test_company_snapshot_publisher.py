@@ -146,3 +146,20 @@ def test_action_uploads_only_explicit_safe_summary_with_short_retention():
     assert 3 <= upload["with"]["retention-days"] <= 7
     assert "summary_path != ''" in upload["if"]
     assert upload["continue-on-error"] is True
+
+
+def test_snapshot_publication_is_paused_while_nothing_reads_it():
+    """2026-12-30: 읽는 서버 주소가 없는 동안 발행하지 않는다. 다시 켤 때는 읽는 곳과 함께 되돌린다."""
+    import yaml
+    steps = yaml.safe_load((ROOT / ".github/actions/publish-data/action.yml").read_text())["runs"]["steps"]
+    by_id = {step["id"]: step for step in steps if "id" in step}
+    assert not (ROOT / "vercel-api/api/member_map_company_snapshot.py").exists()
+    assert by_id["build_company_snapshots"]["if"] == "${{ false }}"
+    # 뒤 단계는 앞 단계의 결과가 있을 때만 돈다. 핵심 발행 단계는 조건 없이 그대로다.
+    assert "steps.build_company_snapshots.outputs.path != ''" in by_id["publish_company_snapshots"]["if"]
+    readers = [step.get("name") for step in steps
+               if "build_company_snapshots" in json.dumps(step) and step.get("id") not in
+               ("build_company_snapshots", "publish_company_snapshots")]
+    assert readers == []
+    blob = next(step for step in steps if step.get("name", "").startswith("Dual-write to Vercel Blob"))
+    assert "if" not in blob

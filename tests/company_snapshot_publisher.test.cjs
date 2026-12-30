@@ -206,6 +206,27 @@ for (const failure of ['source', 'parent-initial', 'parent-after-sources', 'pare
   });
 }
 
+test('already published identical release re-reads only the root and parent', async () => {
+  const f = fixture(), t = transport(f);
+  try {
+    assert.equal((await run(f, t)).release, 'published');
+    t.trace.length = 0;
+    assert.deepEqual(await run(f, t), { uploaded: 0, unchanged: 2, release: 'unchanged' });
+    assert.deepEqual(t.trace, [['GET', RELEASE], ['GET', PARENT]]);
+    // A different parent is still rejected even when the root is identical.
+    t.store.set(PARENT, json({ changed: true }));
+    await assert.rejects(run(f, t), error => error.code === 'parent-changed');
+  } finally { f.close(); }
+});
+
+test('absent required object is distinguishable from other remote failures', async () => {
+  const f = fixture(), t = transport(f);
+  try {
+    t.store.delete(Object.keys(SOURCES)[0]);
+    await assert.rejects(run(f, t), error => error.code === 'remote-missing');
+  } finally { f.close(); }
+});
+
 test('create-only release rejects a concurrent creation instead of overwriting it', async () => {
   const f = fixture(), t = transport(f);
   try {

@@ -22,6 +22,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import socket
@@ -208,8 +209,13 @@ def _fetch_json(url: str, cache_key: Optional[str] = None,
             _trace_fetch(url, "unavailable", "budget_exhausted")
             return None
         req = urllib.request.Request(url, headers=headers or {"User-Agent": "verity-facts/1.0"})
+        if url.startswith(BLOB + "/"):
+            req.add_header("Accept-Encoding", "gzip")  # 공개 Blob 전송량 과금 절감
         with urllib.request.urlopen(req, timeout=min(_TIMEOUT, remaining)) as r:
-            body = r.read().decode("utf-8", "replace")
+            raw = r.read()
+        if raw[:2] == b"\x1f\x8b":
+            raw = gzip.decompress(raw)
+        body = raw.decode("utf-8", "replace")
         doc = json.loads(body)
     except Exception as exc:
         cause = exc.reason if isinstance(exc, urllib.error.URLError) else exc

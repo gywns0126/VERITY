@@ -197,6 +197,7 @@ async function readPublic(name, limit, fetcher, { missing = false } = {}) {
       ...(name === RELEASE ? { 'Accept-Encoding': 'identity' } : {}) }, signal: AbortSignal.timeout(30000) });
   if (response.redirected || response.url !== url) reject('remote-destination');
   if (response.status === 404 && missing) { await response.body?.cancel(); return null; }
+  if (response.status === 404) { await response.body?.cancel(); reject('remote-missing'); }
   if (response.status !== 200 || !response.body) reject('remote-status');
   const mime = (response.headers.get('content-type') || '').split(';', 1)[0].trim();
   if (!['application/json', 'text/json'].includes(mime)) reject('remote-mime');
@@ -233,6 +234,10 @@ async function publishCandidate(data, { put, fetch: fetcher, token }) {
         body.utc_day !== data.manifest.utc_day) reject('parent-binding');
   }
   await parent();
+  // The root is written last, only after every source and immutable bucket was
+  // verified. Byte-identical root = nothing to publish; do not re-download ~14MB
+  // on each of the ~370 daily runs (2026-12-28 Vercel Blob transfer cost).
+  if (before && before.bytes.equals(data.manifestBytes)) return { uploaded: 0, unchanged: data.payloads.size, release: 'unchanged' };
   // Exactly one raw GET for each fixed source. ETag/HEAD never substitutes for bytes.
   for (const [name, limit] of Object.entries(SOURCES)) {
     const value = await readPublic(name, limit, fetcher);
@@ -257,7 +262,6 @@ async function publishCandidate(data, { put, fetch: fetcher, token }) {
   const current = await readPublic(RELEASE, RELEASE_MAX, fetcher, { missing: true });
   if ((before === null) !== (current === null) || before && !before.bytes.equals(current.bytes)) reject('release-changed');
   await parent();
-  if (before && before.bytes.equals(data.manifestBytes)) return { uploaded, unchanged, release: 'unchanged' };
   // Original first-GET condition is never relaxed/retried. The root is always last.
   const written = await put(RELEASE, data.manifestBytes, { token, access: 'public', addRandomSuffix: false,
     allowOverwrite: before !== null, ...(before ? { ifMatch: before.etag } : {}),
@@ -292,7 +296,7 @@ const REASONS = new Set([
   'fact', 'document', 'item-codes', 'filing', 'scope', 'hash', 'publisher-day', 'projection-code',
   'source-hash', 'buckets', 'bucket-id', 'bucket-hash', 'bucket-bytes', 'bucket-generation',
   'bucket-count', 'company-bucket', 'candidate-denominator', 'remote-path', 'remote-destination',
-  'remote-status', 'remote-mime', 'remote-limit', 'remote-empty', 'credential-store', 'release-etag',
+  'remote-missing', 'remote-status', 'remote-mime', 'remote-limit', 'remote-empty', 'credential-store', 'release-etag',
   'parent-changed', 'parent-binding', 'source-changed', 'immutable-conflict', 'write-destination',
   'bucket-readback', 'release-changed', 'release-readback', 'environment', 'conditional-sdk',
   'summary-path', 'publication-result',
