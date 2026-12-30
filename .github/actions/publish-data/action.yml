@@ -413,6 +413,10 @@ runs:
 
     - name: Build isolated optional company snapshot candidates
       id: build_company_snapshots
+      # 2026-12-30 중지 (PM 승인) — #705 로 스냅샷을 읽는 서버 주소가 없어졌는데 발행은 하루 약 370회
+      # 돌며 공개 Blob 을 다시 받아 전송 요금을 만들었다. 결과 path 가 비므로 뒤의 발행·요약 단계도 건너뛴다.
+      # 사이트를 다시 열면 이 if 줄만 지운다.
+      if: ${{ false }}
       continue-on-error: true
       shell: bash
       run: |
