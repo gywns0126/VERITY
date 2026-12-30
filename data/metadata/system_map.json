@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-30T22:17:57.683302+09:00",
+  "generated_at": "2026-12-30T22:51:12.131335+09:00",
   "generator": "scripts/system_map.py",
   "note": "자동 생성. 손수정 금지 — 값은 레포 실제 스캔 결과 (drift 불가).",
   "scale": {
-    "code_lines_tsx_py": 449570,
-    "python_modules": 1453,
-    "tsx_components": 153,
+    "code_lines_tsx_py": 349418,
+    "python_modules": 1320,
+    "tsx_components": 62,
     "json_data_files": 2818,
-    "json_total_tracked": 2847,
+    "json_total_tracked": 2841,
     "workflows": 83,
     "scheduled_workflows": 60,
     "cron_triggers": 71,
-    "git_tracked_files": 9430
+    "git_tracked_files": 9144
   },
   "subsystems": {
     "ingest": {
       "label": "수집",
-      "count": 95,
+      "count": 93,
       "modules": [
         ".github/actions/publish-data/merge_pulse.py",
         ".github/actions/publish-data/sanitize_pulse_quotes.py",
@@ -110,9 +110,7 @@
         "scripts/scout_penny.py",
         "server/kis_rest_client.py",
         "server/kis_ws_client.py",
-        "vercel-api/api/chat_hybrid/search/kis_quote.py",
-        "vercel-api/api/cron/dispatch_pulse.py",
-        "vercel-api/api/estate_macro_bridge.py"
+        "vercel-api/api/cron/dispatch_pulse.py"
       ]
     },
     "brain": {
@@ -768,20 +766,16 @@
     },
     "surface": {
       "label": "출력",
-      "count": 153,
+      "count": 62,
       "by_group": {
-        "framer-components/public-probe": 79,
         "operator-web/app/components": 40,
         "admin": 15,
-        "framer-components/crypto-public": 7,
-        "review/member-map": 4,
         "operator-web/app": 2,
         "framer-components/arena": 1,
         "framer-components/private-probe": 1,
         "operator-web/app/login": 1,
         "operator-web/app/macro": 1,
-        "operator-web/app/system": 1,
-        "tests/fixtures": 1
+        "operator-web/app/system": 1
       }
     },
     "data": {
@@ -806,10 +800,10 @@
     }
   },
   "python_by_dir": {
-    "tests": 604,
+    "tests": 546,
     "api": 510,
-    "scripts": 192,
-    "vercel-api": 131,
+    "scripts": 191,
+    "vercel-api": 57,
     "server": 9,
     ".github": 7
   },
