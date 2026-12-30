@@ -1,6 +1,4 @@
 """Production-mode clients, offline transports and shared cache behavior."""
-import importlib.util
-from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
@@ -25,7 +23,7 @@ def production(monkeypatch):
     return post, get
 
 
-def test_batch_and_both_hybrid_clients_hold_before_post(production):
+def test_batch_and_hybrid_clients_hold_before_post(production):
     post, _ = production
     expected_stats = batch.get_session_stats()
     result = batch.call_perplexity("public query", caller="offline_validation")
@@ -33,11 +31,7 @@ def test_batch_and_both_hybrid_clients_hold_before_post(production):
     assert result["status"] == "billing_hold" and result["error"]
     assert batch.get_session_stats() == expected_stats
 
-    deployed_path = Path(__file__).resolve().parents[1] / "vercel-api/api/chat_hybrid/search/perplexity_client.py"
-    spec = importlib.util.spec_from_file_location("deployed_hybrid", deployed_path)
-    deployed = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(deployed)
-    for client in (hybrid, deployed):
+    for client in (hybrid,):
         before = client.get_session_stats()
         result = client.search("public query", complexity="complex")
         post.assert_not_called()

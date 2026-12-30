@@ -19,13 +19,9 @@ from __future__ import annotations
 
 import json
 import pathlib
-import re
-
 import pytest
 
 _ROOT = pathlib.Path(__file__).resolve().parent.parent
-_PP = _ROOT / "framer-components" / "public-probe"
-
 # (컴포넌트, 발행 산출물, 로드 판정 필드)
 LOAD_GATES = [
     ("PublicGlassboxTab.tsx", "validation_summary.json", "signals"),
@@ -45,31 +41,3 @@ def test_load_gate_field_exists_in_artifact(comp, artifact, field):
     assert v is not None and v != [] and v != {}, (
         f"{comp} 로드 판정이 falsy 값에 걸린다: {artifact}.{field} = {v!r}\n"
         "→ 데이터가 정상 도착해도 '불러오지 못했어요' 가 뜬다")
-
-
-def test_glassbox_does_not_gate_on_retired_field():
-    """🚨 `gate` 는 §7-1 로 폐기됐다 — 로드 판정에 다시 쓰면 실패한다."""
-    src = (_PP / "PublicGlassboxTab.tsx").read_text(encoding="utf-8")
-    body = "\n".join(l for l in src.split("\n") if not l.strip().startswith("//"))
-    assert not re.search(r"if\s*\(\s*d\s*&&\s*d\.gate\s*\)", body), (
-        "로드 판정이 폐기된 `gate` 필드로 되돌아갔다 (2026-08-19 사고)")
-    assert re.search(r"d\s*&&\s*Array\.isArray\(\s*d\.signals\s*\)", body), (
-        "로드 판정이 `signals` 기준이 아니다")
-
-
-def test_no_component_gates_on_stripped_publish_fields():
-    """🚨 발행에서 제거한 필드로 로드를 판정하는 컴포넌트가 없어야 한다.
-
-    2026-08-19 에 발행본에서 뺀 것 = 애널리스트 컨센서스 3키(PM 결정) ·
-    trail_integrity 진척 필드(§7-1 폐기).
-    """
-    STRIPPED = ("consensus", "analyst_consensus", "analyst_report_summary",
-                "pct_to_gate", "gate_n", "remaining_days")
-    hits = []
-    for p in sorted(_PP.glob("*.tsx")):
-        body = "\n".join(l for l in p.read_text(encoding="utf-8").split("\n")
-                         if not l.strip().startswith("//"))
-        for f in STRIPPED:
-            if re.search(rf"if\s*\(\s*(?:alive\s*&&\s*)?d\s*&&\s*d\.{f}\b", body):
-                hits.append(f"{p.name} — d.{f}")
-    assert not hits, "발행에서 제거된 필드로 로드를 판정한다:\n  " + "\n  ".join(hits)

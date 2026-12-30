@@ -5,67 +5,17 @@
     "api/stock.py": {
       "maxDuration": 30
     },
-    "api/stock_detail.py": {
-      "maxDuration": 30
-    },
-    "api/stock_slice.py": {
-      "maxDuration": 30
-    },
     "api/search.py": {
       "maxDuration": 5
     },
-    "api/chat.py": {
-      "maxDuration": 60
-    },
-    "api/chat_diag.py": {
-      "maxDuration": 5
-    },
-    "api/chat_admin.py": {
-      "maxDuration": 60
-    },
     "api/watchgroups.py": {
       "maxDuration": 10
-    },
-    "api/holdings.py": {
-      "maxDuration": 30
-    },
-    "api/trades.py": {
-      "maxDuration": 30
-    },
-    "api/thesis.py": {
-      "maxDuration": 10
-    },
-    "api/thesis_feed.py": {
-      "maxDuration": 10
-    },
-    "api/portfolio_experiments.py": {
-      "maxDuration": 10
-    },
-    "api/notices.py": {
-      "maxDuration": 5
-    },
-    "api/education.py": {
-      "maxDuration": 5,
-      "includeFiles": "education_content.json"
-    },
-    "api/content_mcp.py": {
-      "includeFiles": "education_content.json"
-    },
-    "api/support.py": {
-      "maxDuration": 10
-    },
-    "api/survey.py": {
-      "maxDuration": 10,
-      "includeFiles": "api/shared_rate_limit.py"
     },
     "api/order.py": {
       "maxDuration": 30
     },
     "api/chart.py": {
       "maxDuration": 10
-    },
-    "api/visitor_ping.py": {
-      "maxDuration": 5
     },
     "api/admin.py": {
       "maxDuration": 15
@@ -76,44 +26,11 @@
     "api/system_health.py": {
       "maxDuration": 5
     },
-    "api/estate_corp_holdings.py": {
-      "maxDuration": 5
-    },
-    "api/estate_corp_by_region.py": {
-      "maxDuration": 8
-    },
-    "api/estate_corp_asset_discount.py": {
-      "maxDuration": 8
-    },
-    "api/estate_corp_facilities.py": {
-      "maxDuration": 8
-    },
-    "api/estate_corp_disposals.py": {
-      "maxDuration": 10
-    },
-    "api/estate_macro_bridge.py": {
-      "maxDuration": 5
-    },
-    "api/corp_probe.py": {
-      "maxDuration": 10
-    },
     "api/reports.py": {
       "maxDuration": 10
     },
     "api/us_financials.py": {
       "maxDuration": 5
-    },
-    "api/us_forensics.py": {
-      "maxDuration": 5
-    },
-    "api/stock_brief.py": {
-      "maxDuration": 60
-    },
-    "api/ai_report.py": {
-      "maxDuration": 60
-    },
-    "api/brain_breakdown.py": {
-      "maxDuration": 10
     },
     "api/cron/dispatch_pulse.py": {
       "maxDuration": 90,
@@ -128,78 +45,17 @@
   ],
   "rewrites": [
     {
-      "source": "/.well-known/oauth-authorization-server/api/content_oauth",
-      "destination": "/api/content_oauth?op=server"
-    },
-    {
-      "source": "/.well-known/oauth-protected-resource/api/content_mcp",
-      "destination": "/api/content_oauth?op=resource"
-    },
-    {
-      "source": "/api/estate/corp-holdings",
-      "destination": "/api/estate_corp_holdings"
-    },
-    {
-      "source": "/api/estate/corp-by-region",
-      "destination": "/api/estate_corp_by_region"
-    },
-    {
-      "source": "/api/estate/corp-asset-discount",
-      "destination": "/api/estate_corp_asset_discount"
-    },
-    {
-      "source": "/api/estate/corp-facilities",
-      "destination": "/api/estate_corp_facilities"
-    },
-    {
-      "source": "/api/estate/corp-disposals",
-      "destination": "/api/estate_corp_disposals"
-    },
-    {
-      "source": "/api/estate/macro-bridge",
-      "destination": "/api/estate_macro_bridge"
-    },
-    {
       "source": "/api/system/health",
       "destination": "/api/system_health"
     },
     {
       "source": "/api/verity/us-financials",
       "destination": "/api/us_financials"
-    },
-    {
-      "source": "/api/verity/us-forensics",
-      "destination": "/api/us_forensics"
-    },
-    {
-      "source": "/api/verity/stock-brief",
-      "destination": "/api/stock_brief"
     }
   ],
   "headers": [
     {
-      "source": "/member-map-review(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "private, no-store" },
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Content-Security-Policy", "value": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://lykqebdcurreppowulsl.supabase.co https://rte5guenhonw9fzn.public.blob.vercel-storage.com/logo_map.json https://static.toss.im/png-icons/securities/; frame-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'" }
-      ]
-    },
-    {
-      "source": "/member-map-canvas(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "private, no-store" },
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self'; sandbox allow-scripts" }
-      ]
-    },
-    {
-      "source": "/api/((?!order(?:$|/))(?!chat(?:$|/))(?!watchgroups(?:$|/))(?!holdings(?:$|/))(?!trades(?:$|/))(?!thesis(?:$|/))(?!thesis_feed(?:$|/))(?!portfolio_experiments(?:$|/))(?!support(?:$|/))(?!survey(?:$|/|\\.py$))(?!reports(?:$|/))(?!member_map_analysis(?:$|/|\\.py$))(?!member_map_state(?:$|/|\\.py$)).*)",
+      "source": "/api/((?!order(?:$|/))(?!watchgroups(?:$|/))(?!reports(?:$|/)).*)",
       "headers": [
         {
           "key": "Access-Control-Allow-Origin",

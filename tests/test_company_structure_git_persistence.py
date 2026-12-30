@@ -32,7 +32,7 @@ INPUTS = (
     "data/member_map_company_structure_aliases.json",
     "data/group_structure.json",
     LEGACY, KR, US,
-    "vercel-api/public/member-map-review/company-structure.json",
+    "review/member-map/company-structure.json",
     "scripts/member-map/build-live-company-structure.cjs",
     "review/member-map/company-structure-data.cjs",
     "scripts/member-map/publish-company-structure.cjs",

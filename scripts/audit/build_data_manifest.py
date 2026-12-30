@@ -238,7 +238,7 @@ BLOB_BASE = "https://rte5guenhonw9fzn.public.blob.vercel-storage.com/"
 # 🚨 오퍼레이터 전용 소비는 금지 대상이 아니다. 금지의 뜻 = **재배포 금지**이지 본인 사용 금지가
 # 아니다. chat_hybrid 가 VERITY-private 에서 PAT 로 읽어 "판단 재료로만" 쓰는 경로는 설계상 허용
 # (internal_context._sec_consensus). 공개 경로(framer 공개 컴포넌트·발행 산출물)만 닫혀야 한다.
-OPERATOR_PRIVATE_OK = ("vercel-api/api/chat_hybrid/",)
+OPERATOR_PRIVATE_OK = ()  # 2026-12-30 배포 복제본 제거로 예외 경로 없음
 
 
 def _site_consumers(basename: str) -> list[str]:
