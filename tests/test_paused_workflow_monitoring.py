@@ -66,10 +66,11 @@ def test_stopped_price_pulse_alerts_only_when_enabled(monkeypatch, tmp_path, slo
     assert any("꺼 둔 작업" in line for line in m._format_summary(report)) is paused
 
 
-def test_only_stopped_stream_leaves_freshness_alarms():
+def test_only_stopped_streams_leave_freshness_alarms():
     streams = {s["id"]: s for s in json.loads(
         (ROOT / "data" / "freshness_sla.json").read_text(encoding="utf-8"))["streams"]}
-    assert streams["broker_guide"]["active_check"] is False
+    for sid in ("broker_guide", "equity_research"):
+        assert streams[sid]["active_check"] is False
     # 되찾기 어려운 기록을 남기는 작업과 수집은 계속 감시한다.
     for sid in ("price_pulse", "daily_briefing", "portfolio", "macro_snapshot", "crypto"):
         assert streams[sid].get("active_check") is not False
