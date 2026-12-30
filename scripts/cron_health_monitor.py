@@ -36,6 +36,9 @@ KST = timezone(timedelta(hours=9))
 _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+LOCAL_HEARTBEAT_MAX_AGE_H = 48  # 맥미니 생존 신호는 매일 21:40 KST
+
+
 def _now_kst() -> datetime:
     return datetime.now(KST)
 
@@ -851,9 +854,11 @@ def analyze(hours_window: int = 24) -> Dict[str, Any]:
 
     # 6.7) 로컬 맥 하트비트 (2026-06-26 신설 — 로컬 레이크 SPOF 가시화)
     # event_study/kr_flow/가격레이크 = 로컬 ~/VERITY_data_lake/*.duckdb 의존, CI(GH Actions) 못 닿음.
-    # 맥에서 도는 잡(backup_irreplaceable.sh 주1)이 local_lake_heartbeat.py 로 heartbeat_at 을 gh api
-    # contents 로 main 발행 → 그게 멈추면 = 맥 꺼짐 = 로컬 산출물(event_study 등) 무알람 동결 신호.
-    # graceful: 파일 부재(첫 발행 전) = skip. 임계 = launchd 주1 cadence + 마진 = 10일.
+    # 맥미니가 매일 21:40 KST 에 local_lake_heartbeat.py 로 heartbeat_at 을 main 에 발행 → 그게 멈추면
+    # = 맥미니 꺼짐(또는 발행 실패) = 로컬 산출물·DB 백업·맥미니 자체 알림이 함께 멈춘 신호.
+    # 2026-12-31: 발행이 매일로 바뀌어 임계 10일 → 48시간. 한 번 빠진 것은 넘기고 두 번째에 잡는다.
+    #   WARNING 은 텔레그램이 나가지 않으므로 FAIL 로 올린다(맥미니는 자기가 꺼진 것을 알릴 수 없음).
+    # graceful: 파일 부재(첫 발행 전) = skip.
     hb = _load_json("data/local_lake_health.json")
     if hb:
         try:
@@ -861,19 +866,21 @@ def analyze(hours_window: int = 24) -> Dict[str, Any]:
             if hb_ts.tzinfo is None:
                 hb_ts = hb_ts.replace(tzinfo=KST)
             hb_age_h = (_now_kst() - hb_ts).total_seconds() / 3600
-            if hb_age_h > 240:  # 10일 — 주1 하트비트 정지 = 맥 SPOF
-                severity = "WARNING" if severity == "PASS" else severity
+            if hb_age_h > LOCAL_HEARTBEAT_MAX_AGE_H:
+                severity = "FAIL"
+                # "🔴 " 로 시작해야 알림 지문(_finding_is_failure_driver)에 잡힌다.
                 findings.append(
-                    f"로컬 맥 하트비트 stale {hb_age_h / 24:.1f}일 (>10일) — 맥 꺼짐 의심, "
-                    f"로컬 레이크 산출물(event_study 등) 무알람 동결 위험"
+                    f"🔴 맥미니 생존 신호 끊김 {hb_age_h / 24:.1f}일 — 꺼짐 또는 전송 실패. "
+                    f"DB 백업과 로컬 자료 갱신도 멈췄을 수 있음"
                 )
             else:
                 stale_arts = [a["name"] for a in hb.get("artifacts", []) if a.get("status") == "stale"]
                 if stale_arts:
                     severity = "WARNING" if severity == "PASS" else severity
                     findings.append(f"로컬 아티팩트 stale: {', '.join(stale_arts)} (맥 생존, 로컬 잡 지연)")
-        except ValueError:
-            pass
+        except (ValueError, TypeError):
+            severity = "FAIL"
+            findings.append("🔴 맥미니 생존 신호의 시각을 읽지 못함 — 꺼졌는지 판단할 수 없음")
 
     # 6.8) regime_drift 가드 소비 (2026-07-08 신설, shadow→active flip)
     # scripts/regime_drift_audit.py (주1) 가 하드코딩 시장값 임계(sanity 경계·페널티·신호 밴드)를
