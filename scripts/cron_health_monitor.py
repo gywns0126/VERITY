@@ -57,6 +57,31 @@ def _gh_run_list(workflow: str, limit: int = 5) -> List[Dict[str, Any]]:
         return []
 
 
+def _paused_workflows() -> set[str]:
+    """GitHub 에서 손으로 꺼 둔 워크플로 파일명. 조회 실패 = 빈 집합(전부 감시하는 엄격 쪽).
+
+    2026-12-30: 끈 작업은 마지막 실행 결과와 산출물이 그대로 남아 장애처럼 보인다.
+    상태를 매번 조회하므로 다시 켜면 감시도 그대로 돌아온다. 휴면으로 GitHub 이 스스로 끈
+    작업(disabled_inactivity)은 의도한 중지가 아니라서 제외하지 않는다.
+    """
+    try:
+        result = subprocess.run(
+            ["gh", "workflow", "list", "--all", "--limit", "500", "--json", "path,state"],
+            capture_output=True, text=True, timeout=20,
+        )
+        if result.returncode != 0:
+            sys.stderr.write(f"[cron_health] gh workflow list 실패: {result.stderr}\n")
+            return set()
+        return {
+            os.path.basename(str(w.get("path") or ""))
+            for w in json.loads(result.stdout) or []
+            if w.get("state") == "disabled_manually"
+        }
+    except Exception as e:
+        sys.stderr.write(f"[cron_health] 워크플로 상태 조회 실패: {e}\n")
+        return set()
+
+
 def _kis_lock_commits(now: datetime) -> int:
     """Count commits touching the lock, using path-filtered history for a shallow checkout."""
     path = "data/.kis_issued_date.txt"
@@ -422,7 +447,9 @@ def _latest_completed_main_run(runs: List[Dict[str, Any]]) -> Optional[Dict[str,
     return None
 
 
-def _sweep_workflow_latest_failures() -> List[Dict[str, Any]]:
+def _sweep_workflow_latest_failures(
+    paused: frozenset[str] | set[str] = frozenset(),
+) -> List[Dict[str, Any]]:
     """전 workflow 의 최신 완료 run 이 failure 인 것 sweep (윈도우 무관).
 
     2026-06-07 신설 — dart_batch(주간)가 3주 silent 실패한 학습. 기존 analyze 는
@@ -434,7 +461,7 @@ def _sweep_workflow_latest_failures() -> List[Dict[str, Any]]:
     wf_dir = os.path.join(_REPO_ROOT, ".github", "workflows")
     for path in sorted(_glob.glob(os.path.join(wf_dir, "*.yml"))):
         name = os.path.basename(path)
-        if name in _SWEEP_EXCLUDE:
+        if name in _SWEEP_EXCLUDE or name in paused:
             continue
         # limit=10: PR 활동 burst 시 최근 run 이 전부 PR 브랜치일 수 있어 main run 확보 여유.
         runs = _gh_run_list(name, limit=10)
@@ -599,6 +626,8 @@ def analyze(hours_window: int = 24) -> Dict[str, Any]:
     _now = _now_kst()
     _weekday = _now.weekday()  # 0=Mon ~ 5=Sat 6=Sun
     is_weekend = _weekday >= 5  # 토/일
+
+    paused_workflows = _paused_workflows()
 
     # 1) daily_analysis_full
     daily_runs = _gh_run_list("daily_analysis_full.yml", limit=10)
@@ -962,7 +991,9 @@ def analyze(hours_window: int = 24) -> Dict[str, Any]:
     pp_n_24h = len(pp_dispatched)
     pp_expected_24h = _count_expected_price_pulse_in_window(now_utc, hours=24)
     pp_stale_min = _price_pulse_output_stale_min(now_utc)
-    pp_slot_active = _is_price_pulse_slot_active(now_utc)
+    # 꺼 둔 작업의 산출물이 멈춘 것은 장애가 아니다. 아래 두 판정을 모두 건너뛴다.
+    pp_paused = "price_pulse.yml" in paused_workflows
+    pp_slot_active = _is_price_pulse_slot_active(now_utc) and not pp_paused
     pp_dispatch_summary = {
         "total_24h": len(price_pulse_24h),
         "dispatched_24h": pp_n_24h,
@@ -970,6 +1001,7 @@ def analyze(hours_window: int = 24) -> Dict[str, Any]:
         "expected_24h": pp_expected_24h,
         "output_stale_min": round(pp_stale_min, 1) if pp_stale_min is not None else None,
         "slot_active": pp_slot_active,
+        "paused": pp_paused,
     }
     # 1차 판정 = 산출물 신선도 (ground truth). 장중(slot_active)인데 갱신 끊김 = 진짜 outage.
     if pp_slot_active and pp_stale_min is not None:
@@ -985,7 +1017,7 @@ def analyze(hours_window: int = 24) -> Dict[str, Any]:
                 f"⚠ price_pulse 산출물 {pp_stale_min:.0f}분 stale (장중, 지연 의심)"
             )
     # 2차 참고 = dispatched-ratio. 신선도 판정이 우선이라 FAIL 승격 X, ratio 극저 시 WARNING 만.
-    elif pp_expected_24h > 0 and pp_n_24h / pp_expected_24h < 0.5:
+    elif not pp_paused and pp_expected_24h > 0 and pp_n_24h / pp_expected_24h < 0.5:
         severity = "WARNING" if severity == "PASS" else severity
         findings.append(
             f"⚠ dispatch_chain price_pulse dispatched {pp_n_24h}/{pp_expected_24h}회/24h "
@@ -1025,7 +1057,7 @@ def analyze(hours_window: int = 24) -> Dict[str, Any]:
     # N) 전 workflow 최신-run 실패 sweep (bespoke 밖 cron silent 실패 포착 — dart_batch 3주 학습)
     # 🚨 판정은 여기서 하지 않는다 — 산출물 신선도(블록 O)를 봐야 격상 여부가 정해진다.
     #   run 실패는 대리 지표, 사이트가 보는 것은 산출물. 2026-08-09 주말 반복 P0 학습.
-    workflow_failures = _sweep_workflow_latest_failures()
+    workflow_failures = _sweep_workflow_latest_failures(paused_workflows)
 
     # O) freshness SLA 능동 판정 (2026-07-06 flip — shadow 관측 6/27~7/6 게이트 통과 후 승격)
     # 게이트 trail: macro dispatch N=2(7/3) + 월요일 9 run 무오탐(7/6, 주말 유효 age 검증).
@@ -1091,6 +1123,7 @@ def analyze(hours_window: int = 24) -> Dict[str, Any]:
         "findings": findings,
         "freshness_summary": freshness_summary,
         "workflow_latest_failures": workflow_failures,
+        "paused_workflows": sorted(paused_workflows),
         "daily_summary": daily_summary,
         "universe_scan_summary": uni_summary,
         "macro_collect_summary": macro_summary,
@@ -1170,6 +1203,8 @@ def _format_summary(report: Dict[str, Any]) -> List[str]:
             + (", ".join(_stale_ids) if _stale_ids else "0")
             + ", 측정불가 " + (", ".join(_unmeasurable_ids) if _unmeasurable_ids else "0")
         )
+    if report.get("paused_workflows"):
+        lines.append(f"<b>꺼 둔 작업</b>: {len(report['paused_workflows'])}개 (감시 제외)")
     rm = report["runtime_metrics"]
     lines.append(f"<b>yf_fail_max</b>: {rm['yf_fail_max']:.1%} / <b>rate_limit_max</b>: {rm['rate_limit_max']}")
 

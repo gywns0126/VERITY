@@ -273,7 +273,9 @@ def verify_or_reuse(fname: str, cfg: dict, previous) -> dict:
 #   신선도 SLA 는 VERITY repo 안 파일 mtime 만 봐서 33건 전부 stale 0 을 보고했다.
 #   즉 기존 신호 전부가 무증상이었고, 유일하게 남는 1차 사실이 VERITY-data 의 push 시각이다.
 _DATA_REPO_API = "https://api.github.com/repos/gywns0126/VERITY-data"
-_PUSH_SLA_H = 3.0   # cockpit 5분 cron 등 상시 publish 가 있어 3h 는 충분히 느슨하다
+# 2026-12-30 콕핏·가격 갱신을 꺼 발행이 줄었다. 남은 작업의 발행 공백 실측 = 평일 최대 1.3h,
+#   주말(12/26~27) 최대 12.4h. 15h 는 주말을 넘기면서 위 23시간 정지는 잡는 값이다.
+_PUSH_SLA_H = 15.0
 
 
 def verify_publish_recency() -> dict:
