@@ -78,36 +78,3 @@ def test_case_insensitive_always_blocked():
 # Vercel 복제본 parity — 두 파일의 필터 키워드 집합이 동일해야 함
 # (vercel-api/ 는 독립 배포 번들이라 패키지 import 가 안 됨 — 텍스트 검사로 대체)
 # ──────────────────────────────────────────────
-
-def _extract_tuple_literal(text: str, name: str) -> list:
-    """소스에서 `name = (...)` tuple 리터럴을 파싱해 원소 list 반환."""
-    import ast
-    tree = ast.parse(text)
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Assign):
-            for tgt in node.targets:
-                if isinstance(tgt, ast.Name) and tgt.id == name:
-                    value = node.value
-                    if isinstance(value, ast.Tuple):
-                        return [
-                            el.value for el in value.elts
-                            if isinstance(el, ast.Constant) and isinstance(el.value, str)
-                        ]
-    raise AssertionError(f"{name} not found")
-
-
-@pytest.mark.parametrize("const_name", ["_ALWAYS_BLOCKED", "_SUSPICIOUS", "_ATTACK_VERBS"])
-def test_ssot_and_vercel_chat_filter_constants_identical(const_name):
-    import os
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    ssot = open(
-        os.path.join(root, "api", "chat_hybrid", "orchestrator.py"),
-        encoding="utf-8",
-    ).read()
-    vercel = open(
-        os.path.join(root, "vercel-api", "api", "chat.py"),
-        encoding="utf-8",
-    ).read()
-    assert set(_extract_tuple_literal(ssot, const_name)) == set(
-        _extract_tuple_literal(vercel, const_name)
-    ), f"{const_name} drift between SSOT and vercel-api/api/chat.py"

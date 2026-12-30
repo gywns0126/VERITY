@@ -150,12 +150,3 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           personal_token: ${{ secrets.VERITY_DATA_PAT }}
           blob_token: ${{ secrets.VERCEL_BLOB_TOKEN }}
-
-      - name: Warm one popular CDN response after publication
-        # A CDN hit does not guarantee a warm Python worker. Avoid a parallel
-        # burst of cold workers loading whole market files on every price pulse.
-        if: success() && steps.commit.outputs.changed == '1'
-        continue-on-error: true
-        run: |
-          curl --fail --silent --show-error --output /dev/null --max-time 20 \
-            "https://project-yw131.vercel.app/api/stock_slice?ticker=005930"

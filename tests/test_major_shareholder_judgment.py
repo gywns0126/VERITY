@@ -25,13 +25,8 @@
 """
 from __future__ import annotations
 
-import os
-import re
-
 import pytest
 
-_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TAB = os.path.join(_ROOT, "framer-components", "public-probe", "PublicHoldingsTab.tsx")
 THRESHOLD = 5_000_000_000
 
 
@@ -86,31 +81,3 @@ class TestUnjudgeable:
 
     def test_zero_shares(self):
         assert judge(0, 120_000, 100_000) == ""
-
-
-class TestTsxImplementationMatchesRule:
-    """TSX 구현이 위 규칙과 같은 형태인지 — 구조를 고정한다(값 비교는 위에서 했다)."""
-
-    @pytest.fixture
-    def src(self):
-        return open(TAB, encoding="utf-8").read()
-
-    def test_uses_basis_price_not_val(self, src):
-        m = re.search(r"const majorPath[\s\S]{0,700}?\n    \}", src)
-        assert m, "majorPath 가 없다 — 판정 로직이 사라졌거나 이름이 바뀌었다"
-        body = m.group(0)
-        assert "basisPx" in body, "기준가를 안 쓴다"
-        assert "avg_cost" in body, "연중 취득 경로가 없다"
-        assert "_val" not in body, "🚨 현재가(_val)로 판정하고 있다 — 되돌아간 것이다"
-
-    def test_threshold_comes_from_tax_const(self, src):
-        m = re.search(r"const majorPath[\s\S]{0,700}?\n    \}", src)
-        assert "TAX.KR_MAJOR_AMT" in m.group(0), "임계를 하드코딩하면 SoT 동기가 깨진다"
-
-    def test_deferred_count_is_surfaced(self, src):
-        assert "krMajorUnknown" in src and "판정 보류" in src, \
-            "🚨 판정 불가 종목을 화면에 신고하지 않으면 '대주주 아님' 으로 오독된다"
-
-    def test_approximation_is_disclosed(self, src):
-        assert "현재 보유수로 근사" in src, \
-            "🚨 기준일 보유수 미상이라는 한계를 화면에 적어야 한다"

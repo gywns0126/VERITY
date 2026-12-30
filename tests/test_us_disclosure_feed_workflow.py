@@ -414,6 +414,7 @@ def test_data_only_commit_still_skips_vercel_deployment(repos):
     assert result.returncode == 0, result.stdout + result.stderr
     changed = repos.git(repos.worker, "diff", "--name-only", repos.source_head, "HEAD").stdout.splitlines()
     assert set(changed) == set(ARTIFACTS)
+    (repos.worker / "vercel-api").mkdir(exist_ok=True)
     command = json.loads((ROOT / "vercel-api/vercel.json").read_text())["ignoreCommand"]
     ignored = subprocess.run(command, shell=True, cwd=repos.worker / "vercel-api",
         env={**repos.run_env, "VERCEL_GIT_PREVIOUS_SHA": repos.source_head},

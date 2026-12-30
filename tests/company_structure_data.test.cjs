@@ -173,7 +173,7 @@ test('curated then listed then unlisted relation order preserves listed identiti
 });
 
 test('published catalogue is bounded, internally linked, and source honest', () => {
-  const data = JSON.parse(fs.readFileSync(path.join(__dirname, '../vercel-api/public/member-map-review/company-structure.json'), 'utf8'));
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, '../review/member-map/company-structure.json'), 'utf8'));
   assert.equal(data.schema, 'alphanest-company-structure-v1');
   assert.equal(data.coverage.sourceIssuers, 39);
   assert.equal(data.coverage.sourceMajorShareholderRows, 149);

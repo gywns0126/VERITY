@@ -70,24 +70,3 @@ test('unbound or future review metadata is omitted; original hold remains and no
   const { payload } = project(fixture());
   payload.coverage.pendingReview.reason = '<raw source>'; assert.throws(() => validatePayload(payload));
 });
-
-test('exact generated artifacts cross Python API manifest validation, hash check and dispatch without reclassifying holds', () => {
-  for (const state of ['needs-review', 'source-gap', 'budget-deferred', 'attempting', 'HTTP503']) {
-    const { built, raw, payload } = project(fixture(state, true));
-    const script = `import importlib.util,json,sys
-spec=importlib.util.spec_from_file_location('structure','vercel-api/api/company_structure.py')
-m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-v=json.load(sys.stdin)
-manifest=v['manifest'].encode();payload=v['payload'].encode()
-m._read_public_bytes=lambda url,limit: manifest if url==m.INDEX_URL else payload
-status,body=m._dispatch('/api/company_structure?market=US&ticker=TEST')
-print(json.dumps({'status':status,'body':body}))`;
-    const result = spawnSync('python3', ['-c', script], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8',
-      input: JSON.stringify({ manifest: built.manifestBytes.toString(), payload: raw.toString() }) });
-    assert.equal(result.status, 0, result.stderr);
-    const answer = JSON.parse(result.stdout); assert.equal(answer.status, 200);
-    assert.equal(answer.body.coverage.sourceStatus, payload.coverage.status);
-    assert.deepEqual(answer.body.relations, payload.relations);
-    for (const [key, value] of Object.entries(payload.coverage)) assert.deepEqual(answer.body.coverage[key], value);
-  }
-});

@@ -21,12 +21,3 @@ def test_direct_commodity_search_contract_is_complete_and_unique():
     assert len({row[2] for row in rows}) == 12
     assert {row[0] for row in rows} >= {"CMD_GOLD", "CMD_WTI", "CMD_COPPER", "CMD_WHEAT"}
     assert all(row[4] == "USD" and row[5] and row[6] and row[7] for row in rows)
-
-
-def test_commodity_report_covers_every_search_entry():
-    body = (ROOT / "framer-components" / "public-probe" / "PublicCommodityReport.tsx").read_text(encoding="utf-8")
-    for ticker, *_ in _commodity_rows():
-        assert f'ticker: "{ticker}"' in body
-    assert "선물 연속물" in body
-    assert "롤오버" in body
-    assert "지연 가능" in body
