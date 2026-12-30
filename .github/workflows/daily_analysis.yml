@@ -312,20 +312,10 @@ jobs:
             exit 1
           fi
 
-      - name: Upload operator portfolio to private Supabase Storage
-        # /system 은 private portfolio_full 을 우선 읽는다. 승격된 Quick 요약도 origin/main 커밋 뒤
-        # 최신 private full 원문을 읽고 검증된 exec_paper 한 필드만 병합한다.
-        # 공개 Git 정제본으로 full 근거·delivery 메타데이터를 덮어쓰지 않는다.
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL || vars.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          ANALYSIS_MODE: ${{ steps.detect_mode.outputs.mode }}
-          VERITY_MODE: staging
-        run: |
-          set -euo pipefail
-          python scripts/upload_operator_data_to_supabase.py --only portfolio_full --merge-exec-paper 2>&1 | tee /tmp/operator_portfolio_upload.log
-          grep -qx "operator upload: 1/1" /tmp/operator_portfolio_upload.log
-
+      # 2026-12-30 효준: 비공개 Supabase 의 portfolio_full 에 모의매매 요약을 합치던 단계 제거.
+      # 읽던 화면(알파콘솔 /system)을 내렸고, 실행마다 약 16MB 를 두 번 내려받아 무료 요금제 한도를 넘긴다.
+      # 모의매매 기록 자체는 위 커밋 단계의 data/exec_paper_state.json 등에 그대로 남는다.
+      # 화면을 되살리면 upload_operator_data_to_supabase.py --only portfolio_full --merge-exec-paper 를 다시 붙인다.
       - name: Publish hot data to VERITY-data
         # Phase A: dual-write — main 에도 commit (위), gh-pages 에도 force-orphan push.
         # 검증 후 Phase B 에서 fetch URL 마이그레이션, Phase C 에서 main commit 제거.
