@@ -161,7 +161,7 @@ test('available local 39-issuer capture replays the whole current market offline
   const read = (file, fallback = {}) => { const p = path.join(wt, 'data', file); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p)) : fallback; };
   const r = buildArtifacts({ listed: read('kr_listed.json'), universe: read('universe_search.json'), cikMap: read('sec_ticker_cik_map.json'), groups: read('group_structure.json'), ownership: read('kr_ownership.json'),
     seed: JSON.parse(fs.readFileSync(seedFile)), sources: emptySource(), generatedAt: at,
-    legacy: JSON.parse(fs.readFileSync(path.join(wt, 'vercel-api/public/member-map-review/company-structure.json'))) });
+    legacy: JSON.parse(fs.readFileSync(path.join(wt, 'review/member-map/company-structure.json'))) });
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'company-live-replay-')), outputDir = path.join(temp, 'public');
   writeArtifacts(r, outputDir);
   const all = [...r.payloads.values()].map(b => JSON.parse(b));
@@ -296,14 +296,6 @@ test('agent-filed co-registrant evidence requires exact filing-limited index pro
   assert.equal(JSON.stringify(value.coverage).includes('https://'), false);
   const { validatePayload } = require('../scripts/member-map/publish-company-structure.cjs');
   validatePayload(value);
-  const apiValidation = spawnSync('python3', ['-c', `import sys, hashlib, importlib.util
-spec=importlib.util.spec_from_file_location('structure_api',sys.argv[1])
-api=importlib.util.module_from_spec(spec);spec.loader.exec_module(api)
-raw=sys.stdin.buffer.read()
-doc=api._validate_payload(raw,hashlib.sha256(raw).hexdigest(),len(raw),'US:SR')
-assert len(doc['relations']) == 1
-`, path.resolve(__dirname, '../vercel-api/api/company_structure.py')], { input: bytes, encoding: 'utf8' });
-  assert.equal(apiValidation.status, 0, apiValidation.stderr);
   const wrong = structuredClone(value); wrong.coverage.cofilerProof.archiveCik = '57183';
   assert.throws(() => validatePayload(wrong));
   const wrongFile = structuredClone(value); wrongFile.relations[0].evidence[0].url = url.replace('sr-ex21', 'other');

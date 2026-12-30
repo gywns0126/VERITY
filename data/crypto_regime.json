@@ -1,10 +1,10 @@
 {
-  "collected_at": "2026-12-28T13:03:53+09:00",
+  "collected_at": "2026-12-30T22:03:57+09:00",
   "schema_version": "v0",
   "spec": "crypto_regime_synthesis_v0 (사전등록 2026-06-24, PM 승인: 역발상+채점 지금)",
   "composite": {
-    "call": "risk_on",
-    "net_score": 3,
+    "call": "neutral",
+    "net_score": 1,
     "active_dims": 4,
     "rule": "net≥+2 risk_on / ≤−2 risk_off / else neutral (투명 tally, 가중치 없음)"
   },
@@ -15,8 +15,8 @@
       "read": "on",
       "active": true,
       "drivers": {
-        "fng": 13.0,
-        "search_trend_pct": -15.3
+        "fng": 10.0,
+        "search_trend_pct": -14.0
       },
       "rule": "FNG≤25 역발상 on / ≥75 off · 검색 급등 caution"
     },
@@ -27,20 +27,20 @@
       "active": true,
       "drivers": {
         "funding_signal": "neutral",
-        "put_call_oi": 0.787,
-        "long_short_ratio": 1.72
+        "put_call_oi": 0.791,
+        "long_short_ratio": 1.93
       },
       "rule": "펀딩 과열 off · 풋콜≥1.2 역발상 on · 롱숏≥2 쏠림 off"
     },
     {
       "name": "자금흐름",
-      "vote": 1,
-      "read": "on",
+      "vote": -1,
+      "read": "off",
       "active": true,
       "drivers": {
-        "btc_net_inflow_usd": 281710395.5,
-        "eth_net_inflow_usd": 36412740.0,
-        "combined_net_inflow_usd": 318123135.5
+        "btc_net_inflow_usd": -12616620.925,
+        "eth_net_inflow_usd": -20034334.57,
+        "combined_net_inflow_usd": -32650955.495
       },
       "rule": "ETF(BTC+ETH) 일일 순유입 on / 순유출 off"
     },
@@ -50,7 +50,7 @@
       "read": "on",
       "active": true,
       "drivers": {
-        "btc_change_pct_7d": 6.47
+        "btc_change_pct_7d": 3.09
       },
       "rule": "BTC 7d ≥+3% on / ≤−3% off (v0 proxy, 200d SMA=TIDE 브릿지 후)"
     },
@@ -60,8 +60,8 @@
       "read": "누적 중",
       "active": false,
       "drivers": {
-        "ssr": 4.08,
-        "stablecoin_supply_usd": 239303119169.58817
+        "ssr": 4.1,
+        "stablecoin_supply_usd": 238464509457.01367
       },
       "rule": "스테이블 공급 추세 = 이력 누적 후 활성 · SSR 정보용"
     },
@@ -73,29 +73,15 @@
       "drivers": {
         "top_protocol_fees_24h": {
           "name": "Tether",
-          "fees_24h": 16878000.0
+          "fees_24h": 16939780.0
         },
         "protocol_count": 25
       },
       "rule": "DeFiLlama 매출 추세=이력 누적 · 활성주소/NVT=TIDE 브릿지 후"
     }
   ],
-  "btc_price_at_call": 48543.0,
+  "btc_price_at_call": 48611.0,
   "trail": [
-    {
-      "date": "2026-09-30",
-      "call": "neutral",
-      "net_score": 1,
-      "btc_price": 83712.0,
-      "active_dims": 4
-    },
-    {
-      "date": "2026-10-01",
-      "call": "neutral",
-      "net_score": -1,
-      "btc_price": 84095.0,
-      "active_dims": 4
-    },
     {
       "date": "2026-10-02",
       "call": "neutral",
@@ -709,7 +695,21 @@
       "date": "2026-12-28",
       "call": "risk_on",
       "net_score": 3,
-      "btc_price": 48543.0,
+      "btc_price": 48497.0,
+      "active_dims": 4
+    },
+    {
+      "date": "2026-12-29",
+      "call": "risk_on",
+      "net_score": 3,
+      "btc_price": 48335.0,
+      "active_dims": 4
+    },
+    {
+      "date": "2026-12-30",
+      "call": "neutral",
+      "net_score": 1,
+      "btc_price": 48611.0,
       "active_dims": 4
     }
   ],
@@ -717,16 +717,16 @@
     "buckets": [
       {
         "horizon_days": 7,
-        "n": 78,
-        "hit_rate": 0.6795,
-        "mean_realized_return": -0.007163,
+        "n": 80,
+        "hit_rate": 0.675,
+        "mean_realized_return": -0.007157,
         "label": "예비 결과"
       },
       {
         "horizon_days": 30,
         "n": 70,
         "hit_rate": 0.7286,
-        "mean_realized_return": -0.050236,
+        "mean_realized_return": -0.05022,
         "label": "예비 결과"
       }
     ],

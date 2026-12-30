@@ -142,20 +142,12 @@ def test_operator_surfaces_do_not_offer_legacy_synthesis():
         "operator-web/app/components/StockFactsPanel.tsx",
         "operator-web/app/macro/page.tsx",
         "vercel-api/api/operator_ask.py",
-        "vercel-api/api/chat_diag.py",
         "vercel-api/api/system_health.py",
     ]
     text = "\n".join(_read(path) for path in surface_paths).lower()
     assert "tri_synthesis" not in text
     assert "anthropic" not in text
     assert "claude" not in text
-
-
-def test_public_chat_has_no_legacy_runtime_branch():
-    public_chat = _read("vercel-api/api/chat.py")
-    assert "from api.chat_hybrid" not in public_chat
-    assert "CHAT_HYBRID_ENABLED" not in public_chat
-    assert "_hybrid_stream_response" not in public_chat
 
 
 def test_retired_artifact_is_not_uploaded_or_served():

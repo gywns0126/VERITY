@@ -1,10 +1,8 @@
 """Vercel Blob 전송 요금: 같은 내용을 되풀이해 내려받지 않는다. 네트워크 없음."""
 import gzip
-import importlib.util
 import io
 import json
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
@@ -12,7 +10,6 @@ import pytest
 from api.intelligence import ticker_facts
 from scripts import publish_verify as pv
 
-ROOT = Path(__file__).resolve().parents[1]
 NAME = "stock_report_public.json"
 CFG = pv.GUARD[NAME]
 
@@ -73,15 +70,8 @@ def test_second_hourly_run_reads_state_written_by_the_first(full, tmp_path, monk
     assert len((tmp_path / "v.jsonl").read_text().splitlines()) == 2
 
 
-def load_fact_report():
-    spec = importlib.util.spec_from_file_location("fact_report_cost", ROOT / "vercel-api/api/fact_report.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
 @pytest.mark.parametrize("compressed", [True, False])
-@pytest.mark.parametrize("reader", ["verify", "report", "facts"])
+@pytest.mark.parametrize("reader", ["verify", "facts"])
 def test_public_blob_reads_request_and_decode_gzip(monkeypatch, compressed, reader):
     body, seen = json.dumps({"이름": "삼성전자"}).encode(), []
 
@@ -94,10 +84,6 @@ def test_public_blob_reads_request_and_decode_gzip(monkeypatch, compressed, read
     if reader == "verify":
         monkeypatch.setattr(pv.urllib.request, "urlopen", urlopen)
         actual = json.loads(pv._fetch(pv.BLOB_HOST + "/x.json")[0])
-    elif reader == "report":
-        module = load_fact_report()
-        monkeypatch.setattr(module.urllib.request, "urlopen", urlopen)
-        actual = module._fetch("x.json")
     else:
         monkeypatch.setattr(ticker_facts.urllib.request, "urlopen", urlopen)
         actual = ticker_facts._fetch_json(ticker_facts.BLOB + "/x.json")

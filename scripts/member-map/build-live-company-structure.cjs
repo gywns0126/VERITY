@@ -446,7 +446,7 @@ function main(argv = process.argv.slice(2)) {
   const inputs = [sourceDir, path.dirname(fs.realpathSync(args['--sources'])), ...['--seed-structured', '--us-sources'].filter(k => args[k]).map(k => path.dirname(fs.realpathSync(args[k])))];
   if (inputs.some(p => outputDir === p || outputDir.startsWith(p + path.sep))) throw Error('Output must be outside source directories');
   if (fs.existsSync(outputDir)) throw Error('Use a new output directory; existing artifacts are immutable');
-  const legacyPath = path.resolve(__dirname, '../../vercel-api/public/member-map-review/company-structure.json');
+  const legacyPath = path.resolve(__dirname, '../../review/member-map/company-structure.json');
   const result = buildArtifacts({
     listed: readJson(path.join(sourceDir, 'kr_listed.json'), {}), universe: readJson(path.join(sourceDir, 'universe_search.json'), {}),
     cikMap: readJson(path.join(sourceDir, 'sec_ticker_cik_map.json'), {}), groups: readJson(path.join(sourceDir, 'group_structure.json'), {}),

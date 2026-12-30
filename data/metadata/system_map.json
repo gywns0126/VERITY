@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-28T13:02:54.448496+09:00",
+  "generated_at": "2026-12-30T22:17:57.683302+09:00",
   "generator": "scripts/system_map.py",
   "note": "자동 생성. 손수정 금지 — 값은 레포 실제 스캔 결과 (drift 불가).",
   "scale": {
-    "code_lines_tsx_py": 449490,
+    "code_lines_tsx_py": 449570,
     "python_modules": 1453,
     "tsx_components": 153,
-    "json_data_files": 2813,
-    "json_total_tracked": 2842,
+    "json_data_files": 2818,
+    "json_total_tracked": 2847,
     "workflows": 83,
     "scheduled_workflows": 60,
     "cron_triggers": 71,
-    "git_tracked_files": 9418
+    "git_tracked_files": 9430
   },
   "subsystems": {
     "ingest": {
@@ -786,15 +786,15 @@
     },
     "data": {
       "label": "데이터",
-      "count": 2813
+      "count": 2818
     },
     "validation": {
       "label": "경과 기간",
-      "t_trading_days": 152,
-      "t_calendar_days": 224,
+      "t_trading_days": 155,
+      "t_calendar_days": 227,
       "n_independent": null,
-      "n_trading_days": 152,
-      "n_calendar_days": 224,
+      "n_trading_days": 155,
+      "n_calendar_days": 227,
       "legacy_days_semantics": "elapsed_days_not_independent_observations",
       "next_milestone": {
         "status": "retired",
@@ -802,7 +802,7 @@
         "days_remaining": null,
         "label": "독립 관측 N 별도 집계"
       },
-      "as_of": "2026-12-27T15:12:24+09:00"
+      "as_of": "2026-12-30T15:58:27+09:00"
     }
   },
   "python_by_dir": {
@@ -814,10 +814,10 @@
     ".github": 7
   },
   "funnel": {
-    "investable_real": 76,
+    "investable_real": 2702,
     "cap": 5000,
     "stages": [
-      76,
+      2702,
       300,
       100,
       25
@@ -828,15 +828,15 @@
       "brain100",
       "Top 25"
     ],
-    "status": "5000=cap(상한)·도달 불가. 실 투자가능 ~76 → 25. US=S&P100 fallback (universe_us.json 부재). 산식=가설, 검증 N 진행 중."
+    "status": "5000=cap(상한)·도달 불가. 실 투자가능 ~2702 → 25. US=S&P100 fallback (universe_us.json 부재). 산식=가설, 검증 N 진행 중."
   },
   "health": {
     "infra_summary": {
-      "ok": 7,
+      "ok": 6,
       "warn": 0,
-      "alert": 0
+      "alert": 1
     },
-    "infra_as_of": "2026-12-27T12:17:10+09:00",
+    "infra_as_of": "2026-12-30T13:03:42+09:00",
     "file_age_hours": {
       "data/price_pulse.json": 0.0,
       "data/portfolio.json": 0.0,

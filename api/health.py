@@ -683,7 +683,7 @@ def check_data_recency() -> dict:
     # 2026-05-17 audit: Phase 2-B 핵심 cron 산출물 3종 추가 — silent skip detect.
     #   universe_candidates  (universe_scan.yml, 평일 KST 15:30, daily) → 26h
     #   dart_fundamentals_kr (dart_batch.yml, weekly)                    → 8d (192h)
-    #   macro_snapshot       (macro_collect.yml, 30분 cron)              → 1h
+    #   macro_snapshot       (macro_collect.yml, 1시간 cron)             → 2h
     # data_pipeline_health.json 자체 = 위 3 builder 의 편승 산출물이라 자연 정합 — 별도 추가 X.
     specs = {
         "portfolio":            (PORTFOLIO_PATH,                                       24),
@@ -692,7 +692,7 @@ def check_data_recency() -> dict:
         "history":              (os.path.join(DATA_DIR, "history.json"),               None),
         "universe_candidates":  (os.path.join(DATA_DIR, "universe_candidates.json"),   26),
         "dart_fundamentals_kr": (os.path.join(DATA_DIR, "dart_fundamentals_kr.json"),  192),
-        "macro_snapshot":       (os.path.join(DATA_DIR, "macro_snapshot.json"),        1),
+        "macro_snapshot":       (os.path.join(DATA_DIR, "macro_snapshot.json"),        2),
     }
     result = {}
     overall_status = "ok"

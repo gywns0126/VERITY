@@ -1,41 +1,24 @@
 {
-  "checked_at": "2026-12-28T03:15:02.899002Z",
-  "slot": "2026-12-25T10:30:00Z",
-  "status": "attempt_limit",
-  "severity": "FAIL",
+  "checked_at": "2026-12-30T13:15:07.126735Z",
+  "slot": "2026-12-30T10:30:00Z",
+  "status": "delivered",
+  "severity": "PASS",
   "acceptance_scope": "workflow_delivery_only",
   "inspected_runs": [
     {
-      "id": 51820821480,
-      "event": "schedule",
+      "id": 52731206355,
+      "event": "repository_dispatch",
       "status": "completed",
       "conclusion": "success",
-      "head_sha": "3b654511390597dfc165971b87ea82e5eb414610",
-      "created_at": "2026-12-25T17:19:05Z",
-      "duplicate_noop": true
-    },
-    {
-      "id": 51772584126,
-      "event": "repository_dispatch",
-      "status": "completed",
-      "conclusion": "failure",
-      "head_sha": "89b37a463a2e6329ee506604f446012949a16d18",
-      "created_at": "2026-12-25T10:45:04Z"
-    },
-    {
-      "id": 51770751915,
-      "event": "repository_dispatch",
-      "status": "completed",
-      "conclusion": "failure",
-      "head_sha": "a7f873bee4147d752136178225eea147dab773da",
-      "created_at": "2026-12-25T10:30:05Z"
+      "head_sha": "eab0c4c7ad648465878d194c1dec3d695da47303",
+      "created_at": "2026-12-30T10:30:07Z"
     }
   ],
-  "attempt_count": 2,
-  "delivery_run_id": null,
+  "attempt_count": 1,
+  "delivery_run_id": 52731206355,
   "expected_slot_count": 1,
-  "inspected_run_count": 3,
-  "reason": "attempt_limit",
+  "inspected_run_count": 1,
+  "reason": "required_workflow_steps_delivered",
   "alert_state": {
     "2026-10-19T10:30:00Z|unknown": "2026-10-19T20:14:04.764398Z",
     "2026-10-28T10:30:00Z|attempt_limit": "2026-10-28T11:14:25.868611Z",
@@ -49,7 +32,8 @@
     "2026-12-21T10:30:00Z|attempt_limit": "2026-12-21T11:14:17.993431Z",
     "2026-12-22T10:30:00Z|attempt_limit": "2026-12-22T11:14:19.723840Z",
     "2026-12-24T10:30:00Z|attempt_limit": "2026-12-24T12:14:10.493019Z",
-    "2026-12-25T10:30:00Z|attempt_limit": "2026-12-25T11:14:14.950417Z"
+    "2026-12-25T10:30:00Z|attempt_limit": "2026-12-25T11:14:14.950417Z",
+    "2026-12-28T10:30:00Z|attempt_limit": "2026-12-28T11:14:54.591037Z"
   },
-  "alert_outcome": "already_sent"
+  "alert_outcome": "not_incident"
 }

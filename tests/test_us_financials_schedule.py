@@ -220,7 +220,7 @@ def test_helper_import_failure_does_not_break_existing_clock(monkeypatch):
     # Event resolution stays pure even when the optional financial helper fails.
     events = [m._split_event(e)[0] for e in m._resolve_events(NOW)]
     assert "macro_collect" in events
-    assert "cockpit_aggregate" in events
+    assert "crypto_collect" in events
     assert "us_financials_incremental" in events
 
 

@@ -1729,8 +1729,8 @@ def main():
     # 매크로 / 채권 / 글로벌이벤트 = macro_collect 별도 cron snapshot fast path (2026-05-10).
     # stale 30분+ 또는 file 없음 시 inline fetch fallback.
     from api.utils.macro_snapshot import load_macro_snapshot, load_macro_snapshot_stale_ok
-    # 30분 cron + 15분 마진 = 45분 stale 허용 (cron 지연/queue 흡수).
-    _macro_snap = load_macro_snapshot(max_stale_minutes=45)
+    # 1시간 cron + 15분 마진 = 75분 stale 허용 (cron 지연/queue 흡수).
+    _macro_snap = load_macro_snapshot(max_stale_minutes=75)
     # strict miss 시 inline fetch — 타임아웃/실패 시 빈 {} 대신 stale snapshot 으로 degrade.
     # 빈값 = 실데이터 공백(deadman switch 가 macro 검사), N 시간 stale 실데이터가 항상 우위.
     _macro_stale = None if (_macro_snap and _macro_snap.get("macro")) else load_macro_snapshot_stale_ok()

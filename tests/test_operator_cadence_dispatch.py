@@ -45,12 +45,36 @@ def test_full_week_cadence_and_daily_quota_boundary():
                 assert (now.hour, now.minute) == (20, 30)
                 assert slot == now.replace(hour=15, minute=0)
                 assert 'quota_cap' not in payload
+            elif event == 'cockpit_aggregate':
+                assert now.minute in (15, 20)
+                assert slot == now.replace(minute=15)
+                unique_cockpit_slots.add(slot)
             else:
-                assert slot == now.replace(minute=now.minute - now.minute % 5)
-                if event == 'cockpit_aggregate':
-                    unique_cockpit_slots.add(slot)
-    assert counts == dict(zip(TARGETS, (7 * 312, 7 * 24, 7)))
-    assert len(unique_cockpit_slots) == 7 * 288  # :07 reuses :05, guarded in workflow.
+                assert slot == now.replace(minute=10)
+    assert counts == dict(zip(TARGETS, (7 * 48, 7 * 24, 7)))
+    assert len(unique_cockpit_slots) == 7 * 24  # :20 reuses :15, guarded in workflow.
+
+
+def test_hourly_collectors_keep_their_windows():
+    """macro/rss 는 1시간, crypto 는 30분 그대로. 보정은 정각 직후에만 macro 를 다시 본다."""
+    module = dispatcher()
+    start = datetime(2026, 10, 18, tzinfo=timezone.utc)  # Sunday
+    fired = {'macro_collect': [], 'crypto_collect': [], 'rss_scout': [], 'dart_catalyst_pulse': []}
+    for minute in range(0, 7 * 1440, 5):
+        now = start + timedelta(minutes=minute)
+        for item in module._resolve_events(now):
+            event, _ = module._split_event(item)
+            if event in fired:
+                fired[event].append(now)
+    assert {k: len(v) for k, v in fired.items()} == {
+        'macro_collect': 7 * 24, 'crypto_collect': 7 * 48,
+        'rss_scout': 5 * 24, 'dart_catalyst_pulse': 5 * 20}
+    assert all(t.minute == 0 for t in fired['macro_collect'] + fired['rss_scout'])
+    # The publisher must follow the hourly collectors, not race them.
+    cockpit = [m for m in range(60) if any(
+        module._split_event(e)[0] == 'cockpit_aggregate'
+        for e in module._resolve_events(start.replace(minute=m)))]
+    assert cockpit == list(range(15, 25))
 
 
 @pytest.mark.parametrize('name', TARGETS)
@@ -113,7 +137,7 @@ def test_delayed_health_uses_the_same_scheduled_slot(minute):
     events = [dispatcher()._split_event(e) for e in dispatcher()._resolve_events(
         datetime(2026, 10, 18, 12, minute, tzinfo=timezone.utc))]
     assert ('cron_health_monitor', {'schedule_slot': '2026-10-18T12:10:00+00:00'}) in events
-    assert ('cockpit_aggregate', {'schedule_slot': '2026-10-18T12:10:00+00:00'}) in events
+    assert 'cockpit_aggregate' not in [event for event, _ in events]
 
 
 @pytest.mark.parametrize('minute', [30, 31, 32, 33, 34])
@@ -161,8 +185,7 @@ def test_handler_auth_and_actual_dispatch_payloads(monkeypatch, authorized, stat
     request.do_GET()
     assert responses == [status]
     if authorized:
-        assert calls == [(name, {'schedule_slot': '2026-10-18T12:10:00+00:00'})
-                         for name in TARGETS[:2]]
+        assert calls == [('cron_health_monitor', {'schedule_slot': '2026-10-18T12:10:00+00:00'})]
     else:
         assert calls == []
 
