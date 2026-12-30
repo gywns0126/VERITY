@@ -260,20 +260,24 @@ jobs:
           git add data/metadata/llm_cost.jsonl 2>/dev/null || true   # RULE 4 — LLM 비용 장부
           TODAY=$(TZ=Asia/Seoul date +%Y-%m-%d)
           git commit -m "🔐 KIS daily lock ${TODAY} (preflight realtime)"
-          for i in 1 2 3; do
+          # 2026-12-29: rebase 뒤에 쉬면 그 사이 다른 자동 커밋이 끼어들어 3회 모두 거부됐다.
+          # 쉬는 것은 rebase 앞에서만 하고, rebase 직후에는 바로 push 한다.
+          max_attempts=8
+          for i in $(seq 1 "$max_attempts"); do
             if git push origin "HEAD:refs/heads/${ISSUE_BRANCH}"; then
               echo "[lock push] ✓ 성공 (시도 $i)"
               exit 0
             fi
+            echo "[lock push] 시도 $i 실패"
+            [ "$i" -lt "$max_attempts" ] || break
+            sleep "$i"
             if ! git pull --rebase --autostash origin "$ISSUE_BRANCH"; then
               git rebase --abort 2>/dev/null || true
               echo "::error::[lock push] 락 충돌 — 다른 세대의 락을 덮어쓰지 않음"
               exit 1
             fi
-            echo "[lock push] 시도 $i 실패 — 재시도"
-            sleep $((i * 5))
           done
-          echo "::error::[lock push] 3회 실패 — 발급 락 전파 미확인"
+          echo "::error::[lock push] ${max_attempts}회 실패 — 발급 락 전파 미확인"
           exit 1
 
       - name: Capture analysis input HEAD
