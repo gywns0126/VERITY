@@ -239,7 +239,8 @@ SOURCES = [
     {"key": "flow_kr", "label": "외국인·기관 수급", "path": "data/stock_flow_5d.json", "type": "json_content", "max_fresh_hours": 72.0},
     {"key": "forensics_kr", "label": "공시 forensics", "path": "data/disclosure_forensics.json", "type": "json_content", "max_fresh_hours": 72.0},
     {"key": "disclosure_feed_kr", "label": "공시 피드 KR", "path": "data/public_disclosure_feed.json", "type": "json_content", "max_fresh_hours": 72.0},
-    {"key": "broker_guide", "label": "증권사 가이드", "path": "data/broker_guide.json", "type": "json_content", "max_fresh_hours": 40 * 24.0},
+    # 2026-12-30 broker_guide.yml 을 꺼서 제외. 다시 켤 때 주석을 푼다.
+    # {"key": "broker_guide", "label": "증권사 가이드", "path": "data/broker_guide.json", "type": "json_content", "max_fresh_hours": 40 * 24.0},
     {"key": "market_warnings", "label": "시장경보 (투자주의/경고)", "path": "data/market_warnings.json", "type": "json_content", "max_fresh_hours": 30 * 24.0},  # 경보=드문 이벤트. 빌더 매일 정상(daily_full) but 경보 0건 시 출력 무변화→git 동결=정상. 72h=false-stale. 30일=event-rarity 매치(이상적=빌더 heartbeat 별도). 2026-06-30 재보정.
 ]
 

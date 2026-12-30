@@ -240,7 +240,7 @@ def test_freshness_findings_preserve_non_age_failures(monkeypatch, tmp_path):
     monkeypatch.setattr(m, "_gh_run_list", lambda *args, **kwargs: [])
     monkeypatch.setattr(m, "_load_runtime_log", lambda: [])
     monkeypatch.setattr(m, "_load_json", lambda path: None)
-    monkeypatch.setattr(m, "_sweep_workflow_latest_failures", lambda: [])
+    monkeypatch.setattr(m, "_sweep_workflow_latest_failures", lambda *a: [])
     monkeypatch.setattr(m, "_workflow_stream_map", lambda: {})
     monkeypatch.setattr(m, "_count_expected_daily_full_in_window", lambda *a, **k: 0)
     monkeypatch.setattr(m, "_count_expected_price_pulse_in_window", lambda *a, **k: 0)
