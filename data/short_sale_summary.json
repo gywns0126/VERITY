@@ -1,7 +1,7 @@
 {
- "as_of": "2026-12-31T11:53:08+09:00",
+ "as_of": "2026-12-31T17:19:51+09:00",
  "version": "short_sale_trail_v0",
- "n_observations": 13086,
+ "n_observations": 13101,
  "window_start": null,
  "thresholds_observed": {
   "kr_auto_avoid": 15.0,
@@ -10,7 +10,7 @@
  },
  "KR": {
   "auto_avoid": {
-   "n_observations": 187,
+   "n_observations": 186,
    "n_tickers": 58,
    "fwd_20d": {
     "n_tickers": 56,
@@ -30,8 +30,8 @@
    }
   },
   "downgrade": {
-   "n_observations": 557,
-   "n_tickers": 119,
+   "n_observations": 552,
+   "n_tickers": 117,
    "fwd_20d": {
     "n_tickers": 93,
     "n_observations": 503,
@@ -50,8 +50,8 @@
    }
   },
   "clean": {
-   "n_observations": 1415,
-   "n_tickers": 331,
+   "n_observations": 1410,
+   "n_tickers": 330,
    "fwd_20d": {
     "n_tickers": 210,
     "n_observations": 992,
@@ -70,8 +70,8 @@
    }
   },
   "missing": {
-   "n_observations": 3026,
-   "n_tickers": 486,
+   "n_observations": 3059,
+   "n_tickers": 496,
    "fwd_20d": {
     "n_tickers": 452,
     "n_observations": 2776,
@@ -112,7 +112,7 @@
    }
   },
   "downgrade": {
-   "n_observations": 87,
+   "n_observations": 85,
    "n_tickers": 42,
    "fwd_20d": {
     "n_tickers": 0,
@@ -132,8 +132,8 @@
    }
   },
   "clean": {
-   "n_observations": 4494,
-   "n_tickers": 703,
+   "n_observations": 4483,
+   "n_tickers": 704,
    "fwd_20d": {
     "n_tickers": 0,
     "n_observations": 0,
@@ -152,8 +152,8 @@
    }
   },
   "missing": {
-   "n_observations": 3320,
-   "n_tickers": 480,
+   "n_observations": 3326,
+   "n_tickers": 481,
    "fwd_20d": {
     "n_tickers": 0,
     "n_observations": 0,
@@ -175,8 +175,8 @@
  "labels": [
   "예비 결과 — auto_avoid 종목 N=56 < 100",
   "🚨 auto_avoid 종목이 clean 보다 높다 (-2.32% vs -6.24%, 종목 N=56) — 규칙이 수익을 깎고 있을 가능성. 임계 조정이 아니라 지표 교체(등록 §4-나) 검토",
-  "US 지표 결측 3320건 — clean 과 분리 집계됨(무혐의 통과 아님)",
-  "KR 지표 결측 3026건 — 수집 이전 기간 포함. clean 과 분리 집계"
+  "US 지표 결측 3326건 — clean 과 분리 집계됨(무혐의 통과 아님)",
+  "KR 지표 결측 3059건 — 수집 이전 기간 포함. clean 과 분리 집계"
  ],
  "brain_input": false,
  "note": "공매도 규칙 사후 수익률 관측 — 임계·강도 재판단의 판정 근거. 점수·집행 입력 0. KR=거래량 비중(흐름) / US=숏인터레스트(포지션) 로 측정 대상이 다르므로 시장 간 수치를 비교하지 말 것. 수익률은 KR 전용(US 일봉 레이크 미도달)."

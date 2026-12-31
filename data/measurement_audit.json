@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-31T11:53:23+09:00",
+ "as_of": "2026-12-31T17:20:09+09:00",
  "version": "measurement_audit_v4",
  "status": "FAIL",
  "failing": [
@@ -80,12 +80,6 @@
      ]
     },
     {
-     "key": "sec_risk_flags",
-     "modules": [
-      "red_flags.py"
-     ]
-    },
-    {
      "key": "shares_change_pct",
      "modules": [
       "quality.py"
@@ -96,7 +90,7 @@
    "fallback_covered": [
     {
      "key": "close",
-     "coverage": "30/30",
+     "coverage": "67/67",
      "via": [
       "current_price",
       "price"
@@ -107,7 +101,7 @@
     },
     {
      "key": "operating_income",
-     "coverage": "25/30",
+     "coverage": "45/67",
      "via": [
       "revenue + operating_margin",
       "sec_financials.operating_income"
@@ -118,7 +112,7 @@
     },
     {
      "key": "prev_year",
-     "coverage": "30/30",
+     "coverage": "67/67",
      "via": [
       "fscore_deltas"
      ],
@@ -128,7 +122,7 @@
     },
     {
      "key": "sub_sector",
-     "coverage": "30/30",
+     "coverage": "63/67",
      "via": [
       "industry"
      ],
@@ -138,7 +132,7 @@
     },
     {
      "key": "total_debt",
-     "coverage": "16/30",
+     "coverage": "34/67",
      "via": [
       "sec_financials.total_debt",
       "total_assets + debt_ratio"
@@ -148,8 +142,18 @@
      ]
     }
    ],
-   "evaluated_zero": [],
-   "detail": "레코드에 한 번도 없는 키 10종 — 해당 채점 축이 조용히 죽어 있다",
+   "evaluated_zero": [
+    {
+     "key": "sec_risk_flags",
+     "source": "portfolio.sec_risk_scan.ok",
+     "events_scanned": 8,
+     "detail": "수집·후보 매칭 정상 수행, 현재 후보와 일치한 위험 이벤트 0건",
+     "modules": [
+      "red_flags.py"
+     ]
+    }
+   ],
+   "detail": "레코드에 한 번도 없는 키 9종 — 해당 채점 축이 조용히 죽어 있다",
    "status": "REGRESSION"
   },
   "price_scale": {
@@ -204,7 +208,7 @@
    "ok": false,
    "rules_defined": 24,
    "rules_fired": 15,
-   "stock_days": 12983,
+   "stock_days": 12998,
    "never_fired": [
     {
      "rule": "공매도 시장 상위 10 종목 (KIS)",
@@ -280,8 +284,8 @@
     }
    },
    "gate_pct_coverage": {
-    "with_pct": 17,
-    "scored": 17,
+    "with_pct": 30,
+    "scored": 30,
     "ok": true
    },
    "dead_guards": [],
