@@ -1,73 +1,73 @@
 {
   "system_health": {
-    "status": "ok",
-    "checked_at": "2027-01-01T02:10:48+09:00",
+    "status": "error",
+    "checked_at": "2027-01-01T00:03:59+09:00",
     "version": "v8.2.0",
-    "elapsed_ms": 12910,
+    "elapsed_ms": 18418,
     "api_health": {
       "dart": {
         "status": "ok",
-        "latency_ms": 901,
+        "latency_ms": 945,
         "detail": "정상",
         "attempts": 1
       },
       "fred": {
         "status": "ok",
-        "latency_ms": 267,
+        "latency_ms": 232,
         "detail": "정상",
         "attempts": 1
       },
       "telegram": {
         "status": "ok",
-        "latency_ms": 517,
+        "latency_ms": 383,
         "detail": "@verity_stock_bot",
         "attempts": 1
       },
       "kipris": {
-        "status": "ok",
-        "latency_ms": 762,
-        "detail": "정상",
+        "status": "error",
+        "latency_ms": 8477,
+        "detail": "네트워크 ReadTimeout",
         "attempts": 1
       },
       "public_data": {
-        "status": "ok",
-        "latency_ms": 1015,
-        "detail": "정상",
+        "status": "error",
+        "latency_ms": 17492,
+        "detail": "타임아웃 (2회 시도)",
         "attempts": 1
       },
       "reports_signed_url": {
-        "status": "ok",
-        "latency_ms": 2020,
-        "detail": "signed URL + fetch 정상",
+        "status": "error",
+        "latency_ms": 5630,
+        "detail": "sign HTTP 544 body={\"statusCode\":\"544\",\"error\":\"DatabaseTimeout\",\"message\":\"The connection to the database timed out\",\"code\":\"DatabaseTimeout\"}",
         "attempts": 1
       },
       "krx_open_api": {
         "status": "ok",
-        "latency_ms": 12324,
+        "latency_ms": 13609,
         "detail": "ok 18/18, 권한없음 0, 오류 0, 빈데이터 0 (basDd=20261229)",
         "attempts": 1
       },
       "ecos": {
         "status": "ok",
-        "latency_ms": 691,
+        "latency_ms": 668,
         "detail": "정상",
         "attempts": 1
       },
       "finnhub": {
         "status": "ok",
-        "latency_ms": 116,
+        "latency_ms": 135,
         "detail": "정상",
         "attempts": 1
       },
       "polygon": {
         "status": "ok",
-        "latency_ms": 115,
+        "latency_ms": 223,
         "detail": "정상",
         "attempts": 1
       },
       "sec_edgar": {
         "status": "ok",
-        "latency_ms": 94,
+        "latency_ms": 127,
         "detail": "정상",
         "attempts": 1
       },
@@ -85,82 +85,79 @@
       }
     },
     "github_worker": {
-      "status": "running",
-      "conclusion": "in_progress",
-      "workflow": "Cron Health Monitor",
-      "started_at": "2026-12-31T17:10:06Z",
-      "url": "https://github.com/gywns0126/VERITY/actions/runs/53005795251",
-      "detail": "Cron Health Monitor: in_progress"
+      "status": "ok",
+      "conclusion": "success",
+      "workflow": "RSS Scout",
+      "started_at": "2026-12-31T15:00:05Z",
+      "url": "https://github.com/gywns0126/VERITY/actions/runs/52986424170",
+      "detail": "RSS Scout: success"
     },
     "data_recency": {
       "status": "ok",
-      "updated_at": "2027-01-01T00:04:14+09:00",
+      "updated_at": "2026-12-31T23:34:22+09:00",
       "files": {
         "portfolio": {
           "status": "fresh",
-          "last_updated": "2027-01-01 02:09",
-          "age_hours": 0.02,
+          "last_updated": "2027-01-01 00:01",
+          "age_hours": 0.04,
           "threshold_hours": 24
         },
         "trade_analysis": {
           "status": "fresh",
-          "last_updated": "2027-01-01 02:09",
-          "age_hours": 0.02,
+          "last_updated": "2027-01-01 00:01",
+          "age_hours": 0.04,
           "threshold_hours": 48
         },
         "raw_data": {
           "status": "fresh",
-          "last_updated": "2027-01-01 02:09",
-          "age_hours": 0.02,
+          "last_updated": "2027-01-01 00:01",
+          "age_hours": 0.04,
           "threshold_hours": 8760
         },
         "history": {
           "status": "event_based",
-          "last_updated": "2027-01-01 02:09",
-          "age_hours": 0.02,
+          "last_updated": "2027-01-01 00:01",
+          "age_hours": 0.04,
           "threshold_hours": null
         },
         "universe_candidates": {
           "status": "fresh",
-          "last_updated": "2027-01-01 02:09",
-          "age_hours": 0.02,
+          "last_updated": "2027-01-01 00:01",
+          "age_hours": 0.04,
           "threshold_hours": 26
         },
         "dart_fundamentals_kr": {
           "status": "fresh",
-          "last_updated": "2027-01-01 02:09",
-          "age_hours": 0.02,
+          "last_updated": "2027-01-01 00:01",
+          "age_hours": 0.04,
           "threshold_hours": 192
         },
         "macro_snapshot": {
           "status": "fresh",
-          "last_updated": "2027-01-01 02:09",
-          "age_hours": 0.02,
+          "last_updated": "2027-01-01 00:03",
+          "age_hours": 0.01,
           "threshold_hours": 2
         }
       }
     },
     "version_sync": {
       "local_version": "v8.2.0",
-      "status": "ok",
-      "remote_sha": "488a058",
-      "remote_message": "💓 price_pulse 02:10",
-      "remote_date": "2026-12-31T17:10:21Z",
-      "local_sha": "3b64a84",
-      "detail": "cron 자동 갱신 — 💓 price_pulse 02:10"
+      "status": "update_available",
+      "remote_sha": "d585f47",
+      "remote_message": "🪙 crypto_collect 2027-01-01T00:03",
+      "remote_date": "2026-12-31T15:03:45Z",
+      "local_sha": "f4865c3",
+      "detail": "새로운 커밋이 원격에 존재합니다"
     },
-    "errors": [],
+    "errors": [
+      "KIPRIS 특허 API 오류 — 네트워크 ReadTimeout",
+      "관세청 무역 API 오류 — 타임아웃 (2회 시도)",
+      "reports_signed_url API 오류 — sign HTTP 544 body={\"statusCode\":\"544\",\"error\":\"DatabaseTimeout\",\"message\":\"The connection to the database timed out\",\"code\":\"DatabaseTimeout\"}"
+    ],
     "warnings": [],
-    "apis": {
-      "kis_openapi": {
-        "status": "ok",
-        "count": 13,
-        "total": 13
-      }
-    },
-    "overall_status": "ok"
+    "overall_status": "error"
   },
-  "updated_at": "2027-01-01T02:11:01+09:00",
+  "updated_at": "2027-01-01T02:34:03+09:00",
   "schema_version": "1.0",
   "source": "main.py save_portfolio (C3 split)"
 }
