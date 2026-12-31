@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-31T17:20:09+09:00",
+ "as_of": "2027-01-01T01:34:45+09:00",
  "version": "measurement_audit_v4",
  "status": "FAIL",
  "failing": [
@@ -74,6 +74,12 @@
      ]
     },
     {
+     "key": "major_shareholder_changes",
+     "modules": [
+      "fact.py"
+     ]
+    },
+    {
      "key": "options_flow",
      "modules": [
       "red_flags.py"
@@ -90,7 +96,7 @@
    "fallback_covered": [
     {
      "key": "close",
-     "coverage": "67/67",
+     "coverage": "49/49",
      "via": [
       "current_price",
       "price"
@@ -101,7 +107,7 @@
     },
     {
      "key": "operating_income",
-     "coverage": "45/67",
+     "coverage": "29/49",
      "via": [
       "revenue + operating_margin",
       "sec_financials.operating_income"
@@ -112,7 +118,7 @@
     },
     {
      "key": "prev_year",
-     "coverage": "67/67",
+     "coverage": "49/49",
      "via": [
       "fscore_deltas"
      ],
@@ -122,7 +128,7 @@
     },
     {
      "key": "sub_sector",
-     "coverage": "63/67",
+     "coverage": "49/49",
      "via": [
       "industry"
      ],
@@ -132,7 +138,7 @@
     },
     {
      "key": "total_debt",
-     "coverage": "34/67",
+     "coverage": "15/49",
      "via": [
       "sec_financials.total_debt",
       "total_assets + debt_ratio"
@@ -153,7 +159,7 @@
      ]
     }
    ],
-   "detail": "레코드에 한 번도 없는 키 9종 — 해당 채점 축이 조용히 죽어 있다",
+   "detail": "레코드에 한 번도 없는 키 10종 — 해당 채점 축이 조용히 죽어 있다",
    "status": "REGRESSION"
   },
   "price_scale": {
@@ -164,7 +170,7 @@
   },
   "rule_discrimination": {
    "ok": false,
-   "snapshots": 211,
+   "snapshots": 212,
    "cap_rules_checked": 11,
    "degenerate_rules": [
     {
@@ -199,8 +205,8 @@
     "watch_pct": 85.0
    },
    "days_without_any_cap": 56,
-   "days_without_any_cap_pct": 26.5,
-   "detail": "상시/미발동 등급 규칙 4종 — oil_geopolitical_shock(0.9%), panic_stage2(0.9%), dr_copper_recession(0.5%), fx_shock(0.5%). cap 없는 날 56/211일",
+   "days_without_any_cap_pct": 26.4,
+   "detail": "상시/미발동 등급 규칙 4종 — oil_geopolitical_shock(0.9%), panic_stage2(0.9%), dr_copper_recession(0.5%), fx_shock(0.5%). cap 없는 날 56/212일",
    "note": "임계 조정은 사전등록 대상(RULE 7). 본 검사는 판정만 한다.",
    "status": "REGRESSION"
   },
@@ -208,7 +214,7 @@
    "ok": false,
    "rules_defined": 24,
    "rules_fired": 15,
-   "stock_days": 12998,
+   "stock_days": 13047,
    "never_fired": [
     {
      "rule": "공매도 시장 상위 10 종목 (KIS)",
@@ -284,8 +290,8 @@
     }
    },
    "gate_pct_coverage": {
-    "with_pct": 30,
-    "scored": 30,
+    "with_pct": 34,
+    "scored": 34,
     "ok": true
    },
    "dead_guards": [],
