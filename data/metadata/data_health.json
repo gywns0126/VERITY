@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated_at": "2027-01-01T15:13:40.063825+09:00",
+  "generated_at": "2027-01-01T16:14:04.001329+09:00",
   "source": "data_health_builder — 데이터 무결 신호 집계(판정·수정 0)"
  },
  "status": "amber",
@@ -13,7 +13,7 @@
  ],
  "evidence": {
   "publish_verify": {
-   "generated_at": "2027-01-01T15:13:40.000531+09:00",
+   "generated_at": "2027-01-01T16:14:03.939044+09:00",
    "max_age_h": 3,
    "age_h": 0.0,
    "status": "fresh"
@@ -21,11 +21,11 @@
   "coverage": {
    "generated_at": "2027-01-01T11:33:21.356072+09:00",
    "max_age_h": 96,
-   "age_h": 3.672,
+   "age_h": 4.679,
    "status": "fresh"
   },
   "freshness": {
-   "generated_at": "2027-01-01T15:13:36.879302+09:00",
+   "generated_at": "2027-01-01T16:14:01.232513+09:00",
    "max_age_h": 3,
    "age_h": 0.001,
    "status": "fresh"
@@ -33,7 +33,7 @@
   "annual_backfill": {
    "generated_at": "2026-12-31T20:34:02.103718+00:00",
    "max_age_h": 48,
-   "age_h": 9.661,
+   "age_h": 10.667,
    "status": "fresh"
   }
  },
@@ -42,11 +42,11 @@
   "recent": []
  },
  "publish_verify": {
-  "generated_at": "2027-01-01T15:13:40.000531+09:00",
+  "generated_at": "2027-01-01T16:14:03.939044+09:00",
   "ok": true,
   "failed": 0,
   "checked": 4,
-  "max_cdn_age_s": 50393,
+  "max_cdn_age_s": 35996,
   "files": [
    {
     "file": "stock_report_public.json",
@@ -56,7 +56,7 @@
      "PBR": 95.4
     },
     "total": 2577,
-    "cdn_age_s": 3587,
+    "cdn_age_s": 14380,
     "error": null
    },
    {
@@ -67,7 +67,7 @@
      "PBR": 76.4
     },
     "total": 5260,
-    "cdn_age_s": 50393,
+    "cdn_age_s": 35996,
     "error": null
    },
    {
@@ -78,7 +78,7 @@
      "PBR": 74.1
     },
     "total": 3985,
-    "cdn_age_s": 21571,
+    "cdn_age_s": 35994,
     "error": null
    },
    {
@@ -107,18 +107,18 @@
   "last_run_at": "2027-01-01T11:33:21.505233+09:00"
  },
  "freshness": {
-  "generated_at": "2027-01-01T15:13:36.879302+09:00",
+  "generated_at": "2027-01-01T16:14:01.232513+09:00",
   "summary": {
-   "fresh": 60,
+   "fresh": 57,
    "stale": 1,
-   "closed": 0,
+   "closed": 3,
    "discontinued": 5,
    "unmeasured": 1,
    "p0": {
     "total": 8,
-    "fresh": 8,
-    "closed": 0,
-    "active": 8,
+    "fresh": 5,
+    "closed": 3,
+    "active": 5,
     "unmeasured": 0
    },
    "p1": {
@@ -148,7 +148,7 @@
   "producer_evidence": {
    "news_flash": {
     "status": "bound_query_complete",
-    "completed_at": "2027-01-01T15:03:29.466493+09:00",
+    "completed_at": "2027-01-01T16:03:30.183862+09:00",
     "clock_kind": "source_query_attempt",
     "asset_binding": "verified_sha256",
     "source_freshness_verified": false,
@@ -203,7 +203,7 @@
    {
     "id": "ipo_watch",
     "last_ts": "2026-12-21T11:32:39.171992+09:00",
-    "age_eff_min": 16061.0,
+    "age_eff_min": 16121.4,
     "max_age_min": 12960
    }
   ]
