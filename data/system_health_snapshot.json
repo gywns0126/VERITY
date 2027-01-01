@@ -1,73 +1,73 @@
 {
   "system_health": {
-    "status": "ok",
-    "checked_at": "2027-01-01T16:25:38+09:00",
+    "status": "error",
+    "checked_at": "2027-01-02T00:29:52+09:00",
     "version": "v8.2.0",
-    "elapsed_ms": 13986,
+    "elapsed_ms": 13932,
     "api_health": {
       "dart": {
         "status": "ok",
-        "latency_ms": 1017,
+        "latency_ms": 716,
         "detail": "정상",
         "attempts": 1
       },
       "fred": {
         "status": "ok",
-        "latency_ms": 198,
+        "latency_ms": 165,
         "detail": "정상",
         "attempts": 1
       },
       "telegram": {
         "status": "ok",
-        "latency_ms": 367,
+        "latency_ms": 422,
         "detail": "@verity_stock_bot",
         "attempts": 1
       },
       "kipris": {
         "status": "ok",
-        "latency_ms": 1056,
+        "latency_ms": 559,
         "detail": "정상",
         "attempts": 1
       },
       "public_data": {
         "status": "ok",
-        "latency_ms": 811,
+        "latency_ms": 785,
         "detail": "정상",
         "attempts": 1
       },
       "reports_signed_url": {
-        "status": "ok",
-        "latency_ms": 1351,
-        "detail": "signed URL + fetch 정상",
+        "status": "error",
+        "latency_ms": 2726,
+        "detail": "sign HTTP 429 body={\"statusCode\":\"429\",\"error\":\"too_many_connections\",\"message\":\"Too many connections issued to the database\",\"code\":\"SlowDown\"}",
         "attempts": 1
       },
       "krx_open_api": {
         "status": "ok",
-        "latency_ms": 12753,
-        "detail": "ok 18/18, 권한없음 0, 오류 0, 빈데이터 0 (basDd=20261230)",
+        "latency_ms": 12784,
+        "detail": "ok 18/18, 권한없음 0, 오류 0, 빈데이터 0 (basDd=20261229)",
         "attempts": 1
       },
       "ecos": {
         "status": "ok",
-        "latency_ms": 705,
+        "latency_ms": 619,
         "detail": "정상",
         "attempts": 1
       },
       "finnhub": {
         "status": "ok",
-        "latency_ms": 144,
+        "latency_ms": 163,
         "detail": "정상",
         "attempts": 1
       },
       "polygon": {
         "status": "ok",
-        "latency_ms": 171,
+        "latency_ms": 219,
         "detail": "정상",
         "attempts": 1
       },
       "sec_edgar": {
         "status": "ok",
-        "latency_ms": 69,
+        "latency_ms": 46,
         "detail": "정상",
         "attempts": 1
       },
@@ -85,12 +85,12 @@
       }
     },
     "github_worker": {
-      "status": "ok",
-      "conclusion": "success",
-      "workflow": "N Counter",
-      "started_at": "2027-01-01T07:22:18Z",
-      "url": "https://github.com/gywns0126/VERITY/actions/runs/53106335827",
-      "detail": "N Counter: success"
+      "status": "running",
+      "conclusion": "in_progress",
+      "workflow": "Price Pulse (1m KR/US 지수 + 보유 + 추천)",
+      "started_at": "2027-01-01T15:25:03Z",
+      "url": "https://github.com/gywns0126/VERITY/actions/runs/53158429521",
+      "detail": "Price Pulse (1m KR/US 지수 + 보유 + 추천): in_progress"
     },
     "data_recency": {
       "status": "ok",
@@ -98,58 +98,60 @@
       "files": {
         "portfolio": {
           "status": "fresh",
-          "last_updated": "2027-01-01 16:23",
+          "last_updated": "2027-01-02 00:28",
           "age_hours": 0.03,
           "threshold_hours": 24
         },
         "trade_analysis": {
           "status": "fresh",
-          "last_updated": "2027-01-01 16:23",
+          "last_updated": "2027-01-02 00:28",
           "age_hours": 0.03,
           "threshold_hours": 48
         },
         "raw_data": {
           "status": "fresh",
-          "last_updated": "2027-01-01 16:23",
+          "last_updated": "2027-01-02 00:28",
           "age_hours": 0.03,
           "threshold_hours": 8760
         },
         "history": {
           "status": "event_based",
-          "last_updated": "2027-01-01 16:23",
+          "last_updated": "2027-01-02 00:27",
           "age_hours": 0.03,
           "threshold_hours": null
         },
         "universe_candidates": {
           "status": "fresh",
-          "last_updated": "2027-01-01 16:23",
+          "last_updated": "2027-01-02 00:28",
           "age_hours": 0.03,
           "threshold_hours": 26
         },
         "dart_fundamentals_kr": {
           "status": "fresh",
-          "last_updated": "2027-01-01 16:23",
+          "last_updated": "2027-01-02 00:27",
           "age_hours": 0.03,
           "threshold_hours": 192
         },
         "macro_snapshot": {
           "status": "fresh",
-          "last_updated": "2027-01-01 16:25",
-          "age_hours": 0.0,
+          "last_updated": "2027-01-02 00:29",
+          "age_hours": 0.01,
           "threshold_hours": 2
         }
       }
     },
     "version_sync": {
       "local_version": "v8.2.0",
-      "status": "update_available",
-      "remote_sha": "82ae644",
-      "remote_message": "n_counter 2027-01-01T16:24",
-      "remote_date": "2027-01-01T07:24:40Z",
-      "local_sha": "33063f4",
-      "detail": "새로운 커밋이 원격에 존재합니다"
+      "status": "ok",
+      "remote_sha": "6157275",
+      "remote_message": "💓 price_pulse 00:29",
+      "remote_date": "2027-01-01T15:29:37Z",
+      "local_sha": "3df5a16",
+      "detail": "cron 자동 갱신 — 💓 price_pulse 00:29"
     },
-    "errors": [],
+    "errors": [
+      "reports_signed_url API 오류 — sign HTTP 429 body={\"statusCode\":\"429\",\"error\":\"too_many_connections\",\"message\":\"Too many connections issued to the database\",\"code\":\"SlowDown\"}"
+    ],
     "warnings": [],
     "apis": {
       "kis_openapi": {
@@ -160,7 +162,7 @@
     },
     "overall_status": "ok"
   },
-  "updated_at": "2027-01-02T01:03:46+09:00",
+  "updated_at": "2027-01-02T00:30:03+09:00",
   "schema_version": "1.0",
   "source": "main.py save_portfolio (C3 split)"
 }

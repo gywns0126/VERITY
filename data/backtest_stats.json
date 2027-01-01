@@ -39,8 +39,8 @@
         {
           "ticker": "CPT",
           "role": "evaluation",
-          "snapshot_date": "2027-01-01",
-          "snapshot_updated_at": "2027-01-01T16:25:51+09:00",
+          "snapshot_date": "2027-01-02",
+          "snapshot_updated_at": "2027-01-02T00:30:03+09:00",
           "market": "NYSE",
           "currency": "USD",
           "price_basis": null,
@@ -71,8 +71,8 @@
         {
           "ticker": "TXT",
           "role": "evaluation",
-          "snapshot_date": "2027-01-01",
-          "snapshot_updated_at": "2027-01-01T16:25:51+09:00",
+          "snapshot_date": "2027-01-02",
+          "snapshot_updated_at": "2027-01-02T00:30:03+09:00",
           "market": "NYSE",
           "currency": "USD",
           "price_basis": null,
@@ -89,16 +89,16 @@
       "observed": {
         "hit_rate_gross": 37.5,
         "hit_rate_net": 37.5,
-        "avg_return_gross": -0.34,
-        "avg_return_net": -1.02,
+        "avg_return_gross": -0.32,
+        "avg_return_net": -1.0,
         "max_return": 2.73,
         "min_return": -3.04,
-        "sharpe": -0.16,
+        "sharpe": -0.15,
         "sample": 8,
         "hits_gross": 3,
         "hits_net": 3
       },
-      "evaluation_date": "2027-01-01",
+      "evaluation_date": "2027-01-02",
       "hit_rate_net": null,
       "avg_return_net": null,
       "hit_rate_gross": null,
@@ -119,46 +119,217 @@
       "snapshot_date": "2026-12-25"
     },
     "14d": {
-      "evaluation_status": "no_recommendations",
-      "cohort_size": 0,
-      "evaluated_count": 0,
-      "unresolved_count": 0,
-      "coverage_pct": null,
-      "unresolved": [],
-      "price_gap_count": 0,
-      "price_gaps": [],
-      "entry_snapshot_date": "2026-12-19",
+      "evaluation_status": "partial",
+      "cohort_size": 10,
+      "evaluated_count": 5,
+      "unresolved_count": 5,
+      "coverage_pct": 50.0,
+      "unresolved": [
+        {
+          "ticker": "005930",
+          "name": "삼성전자",
+          "reason": "missing_entry_price"
+        },
+        {
+          "ticker": "009150",
+          "name": "삼성전기",
+          "reason": "missing_entry_price"
+        },
+        {
+          "ticker": "000660",
+          "name": "SK하이닉스",
+          "reason": "missing_entry_price"
+        },
+        {
+          "ticker": "SF",
+          "name": "SF",
+          "reason": "missing_entry_price"
+        },
+        {
+          "ticker": "SHOO",
+          "name": "SHOO",
+          "reason": "missing_entry_price"
+        }
+      ],
+      "price_gap_count": 9,
+      "price_gaps": [
+        {
+          "ticker": "005930",
+          "role": "entry",
+          "snapshot_date": "2026-12-21",
+          "snapshot_updated_at": "2026-12-21T23:10:26+09:00",
+          "market": "KOSPI",
+          "currency": "KRW",
+          "price_basis": null,
+          "recovery_status": "unresolved",
+          "recovery_requires": [
+            "matching_identity",
+            "matching_quote_date_and_time",
+            "matching_currency",
+            "matching_adjustment_definition"
+          ]
+        },
+        {
+          "ticker": "009150",
+          "role": "entry",
+          "snapshot_date": "2026-12-21",
+          "snapshot_updated_at": "2026-12-21T23:10:26+09:00",
+          "market": "KOSPI",
+          "currency": "KRW",
+          "price_basis": null,
+          "recovery_status": "unresolved",
+          "recovery_requires": [
+            "matching_identity",
+            "matching_quote_date_and_time",
+            "matching_currency",
+            "matching_adjustment_definition"
+          ]
+        },
+        {
+          "ticker": "009150",
+          "role": "evaluation",
+          "snapshot_date": "2027-01-02",
+          "snapshot_updated_at": "2027-01-02T00:30:03+09:00",
+          "market": "KOSPI",
+          "currency": "KRW",
+          "price_basis": null,
+          "recovery_status": "unresolved",
+          "recovery_requires": [
+            "matching_identity",
+            "matching_quote_date_and_time",
+            "matching_currency",
+            "matching_adjustment_definition"
+          ]
+        },
+        {
+          "ticker": "000660",
+          "role": "entry",
+          "snapshot_date": "2026-12-21",
+          "snapshot_updated_at": "2026-12-21T23:10:26+09:00",
+          "market": "KOSPI",
+          "currency": "KRW",
+          "price_basis": null,
+          "recovery_status": "unresolved",
+          "recovery_requires": [
+            "matching_identity",
+            "matching_quote_date_and_time",
+            "matching_currency",
+            "matching_adjustment_definition"
+          ]
+        },
+        {
+          "ticker": "000660",
+          "role": "evaluation",
+          "snapshot_date": "2027-01-02",
+          "snapshot_updated_at": "2027-01-02T00:30:03+09:00",
+          "market": "KOSPI",
+          "currency": "KRW",
+          "price_basis": null,
+          "recovery_status": "unresolved",
+          "recovery_requires": [
+            "matching_identity",
+            "matching_quote_date_and_time",
+            "matching_currency",
+            "matching_adjustment_definition"
+          ]
+        },
+        {
+          "ticker": "SF",
+          "role": "entry",
+          "snapshot_date": "2026-12-21",
+          "snapshot_updated_at": "2026-12-21T23:10:26+09:00",
+          "market": "NYSE",
+          "currency": "USD",
+          "price_basis": null,
+          "recovery_status": "unresolved",
+          "recovery_requires": [
+            "matching_identity",
+            "matching_quote_date_and_time",
+            "matching_currency",
+            "matching_adjustment_definition"
+          ]
+        },
+        {
+          "ticker": "SF",
+          "role": "evaluation",
+          "snapshot_date": "2027-01-02",
+          "snapshot_updated_at": "2027-01-02T00:30:03+09:00",
+          "market": "NYSE",
+          "currency": "USD",
+          "price_basis": null,
+          "recovery_status": "unresolved",
+          "recovery_requires": [
+            "matching_identity",
+            "matching_quote_date_and_time",
+            "matching_currency",
+            "matching_adjustment_definition"
+          ]
+        },
+        {
+          "ticker": "SHOO",
+          "role": "entry",
+          "snapshot_date": "2026-12-21",
+          "snapshot_updated_at": "2026-12-21T23:10:26+09:00",
+          "market": "NASDAQ",
+          "currency": "USD",
+          "price_basis": null,
+          "recovery_status": "unresolved",
+          "recovery_requires": [
+            "matching_identity",
+            "matching_quote_date_and_time",
+            "matching_currency",
+            "matching_adjustment_definition"
+          ]
+        },
+        {
+          "ticker": "SHOO",
+          "role": "evaluation",
+          "snapshot_date": "2027-01-02",
+          "snapshot_updated_at": "2027-01-02T00:30:03+09:00",
+          "market": "NASDAQ",
+          "currency": "USD",
+          "price_basis": null,
+          "recovery_status": "unresolved",
+          "recovery_requires": [
+            "matching_identity",
+            "matching_quote_date_and_time",
+            "matching_currency",
+            "matching_adjustment_definition"
+          ]
+        }
+      ],
+      "entry_snapshot_date": "2026-12-21",
       "observed": {
-        "hit_rate_gross": null,
-        "hit_rate_net": null,
-        "avg_return_gross": null,
-        "avg_return_net": null,
-        "max_return": null,
-        "min_return": null,
-        "sharpe": null,
-        "sample": 0,
-        "hits_gross": 0,
-        "hits_net": 0
+        "hit_rate_gross": 80.0,
+        "hit_rate_net": 80.0,
+        "avg_return_gross": 2.45,
+        "avg_return_net": 1.72,
+        "max_return": 6.1,
+        "min_return": -6.24,
+        "sharpe": 0.53,
+        "sample": 5,
+        "hits_gross": 4,
+        "hits_net": 4
       },
-      "evaluation_date": "2027-01-01",
+      "evaluation_date": "2027-01-02",
       "hit_rate_net": null,
       "avg_return_net": null,
       "hit_rate_gross": null,
       "avg_return_gross": null,
-      "skipped_no_t_plus_1": 0,
+      "skipped_no_t_plus_1": 5,
       "rec_price_basis": "next_available_snapshot_price",
       "hit_rate": null,
       "avg_return": null,
       "max_return": null,
       "min_return": null,
       "sharpe": null,
-      "total_recs": 0,
-      "total_recs_with_delisted": 0,
-      "hits": 0,
-      "hits_net": 0,
+      "total_recs": 5,
+      "total_recs_with_delisted": 5,
+      "hits": 4,
+      "hits_net": 4,
       "delisted_count": null,
       "listing_status_checked": false,
-      "snapshot_date": "2026-12-18"
+      "snapshot_date": "2026-12-19"
     },
     "30d": {
       "evaluation_status": "no_recommendations",
@@ -169,7 +340,7 @@
       "unresolved": [],
       "price_gap_count": 0,
       "price_gaps": [],
-      "entry_snapshot_date": "2026-12-03",
+      "entry_snapshot_date": "2026-12-04",
       "observed": {
         "hit_rate_gross": null,
         "hit_rate_net": null,
@@ -182,7 +353,7 @@
         "hits_gross": 0,
         "hits_net": 0
       },
-      "evaluation_date": "2027-01-01",
+      "evaluation_date": "2027-01-02",
       "hit_rate_net": null,
       "avg_return_net": null,
       "hit_rate_gross": null,
@@ -200,10 +371,82 @@
       "hits_net": 0,
       "delisted_count": null,
       "listing_status_checked": false,
-      "snapshot_date": "2026-12-02"
+      "snapshot_date": "2026-12-03"
     }
   },
   "recommendations": [
+    {
+      "ticker": "XOM",
+      "name": "ExxonMobil",
+      "rec_date": "2026-12-19",
+      "rec_price": 154.30999755859375,
+      "current_price": 163.72999572753906,
+      "return_pct_gross": 6.1,
+      "return_pct_net": 5.37,
+      "slippage_pct": 0.7,
+      "hit_gross": true,
+      "hit_net": true,
+      "period": "14d",
+      "recommendation": "WATCH",
+      "brain_score": null,
+      "source": "gemini",
+      "return_pct": 6.1,
+      "hit": true
+    },
+    {
+      "ticker": "EOG",
+      "name": "EOG",
+      "rec_date": "2026-12-19",
+      "rec_price": 141.44000244140625,
+      "current_price": 149.1999969482422,
+      "return_pct_gross": 5.49,
+      "return_pct_net": 4.76,
+      "slippage_pct": 0.7,
+      "hit_gross": true,
+      "hit_net": true,
+      "period": "14d",
+      "recommendation": "WATCH",
+      "brain_score": null,
+      "source": "gemini",
+      "return_pct": 5.49,
+      "hit": true
+    },
+    {
+      "ticker": "DIS",
+      "name": "Walt Disney",
+      "rec_date": "2026-12-19",
+      "rec_price": 129.1199951171875,
+      "current_price": 133.1199951171875,
+      "return_pct_gross": 3.1,
+      "return_pct_net": 2.37,
+      "slippage_pct": 0.7,
+      "hit_gross": true,
+      "hit_net": true,
+      "period": "14d",
+      "recommendation": "WATCH",
+      "brain_score": null,
+      "source": "gemini",
+      "return_pct": 3.1,
+      "hit": true
+    },
+    {
+      "ticker": "NFLX",
+      "name": "Netflix",
+      "rec_date": "2026-12-19",
+      "rec_price": 60.47999954223633,
+      "current_price": 62.34000015258789,
+      "return_pct_gross": 3.08,
+      "return_pct_net": 2.35,
+      "slippage_pct": 0.7,
+      "hit_gross": true,
+      "hit_net": true,
+      "period": "14d",
+      "recommendation": "WATCH",
+      "brain_score": null,
+      "source": "gemini",
+      "return_pct": 3.08,
+      "hit": true
+    },
     {
       "ticker": "145020",
       "name": "휴젤",
@@ -263,9 +506,9 @@
       "name": "UnitedHealth",
       "rec_date": "2026-12-25",
       "rec_price": 350.3500061035156,
-      "current_price": 349.6650085449219,
-      "return_pct_gross": -0.2,
-      "return_pct_net": -0.93,
+      "current_price": 350.1000061035156,
+      "return_pct_gross": -0.07,
+      "return_pct_net": -0.8,
       "slippage_pct": 0.7,
       "hit_gross": false,
       "hit_net": false,
@@ -273,7 +516,7 @@
       "recommendation": "WATCH",
       "brain_score": null,
       "source": "gemini",
-      "return_pct": -0.2,
+      "return_pct": -0.07,
       "hit": false
     },
     {
@@ -347,12 +590,30 @@
       "source": "gemini",
       "return_pct": -2.31,
       "hit": false
+    },
+    {
+      "ticker": "MAN",
+      "name": "ManpowerGroup Inc.",
+      "rec_date": "2026-12-19",
+      "rec_price": 45.95000076293945,
+      "current_price": 43.41999816894531,
+      "return_pct_gross": -5.51,
+      "return_pct_net": -6.24,
+      "slippage_pct": 0.7,
+      "hit_gross": false,
+      "hit_net": false,
+      "period": "14d",
+      "recommendation": "WATCH",
+      "brain_score": null,
+      "source": "gemini",
+      "return_pct": -5.51,
+      "hit": false
     }
   ],
-  "updated_at": "2027-01-01 17:16:54.603507+09:00",
+  "updated_at": "2027-01-02 00:48:47.391518+09:00",
   "_corrections_meta": {
     "version": "2.0-missing-price-unresolved",
-    "applied_at": "2027-01-01 17:16:54.603532+09:00",
+    "applied_at": "2027-01-02 00:48:47.391539+09:00",
     "tx_cost_pct_round_trip": 0.03,
     "delisted_return_pct": null,
     "missing_price_policy": "unresolved; no synthetic return; incomplete cohort headline metrics null",
@@ -362,7 +623,7 @@
       "applied": true,
       "method": "rec_price = T+1 영업일 snapshot 의 ticker 가격 (사용자 매수 가능 가격 근사)",
       "skip_policy": "진입 가격 결측은 unresolved에 보존하고 전체 성과 판정을 보류",
-      "fixed_at": "2027-01-01 17:16:54.603535+09:00"
+      "fixed_at": "2027-01-02 00:48:47.391543+09:00"
     },
     "limitations": [
       "T+1 시가 = 다음날 분석 cron snapshot price (실제 시가 ≠ snapshot 시점 price 가능 — micro-bias 잔존)",
