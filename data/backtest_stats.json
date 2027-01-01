@@ -40,7 +40,7 @@
           "ticker": "CPT",
           "role": "evaluation",
           "snapshot_date": "2027-01-01",
-          "snapshot_updated_at": "2027-01-01T06:11:29+09:00",
+          "snapshot_updated_at": "2027-01-01T16:25:51+09:00",
           "market": "NYSE",
           "currency": "USD",
           "price_basis": null,
@@ -72,7 +72,7 @@
           "ticker": "TXT",
           "role": "evaluation",
           "snapshot_date": "2027-01-01",
-          "snapshot_updated_at": "2027-01-01T06:11:29+09:00",
+          "snapshot_updated_at": "2027-01-01T16:25:51+09:00",
           "market": "NYSE",
           "currency": "USD",
           "price_basis": null,
@@ -89,11 +89,11 @@
       "observed": {
         "hit_rate_gross": 37.5,
         "hit_rate_net": 37.5,
-        "avg_return_gross": -0.45,
-        "avg_return_net": -1.13,
+        "avg_return_gross": -0.34,
+        "avg_return_net": -1.02,
         "max_return": 2.73,
         "min_return": -3.04,
-        "sharpe": -0.23,
+        "sharpe": -0.16,
         "sample": 8,
         "hits_gross": 3,
         "hits_net": 3
@@ -227,9 +227,9 @@
       "name": "ExxonMobil",
       "rec_date": "2026-12-25",
       "rec_price": 160.16000366210938,
-      "current_price": 162.2100067138672,
-      "return_pct_gross": 1.28,
-      "return_pct_net": 0.55,
+      "current_price": 163.72999572753906,
+      "return_pct_gross": 2.23,
+      "return_pct_net": 1.5,
       "slippage_pct": 0.7,
       "hit_gross": true,
       "hit_net": true,
@@ -237,7 +237,7 @@
       "recommendation": "WATCH",
       "brain_score": null,
       "source": "gemini",
-      "return_pct": 1.28,
+      "return_pct": 2.23,
       "hit": true
     },
     {
@@ -245,9 +245,9 @@
       "name": "EOG",
       "rec_date": "2026-12-25",
       "rec_price": 147.72000122070312,
-      "current_price": 149.3000030517578,
-      "return_pct_gross": 1.07,
-      "return_pct_net": 0.34,
+      "current_price": 149.1999969482422,
+      "return_pct_gross": 1.0,
+      "return_pct_net": 0.27,
       "slippage_pct": 0.7,
       "hit_gross": true,
       "hit_net": true,
@@ -255,7 +255,7 @@
       "recommendation": "WATCH",
       "brain_score": null,
       "source": "gemini",
-      "return_pct": 1.07,
+      "return_pct": 1.0,
       "hit": true
     },
     {
@@ -281,9 +281,9 @@
       "name": "ManpowerGroup Inc.",
       "rec_date": "2026-12-25",
       "rec_price": 44.18000030517578,
-      "current_price": 43.40999984741211,
-      "return_pct_gross": -1.74,
-      "return_pct_net": -2.47,
+      "current_price": 43.41999816894531,
+      "return_pct_gross": -1.72,
+      "return_pct_net": -2.45,
       "slippage_pct": 0.7,
       "hit_gross": false,
       "hit_net": false,
@@ -291,7 +291,7 @@
       "recommendation": "WATCH",
       "brain_score": null,
       "source": "gemini",
-      "return_pct": -1.74,
+      "return_pct": -1.72,
       "hit": false
     },
     {
@@ -317,9 +317,9 @@
       "name": "Citigroup Inc.",
       "rec_date": "2026-12-25",
       "rec_price": 112.22000122070312,
-      "current_price": 109.70999908447266,
-      "return_pct_gross": -2.24,
-      "return_pct_net": -2.97,
+      "current_price": 109.69999694824219,
+      "return_pct_gross": -2.25,
+      "return_pct_net": -2.98,
       "slippage_pct": 0.7,
       "hit_gross": false,
       "hit_net": false,
@@ -327,7 +327,7 @@
       "recommendation": "WATCH",
       "brain_score": null,
       "source": "gemini",
-      "return_pct": -2.24,
+      "return_pct": -2.25,
       "hit": false
     },
     {
@@ -349,10 +349,10 @@
       "hit": false
     }
   ],
-  "updated_at": "2027-01-01 11:23:36.464669+09:00",
+  "updated_at": "2027-01-01 17:16:54.603507+09:00",
   "_corrections_meta": {
     "version": "2.0-missing-price-unresolved",
-    "applied_at": "2027-01-01 11:23:36.464689+09:00",
+    "applied_at": "2027-01-01 17:16:54.603532+09:00",
     "tx_cost_pct_round_trip": 0.03,
     "delisted_return_pct": null,
     "missing_price_policy": "unresolved; no synthetic return; incomplete cohort headline metrics null",
@@ -362,7 +362,7 @@
       "applied": true,
       "method": "rec_price = T+1 영업일 snapshot 의 ticker 가격 (사용자 매수 가능 가격 근사)",
       "skip_policy": "진입 가격 결측은 unresolved에 보존하고 전체 성과 판정을 보류",
-      "fixed_at": "2027-01-01 11:23:36.464693+09:00"
+      "fixed_at": "2027-01-01 17:16:54.603535+09:00"
     },
     "limitations": [
       "T+1 시가 = 다음날 분석 cron snapshot price (실제 시가 ≠ snapshot 시점 price 가능 — micro-bias 잔존)",
