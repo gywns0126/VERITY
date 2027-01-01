@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import os
 import sys
+from datetime import datetime
 
 import pytest
 
@@ -53,7 +54,7 @@ def test_section_shape_and_fields(journal):
     assert err is None
     assert sec["label"].startswith("과거 판단")
     assert sec["source"] == "private:decisions/verdicts.jsonl"
-    assert sec["as_of"][:4] == "2026"
+    assert sec["as_of"][:4] == str(datetime.now(tf._KST).year)
 
     row = sec["data"][0]
     assert row["verdict"] == "관심"

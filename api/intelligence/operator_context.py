@@ -277,7 +277,7 @@ def capture(root, evidence_id):
     if row["registry_group"] == "PRIVATE_FILES":
         doc = facts._private_json(row["source"])
     else:
-        doc = facts._fetch_json(facts.BLOB + "/" + row["source"])
+        doc = facts._fetch_json(facts.PUBLIC_BASE + "/" + row["source"])
     if doc is None:
         raise ValueError("capture_failed_previous_evidence_preserved")
     target = root / ".cache/operator_context" / (hashlib.sha256(row["source"].encode()).hexdigest() + ".json")

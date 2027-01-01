@@ -73,9 +73,8 @@ SUPABASE_SERVICE_ROLE_KEY: str = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").stri
 
 PORTFOLIO_URL: str = os.getenv(
     "PORTFOLIO_URL",
-    # 2026-05-27 VERITY private 전환 sweep 잔재 fix — Vercel Blob cutover.
-    # [[project_repo_visibility_plan]]. raw.githubusercontent.com 은 private 404.
-    "https://rte5guenhonw9fzn.public.blob.vercel-storage.com/portfolio.json",
+    # 2027-01-01 Vercel Blob → VERITY-data (공개 저장소, 같은 발행 단계의 같은 파일).
+    "https://raw.githubusercontent.com/gywns0126/VERITY-data/main/portfolio.json",
 ).strip()
 
 # ── CORS ────────────────────────────────────────────────────────────────────

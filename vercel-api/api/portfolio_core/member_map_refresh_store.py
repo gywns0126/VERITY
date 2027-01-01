@@ -14,7 +14,7 @@ from uuid import UUID
 import requests
 
 PROJECT_URL = "https://lykqebdcurreppowulsl.supabase.co"
-CATALOG_URL = "https://rte5guenhonw9fzn.public.blob.vercel-storage.com/universe_search.json"
+CATALOG_URL = "https://raw.githubusercontent.com/gywns0126/VERITY-data/main/universe_search.json"
 CATALOG_MAX_BYTES = 16 * 1024 * 1024
 STATE_MAX_BYTES = 4 * 1024 * 1024
 ENVELOPE_MAX_BYTES = 16 * 1024

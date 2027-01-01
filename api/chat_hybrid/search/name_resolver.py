@@ -27,7 +27,7 @@ _cache: Dict[str, Any] = {"pairs": None, "ts": 0.0}
 def _name_map_url() -> str:
     return os.environ.get(
         "KR_STOCK_NAMES_URL",
-        "https://rte5guenhonw9fzn.public.blob.vercel-storage.com/kr_stock_names.json",
+        "https://raw.githubusercontent.com/gywns0126/VERITY-data/main/kr_stock_names.json",
     )
 
 

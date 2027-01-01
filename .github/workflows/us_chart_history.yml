@@ -11,8 +11,8 @@
 #    Stooq HTML 차단). 운영 `analyze_technical` 이 이미 쓰는 경로다.
 # 🚨 KIS 무관 — RULE 1(1일 1토큰) 자원을 대량 US 일봉에 붙이지 않는다.
 #
-# 7축 audit (2026-08-08): env=VERCEL_BLOB_TOKEN 기존 등록(키 불요 소스) / push=0 (커밋 없음,
-#   RULE 2 무관) / concurrency=전용 group / cron=월1회 / KIS 무관 /
+# 7축 audit (2026-08-08): env=VERCEL_BLOB_TOKEN 기존 등록(키 불요 소스) / push=월 1회 data/us_event_study.json 1파일(약 8MB,
+#   data/ 뿐이라 RULE 2 자동 skip) / concurrency=전용 group / cron=월1회 / KIS 무관 /
 #   pip=requirements(yfinance·curl_cffi 기등록) + npm @vercel/blob / RULE 8 N=2 큐(월간).
 name: US Chart History (monthly)
 
@@ -38,7 +38,7 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: verity-us-chart-history
@@ -133,7 +133,29 @@ jobs:
           npm install --no-save --silent --no-audit --no-fund @vercel/blob@^0.27
           node blob_upload.js "${{ github.workspace }}/_us_history_dist"
 
+      - name: Commit data/us_event_study.json
+        # event_study_builder 가 읽는 정본. 부분 수집(limit·resume)은 종목이 빠져 있어 커밋하지 않는다.
+        if: ${{ (github.event.inputs.limit || '0') == '0' && github.event.inputs.resume != 'true' }}
+        run: |
+          if [ ! -s data/us_event_study.json ]; then
+            echo "::error::us_event_study.json 미산출 — 직전 커밋본 유지"
+            exit 1
+          fi
+          git config user.name "AI Stock Bot"
+          git config user.email "gywns0126@gmail.com"
+          git add data/us_event_study.json
+          git diff --staged --quiet && echo "변화 없음" && exit 0
+          git commit -m "🇺🇸 us_event_study $(TZ=Asia/Seoul date +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do
+            git rebase --abort 2>/dev/null || true
+            if git pull --rebase --autostash -X theirs origin main && git push origin main; then exit 0; fi
+            sleep $((i * 7))
+          done
+          echo "::error::us_event_study push 5회 실패"
+          exit 1
+
       - name: 커버리지 확인 (조용한 전량 실패 차단)
+        if: ${{ !cancelled() }}
         # 🚨 2026-08-08 학습 — us_chart_daily 가 count 0 인 채 성공으로 끝나고 있었다.
         #   파일 mtime 만 보면 신선도 보드에 "0일 경과" 로 잡힌다. 없는 것보다 나쁘다.
         # have = 로컬 신규 + Blob 기보유 누적치. 업로드 뒤에 판정하므로 데이터 손실이 없다.
