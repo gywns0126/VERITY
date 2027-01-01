@@ -104,7 +104,7 @@ class ContextTests(unittest.TestCase):
 
     def test_failed_capture_preserves_previous_raw_source(self):
         facts = self.root / 'api/intelligence/ticker_facts.py'
-        facts.write_text(facts.read_text() + '\nBLOB="https://example.test"\ndef _fetch_json(url): return None\n')
+        facts.write_text(facts.read_text() + '\nPUBLIC_BASE="https://example.test"\ndef _fetch_json(url): return None\n')
         cache = self.root / '.cache/operator_context' / (ctx.hashlib.sha256(b'prices.json').hexdigest() + '.json')
         ctx.atomic_json(cache, {'previous': True})
         with self.assertRaisesRegex(ValueError, 'previous_evidence_preserved'):

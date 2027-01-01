@@ -36,11 +36,11 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 from api.config import DATA_DIR, now_kst  # noqa: E402
 
 KR_LAKE_PATH = os.path.expanduser("~/VERITY_data_lake/kr_prices.duckdb")
-# 🚨 폴백 전용 (2026-08-09~). US 정본은 아래 Blob 산출물 — 경위는 _load_us_precomputed 주석.
+# 🚨 폴백 전용 (2026-08-09~). US 정본은 아래 CI 산출물(본 저장소 커밋) — 경위는 _load_us_precomputed 주석.
 US_LAKE_PATH = os.path.expanduser("~/VERITY_data_lake/us_prices.duckdb")
-US_EVENT_STUDY_BLOB = os.environ.get(
+US_EVENT_STUDY_SRC = os.environ.get(
     "US_EVENT_STUDY_URL",
-    "https://rte5guenhonw9fzn.public.blob.vercel-storage.com/us_chart_history/_event_study.json",
+    "https://raw.githubusercontent.com/gywns0126/VERITY/main/data/us_event_study.json",
 )
 BACKFILL_PATH = os.path.join(DATA_DIR, "dart_catalyst_backfill.jsonl")
 ALERTS_PATH = os.path.join(DATA_DIR, "dart_catalyst_alerts.jsonl")
@@ -295,15 +295,15 @@ def _load_us_precomputed() -> Tuple[Dict[str, Any], str]:
       "이미 있는 ticker = skip" 이라 날짜가 늘지 않는 구조였고, 그 위에서 이벤트스터디가
       계속 돌았다 = 측정이 조용히 과거에 고정. 종목도 1,505(S&P1500)뿐이었다.
       이제 US 반쪽은 `us_chart_history` 워크플로(월 1회·5,188종·97.4%)가 CI 에서 만들어
-      Blob 에 올리고, 여기서는 내려받아 쓴다. 워크플로 자체가 신선도 감시 대상이라
+      본 저장소에 커밋하고(2027-01-01 이전은 Blob), 여기서는 내려받아 쓴다. 워크플로 자체가 신선도 감시 대상이라
       조용히 얼지 않는다.
 
-    캐시는 레포 밖(~/VERITY_data_lake)에 둔다 — 12MB 급 파일이라 커밋하면 레포가 붓는다.
+    캐시는 레포 밖(~/VERITY_data_lake)에 둔다 — 여기는 읽기만 하고 커밋은 월간 워크플로가 한다.
     조건부 GET(ETag)으로 변경 없으면 304 라 월 1회만 실제로 내려받는다.
     """
     cache = os.path.expanduser("~/VERITY_data_lake/us_event_study.json")
     etag_path = cache + ".etag"
-    url = f"{US_EVENT_STUDY_BLOB}"
+    url = f"{US_EVENT_STUDY_SRC}"
 
     headers = {}
     if os.path.exists(cache) and os.path.exists(etag_path):

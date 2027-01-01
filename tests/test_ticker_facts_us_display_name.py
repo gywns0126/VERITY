@@ -54,7 +54,7 @@ def test_public_name_uses_existing_join_cache(tf, monkeypatch, ticker, name):
         return {"etfs": [{"ticker": ticker, "name": name}]}
     monkeypatch.setattr(tf, "_fetch_json", fetch)
     assert tf._us_display_name(ticker) == name.strip()
-    assert calls == [(f"{tf.BLOB}/us_etf.json", "us_etf.json")]
+    assert calls == [(f"{tf.PUBLIC_BASE}/us_etf.json", "us_etf.json")]
 
 
 @pytest.mark.parametrize("doc", [None, [], {}, {"etfs": {}}, {"etfs": []},

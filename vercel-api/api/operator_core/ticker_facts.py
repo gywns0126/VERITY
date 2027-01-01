@@ -9,8 +9,8 @@
   지어내는 사고가 났다(2026-06-03 삼성전자 "65,000원 지지선", 실제 ~365,000원).
   → 조인은 **여기 한 곳**에만 둔다. 소비자(오퍼레이터 CLI·Codex 세션·챗)는 이걸 호출한다.
 
-수집 범위 = 공개 발행물(Blob) + 로컬 data/ 미발행 + 오퍼레이터 private bucket.
-  · 공개 Blob = 큐레이트 목록 + **제네릭 스캔**(신규 발행물이 늘어도 코드 수정 없이 잡힘).
+수집 범위 = 공개 발행물(GitHub VERITY-data) + 로컬 data/ 미발행 + 오퍼레이터 private bucket.
+  · 공개 발행물 = 큐레이트 목록 + **제네릭 스캔**(신규 발행물이 늘어도 코드 수정 없이 잡힘).
   · private = Supabase `verity-reports/_operator/*` (service_role). 키 없으면 조용히 skip.
 
 🚨 출력 규율
@@ -38,7 +38,11 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BLOB = "https://rte5guenhonw9fzn.public.blob.vercel-storage.com"
+# 공개 발행물 = VERITY-data (Vercel Blob 과 같은 발행 단계에서 같은 파일을 올린다).
+# 🚨 VERITY/main/data 로 바꾸지 말 것 — portfolio·price_pulse 는 발행 때 비공개 값을 걷어내 내용이 다르다.
+PUBLIC_BASE = "https://raw.githubusercontent.com/gywns0126/VERITY-data/main"
+# 국장 일봉 조각(kr_chart_daily)만 VERITY-data 에 없고 본 저장소에 커밋된다.
+CHART_BASE = "https://raw.githubusercontent.com/gywns0126/VERITY/main/data"
 # 🚨 KIS 실시간 (Railway) — **오퍼레이터 본인 이용만**. 재배포 금지가 걸리는 건 제3자 배포이지
 #   본인 조회가 아니다(2026-07 컴플라이언스: 공개 발행은 T+1 금융위, 본인 이용은 KIS 실시간 OK).
 #   이 서버는 KIS_SHARED_TOKEN **순수 소비자**(발급 0) — RULE 1(1일 1토큰) 무관.
@@ -209,8 +213,8 @@ def _fetch_json(url: str, cache_key: Optional[str] = None,
             _trace_fetch(url, "unavailable", "budget_exhausted")
             return None
         req = urllib.request.Request(url, headers=headers or {"User-Agent": "verity-facts/1.0"})
-        if url.startswith(BLOB + "/"):
-            req.add_header("Accept-Encoding", "gzip")  # 공개 Blob 전송량 과금 절감
+        if url.startswith((PUBLIC_BASE + "/", CHART_BASE + "/")):
+            req.add_header("Accept-Encoding", "gzip")  # 큰 JSON 이라 압축해서 받는다
         with urllib.request.urlopen(req, timeout=min(_TIMEOUT, remaining)) as r:
             raw = r.read()
         if raw[:2] == b"\x1f\x8b":
@@ -300,10 +304,10 @@ def resolve_ticker(q: str) -> Tuple[str, str]:
     s = (q or "").strip()
     if not s:
         return "", ""
-    names = _fetch_json(f"{BLOB}/kr_stock_names.json", "kr_stock_names") or {}
+    names = _fetch_json(f"{PUBLIC_BASE}/kr_stock_names.json", "kr_stock_names") or {}
     if re.fullmatch(r"\d{6}", s):
         return s, str(names.get(s) or s)
-    uni = _fetch_json(f"{BLOB}/universe_search_kr.json", "universe_kr") or {}
+    uni = _fetch_json(f"{PUBLIC_BASE}/universe_search_kr.json", "universe_kr") or {}
     rows = uni.get("stocks") if isinstance(uni, dict) else None
     if not isinstance(rows, list):
         rows = [{"ticker": k, "name": v} for k, v in names.items()] if isinstance(names, dict) else []
@@ -355,7 +359,7 @@ def resolve_ticker(q: str) -> Tuple[str, str]:
     # 이름으로 US·ETF 찾기 (2026-08-09) — 'Invesco QQQ' 처럼 심볼이 아닌 질의용.
     # 🚨 심볼 패스스루 **뒤**에 두는 것이 핵심이다. 앞에 두면 'MU' 가 'Municipal…' 접두
     #   매칭으로 MUB 에 끌려간다. 심볼 모양이면 심볼로 확정하고, 아닐 때만 이름을 뒤진다.
-    uni_all = _fetch_json(f"{BLOB}/universe_search.json", "universe_all") or {}
+    uni_all = _fetch_json(f"{PUBLIC_BASE}/universe_search.json", "universe_all") or {}
     return _match(uni_all.get("stocks") if isinstance(uni_all, dict) else None)
 
 
@@ -373,7 +377,7 @@ def _match_exact_only(rowset: Any, low: str) -> Tuple[str, str]:
 def _is_known_us_symbol(u: str) -> bool:
     """US 유니버스에 실재하는 심볼인가. 🚨 실재 확인 없이 심볼 모양만으로 US 로 보내면
     오타·약칭이 전부 US 로 새어 KR 조회가 죽는다(반대 방향 사고)."""
-    uni = _fetch_json(f"{BLOB}/universe_search.json", "universe_all") or {}
+    uni = _fetch_json(f"{PUBLIC_BASE}/universe_search.json", "universe_all") or {}
     rows = uni.get("stocks") if isinstance(uni, dict) else None
     if not isinstance(rows, list):
         return False
@@ -403,7 +407,7 @@ def _us_display_name(u: str) -> str:
             return v.strip()
 
     # SCAN_FILES가 이미 사용하는 30분 캐시 키를 공유한다. 사전 파일 복원에 의존하지 않음.
-    doc = _fetch_json(f"{BLOB}/us_etf.json", "us_etf.json")
+    doc = _fetch_json(f"{PUBLIC_BASE}/us_etf.json", "us_etf.json")
     rows = doc.get("etfs") if isinstance(doc, dict) else None
     if not isinstance(rows, list):
         return ""
@@ -705,7 +709,7 @@ def _daily_bars(tk: str) -> Optional[Dict[str, Any]]:
     idx = _chunk_idx(tk)
     if idx < 0:
         return None
-    doc = _fetch_json(f"{BLOB}/kr_chart_daily/chunk_{idx:02d}.json", f"chart_chunk_{idx:02d}")
+    doc = _fetch_json(f"{CHART_BASE}/kr_chart_daily/chunk_{idx:02d}.json", f"chart_chunk_{idx:02d}")
     c = (((doc or {}).get("stocks") or {}).get(tk) or {}).get("c")
     if not isinstance(c, list) or len(c) < 5:
         return None
@@ -997,7 +1001,7 @@ def _collect(query: str, include_private: bool = True) -> Dict[str, Any]:
         if not _needed(f):
             _mark(f, label, "skipped", "다른 시장 전용")
     with ThreadPoolExecutor(max_workers=8) as ex:
-        futs = {ex.submit(copy_context().run, _fetch_json, f"{BLOB}/{f}", f.replace("/", "_")): f
+        futs = {ex.submit(copy_context().run, _fetch_json, f"{PUBLIC_BASE}/{f}", f.replace("/", "_")): f
                 for f, _ in urls}
         for fut, f in futs.items():
             try:

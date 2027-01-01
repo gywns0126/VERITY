@@ -71,8 +71,9 @@ def test_second_hourly_run_reads_state_written_by_the_first(full, tmp_path, monk
 
 
 @pytest.mark.parametrize("compressed", [True, False])
-@pytest.mark.parametrize("reader", ["verify", "facts"])
-def test_public_blob_reads_request_and_decode_gzip(monkeypatch, compressed, reader):
+@pytest.mark.parametrize("reader,base", [("verify", pv.BLOB_HOST), ("facts", ticker_facts.PUBLIC_BASE),
+                                         ("facts", ticker_facts.CHART_BASE)])
+def test_public_reads_request_and_decode_gzip(monkeypatch, compressed, reader, base):
     body, seen = json.dumps({"이름": "삼성전자"}).encode(), []
 
     def urlopen(request, timeout):
@@ -83,9 +84,9 @@ def test_public_blob_reads_request_and_decode_gzip(monkeypatch, compressed, read
 
     if reader == "verify":
         monkeypatch.setattr(pv.urllib.request, "urlopen", urlopen)
-        actual = json.loads(pv._fetch(pv.BLOB_HOST + "/x.json")[0])
+        actual = json.loads(pv._fetch(base + "/x.json")[0])
     else:
         monkeypatch.setattr(ticker_facts.urllib.request, "urlopen", urlopen)
-        actual = ticker_facts._fetch_json(ticker_facts.BLOB + "/x.json")
+        actual = ticker_facts._fetch_json(base + "/x.json")
     assert actual == {"이름": "삼성전자"}
     assert seen[0].get_header("Accept-encoding") == "gzip"
