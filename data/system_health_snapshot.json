@@ -1,73 +1,73 @@
 {
   "system_health": {
     "status": "error",
-    "checked_at": "2027-01-01T18:10:47+09:00",
+    "checked_at": "2027-01-01T19:10:45+09:00",
     "version": "v8.2.0",
-    "elapsed_ms": 14283,
+    "elapsed_ms": 15042,
     "api_health": {
       "dart": {
         "status": "ok",
-        "latency_ms": 1073,
+        "latency_ms": 1132,
         "detail": "정상",
         "attempts": 1
       },
       "fred": {
         "status": "ok",
-        "latency_ms": 371,
+        "latency_ms": 1717,
         "detail": "정상",
         "attempts": 1
       },
       "telegram": {
         "status": "ok",
-        "latency_ms": 292,
+        "latency_ms": 326,
         "detail": "@verity_stock_bot",
         "attempts": 1
       },
       "kipris": {
         "status": "ok",
-        "latency_ms": 723,
+        "latency_ms": 1247,
         "detail": "정상",
         "attempts": 1
       },
       "public_data": {
         "status": "ok",
-        "latency_ms": 1169,
+        "latency_ms": 1181,
         "detail": "정상",
         "attempts": 1
       },
       "reports_signed_url": {
         "status": "error",
-        "latency_ms": 5879,
+        "latency_ms": 5459,
         "detail": "sign HTTP 544 body={\"statusCode\":\"544\",\"error\":\"DatabaseTimeout\",\"message\":\"The connection to the database timed out\",\"code\":\"DatabaseTimeout\"}",
         "attempts": 1
       },
       "krx_open_api": {
         "status": "ok",
-        "latency_ms": 13512,
+        "latency_ms": 14052,
         "detail": "ok 18/18, 권한없음 0, 오류 0, 빈데이터 0 (basDd=20261230)",
         "attempts": 1
       },
       "ecos": {
         "status": "ok",
-        "latency_ms": 782,
+        "latency_ms": 824,
         "detail": "정상",
         "attempts": 1
       },
       "finnhub": {
         "status": "ok",
-        "latency_ms": 141,
+        "latency_ms": 140,
         "detail": "정상",
         "attempts": 1
       },
       "polygon": {
         "status": "ok",
-        "latency_ms": 145,
+        "latency_ms": 119,
         "detail": "정상",
         "attempts": 1
       },
       "sec_edgar": {
         "status": "ok",
-        "latency_ms": 146,
+        "latency_ms": 77,
         "detail": "정상",
         "attempts": 1
       },
@@ -88,8 +88,8 @@
       "status": "running",
       "conclusion": "in_progress",
       "workflow": "Cron Health Monitor",
-      "started_at": "2027-01-01T09:10:04Z",
-      "url": "https://github.com/gywns0126/VERITY/actions/runs/53117431783",
+      "started_at": "2027-01-01T10:10:03Z",
+      "url": "https://github.com/gywns0126/VERITY/actions/runs/53123727206",
       "detail": "Cron Health Monitor: in_progress"
     },
     "data_recency": {
@@ -98,43 +98,43 @@
       "files": {
         "portfolio": {
           "status": "fresh",
-          "last_updated": "2027-01-01 18:09",
+          "last_updated": "2027-01-01 19:09",
           "age_hours": 0.02,
           "threshold_hours": 24
         },
         "trade_analysis": {
           "status": "fresh",
-          "last_updated": "2027-01-01 18:09",
+          "last_updated": "2027-01-01 19:09",
           "age_hours": 0.02,
           "threshold_hours": 48
         },
         "raw_data": {
           "status": "fresh",
-          "last_updated": "2027-01-01 18:09",
+          "last_updated": "2027-01-01 19:09",
           "age_hours": 0.02,
           "threshold_hours": 8760
         },
         "history": {
           "status": "event_based",
-          "last_updated": "2027-01-01 18:09",
+          "last_updated": "2027-01-01 19:09",
           "age_hours": 0.02,
           "threshold_hours": null
         },
         "universe_candidates": {
           "status": "fresh",
-          "last_updated": "2027-01-01 18:09",
+          "last_updated": "2027-01-01 19:09",
           "age_hours": 0.02,
           "threshold_hours": 26
         },
         "dart_fundamentals_kr": {
           "status": "fresh",
-          "last_updated": "2027-01-01 18:09",
+          "last_updated": "2027-01-01 19:09",
           "age_hours": 0.02,
           "threshold_hours": 192
         },
         "macro_snapshot": {
           "status": "fresh",
-          "last_updated": "2027-01-01 18:09",
+          "last_updated": "2027-01-01 19:09",
           "age_hours": 0.02,
           "threshold_hours": 2
         }
@@ -143,10 +143,10 @@
     "version_sync": {
       "local_version": "v8.2.0",
       "status": "ok",
-      "remote_sha": "65066ea",
-      "remote_message": "📡 공시속보 pulse 2027-01-01 18:04",
-      "remote_date": "2027-01-01T09:04:28Z",
-      "local_sha": "65066ea"
+      "remote_sha": "c5e11c5",
+      "remote_message": "📊 macro_snapshot 2027-01-01T19:04",
+      "remote_date": "2027-01-01T10:04:14Z",
+      "local_sha": "c5e11c5"
     },
     "errors": [
       "reports_signed_url API 오류 — sign HTTP 544 body={\"statusCode\":\"544\",\"error\":\"DatabaseTimeout\",\"message\":\"The connection to the database timed out\",\"code\":\"DatabaseTimeout\"}"
@@ -154,7 +154,7 @@
     "warnings": [],
     "overall_status": "error"
   },
-  "updated_at": "2027-01-01T18:10:59+09:00",
+  "updated_at": "2027-01-01T19:11:03+09:00",
   "schema_version": "1.0",
   "source": "main.py save_portfolio (C3 split)"
 }
