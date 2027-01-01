@@ -1,5 +1,5 @@
 {
- "as_of": "2027-01-01T07:27:05+09:00",
+ "as_of": "2027-01-01T11:55:43+09:00",
  "version": "measurement_audit_v4",
  "status": "FAIL",
  "failing": [
@@ -38,6 +38,19 @@
      "key": "analyst_report_summary",
      "modules": [
       "fact.py"
+     ]
+    },
+    {
+     "key": "dart_business_analysis",
+     "modules": [
+      "fact.py",
+      "moat.py"
+     ]
+    },
+    {
+     "key": "dart_related_party",
+     "modules": [
+      "red_flags.py"
      ]
     },
     {
@@ -159,7 +172,7 @@
      ]
     }
    ],
-   "detail": "레코드에 한 번도 없는 키 10종 — 해당 채점 축이 조용히 죽어 있다",
+   "detail": "레코드에 한 번도 없는 키 12종 — 해당 채점 축이 조용히 죽어 있다",
    "status": "REGRESSION"
   },
   "price_scale": {
