@@ -49,6 +49,31 @@ def yf_ticker(ticker: str):
     return _yf.Ticker(ticker)
 
 
+def refresh_yahoo_session() -> bool:
+    """yfinance 의 세션·crumb·저장 쿠키를 비워 다음 요청이 새로 접속하게 한다.
+
+    yfinance 는 401 을 받으면 접속 방식(basic/csrf)만 번갈아 바꾸는데, 두 방식 모두 저장된
+    쿠키부터 다시 쓴다. 비공개 속성을 건드리므로 실패해도 수집을 막지 않는다.
+    새 접속이 거절을 푼다는 보장은 없다 — 회복 여부는 호출자가 값으로 확인한다.
+    """
+    try:
+        from curl_cffi import requests as _requests
+        from yfinance import cache as _yf_cache
+        from yfinance.data import YfData
+
+        _yf_cache.get_cookie_cache().store("curlCffi", None)
+        data = YfData()
+        data._set_session(_requests.Session(impersonate="chrome"))
+        data._cookie = None
+        data._crumb = None
+        data._cookie_strategy = "basic"
+        sys.stderr.write("[yf_safe] 야후 세션 새로 접속\n")
+        return True
+    except Exception as e:  # noqa: BLE001 — 재접속 실패가 수집을 죽이지 않는다
+        sys.stderr.write(f"[yf_safe] 야후 세션 재접속 실패: {type(e).__name__}\n")
+        return False
+
+
 # rate limit 표식 패턴 — yfinance 실제 응답 정합. negation phrase ("not rate limit") 회피.
 _RL_PATTERNS = (
     re.compile(r"\btoo\s+many\s+requests\b", re.IGNORECASE),

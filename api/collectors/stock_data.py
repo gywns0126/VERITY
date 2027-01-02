@@ -485,6 +485,18 @@ def _us_market_cap_cached(ticker: str) -> Tuple[int, Optional[str]]:
     return (int(v), date) if v > 0 else (0, None)
 
 
+# 야후가 기본정보 요청을 거절(401)하면 yfinance 는 예외 없이 빈 dict 를 준다. 이 키들은
+# 정상 응답(quoteSummary)에만 있다.
+_INFO_RESPONSE_KEYS = ("maxAge", "sector", "financialCurrency")
+_INFO_REFRESH_STREAKS = (3, 50, 300)   # 연속 결측이 이 수에 닿을 때만 새로 접속
+_INFO_RETRY_GIVE_UP_STREAK = 10        # 재수집도 연속 10건 비면 아직 거절 중 → 중단
+_INFO_RETRY_BUDGET_S = 900.0
+
+
+def _info_unavailable(info) -> bool:
+    return not info or not any(info.get(key) is not None for key in _INFO_RESPONSE_KEYS)
+
+
 def _measured_stock_call(fn, *, label: str, metrics: Optional[Dict], kind: str):
     """Observe existing Yahoo calls including retry/cooler time, without extra requests."""
     from api.collectors.yfinance_safe import safe_yf_call
@@ -492,7 +504,7 @@ def _measured_stock_call(fn, *, label: str, metrics: Optional[Dict], kind: str):
     failed = False
     try:
         result = safe_yf_call(fn, label=label, metrics=metrics)
-        failed = result is None
+        failed = result is None or (kind == "info" and _info_unavailable(result))
         return result
     except BaseException:
         failed = True
@@ -679,6 +691,9 @@ def get_stock_data(
             "trends": trends,
             "sparkline_weekly": sparkline_weekly,
         }
+        if _info_unavailable(info):
+            # 위 재무 0 은 관측값이 아니다. 후보 선정이 이 표시를 보고 제외한다.
+            result["info_unavailable"] = True
         # Phase 2-B 보강 — None 일 수 있으므로 optional 키 (downstream None handling 의무)
         if gross_margins is not None:
             result["gross_margins"] = round(float(gross_margins) * 100, 2)
@@ -716,6 +731,29 @@ def get_stock_data(
         return None
 
 
+def _retry_unavailable_info(results: list, pending: list, metrics: Dict) -> int:
+    """기본정보가 빈 종목을 새 접속으로 한 번 더 받는다. 회복한 수를 돌려준다.
+
+    pending: [(results 위치, ticker_yf, name_hint)]
+    """
+    from api.collectors.yfinance_safe import refresh_yahoo_session
+    refresh_yahoo_session()
+    started, streak, tried, recovered = _perf.perf_counter(), 0, 0, 0
+    for index, ticker_yf, name_hint in pending:
+        if streak >= _INFO_RETRY_GIVE_UP_STREAK or _perf.perf_counter() - started > _INFO_RETRY_BUDGET_S:
+            break
+        tried += 1
+        data = get_stock_data(ticker_yf, period="1y", name_hint=name_hint, _metrics=metrics)
+        if data and not data.get("info_unavailable"):
+            results[index] = data
+            recovered += 1
+            streak = 0
+        else:
+            streak += 1
+    print(f"  [기본정보 재수집] 대상 {len(pending)} · 시도 {tried} · 회복 {recovered}")
+    return recovered
+
+
 def get_all_stock_data(
     market_scope: str = "all",
     custom_universe: Optional[Dict[str, str]] = None,
@@ -748,6 +786,8 @@ def get_all_stock_data(
     # W3 wiring (2026-05-21) — 첫 KR fetch latency 측정 (runtime_load_log.kr_first_call_duration_ms).
     # 첫 .KS/.KQ 종목 1건만 측정 (cold call 대표값). 이후 종목은 미측정.
     kr_first_call_ms = None
+    info_pending = []
+    info_streak = 0
     for i, (ticker_yf, name) in enumerate(universe.items(), 1):
         # custom_universe 일 때는 .KS/.KQ suffix 부재 = US 추정
         is_us = (ticker_yf in US_MAJOR) or not (
@@ -765,6 +805,14 @@ def get_all_stock_data(
         )
         if _kr_t0 is not None:
             kr_first_call_ms = int((_perf.perf_counter() - _kr_t0) * 1000)
+        if data and data.get("info_unavailable"):
+            info_pending.append((len(results), ticker_yf, name if custom_universe is not None else None))
+            info_streak += 1
+            if info_streak in _INFO_REFRESH_STREAKS:
+                from api.collectors.yfinance_safe import refresh_yahoo_session
+                refresh_yahoo_session()
+        elif data:
+            info_streak = 0
         if data:
             results.append(data)
             if is_us:
@@ -774,7 +822,10 @@ def get_all_stock_data(
         else:
             failed += 1
             print(" ✗ 실패")
+    info_recovered = _retry_unavailable_info(results, info_pending, rl_metrics) if info_pending else 0
     if _metrics is not None:
+        _metrics["yf_info_recovered"] = info_recovered
+        _metrics["yf_info_unavailable"] = len(info_pending) - info_recovered
         _metrics["yf_attempted"] = total
         _metrics["yf_succeeded"] = len(results)
         _metrics["yf_failed"] = failed
