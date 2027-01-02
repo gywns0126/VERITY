@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import timedelta
 from typing import Any, Dict, List
 
@@ -207,7 +208,8 @@ def scout() -> Dict[str, Any]:
     candidates = _select_ipo_candidates(rows)
 
     watch: List[Dict[str, Any]] = []
-    for c in candidates:
+    for i, c in enumerate(candidates, 1):
+        started = time.monotonic()
         corp_code = c.get("corp_code", "")
         rcept_no = c.get("rcept_no", "")
         report_nm = c.get("report_nm", "")
@@ -231,6 +233,7 @@ def scout() -> Dict[str, Any]:
             # 기업개황 — 업종·설립일·소재지. 재무가 상장 전이라 대부분 비는 자리를 메운다.
             "profile": _enrich_profile(corp_code),
         })
+        print(f"  [{i}/{len(candidates)}] {c.get('corp_name', '')} {time.monotonic() - started:.1f}s")
 
     return {
         "updated_at": now_kst().isoformat(),
