@@ -101,6 +101,12 @@ def log_runtime_load(
             yf_attempted_for_threshold = int(extra.get("yf_attempted", 0) or 0)
         except (TypeError, ValueError):
             yf_attempted_for_threshold = 0
+    # 시세는 왔는데 기본정보만 거절된 종목. 종목 단위 실패율에는 안 잡힌다.
+    info_unavailable = int((extra or {}).get("yf_info_unavailable", 0) or 0)
+    if yf_attempted_for_threshold and (
+        info_unavailable / yf_attempted_for_threshold > FAIL_TRIGGER_YFINANCE_FAIL_RATE
+    ):
+        fail_triggers.append(f"yf_info_unavailable_{info_unavailable}/{yf_attempted_for_threshold}")
     rate_limit_threshold = max(
         FAIL_TRIGGER_RATE_LIMIT_HITS,
         int(yf_attempted_for_threshold * FAIL_TRIGGER_RATE_LIMIT_RATIO),

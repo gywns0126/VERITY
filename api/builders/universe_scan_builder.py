@@ -113,7 +113,7 @@ def build() -> Dict[str, Any]:
     # 즉 상류 일시 장애 1회가 그날 KR 판단 대상을 통째로 삭제. 신선한 US 를 버릴 이유는 없으므로
     # **시장별로** 직전 정상분을 잇는다. 선례 = 채움율 급락 publish 차단 게이트(2026-07-13).
     _prev_cands = prev.get("candidates") if isinstance(prev.get("candidates"), list) else []
-    from api.utils.universe_candidates import snapshot_rejection, verified_us_zero
+    from api.utils.universe_candidates import snapshot_rejection, verified_us_zero, withheld_us_zero
     prev_rejection = snapshot_rejection(prev, _KR_FALLBACK_MAX_STALE_H, now)
     kr_used_prev = False
     kr_prev_at: str | None = None
@@ -139,7 +139,7 @@ def build() -> Dict[str, Any]:
             )
     kr_starved = kr_count == 0
     us_scan = metrics.get("us_scan") or {}
-    us_starved = us_count == 0 and not verified_us_zero(us_scan)
+    us_starved = us_count == 0 and not (verified_us_zero(us_scan) or withheld_us_zero(us_scan))
 
     # ── 상승 신호 승격 병합 (PREREG_MULTIBAGGER_UPSIDE_FUNNEL_2026_08_22, PM 지시) ──
     # PM "그럼 상승 신호만 잡아." 🚨 실측 문제: alert>=2 인 78종목이 후보(25)·운영풀(38)

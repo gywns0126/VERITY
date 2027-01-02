@@ -41,7 +41,8 @@ def _profile_call(metrics: Optional[dict], stage: str, fn, *args, **kwargs):
         if stage == "stock_collection" and metrics is not None:
             for key in ("yf_attempted", "yf_succeeded", "yf_failed", "yf_rate_limited",
                         "yf_history_calls", "yf_history_failed", "yf_history_elapsed_s",
-                        "yf_info_calls", "yf_info_failed", "yf_info_elapsed_s"):
+                        "yf_info_calls", "yf_info_failed", "yf_info_elapsed_s",
+                        "yf_info_unavailable", "yf_info_recovered"):
                 row[key] = metrics.get(key)
             custom = kwargs.get("custom_universe")
             us_scan = metrics.setdefault("us_scan", {})
@@ -61,6 +62,24 @@ def _profile_call(metrics: Optional[dict], stage: str, fn, *args, **kwargs):
     finally:
         row["elapsed_s"] = round(perf_counter() - started, 4)
         print("[pipeline_profile] " + json.dumps(row), file=sys.stderr, flush=True)
+
+
+def withhold_unavailable_fundamentals(stocks: list, _metrics: Optional[dict] = None) -> list:
+    """기본정보를 못 받았고 다른 원천으로도 재무 3종이 안 채워진 종목을 후보에서 뺀다.
+
+    이런 종목의 재무 0 은 관측값이 아니라 결측이다. 남겨 두면 안심점수와 같은 시장의
+    백분위가 틀린다. DART 로 채워진 KR 종목은 그대로 둔다.
+    """
+    kept, withheld = [], []
+    for s in stocks:
+        blank = s.get("info_unavailable") and len(s.get("fundamental_missing_fields") or []) >= 3
+        (withheld if blank else kept).append(s)
+    us = sum(s.get("currency") == "USD" for s in withheld)
+    if _metrics is not None:
+        _metrics.setdefault("us_scan", {})["info_withheld"] = us
+    if withheld:
+        print(f"[Filter] 🚨 기본정보 미수신 {len(withheld)}개 제외 (KR {len(withheld) - us} · US {us})")
+    return kept
 
 
 def step1_trading_filter(stocks: list) -> list:
@@ -497,6 +516,8 @@ def run_filter_pipeline(market_scope: str = "all", _metrics: Optional[dict] = No
 
     # Stage 1.5 — 금융업 제외 (sector 보유 후)
     all_stocks = _profile_call(_metrics, "financial_exclusion", exclude_financial_sector, all_stocks)
+    all_stocks = _profile_call(_metrics, "info_withhold", withhold_unavailable_fundamentals,
+                              all_stocks, _metrics=_metrics)
 
     # ── Phase 2-B wide_scan shadow (legacy core path 도 동일 hook) ──
     # WIDE_SCAN_MODE=DISABLED 면 즉시 skip. decision 영향 0.
@@ -650,6 +671,9 @@ def run_extended_filter_pipeline(
     except Exception as _dart_err:
         print(f"  [DART pre-attach] 실패(무시): {_dart_err}")
 
+    all_stocks = _profile_call(_metrics, "info_withhold", withhold_unavailable_fundamentals,
+                              all_stocks, _metrics=_metrics)
+
     # ── Phase 2-B wide_scan shadow (5,000 raw 입력) ──
     # 메모리 원칙 9 funnel 정합: Coarse Filter 위치 = step1/step2 *전*, 5,000 raw.
     # WIDE_SCAN_MODE=DISABLED 면 즉시 skip (config.py default). decision 영향 0 보장.
@@ -799,6 +823,7 @@ def _log_w1_runtime(*, stage: int, elapsed: float, market_scope: str, metrics: O
                 "market_scope": market_scope,
                 "yf_attempted": yf_attempted,
                 "yf_failed": yf_failed,
+                "yf_info_unavailable": int(m.get("yf_info_unavailable", 0)),
                 "dart_attempted": dart_snap["dart_attempted"],
                 "dart_failed": dart_snap["dart_failed"],
                 "dart_rate_limited": dart_snap["dart_rate_limited"],

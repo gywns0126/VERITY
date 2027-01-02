@@ -52,6 +52,18 @@ def verified_us_zero(scan: Any) -> bool:
             and 0 <= scan["passed"] <= scan["collected"] and scan["nominated"] == 0)
 
 
+def withheld_us_zero(scan: Any) -> bool:
+    """US 시세는 받았지만 기본정보가 거절돼 전부 제외된 경우. KR 분석까지 막지 않는다."""
+    if not isinstance(scan, dict) or scan.get("universe_error") or not scan.get("source"):
+        return False
+    if not all(type(scan.get(key)) is int
+               for key in ("attempted", "collected", "passed", "nominated", "info_withheld")):
+        return False
+    return (0 < scan["info_withheld"] <= scan["collected"] <= scan["attempted"]
+            and scan["collected"] >= scan["attempted"] * 0.95
+            and scan["passed"] == scan["nominated"] == 0)
+
+
 def snapshot_rejection(snap: Any, max_stale_hours: float, now: datetime,
                        expected_scan_id: str = "") -> str | None:
     """Validate completed producer output before enrichment or analysis."""
@@ -77,7 +89,8 @@ def snapshot_rejection(snap: Any, max_stale_hours: float, now: datetime,
         return "US count differs from candidate rows"
     if us_count == 0:
         sources = snap.get("source_as_of")
-        if (not verified_us_zero(diag.get("us_scan")) or not isinstance(sources, dict)
+        scan = diag.get("us_scan")
+        if (not (verified_us_zero(scan) or withheld_us_zero(scan)) or not isinstance(sources, dict)
                 or sources.get("US") != snap.get("collected_at")):
             return "zero US nominations without a completed US scan"
     try:
