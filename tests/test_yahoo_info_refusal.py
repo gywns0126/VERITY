@@ -3,6 +3,7 @@
 2027-01-01 실사고 — 401 4,207건인데 yf_info_failed=0, 미국 후보 15개 전부 재무 0 으로 채점됐다.
 """
 import json
+from http.cookiejar import Cookie
 
 import pandas as pd
 import pytest
@@ -23,7 +24,10 @@ def test_refresh_works_with_the_installed_yfinance(tmp_path):
     data_module = pytest.importorskip("yfinance.data")
     yf_cache.set_cache_location(str(tmp_path))
     data = data_module.YfData()
-    yf_cache.get_cookie_cache().store("curlCffi", {"yahoo.com": "stale"})
+    cookie = Cookie(0, "A3", "stale", None, False, ".yahoo.com", True, True, "/", True, True, 4102444800,
+                    False, None, None, {})
+    yf_cache.get_cookie_cache().store("curlCffi", {".yahoo.com": {"/": {"A3": cookie}}})
+    assert yf_cache.get_cookie_cache().lookup("curlCffi") is not None
     data._crumb, data._cookie, data._cookie_strategy, before = "stale", True, "csrf", data._session
     assert yfinance_safe.refresh_yahoo_session() is True
     assert data._session is not before
