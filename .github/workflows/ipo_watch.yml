@@ -11,7 +11,8 @@ name: IPO Watch (weekly pre-IPO pipeline)
 #   2. push trigger: 없음 (schedule + dispatch). data/ 외부 commit → vercel-api/ 무관
 #      → Vercel deploy skip (RULE 2). publish 는 price_pulse 등이 origin/main 에서 주워감.
 #   3. concurrency: verity-ipo-watch 신설, 형제 없음 (dart_batch=verity-data-write 와 분리).
-#   4. timeout: 12분 (list ~263건×0.5s ≈ 132s + 문서 7건 fetch + 재무 — 안전 마진).
+#   4. timeout: 30분. 배정된 러너에 따라 DART 본문 18건 받기가 45초~547초로 갈린다(2026-12-30 실측).
+#      느린 러너는 준비까지 약 13분 반이라 종전 12분에서 잘렸다(최근 6회 중 4회).
 #   5. KIS: 무관 (RULE 1 N/A).
 #   6. pip: requirements.txt (requests + beautifulsoup4 기존 포함).
 #   7. cron-match: 매주 월 KST 08:30 = UTC 일 23:30. 주 1회 → silent skip risk 무시 가능.
@@ -35,7 +36,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 30
 
     steps:
       - name: Checkout
@@ -54,7 +55,8 @@ jobs:
       - name: Collect pre-IPO pipeline (DART 증권신고서)
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY || vars.DART_API_KEY }}
-        run: python -m api.collectors.ipo_scout
+        # -u: 중간에 끊겨도 어느 기업까지 받았는지 로그에 남긴다.
+        run: python -u -m api.collectors.ipo_scout
 
       - name: Commit data/ipo_watch.json
         # [[feedback_cron_commit_author_github_match]] gywns0126@gmail.com (GitHub 검증).
