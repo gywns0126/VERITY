@@ -15,7 +15,7 @@
 #   1. env: DART_API_KEY / SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY / GH_TOKEN — 기존 등록
 #   2. push trigger: 없음 (schedule + dispatch only, RULE 2 무관)
 #   3. concurrency: infra-status-monitor 신설, 형제 없음
-#   4. timeout: 10분
+#   4. timeout: 10분 (2026-12-24 Checkout 을 blob 없이 받도록 바꿔 여유 확보 — 제한 시간은 그대로)
 #   5. secret: 기존 4개 reuse
 #   6. pip: requirements.txt 일괄
 #   7. cron-match: 매일 KST 09:00 = UTC 00:00, gh short cron silent skip 회피 (1회/일)
@@ -52,6 +52,24 @@ jobs:
           # vercel-api/ 24h commit ≥ 100 가능 (RULE 2 사고 시점 사례).
           # 0 = 전체 history fetch.
           fetch-depth: 0
+          # 🚨 2026-12-24 — 이력의 파일 내용(blob)은 받지 않는다. 되돌리지 말 것.
+          #   실측(12/13~12/24 12회): Checkout 378~567초 · pip 45~89초 · 점검 본체 5~8초.
+          #   저장소 pack 이 약 12GB 라 전체 이력을 내용까지 받으면 Checkout 만으로 10분 제한에 닿는다.
+          #   12회 중 5회 취소(전부 Checkout 9분 초과 뒤 pip 도중) → 그날은 인프라 점검이 돌지 않았다.
+          #   git 은 `git log --since -- vercel-api/` 한 곳에서만 쓰고, 커밋과 트리만 있으면 된다.
+          #   같은 수정 = rule7_audit.yml (PR #696, Checkout 8~11초로 실측).
+          filter: blob:none
+          # 작업 트리에는 점검이 읽고 쓰는 파일만 꺼낸다. cone 모드는 data/ 바로 아래 큰 파일까지 꺼내므로 끈다.
+          # 🚨 스크립트가 새 파일을 읽게 되면 여기에 경로를 추가한다. 빠지면 '파일 없음'이 경보·경고로 뜬다
+          #   (KIS 락이 빠지면 KIS ALERT, llm_cost.jsonl 이 빠지면 LLM Budget WARN).
+          sparse-checkout: |
+            /scripts/infra_status_monitor.py
+            /scripts/action_queue.py
+            /data/.kis_issued_date.txt
+            /data/metadata/llm_cost.jsonl
+            /data/infra_status.json
+            /requirements.txt
+          sparse-checkout-cone-mode: false
 
       - name: Setup Python
         uses: actions/setup-python@v5
